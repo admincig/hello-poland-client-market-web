@@ -34,7 +34,9 @@ const styles = {
   },
 };
 
-const EventList = ({ classes, list, title, path,...other }) => (
+const EventList = ({
+  classes, list, title, path, limit, ...other
+}) => (
   <div {...other}>
     <div className={classes.header}>
       <Typography color="primary" variant="title">{title}</Typography>
@@ -46,11 +48,16 @@ const EventList = ({ classes, list, title, path,...other }) => (
       </Link>
     </div>
     <div className={classes.list}>
-      {list.map(item => (
-        <Link href={`${path}/${item.id}`} key={item.id}>
-          <EventCard title={item.name} className={classes.card} />
-        </Link>
-      ))}
+      {list.map((item, index) => {
+        if (index > limit - 1) {
+          return null;
+        }
+        return (
+          <Link href={`${path}/${item.id}`} key={item.id}>
+            <EventCard title={item.name} className={classes.card} />
+          </Link>
+        );
+      })}
     </div>
   </div>
 );
@@ -62,6 +69,11 @@ EventList.propTypes = {
   })),
   title: PropTypes.string.isRequired,
   path: PropTypes.string.isRequired,
+  limit: PropTypes.number,
+};
+
+EventList.defaultProps = {
+  limit: 3,
 };
 
 export default withStyles(styles)(EventList);
