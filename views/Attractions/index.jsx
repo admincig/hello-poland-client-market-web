@@ -3,9 +3,29 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from 'redux/sights';
+import Layout from 'components/Layout';
+import withStyles from '@material-ui/core/styles/withStyles';
+import Typography from '@material-ui/core/Typography';
 
-const Attractions = ({ id, sight }) => (
-  <div>{`Attractions, id=${id}, ${JSON.stringify(sight)}`}</div>
+const styles = {
+  content: {
+    maxWidth: 1000,
+    margin: '0 auto',
+    padding: [[0, 8]],
+  },
+};
+
+const Attractions = ({ classes, id, sight }) => (
+  <Layout>
+    <div className={classes.content}>
+      {sight &&
+        <div>
+          <Typography variant="headline" color="primary">{sight.name}</Typography>
+        </div>
+      }
+      {`Attractions, id=${id}, ${JSON.stringify(sight)}`}
+    </div>
+  </Layout>
 );
 
 Attractions.propTypes = {
@@ -18,5 +38,6 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 export default compose(
+  withStyles(styles),
   connect(mapStateToProps),
 )(Attractions);
