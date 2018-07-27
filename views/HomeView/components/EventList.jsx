@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
@@ -53,5 +54,14 @@ const EventList = ({ classes, list, title, path,...other }) => (
     </div>
   </div>
 );
+
+EventList.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
+  list: PropTypes.arrayOf(PropTypes.shape({
+    name: PropTypes.string.isRequired,
+  })),
+  title: PropTypes.string.isRequired,
+  path: PropTypes.string.isRequired,
+};
 
 export default withStyles(styles)(EventList);
