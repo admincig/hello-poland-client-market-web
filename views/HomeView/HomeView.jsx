@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
@@ -24,7 +25,8 @@ function HomeView({ classes, sights }) {
 }
 
 HomeView.propTypes = {
-
+  classes: PropTypes.shape({}).isRequired,
+  sights: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 const mapStateToProps = state => ({
@@ -38,5 +40,5 @@ const mapDispatchToProps = dispatch =>
 
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps, mapDispatchToProps)
+  connect(mapStateToProps, mapDispatchToProps),
 )(HomeView);

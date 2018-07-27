@@ -66,7 +66,7 @@ EventList.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   list: PropTypes.arrayOf(PropTypes.shape({
     name: PropTypes.string.isRequired,
-  })),
+  })).isRequired,
   title: PropTypes.string.isRequired,
   path: PropTypes.string.isRequired,
   limit: PropTypes.number,
