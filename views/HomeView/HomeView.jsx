@@ -2,11 +2,23 @@ import React from 'react';
 import { bindActionCreators, compose } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
+import withStyles from '@material-ui/core/styles/withStyles';
+import { selectors as sightsSelectors } from 'redux/sights';
+import EventList from './components/EventList';
 
-function HomeView() {
+const styles = {
+  content: {
+    maxWidth: 800,
+    margin: '0 auto',
+  },
+};
+
+function HomeView({ classes, sights }) {
   return (
     <Layout>
-      <div />
+      <div className={classes.content}>
+        <EventList list={sights} title="Atrakcje" path="/attractions" />
+      </div>
     </Layout>
   );
 }
@@ -15,14 +27,16 @@ HomeView.propTypes = {
 
 };
 
-const mapStateToProps = () => ({
-
+const mapStateToProps = state => ({
+  sights: sightsSelectors.getSights(state),
 });
 
 const mapDispatchToProps = dispatch =>
   bindActionCreators({
-    // fetchProfile: profileActions.fetchProfile,
-    // logout: profileActions.logout,
+    // fetchSights: actions.fetchList,
   }, dispatch);
 
-export default compose(connect(mapStateToProps, mapDispatchToProps))(HomeView);
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps, mapDispatchToProps)
+)(HomeView);
