@@ -29,7 +29,9 @@ const Attractions = ({ classes, id, sight }) => (
 );
 
 Attractions.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
   id: PropTypes.number.isRequired,
+  sight: PropTypes.shape({}).isRequired,
 };
 
 
