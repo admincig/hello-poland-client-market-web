@@ -59,7 +59,7 @@ const EventList = ({
           return null;
         }
         return (
-          <Link href={`${path}/${item.id}`} key={item.id}>
+          <Link href={`${path}?id=${item.id}`} as={`${path}/${item.id}`} key={item.id}>
             <EventCard title={item.name} className={classes.card} />
           </Link>
         );
