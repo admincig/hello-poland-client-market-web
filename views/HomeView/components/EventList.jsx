@@ -54,13 +54,23 @@ const EventList = ({
       </Link>
     </div>
     <div className={classes.list}>
-      {list.map(({ id, name, ...props }, index) => {
+      {list.map((item, index) => {
         if (index > limit - 1) {
           return null;
         }
+
+        const {
+          id, name, mainImage, minPrice, score,
+        } = item;
         return (
           <Link href={`${path}/${id}`} key={id}>
-            <EventCard title={name} className={classes.card} {...props} />
+            <EventCard
+              className={classes.card}
+              title={name}
+              mainImage={mainImage}
+              minPrice={minPrice}
+              score={score}
+            />
           </Link>
         );
       })}
