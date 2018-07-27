@@ -24,6 +24,7 @@ const styles = {
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     overflowX: 'auto',
+    WebkitOverflowScrolling: 'touch',
     // add padding to make card shadows visible
     paddingBottom: 5,
   },
