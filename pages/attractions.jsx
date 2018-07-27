@@ -1,14 +1,8 @@
-import React from 'react';
+import Attractions from 'views/Attractions';
 
-const Attractions = ({ id }) => (
-  <div>{'Attractions, id=' + id}</div>
-);
-
-Attractions.getInitialProps = ({ query }) => {
-  return {
-    id: query.id,
-  }
-};
+Attractions.getInitialProps = ({ query }) => ({
+  id: query.id ? +query.id : null,
+});
 
 
 export default Attractions;
