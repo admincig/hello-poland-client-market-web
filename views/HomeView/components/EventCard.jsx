@@ -8,7 +8,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 
 const styles = {
   media: {
-    height: 155,
+    height: 130,
   },
   content: {
     padding: 16,
