@@ -25,6 +25,7 @@ const styles = {
   },
   card: {
     flex: '0 1 255px',
+    cursor: 'pointer',
   },
 };
 
@@ -41,7 +42,9 @@ const EventList = ({ classes, list, title, path,...other }) => (
     </div>
     <div className={classes.list}>
       {list.map(item => (
-        <EventCard title={item.name} className={classes.card} key={item.id} />
+        <Link href={`${path}/${item.id}`} key={item.id}>
+          <EventCard title={item.name} className={classes.card} />
+        </Link>
       ))}
     </div>
   </div>
