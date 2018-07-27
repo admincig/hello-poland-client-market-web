@@ -32,7 +32,7 @@ const styles = {
     flex: '0 0 auto',
     fontWeight: 600,
   },
-  rating: {
+  score: {
     color: 'white',
     position: 'absolute',
     top: 8,
@@ -40,10 +40,10 @@ const styles = {
   },
 };
 
-const STARS = [1, 2, 3, 4, 5];
+const SCORES = [1, 2, 3, 4, 5];
 
 const EventCard = ({
-  classes, className, title, minPrice, mainImage, stars, ...other
+  classes, className, title, minPrice, mainImage, score, ...other
 }) => (
   <Card className={classNames(classes.root, className)} {...other}>
     <CardMedia
@@ -59,9 +59,9 @@ const EventCard = ({
         {`od ${minPrice / 100}zł`}
       </Typography>
     </CardContent>
-    <div className={classes.rating}>
-      {STARS.map(star => (
-        <StarIcon key={star} color={star <= stars ? 'primary' : 'inherit'} />
+    <div className={classes.score}>
+      {SCORES.map(item => (
+        <StarIcon key={item} color={item <= score ? 'primary' : 'inherit'} />
       ))}
     </div>
   </Card>
@@ -73,7 +73,7 @@ EventCard.propTypes = {
   title: PropTypes.string.isRequired,
   minPrice: PropTypes.number,
   mainImage: PropTypes.string,
-  stars: PropTypes.number,
+  score: PropTypes.number,
 };
 
 EventCard.defaultProps = {
@@ -83,7 +83,7 @@ EventCard.defaultProps = {
   // TODO: remove when API will send mainImage
   mainImage: 'https://placekitten.com/g/300/200',
   // TODO: remove when API will send rating
-  stars: 4,
+  score: 4,
 };
 
 export default withStyles(styles)(EventCard);
