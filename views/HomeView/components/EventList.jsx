@@ -23,13 +23,19 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    flexWrap: 'wrap',
+    overflowX: 'auto',
+    // add padding to make card shadows visible
+    paddingBottom: 5,
   },
   card: {
-    flex: '0 1 255px',
+    flex: '0 0 250px',
+    margin: [[0, 8]],
     cursor: 'pointer',
-    '&:nth-child(n + 4)': {
-      marginTop: 16,
+    '&:first-child': {
+      marginLeft: 0,
+    },
+    '&:last-child': {
+      marginRight: 0,
     },
   },
 };
