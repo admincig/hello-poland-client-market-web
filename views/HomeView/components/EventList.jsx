@@ -22,10 +22,14 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
+    flexWrap: 'wrap',
   },
   card: {
     flex: '0 1 255px',
     cursor: 'pointer',
+    '&:nth-child(n + 4)': {
+      marginTop: 16,
+    },
   },
 };
 
