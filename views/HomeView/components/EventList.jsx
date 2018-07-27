@@ -21,7 +21,6 @@ const styles = {
   },
   list: {
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'flex-start',
     overflowX: 'auto',
     WebkitOverflowScrolling: 'touch',
