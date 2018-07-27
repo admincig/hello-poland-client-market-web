@@ -35,12 +35,7 @@ const mapStateToProps = state => ({
   sights: sightsSelectors.getSights(state),
 });
 
-const mapDispatchToProps = dispatch =>
-  bindActionCreators({
-    // fetchSights: actions.fetchList,
-  }, dispatch);
-
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps, mapDispatchToProps),
+  connect(mapStateToProps),
 )(HomeView);
