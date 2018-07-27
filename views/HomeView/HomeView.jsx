@@ -10,6 +10,8 @@ import EventList from './components/EventList';
 const styles = {
   content: {
     maxWidth: 800,
+    width: '100%',
+    padding: [[0, 8]],
     margin: '0 auto',
   },
 };
