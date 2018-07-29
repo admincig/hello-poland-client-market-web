@@ -1,7 +1,7 @@
-import Attractions from 'views/Attractions';
+import Sights from 'views/Sights';
 import { selectors as sightsSelectors, actions as sightsActions } from 'redux/sights';
 
-Attractions.getInitialProps = ({ store, query }) => {
+Sights.getInitialProps = ({ store, query }) => {
   const id = query.id ? +query.id : null;
 
   if (id && !sightsSelectors.getSightById(store.getState(), id)) {
@@ -14,4 +14,4 @@ Attractions.getInitialProps = ({ store, query }) => {
 };
 
 
-export default Attractions;
+export default Sights;

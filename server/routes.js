@@ -4,7 +4,7 @@
 
 module.exports = [
   {
-    page: '/attractions',
-    path: '/attractions/:id',
+    page: '/sights',
+    path: '/sights/:id',
   },
 ];

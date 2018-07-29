@@ -15,7 +15,7 @@ const styles = {
   },
 };
 
-const Attractions = ({ classes, id, sight }) => (
+const Sights = ({ classes, id, sight }) => (
   <Layout>
     <div className={classes.content}>
       {sight &&
@@ -28,7 +28,7 @@ const Attractions = ({ classes, id, sight }) => (
   </Layout>
 );
 
-Attractions.propTypes = {
+Sights.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   id: PropTypes.number.isRequired,
   sight: PropTypes.shape({}).isRequired,
@@ -42,4 +42,4 @@ const mapStateToProps = (state, ownProps) => ({
 export default compose(
   withStyles(styles),
   connect(mapStateToProps),
-)(Attractions);
+)(Sights);
