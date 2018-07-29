@@ -54,7 +54,7 @@ const EventCard = ({
         {title}
       </Typography>
       <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
-        {`od ${minPrice / 100}zł`}
+        {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
       </Typography>
     </CardContent>
     <StarScore className={classes.score} value={score} />
