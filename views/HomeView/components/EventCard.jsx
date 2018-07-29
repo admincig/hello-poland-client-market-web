@@ -75,7 +75,7 @@ EventCard.defaultProps = {
   // TODO: remove when API will send minPrice
   minPrice: 1200,
   // TODO: remove when API will send mainImage
-  mainImage: 'https://placekitten.com/g/300/200',
+  mainImage: '/static/images/photo-placeholder.png',
   // TODO: remove when API will send rating
   score: 4,
 };
