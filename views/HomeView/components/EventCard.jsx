@@ -5,7 +5,7 @@ import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
-import StarIcon from '@material-ui/icons/Star';
+import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 
 const styles = {
@@ -40,8 +40,6 @@ const styles = {
   },
 };
 
-const SCORES = [1, 2, 3, 4, 5];
-
 const EventCard = ({
   classes, className, title, minPrice, mainImage, score, ...other
 }) => (
@@ -59,11 +57,7 @@ const EventCard = ({
         {`od ${minPrice / 100}zł`}
       </Typography>
     </CardContent>
-    <div className={classes.score}>
-      {SCORES.map(item => (
-        <StarIcon key={item} color={item <= score ? 'primary' : 'inherit'} />
-      ))}
-    </div>
+    <StarScore className={classes.score} value={score} />
   </Card>
 );
 
@@ -81,9 +75,9 @@ EventCard.defaultProps = {
   // TODO: remove when API will send minPrice
   minPrice: 1200,
   // TODO: remove when API will send mainImage
-  mainImage: 'https://placekitten.com/g/300/200',
+  mainImage: '/static/images/photo-placeholder.png',
   // TODO: remove when API will send rating
-  score: 4,
+  score: 4.5,
 };
 
 export default withStyles(styles)(EventCard);
