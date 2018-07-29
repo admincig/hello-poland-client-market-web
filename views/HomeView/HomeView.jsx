@@ -21,7 +21,7 @@ function HomeView({ classes, sights, events }) {
   return (
     <Layout>
       <div className={classes.content}>
-        <EventList list={sights} title="Atrakcje" path="/attractions" />
+        <EventList list={sights} title="Atrakcje" path="/sights" />
         <EventList list={events} title="Wydarzenia" path="/events" />
       </div>
     </Layout>
