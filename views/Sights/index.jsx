@@ -35,8 +35,8 @@ Sights.propTypes = {
 };
 
 
-const mapStateToProps = (state, ownProps) => ({
-  sight: sightsSelectors.getSightById(state, ownProps.id),
+const mapStateToProps = state => ({
+  sight: sightsSelectors.getSight(state),
 });
 
 export default compose(

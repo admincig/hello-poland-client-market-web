@@ -4,7 +4,7 @@ import { selectors as sightsSelectors, actions as sightsActions } from '@hello-p
 Sights.getInitialProps = ({ store, query }) => {
   const id = query.id ? +query.id : null;
 
-  if (id && !sightsSelectors.getSightById(store.getState(), id)) {
+  if (id) {
     store.dispatch(sightsActions.fetchItem(id));
   }
 
