@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/sights';
+import { selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
 import EventList from './components/EventList';
 
 const styles = {
@@ -16,11 +17,12 @@ const styles = {
   },
 };
 
-function HomeView({ classes, sights }) {
+function HomeView({ classes, sights, sightEvents }) {
   return (
     <Layout>
       <div className={classes.content}>
         <EventList list={sights} title="Atrakcje" path="/sights" />
+        <EventList list={sightEvents} title="Wydarzenia" path="/sight-events" />
       </div>
     </Layout>
   );
@@ -29,10 +31,12 @@ function HomeView({ classes, sights }) {
 HomeView.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
+  sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 const mapStateToProps = state => ({
   sights: sightsSelectors.getSights(state),
+  sightEvents: sightEventsSelectors.getSightEvents(state),
 });
 
 export default compose(
