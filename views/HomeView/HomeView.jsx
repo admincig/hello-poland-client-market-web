@@ -6,7 +6,7 @@ import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/sights';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
-import EventList from './components/EventList';
+import EventList from 'components/EventList/EventList';
 
 const styles = {
   content: {

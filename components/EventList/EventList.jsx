@@ -5,7 +5,7 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import ArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 import Link from 'next/link';
-import EventCard from './EventCard';
+import EventCard from '../EventCard';
 
 const styles = {
   header: {

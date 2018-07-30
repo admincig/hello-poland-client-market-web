@@ -5,7 +5,7 @@ import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
-import StarScore from 'components/StarScore';
+import StarScore from 'components/StarScore/index';
 import classNames from 'classnames';
 
 const styles = {
