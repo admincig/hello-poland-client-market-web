@@ -5,7 +5,14 @@ import { createMuiTheme, createGenerateClassName } from '@material-ui/core/style
 // A theme with custom primary and secondary color.
 // It's optional.
 const theme = createMuiTheme({
-  palette: {},
+  palette: {
+    primary: {
+      main: '#f92c4f',
+    },
+    secondary: {
+      main: '#ffffff',
+    },
+  },
   nprogress: {
     color: '#000',
   },

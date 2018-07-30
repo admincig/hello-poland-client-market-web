@@ -52,15 +52,15 @@ class Header extends Component {
     const isMenuOpen = Boolean(menuAnchorEl);
 
     return (
-      <AppBar position="static" className={classes.container}>
+      <AppBar position="static" className={classes.container} color="secondary">
         <Toolbar>
           <Grid container alignItems="center">
             <Link href="/" passHref>
-              <IconButton color="inherit" aria-label="Home" component="a">
+              <IconButton color="primary" aria-label="Home" component="a">
                 <HomeIcon />
               </IconButton>
             </Link>
-            <Typography variant="title" color="inherit">
+            <Typography variant="title" color="primary">
               {documentTitle}
             </Typography>
           </Grid>
