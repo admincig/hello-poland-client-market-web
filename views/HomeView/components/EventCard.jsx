@@ -77,7 +77,7 @@ EventCard.defaultProps = {
   // TODO: remove when API will send mainImage
   mainImage: '/static/images/photo-placeholder.png',
   // TODO: remove when API will send rating
-  score: 4.5,
+  score: 0,
 };
 
 export default withStyles(styles)(EventCard);
