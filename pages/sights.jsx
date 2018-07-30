@@ -1,5 +1,5 @@
 import Sights from 'views/Sights';
-import { selectors as sightsSelectors, actions as sightsActions } from 'redux/sights';
+import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
 
 Sights.getInitialProps = ({ store, query }) => {
   const id = query.id ? +query.id : null;
