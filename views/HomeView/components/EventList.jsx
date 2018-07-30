@@ -31,6 +31,7 @@ const styles = {
     flex: '0 0 250px',
     margin: [[0, 8]],
     cursor: 'pointer',
+    textDecoration: 'none',
     '&:first-child': {
       marginLeft: 0,
     },
@@ -46,8 +47,8 @@ const EventList = ({
   <div {...other}>
     <div className={classes.header}>
       <Typography color="primary" variant="title">{title}</Typography>
-      <Link href={path}>
-        <Button className={classes.seeAll}>
+      <Link href={path} passHref>
+        <Button className={classes.seeAll} component="a">
           Zobacz wszystkie
           <ArrowRightIcon color="primary" />
         </Button>
@@ -63,8 +64,9 @@ const EventList = ({
           id, name, mainImage, minPrice, score,
         } = item;
         return (
-          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id}>
+          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref>
             <EventCard
+              component="a"
               className={classes.card}
               title={name}
               mainImage={mainImage}
