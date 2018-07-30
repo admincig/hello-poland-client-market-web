@@ -6,6 +6,8 @@ import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/si
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
+import EventCard from 'components/EventCard';
 
 const styles = {
   content: {
@@ -13,20 +15,70 @@ const styles = {
     margin: '0 auto',
     padding: [[0, 8]],
   },
+  header: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    padding: [[16, 0]],
+  },
+  buyButton: {
+    textTransform: 'none',
+    padding: [[8, 48]],
+  },
+  image: {
+    backgroundSize: 'cover',
+    backgroundPosition: 'center center',
+    height: 400,
+  },
+  sectionTitle: {
+    paddingTop: 24,
+    paddingBottom: 8,
+  },
+  events: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+  },
+  event: {
+    flex: '0 0 300px',
+  },
 };
 
-const Sights = ({ classes, id, sight }) => (
-  <Layout>
-    <div className={classes.content}>
-      {sight &&
-        <div>
-          <Typography variant="headline" color="primary">{sight.name}</Typography>
-        </div>
-      }
-      {`Attractions, id=${id}, ${JSON.stringify(sight)}`}
-    </div>
-  </Layout>
-);
+const description =`Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.`;
+
+const lead = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.`;
+
+const Sights = ({ classes, id, sight }) => {
+  sight.description = sight.description || description;
+  sight.lead = sight.lead || lead;
+  sight.mainImage = sight.mainImage || '/static/images/photo-placeholder.png';
+
+  console.log(sight);
+
+  return (
+    <Layout>
+      <div className={classes.content}>
+        {sight &&
+          <div>
+            <div className={classes.header}>
+              <Typography variant="headline" color="primary">{sight.name}</Typography>
+              <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
+            </div>
+            <Typography>{sight.lead}</Typography>
+            <div className={classes.image} style={{ backgroundImage: `url(${sight.mainImage})` }} />
+            <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
+            <Typography>{sight.description}</Typography>
+            <Typography variant="title" className={classes.sectionTitle}>Wydarzenia</Typography>
+            <div className={classes.events}>
+              {sight.sightEvents.map(event => (
+                <EventCard className={classes.event} title={event.name} key={event.id} />
+              ))}
+            </div>
+          </div>
+        }
+      </div>
+    </Layout>
+  );
+}
 
 Sights.propTypes = {
   classes: PropTypes.shape({}).isRequired,
