@@ -4,8 +4,8 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { selectors as sightsSelectors } from 'redux/sights';
-import { selectors as sightEventsSelectors } from 'redux/sightEvents';
+import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/sights';
+import { selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
 import EventList from './components/EventList';
 
 const styles = {
