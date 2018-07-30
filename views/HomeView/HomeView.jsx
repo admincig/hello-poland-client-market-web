@@ -4,8 +4,8 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { selectors as sightsSelectors } from 'redux/sights';
-import { selectors as sightEventsSelectors } from 'redux/sightEvents';
+import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/sights';
+import { selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
 import EventList from './components/EventList';
 
 const styles = {
@@ -17,12 +17,12 @@ const styles = {
   },
 };
 
-function HomeView({ classes, sights, events }) {
+function HomeView({ classes, sights, sightEvents }) {
   return (
     <Layout>
       <div className={classes.content}>
         <EventList list={sights} title="Atrakcje" path="/sights" />
-        <EventList list={events} title="Wydarzenia" path="/events" />
+        <EventList list={sightEvents} title="Wydarzenia" path="/sight-events" />
       </div>
     </Layout>
   );
@@ -31,12 +31,12 @@ function HomeView({ classes, sights, events }) {
 HomeView.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
-  events: PropTypes.arrayOf(PropTypes.object).isRequired,
+  sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 const mapStateToProps = state => ({
   sights: sightsSelectors.getSights(state),
-  events: sightEventsSelectors.getSightEvents(state),
+  sightEvents: sightEventsSelectors.getSightEvents(state),
 });
 
 export default compose(
