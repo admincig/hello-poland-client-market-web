@@ -6,24 +6,27 @@ import StarBorder from '@material-ui/icons/StarBorder';
 
 const SCORES = [1, 2, 3, 4, 5];
 
-const StarScore = ({ value, ...other }) => (
-  <div {...other}>
-    {SCORES.map((score) => {
-      let Icon;
-      if (value - score >= 0) {
-        Icon = Star;
-      } else if (value - score === -0.5) {
-        Icon = StarHalf;
-      } else {
-        Icon = StarBorder;
-      }
+const StarScore = ({ value, ...other }) => {
+  const integerStars = parseInt(value, 10);
+  const modulo = value % 1;
+  return (
+    <div {...other}>
+      {SCORES.map((score) => {
+        let Icon = StarBorder;
 
-      return (
-        <Icon key={score} color="primary" />
-      );
-    })}
-  </div>
-);
+        if (integerStars >= score) {
+          Icon = Star;
+        } else if (score - integerStars === 1 && modulo) {
+          Icon = StarHalf;
+        }
+
+        return (
+          <Icon key={score} color="primary" />
+        );
+      })}
+    </div>
+  );
+};
 
 StarScore.propTypes = {
   value: PropTypes.number.isRequired,
