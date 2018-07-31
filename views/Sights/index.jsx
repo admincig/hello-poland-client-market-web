@@ -53,7 +53,7 @@ class Sights extends Component {
   }
 
   render() {
-    const { classes, id, sight } = this.props;
+    const { classes, sight } = this.props;
 
     const mainImage = sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
 
@@ -87,6 +87,7 @@ class Sights extends Component {
 
 Sights.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  clearItem: PropTypes.func.isRequired,
   id: PropTypes.number.isRequired,
   sight: PropTypes.shape({}).isRequired,
 };
