@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
@@ -43,38 +43,42 @@ const styles = {
   },
 };
 
-const description =`Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.`;
+const description =` Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.`;
 
 const lead = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.`;
 
-const Sights = ({ classes, id, sight }) => {
-  const mainImage = sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
-  console.log(sight);
+class Sights extends Component {
+  render() {
+    const { classes, id, sight } = this.props;
 
-  return (
-    <Layout>
-      <div className={classes.content}>
-        {sight &&
-          <div>
-            <div className={classes.header}>
-              <Typography variant="headline" color="primary">{sight.name}</Typography>
-              <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
+    const mainImage = sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
+
+    console.log(sight);
+    return (
+      <Layout>
+        <div className={classes.content}>
+          {sight &&
+            <div>
+              <div className={classes.header}>
+                <Typography variant="headline" color="primary">{sight.name}</Typography>
+                <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
+              </div>
+              <Typography>{sight.lead || lead}</Typography>
+              <div className={classes.image} style={{ backgroundImage: `url(${mainImage})` }} />
+              <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
+              <Typography>{sight.description || description}</Typography>
+              <Typography variant="title" className={classes.sectionTitle}>Wydarzenia</Typography>
+              <div className={classes.events}>
+                {sight.sightEvents && sight.sightEvents.map(event => (
+                  <EventCard className={classes.event} title={event.name} key={event.id} />
+                ))}
+              </div>
             </div>
-            <Typography>{sight.lead || lead}</Typography>
-            <div className={classes.image} style={{ backgroundImage: `url(${mainImage})` }} />
-            <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
-            <Typography>{sight.description || description}</Typography>
-            <Typography variant="title" className={classes.sectionTitle}>Wydarzenia</Typography>
-            <div className={classes.events}>
-              {sight.sightEvents && sight.sightEvents.map(event => (
-                <EventCard className={classes.event} title={event.name} key={event.id} />
-              ))}
-            </div>
-          </div>
-        }
-      </div>
-    </Layout>
-  );
+          }
+        </div>
+      </Layout>
+    );
+  }
 }
 
 Sights.propTypes = {
