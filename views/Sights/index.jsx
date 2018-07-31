@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { compose } from 'redux';
+import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/sights';
+import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
@@ -48,6 +48,10 @@ const description =` Lorem Ipsum is simply dummy text of the printing and typese
 const lead = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.`;
 
 class Sights extends Component {
+  componentWillUnmount() {
+    this.props.clearItem();
+  }
+
   render() {
     const { classes, id, sight } = this.props;
 
@@ -92,7 +96,13 @@ const mapStateToProps = state => ({
   sight: sightsSelectors.getSight(state),
 });
 
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    clearItem: sightsActions.clearItem,
+  }, dispatch),
+});
+
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps),
+  connect(mapStateToProps, mapDispatchToProps),
 )(Sights);
