@@ -69,7 +69,7 @@ const Sights = ({ classes, id, sight }) => {
             <Typography>{sight.description}</Typography>
             <Typography variant="title" className={classes.sectionTitle}>Wydarzenia</Typography>
             <div className={classes.events}>
-              {sight.sightEvents.map(event => (
+              {sight.sightEvents && sight.sightEvents.map(event => (
                 <EventCard className={classes.event} title={event.name} key={event.id} />
               ))}
             </div>
