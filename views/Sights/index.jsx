@@ -11,7 +11,7 @@ import EventCard from 'components/EventCard';
 
 const styles = {
   content: {
-    maxWidth: 1000,
+    maxWidth: 800,
     margin: '0 auto',
     padding: [[0, 8]],
   },
@@ -47,6 +47,12 @@ const description =` Lorem Ipsum is simply dummy text of the printing and typese
 
 const lead = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.`;
 
+const locationMock = {
+  street: 'Wroclawska 1',
+  city: 'Wroclaw',
+  zipCode: '12-345',
+};
+
 class Sights extends Component {
   componentWillUnmount() {
     this.props.clearItem();
@@ -56,8 +62,10 @@ class Sights extends Component {
     const { classes, sight } = this.props;
 
     const mainImage = sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
+    const { street, city, zipCode } = (sight.location.street ? sight.location : locationMock);
+    const email = sight.email || 'biuro@atrakcja.pl';
+    const phone = sight.phone || '354 734 344';
 
-    console.log(sight);
     return (
       <Layout>
         <div className={classes.content}>
@@ -71,7 +79,12 @@ class Sights extends Component {
               <div className={classes.image} style={{ backgroundImage: `url(${mainImage})` }} />
               <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
               <Typography>{sight.description || description}</Typography>
-              <Typography variant="title" className={classes.sectionTitle}>Wydarzenia</Typography>
+              <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
+              <Typography>{street}</Typography>
+              <Typography>{zipCode} {city}</Typography>
+              <Typography>tel: {phone}</Typography>
+              <Typography>e-mail: {email}</Typography>
+              <Typography variant="title" className={classes.sectionTitle} component="a" name="events">Wydarzenia</Typography>
               <div className={classes.events}>
                 {sight.sightEvents && sight.sightEvents.map(event => (
                   <EventCard className={classes.event} title={event.name} key={event.id} />
