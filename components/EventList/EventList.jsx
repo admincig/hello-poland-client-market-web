@@ -69,7 +69,7 @@ const EventList = ({
               component="a"
               className={classes.card}
               title={name}
-              mainImage={mainImage}
+              mainImage={mainImage ? mainImage.vga : undefined}
               minPrice={minPrice}
               score={score}
             />
