@@ -48,10 +48,7 @@ const description =`Lorem Ipsum is simply dummy text of the printing and typeset
 const lead = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.`;
 
 const Sights = ({ classes, id, sight }) => {
-  sight.description = sight.description || description;
-  sight.lead = sight.lead || lead;
-  sight.mainImage = sight.mainImage || '/static/images/photo-placeholder.png';
-
+  const mainImage = sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
   console.log(sight);
 
   return (
@@ -63,10 +60,10 @@ const Sights = ({ classes, id, sight }) => {
               <Typography variant="headline" color="primary">{sight.name}</Typography>
               <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
             </div>
-            <Typography>{sight.lead}</Typography>
-            <div className={classes.image} style={{ backgroundImage: `url(${sight.mainImage})` }} />
+            <Typography>{sight.lead || lead}</Typography>
+            <div className={classes.image} style={{ backgroundImage: `url(${mainImage})` }} />
             <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
-            <Typography>{sight.description}</Typography>
+            <Typography>{sight.description || description}</Typography>
             <Typography variant="title" className={classes.sectionTitle}>Wydarzenia</Typography>
             <div className={classes.events}>
               {sight.sightEvents && sight.sightEvents.map(event => (
