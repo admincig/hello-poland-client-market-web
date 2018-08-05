@@ -61,7 +61,7 @@ class Sights extends Component {
   render() {
     const { classes, sight } = this.props;
 
-    const mainImage = sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
+    const mainImage = sight && sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
     // const { street, city, zipCode } = (sight.location.street ? sight.location : locationMock);
     const { street, city, zipCode } = sight.location || {};
     const email = sight.email || 'biuro@atrakcja.pl';
