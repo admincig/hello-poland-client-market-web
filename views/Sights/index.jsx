@@ -60,10 +60,11 @@ class Sights extends Component {
 
   render() {
     const { classes, sight } = this.props;
+    const { location, mainImage: MainImage } = sight || {};
 
-    const mainImage = sight && sight.mainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
+    const mainImage = MainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
     // const { street, city, zipCode } = (sight.location.street ? sight.location : locationMock);
-    const { street, city, zipCode } = sight.location || {};
+    const { street, city, zipCode } = location || {};
     const email = sight.email || 'biuro@atrakcja.pl';
     const phone = sight.phone || '354 734 344';
 
