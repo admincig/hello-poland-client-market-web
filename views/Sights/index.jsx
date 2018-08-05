@@ -59,7 +59,8 @@ class Sights extends Component {
   }
 
   render() {
-    const { classes, sight } = this.props;
+    const { classes } = this.props;
+    const sight = this.props.sight || {};
     const { location, mainImage: MainImage } = sight || {};
 
     const mainImage = MainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
