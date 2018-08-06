@@ -11,6 +11,8 @@ import classNames from 'classnames';
 const styles = {
   root: {
     position: 'relative',
+    display: 'block',
+    textDecoration: 'none',
   },
   media: {
     height: 130,
