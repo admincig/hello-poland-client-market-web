@@ -44,6 +44,7 @@ class Sights extends Component {
                         component="a"
                         mainImage={event.mainImage ? event.mainImage.vga : undefined}
                         title={event.name}
+                        showBuyButton
                       />
                     </Link>
                   </Grid>

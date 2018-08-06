@@ -4,6 +4,7 @@ import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore/index';
 import classNames from 'classnames';
@@ -43,7 +44,7 @@ const styles = {
 };
 
 const EventCard = ({
-  classes, className, title, minPrice, mainImage, score, ...other
+  classes, className, title, minPrice, mainImage, score, showBuyButton, ...other
 }) => (
   <Card className={classNames(classes.root, className)} {...other}>
     <CardMedia
@@ -59,6 +60,7 @@ const EventCard = ({
         {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
       </Typography>
     </CardContent>
+    {showBuyButton && <Button color="primary" fullWidth>Kup bilet</Button>}
     <StarScore className={classes.score} value={score} />
   </Card>
 );
@@ -70,6 +72,7 @@ EventCard.propTypes = {
   minPrice: PropTypes.number,
   mainImage: PropTypes.string,
   score: PropTypes.number,
+  showBuyButton: PropTypes.bool,
 };
 
 EventCard.defaultProps = {
@@ -80,6 +83,7 @@ EventCard.defaultProps = {
   mainImage: '/static/images/photo-placeholder.png',
   // TODO: remove when API will send rating
   score: 0,
+  showBuyButton: false,
 };
 
 export default withStyles(styles)(EventCard);
