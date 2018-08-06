@@ -5,7 +5,9 @@ import { connect } from 'react-redux';
 import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Grid from '@material-ui/core/Grid';
 import EventCard from 'components/EventCard';
+import Link from 'next/link';
 import SightDetails from './components/SightDetails';
 
 const styles = {
@@ -13,14 +15,6 @@ const styles = {
     maxWidth: 800,
     margin: '0 auto',
     padding: [[0, 8]],
-  },
-  events: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-  },
-  event: {
-    flex: '0 0 300px',
   },
 };
 
@@ -39,11 +33,22 @@ class Sights extends Component {
           {sight && sight.id &&
             <React.Fragment>
               <SightDetails sight={sight} />
-              <div className={classes.events}>
+              <Grid
+                container
+                spacing={24}
+              >
                 {sight.sightEvents && sight.sightEvents.map(event => (
-                  <EventCard className={classes.event} title={event.name} key={event.id} />
+                  <Grid item lg={4} xs={12} key={event.id}>
+                    <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref>
+                      <EventCard
+                        component="a"
+                        mainImage={event.mainImage ? event.mainImage.vga : undefined}
+                        title={event.name}
+                      />
+                    </Link>
+                  </Grid>
                 ))}
-              </div>
+              </Grid>
             </React.Fragment>
           }
         </div>
