@@ -71,7 +71,7 @@ class Sights extends Component {
     return (
       <Layout>
         <div className={classes.content}>
-          {sight &&
+          {sight && sight.id &&
             <div>
               <div className={classes.header}>
                 <Typography variant="headline" color="primary">{sight.name}</Typography>
