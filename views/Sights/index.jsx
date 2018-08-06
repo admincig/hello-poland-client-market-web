@@ -5,33 +5,14 @@ import { connect } from 'react-redux';
 import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
 import Layout from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Typography from '@material-ui/core/Typography';
-import Button from '@material-ui/core/Button';
 import EventCard from 'components/EventCard';
+import SightDetails from './components/SightDetails';
 
 const styles = {
   content: {
     maxWidth: 800,
     margin: '0 auto',
     padding: [[0, 8]],
-  },
-  header: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    padding: [[16, 0]],
-  },
-  buyButton: {
-    textTransform: 'none',
-    padding: [[8, 48]],
-  },
-  image: {
-    backgroundSize: 'cover',
-    backgroundPosition: 'center center',
-    height: 400,
-  },
-  sectionTitle: {
-    paddingTop: 24,
-    paddingBottom: 8,
   },
   events: {
     display: 'flex',
@@ -43,16 +24,6 @@ const styles = {
   },
 };
 
-const description =` Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.`;
-
-const lead = `Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.`;
-
-const locationMock = {
-  street: 'Wroclawska 1',
-  city: 'Wroclaw',
-  zipCode: '12-345',
-};
-
 class Sights extends Component {
   componentWillUnmount() {
     this.props.clearItem();
@@ -61,38 +32,19 @@ class Sights extends Component {
   render() {
     const { classes } = this.props;
     const sight = this.props.sight || {};
-    const { location, mainImage } = sight;
-
-    const image = mainImage ? mainImage.vga : '/static/images/photo-placeholder.png';
-    const { street, city, zipCode } = location || {};
-    const email = sight.email || 'biuro@atrakcja.pl';
-    const phone = sight.phone || '354 734 344';
 
     return (
       <Layout>
         <div className={classes.content}>
           {sight && sight.id &&
-            <div>
-              <div className={classes.header}>
-                <Typography variant="headline" color="primary">{sight.name}</Typography>
-                <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
-              </div>
-              <Typography gutterBottom>{sight.lead || lead}</Typography>
-              <div className={classes.image} style={{ backgroundImage: `url(${image})` }} />
-              <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
-              <Typography>{sight.description || description}</Typography>
-              <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
-              <Typography>{street}</Typography>
-              <Typography>{zipCode} {city}</Typography>
-              <Typography>tel: {phone}</Typography>
-              <Typography>e-mail: {email}</Typography>
-              <Typography variant="title" className={classes.sectionTitle} component="a" name="events">Wydarzenia</Typography>
+            <React.Fragment>
+              <SightDetails sight={sight} />
               <div className={classes.events}>
                 {sight.sightEvents && sight.sightEvents.map(event => (
                   <EventCard className={classes.event} title={event.name} key={event.id} />
                 ))}
               </div>
-            </div>
+            </React.Fragment>
           }
         </div>
       </Layout>
@@ -103,7 +55,6 @@ class Sights extends Component {
 Sights.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
-  id: PropTypes.number.isRequired,
   sight: PropTypes.shape({}).isRequired,
 };
 
