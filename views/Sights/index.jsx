@@ -61,10 +61,9 @@ class Sights extends Component {
   render() {
     const { classes } = this.props;
     const sight = this.props.sight || {};
-    const { location, mainImage: MainImage } = sight || {};
+    const { location, mainImage } = sight;
 
-    const mainImage = MainImage ? sight.mainImage.vga : '/static/images/photo-placeholder.png';
-    // const { street, city, zipCode } = (sight.location.street ? sight.location : locationMock);
+    const image = mainImage ? mainImage.vga : '/static/images/photo-placeholder.png';
     const { street, city, zipCode } = location || {};
     const email = sight.email || 'biuro@atrakcja.pl';
     const phone = sight.phone || '354 734 344';
@@ -78,8 +77,8 @@ class Sights extends Component {
                 <Typography variant="headline" color="primary">{sight.name}</Typography>
                 <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
               </div>
-              <Typography>{sight.lead || lead}</Typography>
-              <div className={classes.image} style={{ backgroundImage: `url(${mainImage})` }} />
+              <Typography gutterBottom>{sight.lead || lead}</Typography>
+              <div className={classes.image} style={{ backgroundImage: `url(${image})` }} />
               <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
               <Typography>{sight.description || description}</Typography>
               <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
