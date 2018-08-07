@@ -28,6 +28,9 @@ const styles = {
       paddingBottom: 16,
     },
   },
+  actions: {
+    padding: [[8, 0]],
+  },
   title: {
     flex: '0 1 auto',
     marginRight: 8,
@@ -68,7 +71,7 @@ const EventCard = ({
         </Typography>
       </CardContent>
       {showBuyButton &&
-        <CardActions>
+        <CardActions className={classes.actions}>
           <Button color="primary">Kup bilet</Button>
         </CardActions>
       }
