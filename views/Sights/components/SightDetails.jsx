@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
-import ResponsiveImage from 'components/ResponsiveImage/ResponsiveImage';
+import ResponsiveImage from 'components/ResponsiveImage';
 import OpeningHours from './OpeningHours';
 import ContactDetails from './ContactDetails';
 
