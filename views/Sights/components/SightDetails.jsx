@@ -3,16 +3,19 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import withStyles from '@material-ui/core/styles/withStyles';
+import StarScore from 'components/StarScore';
 
 const styles = ({
   header: {
     display: 'flex',
     justifyContent: 'space-between',
+    alignItems: 'center',
     padding: [[16, 0]],
+    flexWrap: 'wrap',
   },
-  buyButton: {
-    textTransform: 'none',
-    padding: [[8, 48]],
+  score: {
+    flex: '0 0 auto',
+    padding: [[8, 0]],
   },
   image: {
     backgroundSize: 'cover',
@@ -27,7 +30,7 @@ const styles = ({
 
 const SightDetails = ({ classes, sight, ...props }) => {
   const {
-    location, mainImage, email, phone,
+    location, mainImage, email, phone, score,
   } = sight;
   const image = mainImage ? mainImage.vga : '/static/images/photo-placeholder.png';
   const { street, city, zipCode } = location || {};
@@ -36,7 +39,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
     <div {...props}>
       <div className={classes.header}>
         <Typography variant="headline" color="primary">{sight.name}</Typography>
-        <Button color="primary" variant="contained" className={classes.buyButton}>Kup bilet</Button>
+        <StarScore value={score} className={classes.score} />
       </div>
       <Typography gutterBottom>{sight.lead}</Typography>
       <div className={classes.image} style={{ backgroundImage: `url(${image})` }} />
