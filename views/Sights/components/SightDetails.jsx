@@ -17,9 +17,8 @@ const styles = ({
     padding: [[8, 0]],
   },
   image: {
-    backgroundSize: 'cover',
-    backgroundPosition: 'center center',
-    height: 400,
+    width: '100%',
+    height: '100%',
   },
   sectionTitle: {
     paddingTop: 24,
@@ -29,7 +28,7 @@ const styles = ({
 
 const SightDetails = ({ classes, sight, ...props }) => {
   const {
-    location, mainImage, email, phone, score,
+    name, location, mainImage, email, phone, score,
   } = sight;
   const image = mainImage ? mainImage.vga : '/static/images/photo-placeholder.png';
   const { street, city, zipCode } = location || {};
@@ -37,11 +36,11 @@ const SightDetails = ({ classes, sight, ...props }) => {
   return (
     <div {...props}>
       <div className={classes.header}>
-        <Typography variant="headline" color="primary">{sight.name}</Typography>
+        <Typography variant="headline" color="primary">{name}</Typography>
         <StarScore value={score} className={classes.score} />
       </div>
       <Typography gutterBottom>{sight.lead}</Typography>
-      <div className={classes.image} style={{ backgroundImage: `url(${image})` }} />
+      <img src={image} className={classes.image} alt={name} title={name} />
       <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
       <Typography>{sight.description}</Typography>
       <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
