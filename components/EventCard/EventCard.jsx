@@ -44,45 +44,48 @@ const styles = {
 };
 
 const EventCard = ({
-  classes, className, title, minPrice, mainImage, score, showBuyButton, ...other
-}) => (
-  <Card className={classNames(classes.root, className)} {...other}>
-    <CardMedia
-      className={classes.media}
-      image={mainImage}
-      title={title}
-    />
-    <CardContent className={classes.content}>
-      <Typography variant="subheading" component="h2" className={classes.title}>
-        {title}
-      </Typography>
-      <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
-        {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
-      </Typography>
-    </CardContent>
-    {showBuyButton && <Button color="primary" fullWidth>Kup bilet</Button>}
-    <StarScore className={classes.score} value={score} />
-  </Card>
-);
+  classes, className, data, showBuyButton, ...other
+}) => {
+  const { name } = data;
+  const image = data.mainImage ? data.mainImage.vga : '/static/images/photo-placeholder.png';
+  const score = data.score || 0;
+  const minPrice = data.minPrice || 0;
+
+  return (
+    <Card className={classNames(classes.root, className)} {...other}>
+      <CardMedia
+        className={classes.media}
+        image={image}
+        title={name}
+      />
+      <CardContent className={classes.content}>
+        <Typography variant="subheading" component="h2" className={classes.title}>
+          {name}
+        </Typography>
+        <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
+          {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
+        </Typography>
+      </CardContent>
+      {showBuyButton && <Button color="primary" fullWidth>Kup bilet</Button>}
+      <StarScore className={classes.score} value={score} />
+    </Card>
+  );
+};
 
 EventCard.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
-  title: PropTypes.string.isRequired,
-  minPrice: PropTypes.number,
-  mainImage: PropTypes.string,
-  score: PropTypes.number,
+  data: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    minPrice: PropTypes.number,
+    mainImage: PropTypes.object,
+    score: PropTypes.number,
+  }).isRequired,
   showBuyButton: PropTypes.bool,
 };
 
 EventCard.defaultProps = {
   className: '',
-  // TODO: remove when API will send minPrice
-  minPrice: 1200,
-  // TODO: remove when API will send mainImage
-  mainImage: '/static/images/photo-placeholder.png',
-  // TODO: remove when API will send rating
-  score: 0,
   showBuyButton: false,
 };
 

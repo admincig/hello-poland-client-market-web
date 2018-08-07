@@ -61,17 +61,14 @@ const EventList = ({
         }
 
         const {
-          id, name, mainImage, minPrice, score,
+          id, ...event
         } = item;
         return (
           <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref>
             <EventCard
               component="a"
               className={classes.card}
-              title={name}
-              mainImage={mainImage ? mainImage.vga : undefined}
-              minPrice={minPrice}
-              score={score}
+              data={event}
             />
           </Link>
         );

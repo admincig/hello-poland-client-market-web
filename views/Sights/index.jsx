@@ -42,10 +42,7 @@ class Sights extends Component {
                     <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref>
                       <EventCard
                         component="a"
-                        title={event.name}
-                        mainImage={event.mainImage ? event.mainImage.vga : undefined}
-                        score={event.score}
-                        minPrice={event.minPrice}
+                        data={event}
                         showBuyButton
                       />
                     </Link>
