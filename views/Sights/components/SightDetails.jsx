@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
+import OpeningHours from './OpeningHours';
 
 const styles = ({
   header: {
@@ -26,12 +27,23 @@ const styles = ({
   },
 });
 
+const openingHoursMock = [
+  { day: 'Poniedziałek', openTime: '8:00', closeTime: '20:00' },
+  { day: 'Wtorek', openTime: '8:00', closeTime: '20:00' },
+  { day: 'Środa', openTime: '8:00', closeTime: '20:00' },
+  { day: 'Czwartek', openTime: '8:00', closeTime: '20:00' },
+  { day: 'Piątek', openTime: '8:00', closeTime: '20:00' },
+  { day: 'Sobota', openTime: '12:00', closeTime: '16:00' },
+  { day: 'Niedziela', closed: true },
+];
+
 const SightDetails = ({ classes, sight, ...props }) => {
   const {
     name, location, mainImage, email, phone, score,
   } = sight;
   const image = mainImage ? mainImage.xga : '/static/images/photo-placeholder.png';
   const { street, city, zipCode } = location || {};
+  const openingHours = sight.openingHours || openingHoursMock;
 
   return (
     <div {...props}>
@@ -48,6 +60,12 @@ const SightDetails = ({ classes, sight, ...props }) => {
       <Typography>{zipCode} {city}</Typography>
       <Typography>tel: {phone}</Typography>
       <Typography>e-mail: {email}</Typography>
+      {openingHours &&
+        <React.Fragment>
+          <Typography variant="title" className={classes.sectionTitle}>Godziny otwarcia</Typography>
+          <OpeningHours data={openingHours} />
+        </React.Fragment>
+      }
       <Typography variant="title" className={classes.sectionTitle} component="a" name="events">Wydarzenia</Typography>
     </div>
   );
