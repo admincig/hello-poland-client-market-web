@@ -29,6 +29,7 @@ const styles = ({
   },
 });
 
+// TODO: remove this mock
 const openingHoursMock = [
   { day: 1, openTime: '08:00', closeTime: '20:00' },
   { day: 2, openTime: '08:00', closeTime: '20:00' },
