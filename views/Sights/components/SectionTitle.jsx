@@ -11,7 +11,9 @@ const styles = {
   },
 };
 
-const SectionTitle = ({ classes, className, children, ...props }) => (
+const SectionTitle = ({
+  classes, className, children, ...props
+}) => (
   <Typography
     className={classNames(classes.root, className)}
     variant="title"
