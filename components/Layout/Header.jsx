@@ -16,6 +16,12 @@ const styles = theme => ({
   container: {
     marginBottom: theme.spacing.unit,
   },
+  homeButton: {
+    backgroundImage: 'url(/static/images/logo.png)',
+    backgroundSize: 'contain',
+    width: 64,
+    height: 64,
+  },
 });
 
 class Header extends Component {
@@ -56,9 +62,7 @@ class Header extends Component {
         <Toolbar>
           <Grid container alignItems="center">
             <Link href="/" passHref>
-              <IconButton color="primary" aria-label="Home" component="a">
-                <HomeIcon />
-              </IconButton>
+              <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
             <Typography variant="title" color="primary">
               {documentTitle}
