@@ -30,7 +30,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
   const {
     name, location, mainImage, email, phone, score,
   } = sight;
-  const image = mainImage ? mainImage.vga : '/static/images/photo-placeholder.png';
+  const image = mainImage ? mainImage.xga : '/static/images/photo-placeholder.png';
   const { street, city, zipCode } = location || {};
 
   return (
