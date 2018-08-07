@@ -2,7 +2,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import withWidth from '@material-ui/core/withWidth';
 
-const ResponsiveImage = ({ src, alt, title, width, ...props }) => {
+const ResponsiveImage = ({
+  src, alt, title, width, ...props
+}) => {
   let imgSrc;
 
   if (width === 'sm') {
