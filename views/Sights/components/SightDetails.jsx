@@ -4,6 +4,7 @@ import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
 import ResponsiveImage from 'components/ResponsiveImage';
+import classNames from 'classnames';
 import OpeningHours from './OpeningHours';
 import ContactDetails from './ContactDetails';
 import SectionTitle from './SectionTitle';
@@ -20,13 +21,30 @@ const styles = ({
     flex: '0 0 auto',
     padding: [[8, 0]],
   },
+  imageContainer: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
   image: {
+    flex: '0 0 100%',
     width: '100%',
     height: '100%',
+    display: 'block',
+    marginBottom: 8,
   },
   sectionTitle: {
     paddingTop: 24,
     paddingBottom: 8,
+  },
+  column: {
+    maxWidth: 630,
+  },
+  ad: {
+    flex: '0 1 314px',
+    backgroundColor: '#d8d8d8',
+    marginLeft: 'auto',
+    height: 400,
   },
 });
 
@@ -52,11 +70,19 @@ const SightDetails = ({ classes, sight, ...props }) => {
         <Typography variant="headline" color="primary">{name}</Typography>
         <StarScore value={score} className={classes.score} />
       </div>
-      <Typography gutterBottom>{sight.lead}</Typography>
-      <ResponsiveImage src={mainImage} className={classes.image} alt={name} title={name} />
+      <Typography gutterBottom className={classes.column}>{sight.lead}</Typography>
+      <div className={classes.imageContainer}>
+        <ResponsiveImage
+          className={classNames(classes.image, classes.column)}
+          src={mainImage}
+          alt={name}
+          title={name}
+        />
+        <div className={classes.ad} />
+      </div>
       <SectionTitle>Opis atrakcji</SectionTitle>
-      <Typography>{sight.description}</Typography>
-      <ContactDetails location={location} email={email} phone={phone} />
+      <Typography className={classes.column}>{sight.description}</Typography>
+      <ContactDetails location={location} email={email} phone={phone} className={classes.column} />
       <OpeningHours data={openingHours} />
       <SectionTitle>Wydarzenia</SectionTitle>
     </div>
