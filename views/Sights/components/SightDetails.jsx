@@ -57,12 +57,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
       <Typography>{sight.description}</Typography>
       <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
       <ContactDetails location={location} email={email} phone={phone} />
-      {openingHours &&
-        <React.Fragment>
-          <Typography variant="title" className={classes.sectionTitle}>Godziny otwarcia</Typography>
-          <OpeningHours data={openingHours} />
-        </React.Fragment>
-      }
+      <OpeningHours data={openingHours} />
       <Typography variant="title" className={classes.sectionTitle} component="a" name="events">Wydarzenia</Typography>
     </div>
   );
