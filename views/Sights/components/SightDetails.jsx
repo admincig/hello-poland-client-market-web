@@ -6,6 +6,7 @@ import StarScore from 'components/StarScore';
 import ResponsiveImage from 'components/ResponsiveImage';
 import OpeningHours from './OpeningHours';
 import ContactDetails from './ContactDetails';
+import SectionTitle from './SectionTitle';
 
 const styles = ({
   header: {
@@ -53,11 +54,11 @@ const SightDetails = ({ classes, sight, ...props }) => {
       </div>
       <Typography gutterBottom>{sight.lead}</Typography>
       <ResponsiveImage src={mainImage} className={classes.image} alt={name} title={name} />
-      <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
+      <SectionTitle>Opis atrakcji</SectionTitle>
       <Typography>{sight.description}</Typography>
       <ContactDetails location={location} email={email} phone={phone} />
       <OpeningHours data={openingHours} />
-      <Typography variant="title" className={classes.sectionTitle} component="a" name="events">Wydarzenia</Typography>
+      <SectionTitle>Wydarzenia</SectionTitle>
     </div>
   );
 };
