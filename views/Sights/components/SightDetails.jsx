@@ -55,7 +55,6 @@ const SightDetails = ({ classes, sight, ...props }) => {
       <ResponsiveImage src={mainImage} className={classes.image} alt={name} title={name} />
       <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
       <Typography>{sight.description}</Typography>
-      <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
       <ContactDetails location={location} email={email} phone={phone} />
       <OpeningHours data={openingHours} />
       <Typography variant="title" className={classes.sectionTitle} component="a" name="events">Wydarzenia</Typography>
