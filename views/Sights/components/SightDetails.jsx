@@ -46,6 +46,20 @@ const styles = ({
     marginLeft: 'auto',
     height: 400,
   },
+  contactContainer: {
+    display: 'flex',
+    flexWrap: 'wrap',
+  },
+  adsContainer: {
+    marginLeft: 'auto',
+    paddingTop: 16,
+  },
+  adSmall: {
+    backgroundColor: '#d8d8d8',
+    height: 72,
+    width: 250,
+    marginTop: 16,
+  },
 });
 
 // TODO: remove this mock
@@ -82,7 +96,13 @@ const SightDetails = ({ classes, sight, ...props }) => {
       </div>
       <SectionTitle>Opis atrakcji</SectionTitle>
       <Typography className={classes.column}>{sight.description}</Typography>
-      <ContactDetails location={location} email={email} phone={phone} className={classes.column} />
+      <div className={classNames(classes.contactContainer, classes.column)}>
+        <ContactDetails location={location} email={email} phone={phone} />
+        <div className={classes.adsContainer}>
+          <div className={classes.adSmall} />
+          <div className={classes.adSmall} />
+        </div>
+      </div>
       <OpeningHours data={openingHours} />
       <SectionTitle>Wydarzenia</SectionTitle>
     </div>
