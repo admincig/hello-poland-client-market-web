@@ -98,7 +98,7 @@ const EventCard = ({
       </CardContent>
       {showBuyButton &&
         <CardActions className={classes.actions}>
-          <Button color="primary">Kup bilet</Button>
+          <Button color="primary" fullWidth>Kup bilet</Button>
         </CardActions>
       }
       <StarScore className={classes.score} value={score} />
