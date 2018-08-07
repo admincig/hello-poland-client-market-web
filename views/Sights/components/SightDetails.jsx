@@ -4,6 +4,7 @@ import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
 import OpeningHours from './OpeningHours';
+import ContactDetails from './ContactDetails';
 
 const styles = ({
   header: {
@@ -42,7 +43,6 @@ const SightDetails = ({ classes, sight, ...props }) => {
     name, location, mainImage, email, phone, score,
   } = sight;
   const image = mainImage ? mainImage.xga : '/static/images/photo-placeholder.png';
-  const { street, city, zipCode } = location || {};
   const openingHours = sight.openingHours || openingHoursMock;
 
   return (
@@ -56,10 +56,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
       <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
       <Typography>{sight.description}</Typography>
       <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
-      <Typography>{street}</Typography>
-      <Typography>{zipCode} {city}</Typography>
-      <Typography>tel: {phone}</Typography>
-      <Typography>e-mail: {email}</Typography>
+      <ContactDetails location={location} email={email} phone={phone} />
       {openingHours &&
         <React.Fragment>
           <Typography variant="title" className={classes.sectionTitle}>Godziny otwarcia</Typography>
