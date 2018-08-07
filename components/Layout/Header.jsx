@@ -12,7 +12,7 @@ import AccountCircle from '@material-ui/icons/AccountCircle';
 import Button from '@material-ui/core/Button';
 import Link from 'next/link';
 
-const styles = (theme) => ({
+const styles = theme => ({
   homeButton: {
     backgroundImage: 'url(/static/images/logo.png)',
     backgroundSize: 'contain',
