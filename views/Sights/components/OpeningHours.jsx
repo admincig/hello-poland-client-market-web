@@ -6,8 +6,7 @@ import classNames from 'classnames';
 
 const styles = {
   root: {
-    width: 250,
-    maxWidth: '100%',
+    maxWidth: 250,
   },
   row: {
     display: 'flex',
