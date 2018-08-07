@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
+import ResponsiveImage from 'components/ResponsiveImage/ResponsiveImage';
 import OpeningHours from './OpeningHours';
 import ContactDetails from './ContactDetails';
 
@@ -42,7 +43,6 @@ const SightDetails = ({ classes, sight, ...props }) => {
   const {
     name, location, mainImage, email, phone, score,
   } = sight;
-  const image = mainImage ? mainImage.xga : '/static/images/photo-placeholder.png';
   const openingHours = sight.openingHours || openingHoursMock;
 
   return (
@@ -52,7 +52,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
         <StarScore value={score} className={classes.score} />
       </div>
       <Typography gutterBottom>{sight.lead}</Typography>
-      <img src={image} className={classes.image} alt={name} title={name} />
+      <ResponsiveImage src={mainImage} className={classes.image} alt={name} title={name} />
       <Typography variant="title" className={classes.sectionTitle}>Opis atrakcji</Typography>
       <Typography>{sight.description}</Typography>
       <Typography variant="title" className={classes.sectionTitle}>Informacje ogólne</Typography>
