@@ -2,7 +2,18 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
+import _find from 'lodash/find';
 import classNames from 'classnames';
+
+const DAYS = [
+  'Poniedziałek',
+  'Wtorek',
+  'Środa',
+  'Czwartek',
+  'Piątek',
+  'Sobota',
+  'Niedziela',
+];
 
 const styles = {
   root: {
@@ -19,14 +30,18 @@ const OpeningHours = ({
   classes, className, data, ...props
 }) => (
   <div className={classNames(classes.root, className)} {...props}>
-    {data.map(({
-       day, openTime, closeTime, closed,
-      }) => (
-        <div className={classes.row} key={day}>
-          <Typography variant="body2">{day}</Typography>
-          <Typography>{closed ? 'Nieczynne' : `${openTime} - ${closeTime}`}</Typography>
+    {DAYS.map((dayName, index) => {
+      const day = _find(data, { day: index + 1 });
+      return (
+        <div className={classes.row} key={dayName}>
+          <Typography variant="body2">{dayName}</Typography>
+          {day
+            ? <Typography>{day.openTime} - {day.closeTime}</Typography>
+            : <Typography color="error">Nieczynne</Typography>
+          }
         </div>
-    ))}
+      );
+    })}
   </div>
 );
 

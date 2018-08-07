@@ -30,13 +30,12 @@ const styles = ({
 });
 
 const openingHoursMock = [
-  { day: 'Poniedziałek', openTime: '8:00', closeTime: '20:00' },
-  { day: 'Wtorek', openTime: '8:00', closeTime: '20:00' },
-  { day: 'Środa', openTime: '8:00', closeTime: '20:00' },
-  { day: 'Czwartek', openTime: '8:00', closeTime: '20:00' },
-  { day: 'Piątek', openTime: '8:00', closeTime: '20:00' },
-  { day: 'Sobota', openTime: '12:00', closeTime: '16:00' },
-  { day: 'Niedziela', closed: true },
+  { day: 1, openTime: '08:00', closeTime: '20:00' },
+  { day: 2, openTime: '08:00', closeTime: '20:00' },
+  { day: 3, openTime: '08:00', closeTime: '20:00' },
+  { day: 4, openTime: '08:00', closeTime: '20:00' },
+  { day: 5, openTime: '08:00', closeTime: '20:00' },
+  { day: 6, openTime: '12:00', closeTime: '17:00' },
 ];
 
 const SightDetails = ({ classes, sight, ...props }) => {
