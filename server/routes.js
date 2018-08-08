@@ -9,6 +9,6 @@ module.exports = [
   },
   {
     page: '/sight-events',
-    path: '/sights-events/:id',
+    path: '/sight-events/:id',
   },
 ];
