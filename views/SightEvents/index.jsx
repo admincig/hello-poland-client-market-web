@@ -20,7 +20,9 @@ class SightEvents extends Component {
     return (
       <Layout>
         <Content className={classes.content}>
-          <EventDetails sightEvent={sightEvent} />
+          {sightEvent && sightEvent.id &&
+            <EventDetails sightEvent={sightEvent} />
+          }
         </Content>
       </Layout>
     );
