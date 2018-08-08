@@ -7,6 +7,8 @@ import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
 import SpotDetails from 'components/SpotDetails';
+import SectionTitle from 'components/SectionTitle';
+import TicketCard from './components/TicketCard';
 
 const styles = {
   content: {
@@ -25,7 +27,13 @@ class SightEvents extends Component {
       <Layout>
         <Content className={classes.content}>
           {sightEvent && sightEvent.id &&
-            <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+            <React.Fragment>
+              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+              <SectionTitle>Bilety</SectionTitle>
+              {sightEvent.ticketPoolDefinitions.map(poolDefinition => (
+                <TicketCard poolDefinition={poolDefinition} key={poolDefinition.id} />
+              ))}
+            </React.Fragment>
           }
         </Content>
       </Layout>
