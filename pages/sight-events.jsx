@@ -4,9 +4,9 @@ import { actions as sightEventsActions } from '@hello-poland/commons/lib/redux/s
 SightEvents.getInitialProps = ({ store, query }) => {
   const id = query.id ? +query.id : null;
 
-  // if (id) {
-  //   store.dispatch(sightsActions.fetchItem(id));
-  // }
+  if (id) {
+    store.dispatch(sightEventsActions.fetchItem(id));
+  }
 
   return {
     id,
