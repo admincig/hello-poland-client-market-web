@@ -5,7 +5,6 @@ import CardContent from '@material-ui/core/CardContent';
 import Typography from '@material-ui/core/Typography';
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
 import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import Card from '@material-ui/core/Card';
@@ -21,9 +20,12 @@ const styles = {
     justifyContent: 'space-between',
     padding: [[4, 0]],
   },
-  listItemText: {
+  ticketName: {
+    flex: '1 1 auto',
+    paddingRight: 8,
+  },
+  ticketPrice: {
     flex: '0 0 auto',
-    paddingRight: 0,
   },
   cartIcon: {
     marginRight: 8,
@@ -41,8 +43,8 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
         <List dense disablePadding>
           {ticketDefinitions.map(({ id, name, price }) => (
             <ListItem key={id} disableGutters dense className={classes.listItem}>
-              <ListItemText primary={name} className={classes.listItemText} />
-              <ListItemText primary={formatPrice(price)} className={classes.listItemText} />
+              <Typography className={classes.ticketName}>{name}</Typography>
+              <Typography className={classes.ticketPrice}>{formatPrice(price)}</Typography>
             </ListItem>
           ))}
         </List>
