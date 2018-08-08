@@ -48,7 +48,19 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
 };
 
 TicketCard.propTypes = {
-    classes: PropTypes.shape({}).isRequired,
+  classes: PropTypes.shape({}).isRequired,
+  poolDefinition: PropTypes.shape({
+    frequencyData: PropTypes.shape({
+      frequencyType: PropTypes.string.isRequired,
+    }).isRequired,
+    ticketDefinitions: PropTypes.arrayOf((
+      PropTypes.shape({
+        id: PropTypes.number.isRequired,
+        name: PropTypes.string.isRequired,
+        price: PropTypes.number.isRequired,
+      })
+    )).isRequired,
+  }).isRequired,
 };
 
 TicketCard.defaultProps = {
