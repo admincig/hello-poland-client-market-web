@@ -41,7 +41,7 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
         </List>
       </CardContent>
       <CardActions>
-        <Button color="primary">Kup bilet</Button>
+        <Button color="primary">Dodaj do koszyka</Button>
       </CardActions>
     </Card>
   );
