@@ -1,10 +1,11 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { bindActionCreators } from 'redux';
+import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
 import Layout from 'components/Layout';
 import Grid from '@material-ui/core/Grid';
+import withStyles from '@material-ui/core/styles/withStyles';
 import EventCard from 'components/EventCard';
 import Link from 'next/link';
 import Content from 'components/Layout/Content';
@@ -13,8 +14,6 @@ import SightDetails from './components/SightDetails';
 const styles = {
   content: {
     maxWidth: 978,
-    margin: '0 auto',
-    padding: [[0, 8]],
   },
 };
 
@@ -25,10 +24,11 @@ class Sights extends Component {
 
   render() {
     const sight = this.props.sight || {};
+    const { classes } = this.props;
 
     return (
       <Layout>
-        <Content>
+        <Content className={classes.content}>
           {sight && sight.id &&
             <React.Fragment>
               <SightDetails sight={sight} />
@@ -72,4 +72,7 @@ const mapDispatchToProps = dispatch => ({
   }, dispatch),
 });
 
-export default connect(mapStateToProps, mapDispatchToProps)(Sights);
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps, mapDispatchToProps),
+)(Sights);
