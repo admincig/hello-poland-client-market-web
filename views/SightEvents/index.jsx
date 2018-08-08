@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
+import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import SpotDetails from 'components/SpotDetails';
 import SectionTitle from 'components/SectionTitle';
 import TicketCard from './components/TicketCard';

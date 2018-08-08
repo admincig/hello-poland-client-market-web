@@ -1,5 +1,5 @@
 import SightEvents from 'views/SightEvents';
-import { actions as sightEventsActions } from '@hello-poland/commons/lib/redux/sightEvents';
+import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 
 SightEvents.getInitialProps = ({ store, query }) => {
   const id = query.id ? +query.id : null;

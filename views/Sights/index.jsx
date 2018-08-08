@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
+import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/redux/sights';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import Grid from '@material-ui/core/Grid';
