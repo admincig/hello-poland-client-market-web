@@ -86,7 +86,7 @@ const SpotDetails = ({
         <Typography variant="headline" color="primary">{name}</Typography>
         <StarScore value={score} className={classes.score} />
       </div>
-      <Typography gutterBottom className={classes.column}>{lead}</Typography>
+      {lead && <Typography gutterBottom className={classes.column}>{lead}</Typography>}
       <div className={classes.imageContainer}>
         <ResponsiveImage
           className={classNames(classes.image, classes.column)}
