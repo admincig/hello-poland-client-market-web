@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
 import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
@@ -13,13 +14,23 @@ const styles = {
   },
 };
 
-const SightEvents = ({ classes, id, sightEvent }) => (
-  <Layout>
-    <Content className={classes.content}>
-      <EventDetails sightEvent={sightEvent} />
-    </Content>
-  </Layout>
-);
+class SightEvents extends Component {
+  render() {
+    const { classes, sightEvent } = this.props;
+    return (
+      <Layout>
+        <Content className={classes.content}>
+          <EventDetails sightEvent={sightEvent} />
+        </Content>
+      </Layout>
+    );
+  }
+}
+
+SightEvents.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
+  sightEvent: PropTypes.shape({}).isRequired,
+};
 
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
