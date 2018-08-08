@@ -1,11 +1,11 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { compose, bindActionCreators } from 'redux';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
+import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import Tickets from './components/Tickets';
@@ -16,47 +16,31 @@ const styles = {
   },
 };
 
-class SightEvents extends Component {
-  componentWillUnmount() {
-    this.props.clearItem();
-  }
-
-  render() {
-    const { classes, sightEvent } = this.props;
-    return (
-      <Layout>
-        <Content className={classes.content}>
-          {(sightEvent && sightEvent.id) ?
-            <React.Fragment>
-              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-              <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
-            </React.Fragment>
-            :
-            <Loader />
-          }
-        </Content>
-      </Layout>
-    );
-  }
-}
+const SightEvents = ({ classes, sightEvent }) => (
+  <Layout>
+    <Content className={classes.content}>
+      {(sightEvent && sightEvent.id) ?
+        <React.Fragment>
+          <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+          <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
+        </React.Fragment>
+        :
+        <Loader />
+      }
+    </Content>
+  </Layout>
+);
 
 SightEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   sightEvent: PropTypes.shape({}).isRequired,
-  clearItem: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
 });
 
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    clearItem: sightEventsActions.clearItem,
-  }, dispatch),
-});
-
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps, mapDispatchToProps),
+  connect(mapStateToProps),
 )(SightEvents);

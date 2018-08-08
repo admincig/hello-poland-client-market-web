@@ -1,17 +1,27 @@
-import SightEvents from 'views/SightEvents';
+import React from 'react';
+import SightEventsView from 'views/SightEvents';
 import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 
-SightEvents.getInitialProps = ({ store, query }) => {
-  const id = query.id ? +query.id : null;
+class SightEvents extends React.Component {
+  static getInitialProps = ({ store, query }) => {
+    const id = query.id ? +query.id : null;
 
-  if (id) {
-    store.dispatch(sightEventsActions.fetchItem(id));
+    if (id) {
+      store.dispatch(sightEventsActions.fetchItem(id));
+    }
+
+    return {
+      id,
+    };
+  };
+
+  componentWillUnmount() {
+    sightEventsActions.clearItem();
   }
 
-  return {
-    id,
-  };
-};
-
+  render() {
+    return <SightEventsView />;
+  }
+}
 
 export default SightEvents;
