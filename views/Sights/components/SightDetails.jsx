@@ -4,10 +4,10 @@ import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
 import ResponsiveImage from 'components/ResponsiveImage';
+import Contacts from 'components/Contacts';
+import SectionTitle from 'components/SectionTitle';
+import OpeningHours from 'components/OpeningHours';
 import classNames from 'classnames';
-import OpeningHours from './OpeningHours';
-import Contacts from './Contacts';
-import SectionTitle from './SectionTitle';
 
 const styles = ({
   header: {

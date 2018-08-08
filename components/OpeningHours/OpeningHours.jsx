@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import _find from 'lodash/find';
-import SectionTitle from './SectionTitle';
+import SectionTitle from '../SectionTitle/SectionTitle';
 
 const DAYS = [
   'Poniedziałek',

@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
-import SectionTitle from './SectionTitle';
+import SectionTitle from '../SectionTitle/SectionTitle';
 
 const Contacts = ({
   location, phone, email, ...props
