@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Grid from '@material-ui/core/Grid';
 import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import SpotDetails from 'components/SpotDetails';
 import SectionTitle from 'components/SectionTitle';
@@ -30,9 +31,13 @@ class SightEvents extends Component {
             <React.Fragment>
               <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
               <SectionTitle>Bilety</SectionTitle>
-              {sightEvent.ticketPoolDefinitions.map(poolDefinition => (
-                <TicketCard poolDefinition={poolDefinition} key={poolDefinition.id} />
-              ))}
+              <Grid container spacing={24}>
+                {sightEvent.ticketPoolDefinitions.map(poolDefinition => (
+                  <Grid item lg={3} md={4} sm={6} xs={12} key={poolDefinition.id}>
+                    <TicketCard poolDefinition={poolDefinition} />
+                  </Grid>
+                ))}
+              </Grid>
             </React.Fragment>
           }
         </Content>
