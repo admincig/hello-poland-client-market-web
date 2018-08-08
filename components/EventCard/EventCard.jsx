@@ -7,6 +7,7 @@ import CardActions from '@material-ui/core/CardActions';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import withStyles from '@material-ui/core/styles/withStyles';
+import PlaceIcon from '@material-ui/icons/Place';
 import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 
@@ -21,19 +22,37 @@ const styles = {
   },
   content: {
     padding: 16,
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    paddingBottom: 8,
     '&:last-child': {
       paddingBottom: 16,
     },
   },
+  details: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  location: {
+    display: 'flex',
+    alignItems: 'center',
+  },
+  locationIcon: {
+    fontSize: 14,
+    marginBottom: 3,
+    marginRight: 3,
+  },
   actions: {
-    padding: [[8, 0]],
+    padding: 0,
+    paddingBottom: 8,
   },
   title: {
-    flex: '0 1 auto',
-    marginRight: 8,
+    height: 45,
+    marginBottom: 8,
+    fontWeight: 500,
+    display: '-webkit-box',
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: 'vertical',
+    overflow: 'hidden',
   },
   price: {
     flex: '0 0 auto',
@@ -54,6 +73,7 @@ const EventCard = ({
   const image = data.mainImage ? data.mainImage.vga : '/static/images/photo-placeholder.png';
   const score = data.score || 0;
   const minPrice = data.minPrice || 0;
+  const { city } = data.location || {};
 
   return (
     <Card className={classNames(classes.root, className)} {...other}>
@@ -66,13 +86,19 @@ const EventCard = ({
         <Typography variant="subheading" component="h2" className={classes.title}>
           {name}
         </Typography>
-        <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
-          {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
-        </Typography>
+        <div className={classes.details}>
+          <Typography noWrap className={classes.location}>
+            <PlaceIcon className={classes.locationIcon} color="primary" />
+            {city}
+          </Typography>
+          <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
+            {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
+          </Typography>
+        </div>
       </CardContent>
       {showBuyButton &&
         <CardActions className={classes.actions}>
-          <Button color="primary">Kup bilet</Button>
+          <Button color="primary" fullWidth>Kup bilet</Button>
         </CardActions>
       }
       <StarScore className={classes.score} value={score} />
