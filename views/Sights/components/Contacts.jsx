@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import SectionTitle from './SectionTitle';
 
-const ContactDetails = ({
+const Contacts = ({
   location, phone, email, ...props
 }) => (
   <div {...props}>
@@ -15,16 +15,16 @@ const ContactDetails = ({
   </div>
 );
 
-ContactDetails.propTypes = {
+Contacts.propTypes = {
   email: PropTypes.string,
   location: PropTypes.shape({}),
   phone: PropTypes.string,
 };
 
-ContactDetails.defaultProps = {
+Contacts.defaultProps = {
   email: '',
   location: {},
   phone: '',
 };
 
-export default ContactDetails;
+export default Contacts;

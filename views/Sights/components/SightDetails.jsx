@@ -6,7 +6,7 @@ import StarScore from 'components/StarScore';
 import ResponsiveImage from 'components/ResponsiveImage';
 import classNames from 'classnames';
 import OpeningHours from './OpeningHours';
-import ContactDetails from './ContactDetails';
+import Contacts from './Contacts';
 import SectionTitle from './SectionTitle';
 
 const styles = ({
@@ -97,7 +97,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
       <SectionTitle>Opis atrakcji</SectionTitle>
       <Typography className={classes.column}>{sight.description}</Typography>
       <div className={classNames(classes.contactContainer, classes.column)}>
-        <ContactDetails location={location} email={email} phone={phone} />
+        <Contacts location={location} email={email} phone={phone} />
         <div className={classes.adsContainer}>
           <div className={classes.adSmall} />
           <div className={classes.adSmall} />
