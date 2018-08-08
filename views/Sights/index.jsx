@@ -4,11 +4,11 @@ import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors, actions as sightsActions } from '@hello-poland/commons/lib/redux/sights';
 import Layout from 'components/Layout';
+import Content from 'components/Layout/Content';
 import Grid from '@material-ui/core/Grid';
 import withStyles from '@material-ui/core/styles/withStyles';
 import EventCard from 'components/EventCard';
 import Link from 'next/link';
-import Content from 'components/Layout/Content';
 import SightDetails from './components/SightDetails';
 
 const styles = {
