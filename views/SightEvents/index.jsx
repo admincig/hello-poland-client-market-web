@@ -5,11 +5,9 @@ import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Grid from '@material-ui/core/Grid';
 import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import SpotDetails from 'components/SpotDetails';
-import SectionTitle from 'components/SectionTitle';
-import TicketCard from './components/TicketCard';
+import Tickets from './components/Tickets';
 
 const styles = {
   content: {
@@ -30,14 +28,7 @@ class SightEvents extends Component {
           {sightEvent && sightEvent.id &&
             <React.Fragment>
               <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-              <SectionTitle>Bilety</SectionTitle>
-              <Grid container spacing={24}>
-                {sightEvent.ticketPoolDefinitions.map(poolDefinition => (
-                  <Grid item md={4} sm={6} xs={12} key={poolDefinition.id}>
-                    <TicketCard poolDefinition={poolDefinition} />
-                  </Grid>
-                ))}
-              </Grid>
+              <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
             </React.Fragment>
           }
         </Content>
