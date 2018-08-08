@@ -10,6 +10,14 @@ import Link from 'next/link';
 import Content from 'components/Layout/Content';
 import SightDetails from './components/SightDetails';
 
+const styles = {
+  content: {
+    maxWidth: 978,
+    margin: '0 auto',
+    padding: [[0, 8]],
+  },
+};
+
 class Sights extends Component {
   componentWillUnmount() {
     this.props.clearItem();
