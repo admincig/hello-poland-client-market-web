@@ -57,6 +57,7 @@ class Sights extends Component {
 }
 
 Sights.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
   clearItem: PropTypes.func.isRequired,
   sight: PropTypes.shape({}).isRequired,
 };
