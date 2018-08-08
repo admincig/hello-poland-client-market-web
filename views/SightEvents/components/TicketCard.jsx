@@ -9,6 +9,7 @@ import ListItemText from '@material-ui/core/ListItemText';
 import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import Card from '@material-ui/core/Card';
+import formatPrice from 'utils/formatPrice';
 
 const styles = {
   root: {
