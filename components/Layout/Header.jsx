@@ -105,7 +105,9 @@ class Header extends Component {
               </Menu>
             </Grid>
             :
-            <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+            <Link href="/login" passHref>
+              <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+            </Link>
           }
         </Toolbar>
       </AppBar>
