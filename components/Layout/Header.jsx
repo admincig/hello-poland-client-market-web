@@ -72,9 +72,8 @@ class Header extends Component {
             <Typography variant="title" color="primary" className={classes.title}>
               {documentTitle}
             </Typography>
-            <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
           </Grid>
-          {isAuthenticated &&
+          {isAuthenticated ?
             <Grid container alignItems="center" justify="flex-end">
               <Typography variant="subheading" color="inherit">
                 {name || email}
@@ -105,6 +104,8 @@ class Header extends Component {
                 <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
               </Menu>
             </Grid>
+            :
+            <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
           }
         </Toolbar>
       </AppBar>
