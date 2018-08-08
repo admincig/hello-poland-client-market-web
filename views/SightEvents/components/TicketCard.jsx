@@ -39,7 +39,7 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
   return (
     <Card {...props}>
       <CardContent className={classes.cardContent}>
-        <Typography color="primary">{frequencyType}</Typography>
+        <Typography color="primary" variant="body2">{frequencyType}</Typography>
         <List dense disablePadding>
           {ticketDefinitions.map(({ id, name, price }) => (
             <ListItem key={id} disableGutters dense className={classes.listItem}>
