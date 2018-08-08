@@ -10,6 +10,7 @@ import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import Card from '@material-ui/core/Card';
 import formatPrice from 'utils/formatPrice';
+import CartIcon from '@material-ui/icons/AddShoppingCart';
 
 const styles = {
   cardContent: {
@@ -23,6 +24,9 @@ const styles = {
   listItemText: {
     flex: '0 0 auto',
     paddingRight: 0,
+  },
+  cartIcon: {
+    marginRight: 8,
   },
 };
 
@@ -44,7 +48,10 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
         </List>
       </CardContent>
       <CardActions>
-        <Button color="primary">Dodaj do koszyka</Button>
+        <Button color="primary">
+          <CartIcon className={classes.cartIcon} />
+          Dodaj do koszyka
+        </Button>
       </CardActions>
     </Card>
   );

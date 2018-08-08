@@ -33,7 +33,7 @@ class SightEvents extends Component {
               <SectionTitle>Bilety</SectionTitle>
               <Grid container spacing={24}>
                 {sightEvent.ticketPoolDefinitions.map(poolDefinition => (
-                  <Grid item lg={3} md={4} sm={6} xs={12} key={poolDefinition.id}>
+                  <Grid item md={4} sm={6} xs={12} key={poolDefinition.id}>
                     <TicketCard poolDefinition={poolDefinition} />
                   </Grid>
                 ))}
