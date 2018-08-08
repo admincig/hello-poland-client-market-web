@@ -15,6 +15,10 @@ const styles = {
 };
 
 class SightEvents extends Component {
+  componentWillUnmount() {
+    this.props.clearItem();
+  }
+
   render() {
     const { classes, sightEvent } = this.props;
     return (
@@ -32,6 +36,7 @@ class SightEvents extends Component {
 SightEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   sightEvent: PropTypes.shape({}).isRequired,
+  clearItem: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = state => ({
