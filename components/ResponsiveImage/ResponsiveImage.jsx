@@ -29,10 +29,14 @@ ResponsiveImage.propTypes = {
     vga: PropTypes.string,
     qvg: PropTypes.string,
     xga: PropTypes.string,
-  }).isRequired,
+  }),
   alt: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   width: PropTypes.string.isRequired,
+};
+
+ResponsiveImage.defaultProps = {
+  src: {},
 };
 
 export default withWidth()(ResponsiveImage);
