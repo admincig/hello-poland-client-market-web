@@ -1,14 +1,22 @@
 import React from 'react';
+import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
+import withStyles from '@material-ui/core/styles/withStyles';
 import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
-import { bindActionCreators } from 'redux';
+import EventDetails from './components/EventDetails';
 
-const SightEvents = ({ id, sightEvent }) => (
+const styles = {
+  content: {
+    maxWidth: 978,
+  },
+};
+
+const SightEvents = ({ classes, id, sightEvent }) => (
   <Layout>
-    <Content>
-      <div>Hello {id}, {JSON.stringify(sightEvent)}</div>
+    <Content className={classes.content}>
+      <EventDetails sightEvent={sightEvent} />
     </Content>
   </Layout>
 );
@@ -23,7 +31,7 @@ const mapDispatchToProps = dispatch => ({
   }, dispatch),
 });
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps, mapDispatchToProps),
 )(SightEvents);
