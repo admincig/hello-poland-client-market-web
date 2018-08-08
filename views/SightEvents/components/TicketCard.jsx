@@ -12,31 +12,33 @@ import Card from '@material-ui/core/Card';
 import formatPrice from 'utils/formatPrice';
 
 const styles = {
-  root: {
-
+  cardContent: {
+    paddingBottom: 0,
   },
   listItem: {
     display: 'flex',
     justifyContent: 'space-between',
+    padding: [[4, 0]],
   },
   listItemText: {
     flex: '0 0 auto',
+    paddingRight: 0,
   },
 };
 
 const TicketCard = ({ classes, poolDefinition, ...props }) => {
   const { frequencyData, ticketDefinitions } = poolDefinition;
-  const { frequencyType } = frequencyData;
+  const { frequencyType } = frequencyData || {};
 
   return (
     <Card {...props}>
-      <CardContent>
+      <CardContent className={classes.cardContent}>
         <Typography color="primary">{frequencyType}</Typography>
         <List dense disablePadding>
           {ticketDefinitions.map(({ id, name, price }) => (
             <ListItem key={id} disableGutters dense className={classes.listItem}>
-              <ListItemText secondary={`${name}:`} className={classes.listItemText} />
-              <ListItemText secondary={formatPrice(price)} className={classes.listItemText} />
+              <ListItemText primary={name} className={classes.listItemText} />
+              <ListItemText primary={formatPrice(price)} className={classes.listItemText} />
             </ListItem>
           ))}
         </List>
