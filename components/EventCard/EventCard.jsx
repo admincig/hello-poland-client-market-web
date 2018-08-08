@@ -10,6 +10,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import PlaceIcon from '@material-ui/icons/Place';
 import StarScore from 'components/StarScore';
 import classNames from 'classnames';
+import formatPrice from 'utils/formatPrice';
 
 const styles = {
   root: {
@@ -92,7 +93,7 @@ const EventCard = ({
             {city}
           </Typography>
           <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
-            {`od ${parseFloat((minPrice / 100).toFixed(2))} zł`}
+            {`od ${formatPrice(minPrice)}`}
           </Typography>
         </div>
       </CardContent>
