@@ -35,7 +35,7 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
           {ticketDefinitions.map(({ id, name, price }) => (
             <ListItem key={id} disableGutters dense className={classes.listItem}>
               <ListItemText secondary={`${name}:`} className={classes.listItemText} />
-              <ListItemText secondary={price} className={classes.listItemText} />
+              <ListItemText secondary={formatPrice(price)} className={classes.listItemText} />
             </ListItem>
           ))}
         </List>
