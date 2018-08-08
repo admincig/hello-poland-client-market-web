@@ -10,6 +10,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import EventCard from 'components/EventCard';
 import SpotDetails from 'components/SpotDetails';
 import SectionTitle from 'components/SectionTitle';
+import Loader from 'components/Loader';
 import Link from 'next/link';
 
 const styles = {
@@ -30,7 +31,7 @@ class Sights extends Component {
     return (
       <Layout>
         <Content className={classes.content}>
-          {sight && sight.id &&
+          {(sight && sight.id) ?
             <React.Fragment>
               <SpotDetails data={sight} descriptionTitle="Opis atrakcji" />
               <SectionTitle>Wydarzenia</SectionTitle>
@@ -51,6 +52,8 @@ class Sights extends Component {
                 ))}
               </Grid>
             </React.Fragment>
+            :
+            <Loader />
           }
         </Content>
       </Layout>
