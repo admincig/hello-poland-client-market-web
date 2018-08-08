@@ -1,17 +1,27 @@
-import Sights from 'views/Sights';
+import React from 'react';
+import SightsView from 'views/Sights';
 import { actions as sightsActions } from '@hello-poland/commons/redux/sights';
 
-Sights.getInitialProps = ({ store, query }) => {
-  const id = query.id ? +query.id : null;
+class Sights extends React.Component {
+  static getInitialProps = ({ store, query }) => {
+    const id = query.id ? +query.id : null;
 
-  if (id) {
-    store.dispatch(sightsActions.fetchItem(id));
+    if (id) {
+      store.dispatch(sightsActions.fetchItem(id));
+    }
+
+    return {
+      id,
+    };
+  };
+
+  componentWillUnmount() {
+    sightsActions.clearItem();
   }
 
-  return {
-    id,
-  };
-};
-
+  render() {
+    return <SightsView />;
+  }
+}
 
 export default Sights;
