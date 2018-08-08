@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import SightsView from 'views/Sights';
 import { actions as sightsActions } from '@hello-poland/commons/redux/sights';
 
@@ -11,17 +12,23 @@ class Sights extends React.Component {
     }
 
     return {
+      store,
       id,
     };
   };
 
   componentWillUnmount() {
-    sightsActions.clearItem();
+    const { store } = this.props;
+    store.dispatch(sightsActions.clearItem());
   }
 
   render() {
     return <SightsView />;
   }
 }
+
+Sights.propTypes = {
+  store: PropTypes.shape({}).isRequired,
+};
 
 export default Sights;

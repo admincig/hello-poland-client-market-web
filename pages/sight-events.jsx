@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import SightEventsView from 'views/SightEvents';
 import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 
@@ -11,17 +12,23 @@ class SightEvents extends React.Component {
     }
 
     return {
+      store,
       id,
     };
   };
 
   componentWillUnmount() {
-    sightEventsActions.clearItem();
+    const { store } = this.props;
+    store.dispatch(sightEventsActions.clearItem());
   }
 
   render() {
     return <SightEventsView />;
   }
 }
+
+SightEvents.propTypes = {
+  store: PropTypes.shape({}).isRequired,
+};
 
 export default SightEvents;
