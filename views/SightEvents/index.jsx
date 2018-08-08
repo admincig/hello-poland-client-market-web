@@ -6,7 +6,7 @@ import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
-import EventDetails from './components/EventDetails';
+import SpotDetails from 'components/SpotDetails';
 
 const styles = {
   content: {
@@ -25,7 +25,7 @@ class SightEvents extends Component {
       <Layout>
         <Content className={classes.content}>
           {sightEvent && sightEvent.id &&
-            <EventDetails sightEvent={sightEvent} />
+            <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
           }
         </Content>
       </Layout>

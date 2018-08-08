@@ -8,8 +8,9 @@ import Content from 'components/Layout/Content';
 import Grid from '@material-ui/core/Grid';
 import withStyles from '@material-ui/core/styles/withStyles';
 import EventCard from 'components/EventCard';
+import SpotDetails from 'components/SpotDetails';
+import SectionTitle from 'components/SectionTitle';
 import Link from 'next/link';
-import SightDetails from './components/SightDetails';
 
 const styles = {
   content: {
@@ -31,7 +32,8 @@ class Sights extends Component {
         <Content className={classes.content}>
           {sight && sight.id &&
             <React.Fragment>
-              <SightDetails sight={sight} />
+              <SpotDetails data={sight} descriptionTitle="Opis atrakcji" />
+              <SectionTitle>Wydarzenia</SectionTitle>
               <Grid
                 container
                 spacing={24}
