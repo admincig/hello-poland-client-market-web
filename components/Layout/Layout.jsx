@@ -4,8 +4,7 @@ import { connect } from 'react-redux';
 import Router from 'next/router';
 import { selectors as viewSelectors } from 'redux/view';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
-// TODO: import from commons package
-import { selectors as cartSelectors } from 'redux/cart';
+import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import Header from './Header';
 
 const Layout = ({

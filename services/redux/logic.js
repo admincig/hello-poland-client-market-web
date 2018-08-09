@@ -1,5 +1,4 @@
-// TODO: import from commons package
-import { logic as cartLogic } from 'redux/cart';
+import { logic as cartLogic } from '@hello-poland/commons/redux/cart';
 import { logic as configLogic } from 'redux/config';
 import { logic as profileLogic } from '@hello-poland/commons/redux/profile';
 import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
