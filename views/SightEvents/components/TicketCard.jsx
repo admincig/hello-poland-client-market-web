@@ -8,7 +8,7 @@ import ListItem from '@material-ui/core/ListItem';
 import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import Card from '@material-ui/core/Card';
-import parseTicketPool from '@hello-poland/commons/utils/ticketPoolParcer';
+import parseTicketPool from '@hello-poland/commons/utils/ticketPoolParser';
 import formatPrice from 'utils/formatPrice';
 import CartIcon from '@material-ui/icons/AddShoppingCart';
 
