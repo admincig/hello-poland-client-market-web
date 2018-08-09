@@ -83,15 +83,11 @@ class Header extends Component {
             </IconButton>
           </Link>
           {isAuthenticated ?
-            <Grid container alignItems="center" justify="flex-end">
-              <Typography variant="subheading" color="inherit">
-                {name || email}
-              </Typography>
+            <React.Fragment>
               <IconButton
                 aria-owns={isMenuOpen ? 'menu-appbar' : null}
                 aria-haspopup="true"
                 onClick={this.handleMenuOpen}
-                color="inherit"
               >
                 <AccountCircle style={{ fontSize: 36 }} />
               </IconButton>
@@ -110,9 +106,10 @@ class Header extends Component {
                 open={isMenuOpen}
                 onClose={this.handleMenuClose}
               >
+                <MenuItem disabled>{name || email}</MenuItem>
                 <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
               </Menu>
-            </Grid>
+            </React.Fragment>
             :
             <Link href="/login" passHref>
               <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
