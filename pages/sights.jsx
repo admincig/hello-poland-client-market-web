@@ -1,10 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { bindActionCreators } from 'redux';
+import { connect } from 'react-redux';
 import SightsView from 'views/Sights';
 import { actions as sightsActions } from '@hello-poland/commons/redux/sights';
 
 class Sights extends React.Component {
-  static getInitialProps = ({ store, query }) => {
+  static getInitialProps = ({ store, query, ...props }) => {
     const id = query.id ? +query.id : null;
 
     if (id) {
@@ -12,14 +14,12 @@ class Sights extends React.Component {
     }
 
     return {
-      store,
       id,
     };
   };
 
   componentWillUnmount() {
-    const { store } = this.props;
-    store.dispatch(sightsActions.clearItem());
+    this.props.clearItem();
   }
 
   render() {
@@ -28,7 +28,16 @@ class Sights extends React.Component {
 }
 
 Sights.propTypes = {
-  store: PropTypes.shape({}).isRequired,
+  clearItem: PropTypes.func.isRequired,
 };
 
-export default Sights;
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    clearItem: sightsActions.clearItem,
+  }, dispatch),
+});
+
+export default connect(
+  null,
+  mapDispatchToProps,
+)(Sights);
