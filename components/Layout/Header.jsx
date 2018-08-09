@@ -130,10 +130,12 @@ Header.propTypes = {
     email: PropTypes.string.isRequired,
     name: PropTypes.string,
   }),
+  ticketsQuantity: PropTypes.number,
 };
 
 Header.defaultProps = {
   profile: null,
+  ticketsQuantity: 0,
 };
 
 export default withStyles(styles)(Header);
