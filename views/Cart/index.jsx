@@ -16,9 +16,9 @@ import CartTicket from './components/CartTicket';
 if (!cartSelectors.getTotalPrice) {
   cartSelectors.getTotalPrice = (state) => {
     const entries = cartSelectors.getTicketEntries(state);
-    return entries.reduce((acc, entry) => {
-      return acc + (entry.price * entry.quantity);
-    }, 0);
+    return entries.reduce((acc, entry) => (
+      acc + (entry.price * entry.quantity)
+    ), 0);
   };
 }
 
