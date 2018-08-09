@@ -8,6 +8,7 @@ import ListItem from '@material-ui/core/ListItem';
 import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import Card from '@material-ui/core/Card';
+import parseTicketPool from '@hello-poland/commons/utils/ticketPoolParcer';
 import formatPrice from 'utils/formatPrice';
 import CartIcon from '@material-ui/icons/AddShoppingCart';
 
@@ -32,14 +33,57 @@ const styles = {
   },
 };
 
+const daysOfWeekTranslations = {
+  1: 'PN',
+  2: 'WT',
+  3: 'ŚR',
+  4: 'CZ',
+  5: 'PT',
+  6: 'SO',
+  7: 'NI',
+};
+
+const monthsOfYearTranslations = {
+  1: 'STY',
+  2: 'LUT',
+  3: 'MAR',
+  4: 'KWI',
+  5: 'MAJ',
+  6: 'CZE',
+  7: 'LIP',
+  8: 'SIE',
+  9: 'WRZ',
+  10: 'PAź',
+  11: 'LIS',
+  12: 'GRU',
+};
+
+const i18n = {
+  CUSTOM: 'Różnie',
+  DAILY: 'Codziennie',
+  daysOfWeek: daysOfWeekTranslations,
+  MONTHLY: 'Co miesiąc',
+  monthsOfYear: monthsOfYearTranslations,
+  WEEKLY: 'Co tydzień',
+  WEEKDAYS: 'Dni robocze',
+  WEEKENDS: 'Weekend',
+  YEARLY: 'Co roku',
+};
+
 const TicketCard = ({ classes, poolDefinition, ...props }) => {
-  const { frequencyData, ticketDefinitions } = poolDefinition;
-  const { frequencyType } = frequencyData || {};
+  const { ticketDefinitions } = poolDefinition;
+  const frequency = parseTicketPool(
+    {
+      ...poolDefinition,
+      isCyclic: poolDefinition.cyclicalPool,
+    },
+    i18n,
+  ).toUpperCase();
 
   return (
     <Card {...props}>
       <CardContent className={classes.cardContent}>
-        <Typography color="primary" variant="body2">{frequencyType}</Typography>
+        <Typography color="primary" variant="body2">{frequency}</Typography>
         <List dense disablePadding>
           {ticketDefinitions.map(({ id, name, price }) => (
             <ListItem key={id} disableGutters dense className={classes.listItem}>
@@ -62,9 +106,6 @@ const TicketCard = ({ classes, poolDefinition, ...props }) => {
 TicketCard.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   poolDefinition: PropTypes.shape({
-    frequencyData: PropTypes.shape({
-      frequencyType: PropTypes.string.isRequired,
-    }).isRequired,
     ticketDefinitions: PropTypes.arrayOf((
       PropTypes.shape({
         id: PropTypes.number.isRequired,
