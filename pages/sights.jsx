@@ -6,7 +6,7 @@ import SightsView from 'views/Sights';
 import { actions as sightsActions } from '@hello-poland/commons/redux/sights';
 
 class Sights extends React.Component {
-  static getInitialProps = ({ store, query, ...props }) => {
+  static getInitialProps = ({ store, query }) => {
     const id = query.id ? +query.id : null;
 
     if (id) {
