@@ -19,6 +19,7 @@ const Layout = ({
         }
       }}
       profile={profile}
+      ticketsQuantity={1}
     />
     {children}
   </Fragment>

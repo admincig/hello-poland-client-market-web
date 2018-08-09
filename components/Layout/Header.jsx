@@ -9,7 +9,9 @@ import Menu from '@material-ui/core/Menu';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
+import ShoppingCart from '@material-ui/icons/ShoppingCart';
 import Button from '@material-ui/core/Button';
+import Badge from '@material-ui/core/Badge';
 import Link from 'next/link';
 
 const styles = theme => ({
@@ -55,7 +57,7 @@ class Header extends Component {
 
   render() {
     const {
-      classes, documentTitle, isAuthenticated, profile,
+      classes, documentTitle, isAuthenticated, profile, ticketsQuantity,
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -73,6 +75,13 @@ class Header extends Component {
               {documentTitle}
             </Typography>
           </Grid>
+          <Link href="/cart" passHref>
+            <IconButton component="a">
+              <Badge badgeContent={ticketsQuantity} color="primary">
+                <ShoppingCart />
+              </Badge>
+            </IconButton>
+          </Link>
           {isAuthenticated ?
             <Grid container alignItems="center" justify="flex-end">
               <Typography variant="subheading" color="inherit">
