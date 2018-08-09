@@ -1,5 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { bindActionCreators } from 'redux';
+import { connect } from 'react-redux';
 import SightEventsView from 'views/SightEvents';
 import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 
@@ -12,14 +14,12 @@ class SightEvents extends React.Component {
     }
 
     return {
-      store,
       id,
     };
   };
 
   componentWillUnmount() {
-    const { store } = this.props;
-    store.dispatch(sightEventsActions.clearItem());
+    this.props.clearItem();
   }
 
   render() {
@@ -28,7 +28,17 @@ class SightEvents extends React.Component {
 }
 
 SightEvents.propTypes = {
-  store: PropTypes.shape({}).isRequired,
+  clearItem: PropTypes.func.isRequired,
 };
 
-export default SightEvents;
+
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    clearItem: sightEventsActions.clearItem,
+  }, dispatch),
+});
+
+export default connect(
+  null,
+  mapDispatchToProps,
+)(SightEvents);
