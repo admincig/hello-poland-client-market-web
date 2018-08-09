@@ -4,10 +4,12 @@ import { connect } from 'react-redux';
 import Router from 'next/router';
 import { selectors as viewSelectors } from 'redux/view';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
+// TODO: import from commons package
+import { selectors as cartSelectors } from 'redux/cart';
 import Header from './Header';
 
 const Layout = ({
-  children, documentTitle, isAuthenticated, profile,
+  children, documentTitle, isAuthenticated, profile, ticketsQuantity,
 }) => (
   <Fragment>
     <Header
@@ -19,7 +21,7 @@ const Layout = ({
         }
       }}
       profile={profile}
-      ticketsQuantity={1}
+      ticketsQuantity={ticketsQuantity}
     />
     {children}
   </Fragment>
@@ -43,6 +45,7 @@ const mapStateToProps = state => ({
   documentTitle: viewSelectors.getDocumentTitle(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
   profile: profileSelectors.getProfile(state),
+  ticketsQuantity: cartSelectors.getTicketsQuantity(state),
 });
 
 export default connect(mapStateToProps)(Layout);
