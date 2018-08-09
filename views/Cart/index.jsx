@@ -44,6 +44,7 @@ const Cart = ({ classes, tickets }) => (
 
 Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 Cart.defaultProps = {
