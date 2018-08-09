@@ -4,10 +4,10 @@ import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
 import ResponsiveImage from 'components/ResponsiveImage';
+import Contacts from 'components/Contacts';
+import SectionTitle from 'components/SectionTitle';
+import OpeningHours from 'components/OpeningHours';
 import classNames from 'classnames';
-import OpeningHours from './OpeningHours';
-import ContactDetails from './ContactDetails';
-import SectionTitle from './SectionTitle';
 
 const styles = ({
   header: {
@@ -72,11 +72,13 @@ const openingHoursMock = [
   { day: 6, openTime: '12:00', closeTime: '17:00' },
 ];
 
-const SightDetails = ({ classes, sight, ...props }) => {
+const SpotDetails = ({
+  classes, data, descriptionTitle, ...props
+}) => {
   const {
-    name, location, mainImage, email, phone, score,
-  } = sight;
-  const openingHours = sight.openingHours || openingHoursMock;
+    lead, description, name, location, mainImage, email, phone, score,
+  } = data;
+  const openingHours = data.openingHours || openingHoursMock;
 
   return (
     <div {...props}>
@@ -84,7 +86,7 @@ const SightDetails = ({ classes, sight, ...props }) => {
         <Typography variant="headline" color="primary">{name}</Typography>
         <StarScore value={score} className={classes.score} />
       </div>
-      <Typography gutterBottom className={classes.column}>{sight.lead}</Typography>
+      {lead && <Typography gutterBottom className={classes.column}>{lead}</Typography>}
       <div className={classes.imageContainer}>
         <ResponsiveImage
           className={classNames(classes.image, classes.column)}
@@ -94,24 +96,28 @@ const SightDetails = ({ classes, sight, ...props }) => {
         />
         <div className={classes.ad} />
       </div>
-      <SectionTitle>Opis atrakcji</SectionTitle>
-      <Typography className={classes.column}>{sight.description}</Typography>
+      <SectionTitle>{descriptionTitle}</SectionTitle>
+      <Typography className={classes.column}>{description}</Typography>
       <div className={classNames(classes.contactContainer, classes.column)}>
-        <ContactDetails location={location} email={email} phone={phone} />
+        <Contacts location={location} email={email} phone={phone} />
         <div className={classes.adsContainer}>
           <div className={classes.adSmall} />
           <div className={classes.adSmall} />
         </div>
       </div>
       <OpeningHours data={openingHours} />
-      <SectionTitle>Wydarzenia</SectionTitle>
     </div>
   );
 };
 
-SightDetails.propTypes = {
+SpotDetails.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  sight: PropTypes.shape({}).isRequired,
+  data: PropTypes.shape({}).isRequired,
+  descriptionTitle: PropTypes.string,
 };
 
-export default withStyles(styles)(SightDetails);
+SpotDetails.defaultProps = {
+  descriptionTitle: 'Opis',
+};
+
+export default withStyles(styles)(SpotDetails);

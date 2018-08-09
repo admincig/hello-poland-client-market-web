@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
-import { selectors as sightsSelectors } from '@hello-poland/commons/lib/redux/sights';
-import { selectors as sightEventsSelectors } from '@hello-poland/commons/lib/redux/sightEvents';
+import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
+import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import EventList from 'components/EventList/EventList';
 
 function HomeView({ sights, sightEvents }) {
