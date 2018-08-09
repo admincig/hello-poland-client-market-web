@@ -34,6 +34,7 @@ Layout.propTypes = {
   documentTitle: PropTypes.string.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   profile: PropTypes.shape({}),
+  ticketsQuantity: PropTypes.number.isRequired,
 };
 
 Layout.defaultProps = {
