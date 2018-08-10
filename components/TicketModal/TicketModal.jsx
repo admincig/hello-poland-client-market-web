@@ -56,7 +56,7 @@ class TicketModal extends Component {
             name: ticket.name,
             price: ticket.price,
             quantity: 1,
-            date: '2018-01-30T01:00:00+01:00',
+            date: this.state.date,
           },
         ],
       });
