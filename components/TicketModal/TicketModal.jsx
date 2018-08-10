@@ -16,13 +16,16 @@ import plLocale from 'date-fns/locale/pl';
 const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
 const styles = {
-  nextButton: {
-    marginLeft: 'auto',
+  paper: {
+    margin: 0,
   },
   dialogContent: {
     padding: 0,
     minWidth: 310,
-    overflow: 'hidden',
+    overflowX: 'hidden',
+  },
+  nextButton: {
+    marginLeft: 'auto',
   },
 };
 
@@ -78,7 +81,7 @@ class TicketModal extends Component {
       classes, poolDefinition, onSubmit, ...props
     } = this.props;
     return (
-      <Dialog {...props}>
+      <Dialog PaperProps={{ className: classes.paper }} {...props}>
         <DialogTitle>{TITLES[this.state.activeStep]}</DialogTitle>
         <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' ?
