@@ -8,6 +8,7 @@ import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
+import CircularProgress from '@material-ui/core/CircularProgress';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
@@ -16,6 +17,8 @@ const styles = {
   cardsContainer: {
     display: 'flex',
     flexWrap: 'wrap',
+    marginBottom: 16,
+    justifyContent: 'center',
   },
   card: {
     width: '100%',
@@ -27,19 +30,32 @@ const Cart = ({ classes, tickets, totalPrice }) => (
   <Layout>
     <Content>
       <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
-      <NoSsr>
-        <div className={classes.cardsContainer}>
-          {tickets.map(ticket => (
-            <CartTicket
-              ticket={ticket}
-              className={classes.card}
-              key={ticket.id}
-            />
-          ))}
-        </div>
-        <Typography gutterBottom variant="title">Do zapłaty: {formatPrice(totalPrice)}</Typography>
+      <NoSsr
+        fallback={
+          <div className={classes.cardsContainer}>
+            <CircularProgress />
+          </div>
+        }
+      >
+        {tickets.length > 0 &&
+          <div className={classes.cardsContainer}>
+            {tickets.map(ticket => (
+              <CartTicket
+                ticket={ticket}
+                className={classes.card}
+                key={ticket.id}
+              />
+            ))}
+          </div>
+        }
+        <Typography gutterBottom variant="title">
+          {tickets.length > 0
+            ? `Do zapłaty: ${formatPrice(totalPrice)}`
+            : 'Koszyk jest pusty'
+          }
+        </Typography>
+        <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
       </NoSsr>
-      <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
     </Content>
   </Layout>
 );
