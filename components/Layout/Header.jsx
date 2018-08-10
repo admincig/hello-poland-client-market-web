@@ -76,7 +76,13 @@ class Header extends Component {
               {documentTitle}
             </Typography>
           </Grid>
-          <NoSsr>
+          <NoSsr
+            fallback={
+              <IconButton disabled>
+                <ShoppingCart />
+              </IconButton>
+            }
+          >
             <Link href="/cart" passHref>
               <IconButton component="a" disabled={ticketsQuantity === 0}>
                 <Badge badgeContent={ticketsQuantity} color="primary">
