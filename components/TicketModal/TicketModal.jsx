@@ -7,10 +7,22 @@ import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogActions from '@material-ui/core/DialogActions';
+import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
+import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
+import DatePicker from 'material-ui-pickers/DatePicker/DatePicker';
+import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
+import plLocale from 'date-fns/locale/pl';
+
+const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
 const styles = {
   nextButton: {
     marginLeft: 'auto',
+  },
+  dialogContent: {
+    padding: 0,
+    minWidth: 310,
+    overflow: 'hidden',
   },
 };
 
@@ -22,6 +34,7 @@ const TITLES = {
 class TicketModal extends Component {
   state = {
     activeStep: 'calendar',
+    date: new Date(),
   };
 
   handleNextButtonClick = () => {
@@ -56,6 +69,10 @@ class TicketModal extends Component {
     });
   };
 
+  handleDateChange = (date) => {
+    this.setState({ date });
+  };
+
   render() {
     const {
       classes, poolDefinition, onSubmit, ...props
@@ -63,19 +80,25 @@ class TicketModal extends Component {
     return (
       <Dialog {...props}>
         <DialogTitle>{TITLES[this.state.activeStep]}</DialogTitle>
-        <DialogContent>
+        <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' ?
-            <DialogContentText>
-              Data
-            </DialogContentText>
+            <DatePicker
+              utils={dateFnsUtils}
+              date={this.state.date}
+              onChange={this.handleDateChange}
+              leftArrowIcon={<KeyboardArrowLeft />}
+              rightArrowIcon={<KeyboardArrowRight />}
+            />
             :
             <DialogContentText>
               Bilety
             </DialogContentText>
           }
-          <pre>
-            {JSON.stringify(poolDefinition, null, 2)}
-          </pre>
+          {this.state.activeStep === 'tickets' &&
+            <pre>
+              {JSON.stringify(poolDefinition, null, 2)}
+            </pre>
+          }
         </DialogContent>
         <DialogActions>
           {this.state.activeStep === 'tickets' &&
