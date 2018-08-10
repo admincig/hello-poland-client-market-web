@@ -17,6 +17,9 @@ const styles = {
   },
 };
 
+const formatDate = dateString =>
+  (new Date(dateString)).toLocaleDateString('pl', { day: 'numeric', month: 'long', year: 'numeric' });
+
 const CartTicket = ({ classes, ticket, ...props }) => {
   const { name, city, entries } = ticket;
 
@@ -24,7 +27,7 @@ const CartTicket = ({ classes, ticket, ...props }) => {
     <Card {...props}>
       <CardHeader
         title={`${name}, ${city}`}
-        subheader={(new Date(entries[0].date)).toLocaleDateString()}
+        subheader={formatDate(entries[0].date)}
       />
       <CardContent>
         <div>
