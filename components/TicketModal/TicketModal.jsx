@@ -2,13 +2,15 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
+import IconButton from '@material-ui/core/IconButton';
+import Typography from '@material-ui/core/Typography';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
-import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogActions from '@material-ui/core/DialogActions';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
+import Close from '@material-ui/icons/Close';
 import DatePicker from 'material-ui-pickers/DatePicker/DatePicker';
 import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
@@ -18,6 +20,13 @@ const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 const styles = {
   paper: {
     margin: 0,
+  },
+  dialogTitle: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 0,
+    paddingLeft: 16,
   },
   dialogContent: {
     padding: 0,
@@ -72,6 +81,13 @@ class TicketModal extends Component {
     });
   };
 
+  handleCloseButtonClick = () => {
+    const { onBackdropClick } = this.props;
+    if (onBackdropClick) {
+      onBackdropClick();
+    }
+  };
+
   handleDateChange = (date) => {
     this.setState({ date });
   };
@@ -82,7 +98,12 @@ class TicketModal extends Component {
     } = this.props;
     return (
       <Dialog PaperProps={{ className: classes.paper }} {...props}>
-        <DialogTitle>{TITLES[this.state.activeStep]}</DialogTitle>
+        <div className={classes.dialogTitle}>
+          <Typography variant="title">{TITLES[this.state.activeStep]}</Typography>
+          <IconButton onClick={this.handleCloseButtonClick}>
+            <Close />
+          </IconButton>
+        </div>
         <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' ?
             <DatePicker
@@ -127,11 +148,13 @@ class TicketModal extends Component {
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   poolDefinition: PropTypes.shape({}),
+  onBackdropClick: PropTypes.func,
   onSubmit: PropTypes.func,
 };
 
 TicketModal.defaultProps = {
   poolDefinition: null,
+  onBackdropClick: null,
   onSubmit: null,
 };
 
