@@ -88,6 +88,7 @@ class TicketModal extends Component {
               onChange={this.handleDateChange}
               leftArrowIcon={<KeyboardArrowLeft />}
               rightArrowIcon={<KeyboardArrowRight />}
+              disablePast
             />
             :
             <DialogContentText>
