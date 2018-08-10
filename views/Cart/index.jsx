@@ -11,17 +11,6 @@ import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
 
-
-// TODO: remove this after commons update
-if (!cartSelectors.getTotalPrice) {
-  cartSelectors.getTotalPrice = (state) => {
-    const entries = cartSelectors.getTicketEntries(state);
-    return entries.reduce((acc, entry) => (
-      acc + (entry.price * entry.quantity)
-    ), 0);
-  };
-}
-
 const styles = {
   cardsContainer: {
     display: 'flex',
