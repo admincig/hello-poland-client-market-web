@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import CardContent from '@material-ui/core/CardContent';
@@ -70,38 +70,41 @@ const i18n = {
   YEARLY: 'Co roku',
 };
 
-const TicketCard = ({ classes, poolDefinition, ...props }) => {
-  const { ticketDefinitions } = poolDefinition;
-  const frequency = parseTicketPool(
-    {
-      ...poolDefinition,
-      isCyclic: poolDefinition.cyclicalPool,
-    },
-    i18n,
-  ).toUpperCase();
+class TicketCard extends Component {
+  render() {
+    const { classes, poolDefinition, ...props } = this.props;
+    const { ticketDefinitions } = poolDefinition;
+    const frequency = parseTicketPool(
+      {
+        ...poolDefinition,
+        isCyclic: poolDefinition.cyclicalPool,
+      },
+      i18n,
+    ).toUpperCase();
 
-  return (
-    <Card {...props}>
-      <CardContent className={classes.cardContent}>
-        <Typography color="primary" variant="body2">{frequency}</Typography>
-        <List dense disablePadding>
-          {ticketDefinitions.map(({ id, name, price }) => (
-            <ListItem key={id} disableGutters dense className={classes.listItem}>
-              <Typography className={classes.ticketName}>{name}</Typography>
-              <Typography className={classes.ticketPrice}>{formatPrice(price)}</Typography>
-            </ListItem>
-          ))}
-        </List>
-      </CardContent>
-      <CardActions>
-        <Button color="primary">
-          <CartIcon className={classes.cartIcon} />
-          Dodaj do koszyka
-        </Button>
-      </CardActions>
-    </Card>
-  );
-};
+    return (
+      <Card {...props}>
+        <CardContent className={classes.cardContent}>
+          <Typography color="primary" variant="body2">{frequency}</Typography>
+          <List dense disablePadding>
+            {ticketDefinitions.map(({ id, name, price }) => (
+              <ListItem key={id} disableGutters dense className={classes.listItem}>
+                <Typography className={classes.ticketName}>{name}</Typography>
+                <Typography className={classes.ticketPrice}>{formatPrice(price)}</Typography>
+              </ListItem>
+            ))}
+          </List>
+        </CardContent>
+        <CardActions>
+          <Button color="primary">
+            <CartIcon className={classes.cartIcon} />
+            Dodaj do koszyka
+          </Button>
+        </CardActions>
+      </Card>
+    );
+  }
+}
 
 TicketCard.propTypes = {
   classes: PropTypes.shape({}).isRequired,
