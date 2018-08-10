@@ -8,6 +8,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
+import TicketModal from 'components/TicketModal';
 import Tickets from './components/Tickets';
 
 const styles = {
@@ -17,6 +18,24 @@ const styles = {
 };
 
 class SightEvents extends Component {
+  state = {
+    openTicketModal: false,
+    selectedTicket: null,
+  };
+
+  openTicketModal = (poolDefinition) => {
+    this.setState({
+      openTicketModal: true,
+      selectedTicket: poolDefinition,
+    });
+  };
+
+  closeTicketModal = () => {
+    this.setState({
+      openTicketModal: false,
+    });
+  };
+
   render() {
     const { classes, sightEvent } = this.props;
     return (
@@ -25,7 +44,15 @@ class SightEvents extends Component {
           {(sightEvent && sightEvent.id) ?
             <React.Fragment>
               <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-              <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
+              <Tickets
+                ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
+                onBuyButtonClick={this.openTicketModal}
+              />
+              <TicketModal
+                open={this.state.openTicketModal}
+                onBackdropClick={this.closeTicketModal}
+                poolDefinition={this.state.selectedTicket}
+              />
             </React.Fragment>
             :
             <Loader />
