@@ -31,7 +31,7 @@ export default class DateFnsUtils {
     this.locale = locale;
   }
 
-  date(value) {
+  date = (value) => {
     if (typeof value === 'undefined') {
       return new Date();
     }
@@ -41,107 +41,82 @@ export default class DateFnsUtils {
     }
 
     return new Date(value);
-  }
+  };
 
-  parse(value, formatString) {
+  parse = (value, formatString) => {
     if (value === '') {
       return null;
     }
 
     return dateFnsParse(value, formatString, new Date());
-  }
+  };
 
-  format(date, formatString) {
-    return format(date, formatString, { locale: this.locale });
-  }
+  format = (date, formatString) => format(date, formatString, { locale: this.locale });
 
-  isEqual(date, comparing) {
+  isEqual = (date, comparing) => {
     if (date === null && comparing === null) {
       return true;
     }
 
     return isEqual(date, comparing);
-  }
+  };
 
-  addDays = addDays
+  addDays = addDays;
 
-  isValid = isValid
+  isValid = isValid;
 
-  getDiff = differenceInMilliseconds
+  getDiff = differenceInMilliseconds;
 
-  isNull(date) {
-    return date === null;
-  }
+  isNull = date => date === null;
 
-  isAfter = isAfter
+  isAfter = isAfter;
 
-  isBefore = isBefore
+  isBefore = isBefore;
 
-  isAfterDay(date, value) {
-    return isAfter(date, endOfDay(value));
-  }
+  isAfterDay = (date, value) => isAfter(date, endOfDay(value));
 
-  isBeforeDay(date, value) {
-    return isBefore(date, startOfDay(value));
-  }
+  isBeforeDay = (date, value) => isBefore(date, startOfDay(value));
 
-  isBeforeYear(date, value) {
-    return isBefore(date, startOfYear(value));
-  }
+  isBeforeYear = (date, value) => isBefore(date, startOfYear(value));
 
-  isAfterYear(date, value) {
-    return isAfter(date, endOfYear(value));
-  }
+  isAfterYear = (date, value) => isAfter(date, endOfYear(value));
 
-  startOfDay = startOfDay
+  startOfDay = startOfDay;
 
-  endOfDay = endOfDay
+  endOfDay = endOfDay;
 
-  formatNumber(num) {
-    return num;
-  }
+  formatNumber = num => num;
 
-  getHours = getHours
+  getHours = getHours;
 
-  setHours = setHours
+  setHours = setHours;
 
-  getMinutes(date) {
-    return date.getMinutes();
-  }
+  getMinutes = date => date.getMinutes();
 
-  setMinutes = setMinutes
+  setMinutes = setMinutes;
 
-  getSeconds = getSeconds
+  getSeconds = getSeconds;
 
-  setSeconds = setSeconds
+  setSeconds = setSeconds;
 
-  getMonth(date) {
-    return date.getMonth();
-  }
+  getMonth = date => date.getMonth();
 
   isSameDay = isSameDay;
 
-  getMeridiemText(ampm) {
-    return ampm === 'am' ? 'AM' : 'PM';
-  }
+  getMeridiemText = ampm => (ampm === 'am' ? 'AM' : 'PM');
 
-  getStartOfMonth = startOfMonth
+  getStartOfMonth = startOfMonth;
 
-  getNextMonth(date) {
-    return addMonths(date, 1);
-  }
+  getNextMonth = date => addMonths(date, 1);
 
-  getPreviousMonth(date) {
-    return addMonths(date, -1);
-  }
+  getPreviousMonth = date => addMonths(date, -1);
 
   getYear = getYear;
 
   setYear = setYear;
 
-  mergeDateAndTime(date, time) {
-    return this.setMinutes(this.setHours(date, this.getHours(time)), this.getMinutes(time));
-  }
+  mergeDateAndTime = (date, time) =>
+    this.setMinutes(this.setHours(date, this.getHours(time)), this.getMinutes(time));
 
   getWeekdays() {
     const now = new Date();
@@ -172,7 +147,7 @@ export default class DateFnsUtils {
     return nestedWeeks;
   }
 
-  getYearRange(start, end) {
+  getYearRange = (start, end) => {
     const startDate = startOfYear(new Date(start));
     const endDate = endOfYear(new Date(end));
     const years = [];
@@ -184,7 +159,7 @@ export default class DateFnsUtils {
     }
 
     return years;
-  }
+  };
 
   // displaying methpds
   getCalendarHeaderText(date) {
