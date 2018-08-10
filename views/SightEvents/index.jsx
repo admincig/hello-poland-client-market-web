@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
@@ -16,20 +16,25 @@ const styles = {
   },
 };
 
-const SightEvents = ({ classes, sightEvent }) => (
-  <Layout>
-    <Content className={classes.content}>
-      {(sightEvent && sightEvent.id) ?
-        <React.Fragment>
-          <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-          <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
-        </React.Fragment>
-        :
-        <Loader />
-      }
-    </Content>
-  </Layout>
-);
+class SightEvents extends Component {
+  render() {
+    const { classes, sightEvent } = this.props;
+    return (
+      <Layout>
+        <Content className={classes.content}>
+          {(sightEvent && sightEvent.id) ?
+            <React.Fragment>
+              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+              <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
+            </React.Fragment>
+            :
+            <Loader />
+          }
+        </Content>
+      </Layout>
+    );
+  }
+}
 
 SightEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
