@@ -71,8 +71,16 @@ const i18n = {
 };
 
 class TicketCard extends Component {
+  handleBuyButtonClick = () => {
+    if (this.props.onBuyButtonClick) {
+      this.props.onBuyButtonClick(this.props.poolDefinition);
+    }
+  };
+
   render() {
-    const { classes, poolDefinition, ...props } = this.props;
+    const {
+      classes, poolDefinition, onBuyButtonClick, ...props
+    } = this.props;
     const { ticketDefinitions } = poolDefinition;
     const frequency = parseTicketPool(
       {
@@ -96,7 +104,7 @@ class TicketCard extends Component {
           </List>
         </CardContent>
         <CardActions>
-          <Button color="primary">
+          <Button color="primary" onClick={this.handleBuyButtonClick}>
             <CartIcon className={classes.cartIcon} />
             Dodaj do koszyka
           </Button>
@@ -117,10 +125,11 @@ TicketCard.propTypes = {
       })
     )).isRequired,
   }).isRequired,
+  onBuyButtonClick: PropTypes.func,
 };
 
 TicketCard.defaultProps = {
-
+  onBuyButtonClick: null,
 };
 
 export default withStyles(styles)(TicketCard);

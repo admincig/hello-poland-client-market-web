@@ -5,14 +5,14 @@ import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
 import TicketCard from './TicketCard';
 
-const Tickets = ({ ticketPoolDefinitions, ...props }) => (
+const Tickets = ({ ticketPoolDefinitions, onBuyButtonClick, ...props }) => (
   <div {...props}>
     <SectionTitle>Bilety</SectionTitle>
     {ticketPoolDefinitions ?
       <Grid container spacing={24}>
         {ticketPoolDefinitions.map(poolDefinition => (
           <Grid item md={4} sm={6} xs={12} key={poolDefinition.id}>
-            <TicketCard poolDefinition={poolDefinition} />
+            <TicketCard poolDefinition={poolDefinition} onBuyButtonClick={onBuyButtonClick} />
           </Grid>
         ))}
       </Grid>
@@ -24,10 +24,12 @@ const Tickets = ({ ticketPoolDefinitions, ...props }) => (
 
 Tickets.propTypes = {
   ticketPoolDefinitions: PropTypes.arrayOf(PropTypes.object),
+  onBuyButtonClick: PropTypes.func,
 };
 
 Tickets.defaultProps = {
   ticketPoolDefinitions: null,
+  onBuyButtonClick: null,
 };
 
 export default Tickets;
