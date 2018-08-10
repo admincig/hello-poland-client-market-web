@@ -1,11 +1,12 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { compose } from 'redux';
+import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
+import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
@@ -36,6 +37,11 @@ class SightEvents extends Component {
     });
   };
 
+  handleTicketSubmit = (ticket) => {
+    this.closeTicketModal();
+    this.props.addTicketToCart(ticket);
+  };
+
   render() {
     const { classes, sightEvent } = this.props;
     return (
@@ -48,11 +54,14 @@ class SightEvents extends Component {
                 ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
                 onBuyButtonClick={this.openTicketModal}
               />
-              <TicketModal
-                open={this.state.openTicketModal}
-                onBackdropClick={this.closeTicketModal}
-                poolDefinition={this.state.selectedTicket}
-              />
+              {this.state.openTicketModal &&
+                <TicketModal
+                  open
+                  onBackdropClick={this.closeTicketModal}
+                  poolDefinition={this.state.selectedTicket}
+                  onSubmit={this.handleTicketSubmit}
+                />
+              }
             </React.Fragment>
             :
             <Loader />
@@ -64,6 +73,7 @@ class SightEvents extends Component {
 }
 
 SightEvents.propTypes = {
+  addTicketToCart: PropTypes.func.isRequired,
   classes: PropTypes.shape({}).isRequired,
   sightEvent: PropTypes.shape({}).isRequired,
 };
@@ -72,7 +82,13 @@ const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
 });
 
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    addTicketToCart: cartActions.addSightEntries,
+  }, dispatch),
+});
+
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps),
+  connect(mapStateToProps, mapDispatchToProps),
 )(SightEvents);
