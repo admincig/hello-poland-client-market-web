@@ -12,6 +12,7 @@ import AccountCircle from '@material-ui/icons/AccountCircle';
 import ShoppingCart from '@material-ui/icons/ShoppingCart';
 import Button from '@material-ui/core/Button';
 import Badge from '@material-ui/core/Badge';
+import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
 
 const styles = theme => ({
@@ -75,13 +76,15 @@ class Header extends Component {
               {documentTitle}
             </Typography>
           </Grid>
-          <Link href="/cart" passHref>
-            <IconButton component="a" disabled={ticketsQuantity === 0}>
-              <Badge badgeContent={ticketsQuantity} color="primary">
-                <ShoppingCart />
-              </Badge>
-            </IconButton>
-          </Link>
+          <NoSsr>
+            <Link href="/cart" passHref>
+              <IconButton component="a" disabled={ticketsQuantity === 0}>
+                <Badge badgeContent={ticketsQuantity} color="primary">
+                  <ShoppingCart />
+                </Badge>
+              </IconButton>
+            </Link>
+          </NoSsr>
           {isAuthenticated ?
             <React.Fragment>
               <IconButton

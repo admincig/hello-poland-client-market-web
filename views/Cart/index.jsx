@@ -7,6 +7,7 @@ import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
+import NoSsr from '@material-ui/core/NoSsr';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
@@ -26,16 +27,18 @@ const Cart = ({ classes, tickets, totalPrice }) => (
   <Layout>
     <Content>
       <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
-      <div className={classes.cardsContainer}>
-        {tickets.map(ticket => (
-          <CartTicket
-            ticket={ticket}
-            className={classes.card}
-            key={ticket.id}
-          />
-        ))}
-      </div>
-      <Typography gutterBottom variant="title">Do zapłaty: {formatPrice(totalPrice)}</Typography>
+      <NoSsr>
+        <div className={classes.cardsContainer}>
+          {tickets.map(ticket => (
+            <CartTicket
+              ticket={ticket}
+              className={classes.card}
+              key={ticket.id}
+            />
+          ))}
+        </div>
+        <Typography gutterBottom variant="title">Do zapłaty: {formatPrice(totalPrice)}</Typography>
+      </NoSsr>
       <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
     </Content>
   </Layout>
