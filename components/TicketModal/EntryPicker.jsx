@@ -88,6 +88,7 @@ EntryPicker.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   entry: PropTypes.shape({
+    id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
   }).isRequired,
