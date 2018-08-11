@@ -45,7 +45,7 @@ const TITLES = {
 
 class TicketModal extends Component {
   state = {
-    activeStep: 'calendar',
+    activeStep: this.props.poolDefinition.cyclicalPool ? 'calendar' : 'tickets',
     date: new Date(),
   };
 
@@ -126,7 +126,7 @@ class TicketModal extends Component {
           }
         </DialogContent>
         <DialogActions>
-          {this.state.activeStep === 'tickets' &&
+          {this.state.activeStep === 'tickets' && poolDefinition.cyclicalPool &&
             <Button color="primary" onClick={this.handlePrevButtonClick}>Wróć</Button>
           }
           <Button
@@ -147,7 +147,14 @@ class TicketModal extends Component {
 
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  poolDefinition: PropTypes.shape({}),
+  poolDefinition: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    ticketDefinitions: PropTypes.arrayOf((
+      PropTypes.shape({})
+    )).isRequired,
+    cyclicalPool: PropTypes.bool.isRequired,
+  }),
   onBackdropClick: PropTypes.func,
   onSubmit: PropTypes.func,
 };
