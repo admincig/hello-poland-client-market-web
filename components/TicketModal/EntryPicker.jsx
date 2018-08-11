@@ -29,6 +29,8 @@ const styles = {
   count: {
     display: 'inline',
     fontWeight: 600,
+    width: 20,
+    textAlign: 'center',
   },
 };
 
