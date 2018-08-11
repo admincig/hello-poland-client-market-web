@@ -25,6 +25,7 @@ const styles = {
   paper: {
     margin: 0,
     maxWidth: 500,
+    width: '100%',
   },
   flexText: {
     display: 'flex',
@@ -44,8 +45,13 @@ const styles = {
   },
   dialogContent: {
     padding: 0,
-    minWidth: 310,
-    overflowX: 'hidden',
+    maxHeight: '60vh',
+    overflow: 'auto',
+  },
+  calendar: {
+    width: 310,
+    margin: '0 auto',
+    overflow: 'hidden',
   },
   entries: {
     padding: 16,
@@ -155,14 +161,16 @@ class TicketModal extends Component {
         }
         <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' &&
-            <Calendar
-              utils={dateFnsUtils}
-              date={this.state.date}
-              onChange={this.handleDateChange}
-              leftArrowIcon={<KeyboardArrowLeft />}
-              rightArrowIcon={<KeyboardArrowRight />}
-              disablePast
-            />
+            <div className={classes.calendar}>
+              <Calendar
+                utils={dateFnsUtils}
+                date={this.state.date}
+                onChange={this.handleDateChange}
+                leftArrowIcon={<KeyboardArrowLeft />}
+                rightArrowIcon={<KeyboardArrowRight />}
+                disablePast
+              />
+            </div>
           }
           {this.state.activeStep === 'tickets' &&
             <div className={classes.entries}>
