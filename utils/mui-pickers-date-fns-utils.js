@@ -133,7 +133,7 @@ export default class DateFnsUtils {
     return each.map(day => format(day, 'dd', { locale: this.locale }));
   }
 
-  getWeekArray(date) {
+  getWeekArray = (date) => {
     // TODO: weekStartsOn should depend on locale, AFAIK not possible in date-fns v1
     const start = startOfWeek(startOfMonth(date), { weekStartsOn: 1 });
     const end = endOfWeek(endOfMonth(date), { weekStartsOn: 1 });
@@ -150,7 +150,7 @@ export default class DateFnsUtils {
     }
 
     return nestedWeeks;
-  }
+  };
 
   getYearRange = (start, end) => {
     const startDate = startOfYear(new Date(start));
