@@ -153,12 +153,10 @@ class TicketModal extends Component {
           <Place />
           {sight.name}, {sight.city}
         </Typography>
-        {this.state.activeStep === 'tickets' &&
-          <Typography className={classes.flexText} color="textSecondary">
-            <InsertInvitation />
-            {formatDate(this.state.date)}
-          </Typography>
-        }
+        <Typography className={classes.flexText} color="textSecondary">
+          <InsertInvitation />
+          {formatDate(this.state.date)}
+        </Typography>
         <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' &&
             <div className={classes.calendar}>
