@@ -164,9 +164,9 @@ class TicketModal extends Component {
               disablePast
             />
           }
-          <div className={classes.entries}>
-            {this.state.activeStep === 'tickets' &&
-              (ticketDefinitions.map(entry => (
+          {this.state.activeStep === 'tickets' &&
+            <div className={classes.entries}>
+              {ticketDefinitions.map(entry => (
                 <EntryPicker
                   key={entry.id}
                   className={classes.entryPicker}
@@ -174,9 +174,9 @@ class TicketModal extends Component {
                   value={this.state.ticketsQty[entry.id]}
                   onChange={this.handleTicketsQtyChange}
                 />
-              )))
-            }
-          </div>
+              ))}
+            </div>
+          }
         </DialogContent>
         <DialogActions>
           {this.state.activeStep === 'tickets' && poolDefinition.cyclicalPool &&
