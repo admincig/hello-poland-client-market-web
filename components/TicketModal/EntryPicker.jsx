@@ -37,7 +37,7 @@ class EntryPicker extends Component {
     const { onChange, value } = this.props;
     const entryId = this.props.entry.id;
     if (onChange) {
-      onChange(entryId, value - 1 > 0 ? value - 1 : 0);
+      onChange({ entryId, value: value - 1 > 0 ? value - 1 : 0 });
     }
   };
 
@@ -45,7 +45,7 @@ class EntryPicker extends Component {
     const { onChange, value } = this.props;
     const entryId = this.props.entry.id;
     if (onChange) {
-      onChange(entryId, value + 1);
+      onChange({ entryId, value: value + 1 });
     }
   };
 
