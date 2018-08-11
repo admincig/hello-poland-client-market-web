@@ -66,12 +66,13 @@ class TicketModal extends Component {
       });
     } else if (this.props.onSubmit) {
       // TODO: remove this mock
-      const { poolDefinition } = this.props;
-      const { id, name, ticketDefinitions } = poolDefinition;
+      const { poolDefinition, sight } = this.props;
+      const { ticketDefinitions } = poolDefinition;
       const ticket = ticketDefinitions[0];
       this.props.onSubmit({
-        id,
-        name,
+        id: sight.id,
+        name: sight.name,
+        city: sight.city,
         entries: [
           {
             id: ticket.id,
@@ -104,7 +105,7 @@ class TicketModal extends Component {
 
   render() {
     const {
-      classes, poolDefinition, onSubmit, ...props
+      classes, poolDefinition, sight, onSubmit, ...props
     } = this.props;
     return (
       <Dialog PaperProps={{ className: classes.paper }} {...props}>
@@ -116,7 +117,7 @@ class TicketModal extends Component {
         </div>
         <Typography className={classes.flexText} color="textSecondary">
           <Place />
-          {poolDefinition.name},{poolDefinition.city}
+          {sight.name}, {sight.city}
         </Typography>
         {this.state.activeStep === 'tickets' &&
           <Typography className={classes.flexText} color="textSecondary">
@@ -176,6 +177,11 @@ TicketModal.propTypes = {
     cyclicalPool: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
   }),
+  sight: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    city: PropTypes.string.isRequired,
+  }).isRequired,
   onBackdropClick: PropTypes.func,
   onSubmit: PropTypes.func,
 };

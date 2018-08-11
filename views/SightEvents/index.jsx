@@ -65,6 +65,11 @@ class SightEvents extends Component {
                   open
                   onBackdropClick={this.closeTicketModal}
                   poolDefinition={this.state.selectedTicket}
+                  sight={{
+                    id: sightEvent.id,
+                    name: sightEvent.name,
+                    city: sightEvent.location ? sightEvent.location.city : '',
+                  }}
                   onSubmit={this.handleTicketSubmit}
                 />
               }
