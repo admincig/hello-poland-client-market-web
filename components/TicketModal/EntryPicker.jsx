@@ -33,6 +33,20 @@ const styles = {
 };
 
 class EntryPicker extends Component {
+  handleAddButtonClick = () => {
+    const { onChange, value } = this.props;
+    if (onChange) {
+      onChange(value - 1 > 0 ? value - 1 : 0);
+    }
+  };
+
+  handleRemoveButtonClick = () => {
+    const { onChange, value } = this.props;
+    if (onChange) {
+      onChange(value + 1);
+    }
+  };
+
   render() {
     const {
       classes, className, entry, value, onChange, ...props
@@ -51,14 +65,14 @@ class EntryPicker extends Component {
           <IconButton
             disabled={value === 0}
             color="primary"
-            onClick={() => onChange(value - 1 > 0 ? value - 1 : 0)}
+            onClick={this.handleAddButtonClick}
           >
             <RemoveCircleOutline color="inherit" />
           </IconButton>
           <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
           <IconButton
             color="primary"
-            onClick={() => onChange(value + 1)}
+            onClick={this.handleRemoveButtonClick}
           >
             <AddCircleOutline color="inherit" />
           </IconButton>
