@@ -32,7 +32,9 @@ const styles = {
   },
 };
 
-const EntryPicker = ({ classes, className, entry, ...props }) => (
+const EntryPicker = ({
+  classes, className, entry, ...props
+}) => (
   <Paper className={classNames(classes.root, className)} {...props}>
     <div className={classes.description}>
       <Typography>
