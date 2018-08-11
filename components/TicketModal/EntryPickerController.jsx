@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import PropTypes from 'prop-types';
+import exactProp from 'utils/exactProp';
 
 class EntryPickerController extends Component {
   handleRemoveButtonClick = () => {
@@ -38,6 +39,8 @@ EntryPickerController.propTypes = {
   onChange: PropTypes.func,
   value: PropTypes.number,
 };
+
+EntryPickerController.propTypes = exactProp(EntryPickerController.propTypes);
 
 EntryPickerController.defaultProps = {
   onChange: null,
