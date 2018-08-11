@@ -5,6 +5,7 @@ import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardHeader from '@material-ui/core/CardHeader';
 import formatPrice from 'utils/formatPrice';
+import formatDate from 'utils/formatDate';
 import Typography from '@material-ui/core/Typography';
 
 const styles = {
@@ -16,9 +17,6 @@ const styles = {
     flex: '0 0 auto',
   },
 };
-
-const formatDate = dateString =>
-  (new Date(dateString)).toLocaleDateString('pl', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const CartTicket = ({ classes, ticket, ...props }) => {
   const { name, city, entries } = ticket;
