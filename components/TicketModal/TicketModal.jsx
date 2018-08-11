@@ -23,6 +23,7 @@ const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 const styles = {
   paper: {
     margin: 0,
+    maxWidth: 310,
   },
   flexText: {
     display: 'flex',
