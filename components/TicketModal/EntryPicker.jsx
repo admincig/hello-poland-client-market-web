@@ -33,7 +33,7 @@ const styles = {
 };
 
 const EntryPicker = ({
-  classes, className, entry, ...props
+  classes, className, entry, value, onChange, ...props
 }) => (
   <Paper className={classNames(classes.root, className)} {...props}>
     <div className={classes.description}>
@@ -45,9 +45,20 @@ const EntryPicker = ({
       </Typography>
     </div>
     <div className={classes.picker}>
-      <IconButton><RemoveCircleOutline color="primary" /></IconButton>
-      <Typography variant="subheading" component="span" className={classes.count}>0</Typography>
-      <IconButton><AddCircleOutline color="primary" /></IconButton>
+      <IconButton
+        disabled={value === 0}
+        color="primary"
+        onClick={() => onChange(value - 1 > 0 ? value - 1 : 0)}
+      >
+        <RemoveCircleOutline color="inherit" />
+      </IconButton>
+      <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
+      <IconButton
+        color="primary"
+        onClick={() => onChange(value + 1)}
+      >
+        <AddCircleOutline color="inherit" />
+      </IconButton>
     </div>
   </Paper>
 );
@@ -59,10 +70,14 @@ EntryPicker.propTypes = {
     name: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
   }).isRequired,
+  onChange: PropTypes.func,
+  value: PropTypes.number,
 };
 
 EntryPicker.defaultProps = {
   className: '',
+  onChange: null,
+  value: 0,
 };
 
 export default withStyles(styles)(EntryPicker);
