@@ -11,10 +11,12 @@ import DialogActions from '@material-ui/core/DialogActions';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import Place from '@material-ui/icons/Place';
+import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import DatePicker from 'material-ui-pickers/DatePicker/DatePicker';
 import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
+import formatDate from 'utils/formatDate';
 
 const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
@@ -22,7 +24,7 @@ const styles = {
   paper: {
     margin: 0,
   },
-  name: {
+  flexText: {
     display: 'flex',
     alignItems: 'center',
     padding: [[8, 12]],
@@ -110,10 +112,16 @@ class TicketModal extends Component {
             <Close />
           </IconButton>
         </div>
-        <Typography className={classes.name} color="textSecondary">
+        <Typography className={classes.flexText} color="textSecondary">
           <Place />
           {poolDefinition.name},{poolDefinition.city}
         </Typography>
+        {this.state.activeStep === 'tickets' &&
+          <Typography className={classes.flexText} color="textSecondary">
+            <InsertInvitation />
+            {formatDate(this.state.date)}
+          </Typography>
+        }
         <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' ?
             <DatePicker
