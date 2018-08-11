@@ -17,7 +17,8 @@ import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
 import _find from 'lodash/find';
-import EntryPicker from './EntryPicker';
+import EntryPickerController from './EntryPickerController';
+import EntryPickerView from './EntryPickerView';
 
 const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
@@ -173,13 +174,17 @@ class TicketModal extends Component {
           {this.state.activeStep === 'tickets' &&
             <div className={classes.entries}>
               {ticketDefinitions.map(entry => (
-                <EntryPicker
+                <EntryPickerController
                   key={entry.id}
                   className={classes.entryPicker}
                   entry={entry}
                   value={this.state.ticketsQty[entry.id]}
                   onChange={this.handleTicketsQtyChange}
-                />
+                >
+                  {renderProps => (
+                    <EntryPickerView {...renderProps} />
+                  )}
+                </EntryPickerController>
               ))}
             </div>
           }
