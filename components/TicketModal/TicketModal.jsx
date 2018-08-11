@@ -12,7 +12,7 @@ import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
-import DatePicker from 'material-ui-pickers/DatePicker/DatePicker';
+import Calendar from 'material-ui-pickers/DatePicker/Calendar';
 import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
@@ -155,7 +155,7 @@ class TicketModal extends Component {
         }
         <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' &&
-            <DatePicker
+            <Calendar
               utils={dateFnsUtils}
               date={this.state.date}
               onChange={this.handleDateChange}
