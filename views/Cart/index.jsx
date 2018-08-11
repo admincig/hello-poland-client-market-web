@@ -43,7 +43,8 @@ const Cart = ({ classes, tickets, totalPrice }) => (
               <CartTicket
                 ticket={ticket}
                 className={classes.card}
-                key={ticket.id}
+                // ticket.id isn't unique, so we generate unique keys by joining name and date
+                key={`${ticket.name}-${ticket.entries[0].date}`}
               />
             ))}
           </div>
