@@ -176,13 +176,12 @@ class TicketModal extends Component {
               {ticketDefinitions.map(entry => (
                 <EntryPickerController
                   key={entry.id}
-                  className={classes.entryPicker}
                   entry={entry}
                   value={this.state.ticketsQty[entry.id]}
                   onChange={this.handleTicketsQtyChange}
                 >
                   {renderProps => (
-                    <EntryPickerView {...renderProps} />
+                    <EntryPickerView className={classes.entryPicker} {...renderProps} />
                   )}
                 </EntryPickerController>
               ))}
