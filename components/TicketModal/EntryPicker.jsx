@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Paper from '@material-ui/core/Paper';
@@ -32,36 +32,41 @@ const styles = {
   },
 };
 
-const EntryPicker = ({
-  classes, className, entry, value, onChange, ...props
-}) => (
-  <Paper className={classNames(classes.root, className)} {...props}>
-    <div className={classes.description}>
-      <Typography>
-        {entry.name}
-      </Typography>
-      <Typography color="textSecondary">
-        {formatPrice(entry.price)}
-      </Typography>
-    </div>
-    <div className={classes.picker}>
-      <IconButton
-        disabled={value === 0}
-        color="primary"
-        onClick={() => onChange(value - 1 > 0 ? value - 1 : 0)}
-      >
-        <RemoveCircleOutline color="inherit" />
-      </IconButton>
-      <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
-      <IconButton
-        color="primary"
-        onClick={() => onChange(value + 1)}
-      >
-        <AddCircleOutline color="inherit" />
-      </IconButton>
-    </div>
-  </Paper>
-);
+class EntryPicker extends Component {
+  render() {
+    const {
+      classes, className, entry, value, onChange, ...props
+    } = this.props;
+    return (
+      <Paper className={classNames(classes.root, className)} {...props}>
+        <div className={classes.description}>
+          <Typography>
+            {entry.name}
+          </Typography>
+          <Typography color="textSecondary">
+            {formatPrice(entry.price)}
+          </Typography>
+        </div>
+        <div className={classes.picker}>
+          <IconButton
+            disabled={value === 0}
+            color="primary"
+            onClick={() => onChange(value - 1 > 0 ? value - 1 : 0)}
+          >
+            <RemoveCircleOutline color="inherit" />
+          </IconButton>
+          <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
+          <IconButton
+            color="primary"
+            onClick={() => onChange(value + 1)}
+          >
+            <AddCircleOutline color="inherit" />
+          </IconButton>
+        </div>
+      </Paper>
+    );
+  }
+}
 
 EntryPicker.propTypes = {
   classes: PropTypes.shape({}).isRequired,
