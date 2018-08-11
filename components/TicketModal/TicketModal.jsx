@@ -54,7 +54,9 @@ const TITLES = {
 class TicketModal extends Component {
   state = {
     activeStep: this.props.poolDefinition.cyclicalPool ? 'calendar' : 'tickets',
-    date: new Date(),
+    date: this.props.poolDefinition.cyclicalPool
+      ? new Date()
+      : new Date(this.props.poolDefinition.startDate),
   };
 
   handleNextButtonClick = () => {
@@ -172,6 +174,7 @@ TicketModal.propTypes = {
       PropTypes.shape({})
     )).isRequired,
     cyclicalPool: PropTypes.bool.isRequired,
+    startDate: PropTypes.string.isRequired,
   }),
   onBackdropClick: PropTypes.func,
   onSubmit: PropTypes.func,
