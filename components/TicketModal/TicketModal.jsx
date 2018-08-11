@@ -16,6 +16,7 @@ import DatePicker from 'material-ui-pickers/DatePicker/DatePicker';
 import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
+import _find from 'lodash/find';
 import EntryPicker from './EntryPicker';
 
 const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
@@ -77,23 +78,27 @@ class TicketModal extends Component {
         activeStep: 'tickets',
       });
     } else if (this.props.onSubmit) {
-      // TODO: remove this mock
       const { poolDefinition, sight } = this.props;
       const { ticketDefinitions } = poolDefinition;
-      const ticket = ticketDefinitions[0];
+
+      const date = this.state.date.toISOString();
+
+      const entries = Object.keys(this.state.ticketsQty).map((entryId) => {
+        const entry = _find(ticketDefinitions, { id: +entryId });
+        return {
+          id: entry.id,
+          name: entry.name,
+          price: entry.price,
+          quantity: this.state.ticketsQty[entryId],
+          date,
+        };
+      });
+
       this.props.onSubmit({
         id: sight.id,
         name: sight.name,
         city: sight.city,
-        entries: [
-          {
-            id: ticket.id,
-            name: ticket.name,
-            price: ticket.price,
-            quantity: 1,
-            date: this.state.date.toISOString(),
-          },
-        ],
+        entries,
       });
     }
   };
