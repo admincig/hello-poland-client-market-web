@@ -24,10 +24,9 @@ class SightEvents extends Component {
     selectedTicket: null,
   };
 
-  openTicketModal = (poolDefinition) => {
+  openTicketModal = () => {
     this.setState({
       openTicketModal: true,
-      selectedTicket: poolDefinition,
     });
   };
 
@@ -35,6 +34,13 @@ class SightEvents extends Component {
     this.setState({
       openTicketModal: false,
     });
+  };
+
+  handleBuyButtonClick = (poolDefinition) => {
+    this.setState({
+      selectedTicket: poolDefinition,
+    });
+    this.openTicketModal();
   };
 
   handleTicketSubmit = (ticket) => {
@@ -52,7 +58,7 @@ class SightEvents extends Component {
               <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
               <Tickets
                 ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
-                onBuyButtonClick={this.openTicketModal}
+                onBuyButtonClick={this.handleBuyButtonClick}
               />
               {this.state.openTicketModal &&
                 <TicketModal
