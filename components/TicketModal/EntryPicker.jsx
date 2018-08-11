@@ -35,15 +35,17 @@ const styles = {
 class EntryPicker extends Component {
   handleAddButtonClick = () => {
     const { onChange, value } = this.props;
+    const entryId = this.props.entry.id;
     if (onChange) {
-      onChange(value - 1 > 0 ? value - 1 : 0);
+      onChange(entryId, value - 1 > 0 ? value - 1 : 0);
     }
   };
 
   handleRemoveButtonClick = () => {
     const { onChange, value } = this.props;
+    const entryId = this.props.entry.id;
     if (onChange) {
-      onChange(value + 1);
+      onChange(entryId, value + 1);
     }
   };
 
