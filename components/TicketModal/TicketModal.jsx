@@ -68,6 +68,7 @@ class TicketModal extends Component {
     date: this.props.poolDefinition.cyclicalPool
       ? new Date()
       : new Date(this.props.poolDefinition.startDate),
+    ticketsQty: {},
   };
 
   handleNextButtonClick = () => {
@@ -114,6 +115,15 @@ class TicketModal extends Component {
     this.setState({ date });
   };
 
+  handleTicketsQtyChange = (entryId, value) => {
+    this.setState({
+      ticketsQty: {
+        ...this.state.ticketsQty,
+        [entryId]: value,
+      },
+    });
+  };
+
   render() {
     const {
       classes, poolDefinition, sight, onSubmit, ...props
@@ -152,7 +162,13 @@ class TicketModal extends Component {
           <div className={classes.entries}>
             {this.state.activeStep === 'tickets' &&
               (ticketDefinitions.map(entry => (
-                <EntryPicker key={entry.id} entry={entry} className={classes.entryPicker} />
+                <EntryPicker
+                  key={entry.id}
+                  className={classes.entryPicker}
+                  entry={entry}
+                  value={this.state.ticketsQty[entry.id]}
+                  onChange={this.handleTicketsQtyChange}
+                />
               )))
             }
           </div>
