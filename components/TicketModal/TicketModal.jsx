@@ -6,7 +6,6 @@ import IconButton from '@material-ui/core/IconButton';
 import Typography from '@material-ui/core/Typography';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
-import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogActions from '@material-ui/core/DialogActions';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
@@ -17,13 +16,14 @@ import DatePicker from 'material-ui-pickers/DatePicker/DatePicker';
 import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
+import EntryPicker from './EntryPicker';
 
 const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
 const styles = {
   paper: {
     margin: 0,
-    maxWidth: 310,
+    maxWidth: 500,
   },
   flexText: {
     display: 'flex',
@@ -45,6 +45,12 @@ const styles = {
     padding: 0,
     minWidth: 310,
     overflowX: 'hidden',
+  },
+  entries: {
+    padding: 16,
+  },
+  entryPicker: {
+    marginBottom: 16,
   },
   nextButton: {
     marginLeft: 'auto',
@@ -112,6 +118,8 @@ class TicketModal extends Component {
     const {
       classes, poolDefinition, sight, onSubmit, ...props
     } = this.props;
+
+    const { ticketDefinitions } = poolDefinition;
     return (
       <Dialog PaperProps={{ className: classes.paper }} {...props}>
         <div className={classes.dialogTitle}>
@@ -131,7 +139,7 @@ class TicketModal extends Component {
           </Typography>
         }
         <DialogContent className={classes.dialogContent}>
-          {this.state.activeStep === 'calendar' ?
+          {this.state.activeStep === 'calendar' &&
             <DatePicker
               utils={dateFnsUtils}
               date={this.state.date}
@@ -140,16 +148,14 @@ class TicketModal extends Component {
               rightArrowIcon={<KeyboardArrowRight />}
               disablePast
             />
-            :
-            <DialogContentText>
-              Bilety
-            </DialogContentText>
           }
-          {this.state.activeStep === 'tickets' &&
-            <pre>
-              {JSON.stringify(poolDefinition, null, 2)}
-            </pre>
-          }
+          <div className={classes.entries}>
+            {this.state.activeStep === 'tickets' &&
+              (ticketDefinitions.map(entry => (
+                <EntryPicker key={entry.id} entry={entry} className={classes.entryPicker} />
+              )))
+            }
+          </div>
         </DialogContent>
         <DialogActions>
           {this.state.activeStep === 'tickets' && poolDefinition.cyclicalPool &&
