@@ -2,7 +2,7 @@ import addDays from 'date-fns/add_days';
 import addMonths from 'date-fns/add_months';
 import addYears from 'date-fns/add_years';
 import differenceInMilliseconds from 'date-fns/difference_in_milliseconds';
-import eachDayOfInterval from 'date-fns/each_day';
+import eachDay from 'date-fns/each_day';
 import endOfDay from 'date-fns/end_of_day';
 import endOfMonth from 'date-fns/end_of_month';
 import endOfWeek from 'date-fns/end_of_week';
@@ -120,18 +120,23 @@ export default class DateFnsUtils {
 
   getWeekdays() {
     const now = new Date();
-    return eachDayOfInterval(
-      {
-        start: startOfWeek(now, { locale: this.locale }),
-        end: endOfWeek(now, { locale: this.locale }),
-      },
-      { locale: this.locale },
-    ).map(day => format(day, 'dd', { locale: this.locale }));
+    // TODO: weekStartsOn should depend on locale, AFAIK not possible in date-fns v1
+    // TODO: mograte to date-fns v2
+    const start = startOfWeek(now, { weekStartsOn: 1 });
+    const end = endOfWeek(now, { weekStartsOn: 1 });
+
+    const each = eachDay(
+      start,
+      end,
+    );
+
+    return each.map(day => format(day, 'dd', { locale: this.locale }));
   }
 
   getWeekArray(date) {
-    const start = startOfWeek(startOfMonth(date), { locale: this.locale });
-    const end = endOfWeek(endOfMonth(date), { locale: this.locale });
+    // TODO: weekStartsOn should depend on locale, AFAIK not possible in date-fns v1
+    const start = startOfWeek(startOfMonth(date), { weekStartsOn: 1 });
+    const end = endOfWeek(endOfMonth(date), { weekStartsOn: 1 });
 
     const nestedWeeks = [];
     let count = 0;
