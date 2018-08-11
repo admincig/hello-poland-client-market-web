@@ -80,7 +80,7 @@ class TicketModal extends Component {
             name: ticket.name,
             price: ticket.price,
             quantity: 1,
-            date: this.state.date,
+            date: this.state.date.toISOString(),
           },
         ],
       });
