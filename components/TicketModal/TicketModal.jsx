@@ -29,6 +29,10 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     padding: [[8, 12]],
+
+    '&> svg': {
+      marginRight: 4,
+    },
   },
   dialogTitle: {
     display: 'flex',
