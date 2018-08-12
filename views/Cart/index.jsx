@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
@@ -26,50 +26,55 @@ const styles = {
   },
 };
 
-const Cart = ({
-  classes, tickets, totalPrice, deleteSightEntries,
-}) => (
-  <Layout>
-    <Content>
-      <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
-      <NoSsr
-        fallback={
-          <div className={classes.cardsContainer}>
-            <CircularProgress />
-          </div>
-        }
-      >
-        {tickets.length > 0 &&
-          <div className={classes.cardsContainer}>
-            {tickets.map(ticket => (
-              <CartTicket
-                ticket={ticket}
-                className={classes.card}
-                // ticket.id isn't unique, so we generate unique keys by joining name and date
-                key={`${ticket.name}-${ticket.entries[0].date}`}
-                onDelete={deleteSightEntries}
-              />
-            ))}
-          </div>
-        }
-        <Typography gutterBottom variant="title">
-          {tickets.length > 0
-            ? `Do zapłaty: ${formatPrice(totalPrice)}`
-            : 'Koszyk jest pusty'
-          }
-        </Typography>
-        <Button
-          color="primary"
-          variant="contained"
-          size="large"
-          disabled={tickets.length === 0}
-        >
-          Przejdź do płatności
-        </Button>
-      </NoSsr>
-    </Content>
-  </Layout>
-);
+class Cart extends Component {
+  render() {
+    const {
+      classes, tickets, totalPrice, deleteSightEntries,
+    } = this.props;
+    return (
+      <Layout>
+        <Content>
+          <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
+          <NoSsr
+            fallback={
+              <div className={classes.cardsContainer}>
+                <CircularProgress />
+              </div>
+            }
+          >
+            {tickets.length > 0 &&
+            <div className={classes.cardsContainer}>
+              {tickets.map(ticket => (
+                <CartTicket
+                  ticket={ticket}
+                  className={classes.card}
+                  // ticket.id isn't unique, so we generate unique keys by joining name and date
+                  key={`${ticket.name}-${ticket.entries[0].date}`}
+                  onDelete={deleteSightEntries}
+                />
+              ))}
+            </div>
+            }
+            <Typography gutterBottom variant="title">
+              {tickets.length > 0
+                ? `Do zapłaty: ${formatPrice(totalPrice)}`
+                : 'Koszyk jest pusty'
+              }
+            </Typography>
+            <Button
+              color="primary"
+              variant="contained"
+              size="large"
+              disabled={tickets.length === 0}
+            >
+              Przejdź do płatności
+            </Button>
+          </NoSsr>
+        </Content>
+      </Layout>
+    );
+  }
+}
 
 Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
