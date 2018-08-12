@@ -11,6 +11,7 @@ import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import formatDate from 'utils/formatDate';
+// TODO: get EntryPickerController from oommons
 import EntryPickerController from './EntryPickerController';
 import EntryPickerView from './EntryPickerView';
 import TicketModalController from './TicketModalController';
