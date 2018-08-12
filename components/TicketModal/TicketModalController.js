@@ -11,6 +11,24 @@ class TicketModalController extends Component {
     ticketsQty: {},
   };
 
+  getTotalPrice = () => {
+    const { ticketsQty } = this.state;
+    const { poolDefinition: { ticketDefinitions } } = this.props;
+
+    return Object.keys(ticketsQty).reduce((acc, entryId) => {
+      const entry = _find(ticketDefinitions, { id: +entryId });
+      const quantity = ticketsQty[entryId];
+
+      let total = 0;
+
+      if (quantity) {
+        total = entry.price * quantity;
+      }
+
+      return acc + total;
+    }, 0);
+  };
+
   nextStep = () => {
     this.setState({
       activeStep: this.state.activeStep + 1,
@@ -69,24 +87,6 @@ class TicketModalController extends Component {
         [entryId]: value,
       },
     });
-  };
-
-  getTotalPrice = () => {
-    const { ticketsQty } = this.state;
-    const { poolDefinition: { ticketDefinitions } } = this.props;
-
-    return Object.keys(ticketsQty).reduce((acc, entryId) => {
-      const entry = _find(ticketDefinitions, { id: +entryId });
-      const quantity = ticketsQty[entryId];
-
-      let total = 0;
-
-      if (quantity) {
-        total = entry.price * quantity;
-      }
-
-      return acc + total;
-    }, 0);
   };
 
   render() {
