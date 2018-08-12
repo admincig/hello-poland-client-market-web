@@ -4,18 +4,28 @@ import _find from 'lodash/find';
 
 class TicketModalController extends Component {
   state = {
-    activeStep: this.props.poolDefinition.cyclicalPool ? 'calendar' : 'tickets',
+    activeStep: this.props.poolDefinition.cyclicalPool ? 1 : 2,
     date: this.props.poolDefinition.cyclicalPool
       ? new Date()
       : new Date(this.props.poolDefinition.startDate),
     ticketsQty: {},
   };
 
+  nextStep = () => {
+    this.setState({
+      activeStep: this.state.activeStep + 1,
+    });
+  };
+
+  prevStep = () => {
+    this.setState({
+      activeStep: this.state.activeStep - 1,
+    });
+  };
+
   handleNextButtonClick = () => {
-    if (this.state.activeStep === 'calendar') {
-      this.setState({
-        activeStep: 'tickets',
-      });
+    if (this.state.activeStep === 1) {
+      this.nextStep();
     } else if (this.props.onSubmit) {
       const { poolDefinition, sightEvent } = this.props;
       const { ticketDefinitions } = poolDefinition;
@@ -43,9 +53,9 @@ class TicketModalController extends Component {
   };
 
   handlePrevButtonClick = () => {
-    this.setState({
-      activeStep: 'calendar',
-    });
+    if (this.state.activeStep > 1) {
+      this.prevStep();
+    }
   };
 
   handleDateChange = (date) => {

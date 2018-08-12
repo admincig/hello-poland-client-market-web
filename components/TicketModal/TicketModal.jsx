@@ -61,8 +61,8 @@ const styles = {
 };
 
 const TITLES = {
-  calendar: 'Wybierz datę',
-  tickets: 'Wybierz bilety',
+  1: 'Wybierz datę',
+  2: 'Wybierz bilety',
 };
 
 const TicketModal = ({
@@ -96,7 +96,7 @@ const TicketModal = ({
           {formatDate(date)}
         </Typography>
         <DialogContent className={classes.dialogContent}>
-          {activeStep === 'calendar' &&
+          {activeStep === 1 &&
           <div className={classes.calendar}>
             <Calendar
               date={date}
@@ -104,7 +104,7 @@ const TicketModal = ({
             />
           </div>
           }
-          {activeStep === 'tickets' &&
+          {activeStep === 2 &&
             <div className={classes.entries}>
               {poolDefinition.ticketDefinitions.map(entry => (
                 <EntryPickerController
@@ -128,7 +128,7 @@ const TicketModal = ({
           }
         </DialogContent>
         <DialogActions>
-          {activeStep === 'tickets' && poolDefinition.cyclicalPool &&
+          {activeStep === 2 && poolDefinition.cyclicalPool &&
             <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
           <Button
@@ -136,7 +136,7 @@ const TicketModal = ({
             color="primary"
             onClick={handleNextButtonClick}
           >
-            {activeStep === 'calendar'
+            {activeStep === 1
               ? 'Dalej'
               : 'Dodaj do koszyka'
             }
