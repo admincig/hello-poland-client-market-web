@@ -7,20 +7,14 @@ import Typography from '@material-ui/core/Typography';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogActions from '@material-ui/core/DialogActions';
-import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
-import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
-import Calendar from 'material-ui-pickers/DatePicker/Calendar';
-import DateFnsUtils from 'utils/DateFnsUtils';
-import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
 import EntryPickerController from './EntryPickerController';
 import EntryPickerView from './EntryPickerView';
 import TicketModalController from './TicketModalController';
-
-const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
+import Calendar from './Calendar';
 
 const styles = {
   paper: {
@@ -100,12 +94,8 @@ const TicketModal = ({
           {activeStep === 'calendar' &&
           <div className={classes.calendar}>
             <Calendar
-              utils={dateFnsUtils}
               date={date}
               onChange={handleDateChange}
-              leftArrowIcon={<KeyboardArrowLeft />}
-              rightArrowIcon={<KeyboardArrowRight />}
-              disablePast
             />
           </div>
           }
