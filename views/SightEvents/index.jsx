@@ -63,7 +63,7 @@ class SightEvents extends Component {
               {this.state.openTicketModal &&
                 <TicketModal
                   open
-                  onBackdropClick={this.closeTicketModal}
+                  onClose={this.closeTicketModal}
                   poolDefinition={this.state.selectedTicket}
                   sight={{
                     id: sightEvent.id,

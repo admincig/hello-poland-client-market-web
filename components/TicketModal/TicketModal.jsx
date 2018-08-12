@@ -65,7 +65,7 @@ const TITLES = {
 };
 
 const TicketModal = ({
-  classes, poolDefinition, sight, onSubmit, ...props
+  classes, poolDefinition, sight, onSubmit, onClose, ...props
 }) => (
   <TicketModalController poolDefinition={poolDefinition} sight={sight} onSubmit={onSubmit}>
     {({
@@ -78,7 +78,7 @@ const TicketModal = ({
       >
         <div className={classes.dialogTitle}>
           <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
-          <IconButton onClick={props.onBackdropClick}>
+          <IconButton onClick={onClose}>
             <Close />
           </IconButton>
         </div>
@@ -152,12 +152,11 @@ TicketModal.propTypes = {
     name: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,
   }).isRequired,
-  onBackdropClick: PropTypes.func,
+  onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
 };
 
 TicketModal.defaultProps = {
-  onBackdropClick: null,
   onSubmit: null,
 };
 
