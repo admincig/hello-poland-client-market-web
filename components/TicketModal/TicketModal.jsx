@@ -13,7 +13,7 @@ import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import Calendar from 'material-ui-pickers/DatePicker/Calendar';
-import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
+import DateFnsUtils from 'utils/DateFnsUtils';
 import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
 import EntryPickerController from './EntryPickerController';
