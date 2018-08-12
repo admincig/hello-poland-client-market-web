@@ -14,7 +14,7 @@ const theme = createMuiTheme({
     },
   },
   nprogress: {
-    color: '#000',
+    color: '#f92c4f',
   },
 });
 

@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import { compose } from 'redux';
+import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
+import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
+import TicketModal from 'components/TicketModal';
 import Tickets from './components/Tickets';
 
 const styles = {
@@ -16,22 +18,62 @@ const styles = {
   },
 };
 
-const SightEvents = ({ classes, sightEvent }) => (
-  <Layout>
-    <Content className={classes.content}>
-      {(sightEvent && sightEvent.id) ?
-        <React.Fragment>
-          <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-          <Tickets ticketPoolDefinitions={sightEvent.ticketPoolDefinitions} />
-        </React.Fragment>
-        :
-        <Loader />
-      }
-    </Content>
-  </Layout>
-);
+class SightEvents extends Component {
+  state = {
+    openTicketModal: false,
+    selectedTicket: null,
+  };
+
+  openTicketModal = (poolDefinition) => {
+    this.setState({
+      openTicketModal: true,
+      selectedTicket: poolDefinition,
+    });
+  };
+
+  closeTicketModal = () => {
+    this.setState({
+      openTicketModal: false,
+    });
+  };
+
+  handleTicketSubmit = (ticket) => {
+    this.closeTicketModal();
+    this.props.addTicketToCart(ticket);
+  };
+
+  render() {
+    const { classes, sightEvent } = this.props;
+    return (
+      <Layout>
+        <Content className={classes.content}>
+          {(sightEvent && sightEvent.id) ?
+            <React.Fragment>
+              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+              <Tickets
+                ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
+                onBuyButtonClick={this.openTicketModal}
+              />
+              {this.state.openTicketModal &&
+                <TicketModal
+                  open
+                  onBackdropClick={this.closeTicketModal}
+                  poolDefinition={this.state.selectedTicket}
+                  onSubmit={this.handleTicketSubmit}
+                />
+              }
+            </React.Fragment>
+            :
+            <Loader />
+          }
+        </Content>
+      </Layout>
+    );
+  }
+}
 
 SightEvents.propTypes = {
+  addTicketToCart: PropTypes.func.isRequired,
   classes: PropTypes.shape({}).isRequired,
   sightEvent: PropTypes.shape({}).isRequired,
 };
@@ -40,7 +82,13 @@ const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
 });
 
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    addTicketToCart: cartActions.addSightEntries,
+  }, dispatch),
+});
+
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps),
+  connect(mapStateToProps, mapDispatchToProps),
 )(SightEvents);
