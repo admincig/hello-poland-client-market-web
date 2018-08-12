@@ -36,14 +36,13 @@ EntryPickerController.propTypes = {
     name: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
   }).isRequired,
-  onChange: PropTypes.func,
+  onChange: PropTypes.func.isRequired,
   value: PropTypes.number,
 };
 
 EntryPickerController.propTypes = exactProp(EntryPickerController.propTypes);
 
 EntryPickerController.defaultProps = {
-  onChange: null,
   value: 0,
 };
 
