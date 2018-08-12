@@ -12,8 +12,8 @@ import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
-// TODO: get EntryPickerController from oommons
-import EntryPickerController from './EntryPickerController';
+// TODO: get Counter from oommons
+import Counter from './Counter';
 import EntryPickerView from './EntryPickerView';
 import TicketModalController from './TicketModalController';
 import Calendar from './Calendar';
@@ -113,22 +113,22 @@ const TicketModal = ({
           {activeStep === 2 &&
             <div className={classes.entries}>
               {poolDefinition.ticketDefinitions.map(entry => (
-                <EntryPickerController
-                  key={entry.id}
-                  entryId={entry.id}
+                <Counter
                   value={ticketsQty[entry.id]}
                   onChange={handleTicketsQtyChange}
+                  key={entry.id}
+                  id={entry.id}
                 >
-                  {({ value, handleAddButtonClick, handleRemoveButtonClick }) => (
+                  {({ value, increase, decrease }) => (
                     <EntryPickerView
                       value={value}
                       entry={entry}
                       className={classes.entryPicker}
-                      onAddButtonClick={handleAddButtonClick}
-                      onRemoveButtonClick={handleRemoveButtonClick}
+                      onAddButtonClick={increase}
+                      onRemoveButtonClick={decrease}
                     />
                   )}
-                </EntryPickerController>
+                </Counter>
               ))}
             </div>
           }
