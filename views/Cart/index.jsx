@@ -12,6 +12,7 @@ import CircularProgress from '@material-ui/core/CircularProgress';
 import { selectors as cartSelectors, actions as cartActions } from '@hello-poland/commons/redux/cart';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
+import DeleteTicketDialog from './components/DeleteTicketDialog';
 
 const styles = {
   cardsContainer: {
@@ -27,9 +28,34 @@ const styles = {
 };
 
 class Cart extends Component {
+  state = {
+    openDeleteDialog: false,
+    ticketToDelete: null,
+  };
+
+  openDeleteDialog = (ticketToDelete) => {
+    this.setState({
+      openDeleteDialog: true,
+      ticketToDelete,
+    });
+  };
+
+  closeDeleteDialog = () => {
+    this.setState({
+      openDeleteDialog: false,
+      ticketToDelete: null,
+    });
+  };
+
+  handleDeleteAccept = () => {
+    const { ticketToDelete } = this.state;
+    this.props.deleteSightEntries(ticketToDelete.id, ticketToDelete.entries);
+    this.closeDeleteDialog();
+  };
+
   render() {
     const {
-      classes, tickets, totalPrice, deleteSightEntries,
+      classes, tickets, totalPrice,
     } = this.props;
     return (
       <Layout>
@@ -50,7 +76,7 @@ class Cart extends Component {
                   className={classes.card}
                   // ticket.id isn't unique, so we generate unique keys by joining name and date
                   key={`${ticket.name}-${ticket.entries[0].date}`}
-                  onDelete={deleteSightEntries}
+                  onDelete={() => this.openDeleteDialog(ticket)}
                 />
               ))}
             </div>
@@ -70,6 +96,11 @@ class Cart extends Component {
               Przejdź do płatności
             </Button>
           </NoSsr>
+          <DeleteTicketDialog
+            open={this.state.openDeleteDialog}
+            onAccept={this.handleDeleteAccept}
+            onCancel={this.closeDeleteDialog}
+          />
         </Content>
       </Layout>
     );

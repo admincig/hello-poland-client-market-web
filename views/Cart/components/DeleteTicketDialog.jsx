@@ -6,7 +6,7 @@ import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogActions from '@material-ui/core/DialogActions';
 import Button from '@material-ui/core/Button';
 
-const DeleteTicketDialog = ({ classes, ...props }) => (
+const DeleteTicketDialog = ({ onAccept, onCancel, ...props }) => (
   <Dialog {...props}>
     <DialogContent>
       <DialogContentText id="alert-dialog-description">
@@ -14,10 +14,10 @@ const DeleteTicketDialog = ({ classes, ...props }) => (
       </DialogContentText>
     </DialogContent>
     <DialogActions>
-      <Button color="primary">
+      <Button color="primary" onClick={onCancel}>
         Nie
       </Button>
-      <Button color="primary" autoFocus>
+      <Button color="primary" autoFocus onClick={onAccept}>
         Tak
       </Button>
     </DialogActions>
@@ -25,7 +25,8 @@ const DeleteTicketDialog = ({ classes, ...props }) => (
 );
 
 DeleteTicketDialog.propTypes = {
-  classes: PropTypes.shape({}).isRequired,
+  onAccept: PropTypes.func.isRequired,
+  onCancel: PropTypes.func.isRequired,
 };
 
 DeleteTicketDialog.defaultProps = {

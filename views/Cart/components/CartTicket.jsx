@@ -54,7 +54,7 @@ const CartTicket = ({
       </CardContent>
       <IconButton
         className={classes.deleteButton}
-        onClick={() => onDelete(ticket.id, ticket.entries)}
+        onClick={onDelete}
       >
         <DeleteOutline />
       </IconButton>
