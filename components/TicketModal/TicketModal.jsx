@@ -80,7 +80,7 @@ const TicketModal = ({
     onSubmit={onSubmit}
   >
     {({
-      activeStep, date, ticketsQty, totalPrice, totalTicketsQty,
+      activeStep, date, ticketsQty, totalPrice,
       handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
     }) => (
       <Dialog
@@ -147,7 +147,6 @@ const TicketModal = ({
             className={classes.nextButton}
             color="primary"
             onClick={handleNextButtonClick}
-            disabled={activeStep === 2 && totalTicketsQty === 0}
           >
             {activeStep === 1
               ? 'Dalej'
