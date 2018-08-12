@@ -24,7 +24,7 @@ class TicketModalController extends Component {
   };
 
   handleNextButtonClick = () => {
-    if (this.state.activeStep === 1) {
+    if (this.state.activeStep <= this.props.steps - 1) {
       this.nextStep();
     } else if (this.props.onSubmit) {
       const { poolDefinition, sightEvent } = this.props;
@@ -100,7 +100,12 @@ TicketModalController.propTypes = {
     name: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,
   }).isRequired,
+  steps: PropTypes.number,
   onSubmit: PropTypes.func.isRequired,
+};
+
+TicketModalController.defaultProps = {
+  steps: 2,
 };
 
 
