@@ -65,9 +65,13 @@ const TITLES = {
 };
 
 const TicketModal = ({
-  classes, poolDefinition, sight, onSubmit, onClose, ...props
+  classes, poolDefinition, sightEvent, onSubmit, onClose, ...props
 }) => (
-  <TicketModalController poolDefinition={poolDefinition} sightEvent={sightEvent} onSubmit={onSubmit}>
+  <TicketModalController
+    poolDefinition={poolDefinition}
+    sightEvent={sightEvent}
+    onSubmit={onSubmit}
+  >
     {({
       activeStep, date, ticketsQty,
       handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
