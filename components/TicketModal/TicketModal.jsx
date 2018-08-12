@@ -67,7 +67,7 @@ const TITLES = {
 const TicketModal = ({
   classes, poolDefinition, sight, onSubmit, onClose, ...props
 }) => (
-  <TicketModalController poolDefinition={poolDefinition} sight={sight} onSubmit={onSubmit}>
+  <TicketModalController poolDefinition={poolDefinition} sightEvent={sightEvent} onSubmit={onSubmit}>
     {({
       activeStep, date, ticketsQty,
       handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
@@ -84,7 +84,7 @@ const TicketModal = ({
         </div>
         <Typography className={classes.flexText} color="textSecondary">
           <Place />
-          {sight.name}, {sight.city}
+          {sightEvent.name}, {sightEvent.city}
         </Typography>
         <Typography className={classes.flexText} color="textSecondary">
           <InsertInvitation />
@@ -147,7 +147,7 @@ TicketModal.propTypes = {
     cyclicalPool: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
   }).isRequired,
-  sight: PropTypes.shape({
+  sightEvent: PropTypes.shape({
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,

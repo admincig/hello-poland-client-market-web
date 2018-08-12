@@ -17,7 +17,7 @@ class TicketModalController extends Component {
         activeStep: 'tickets',
       });
     } else if (this.props.onSubmit) {
-      const { poolDefinition, sight } = this.props;
+      const { poolDefinition, sightEvent } = this.props;
       const { ticketDefinitions } = poolDefinition;
 
       const date = this.state.date.toISOString();
@@ -34,9 +34,9 @@ class TicketModalController extends Component {
       });
 
       this.props.onSubmit({
-        id: sight.id,
-        name: sight.name,
-        city: sight.city,
+        id: sightEvent.id,
+        name: sightEvent.name,
+        city: sightEvent.city,
         entries,
       });
     }
@@ -85,7 +85,7 @@ TicketModalController.propTypes = {
     cyclicalPool: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
   }).isRequired,
-  sight: PropTypes.shape({
+  sightEvent: PropTypes.shape({
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,

@@ -65,7 +65,7 @@ class SightEvents extends Component {
                   open
                   onClose={this.closeTicketModal}
                   poolDefinition={this.state.selectedTicket}
-                  sight={{
+                  sightEvent={{
                     id: sightEvent.id,
                     name: sightEvent.name,
                     city: sightEvent.location ? sightEvent.location.city : '',
