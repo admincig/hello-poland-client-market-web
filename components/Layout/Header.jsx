@@ -11,9 +11,9 @@ import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import ShoppingCart from '@material-ui/icons/ShoppingCart';
 import Button from '@material-ui/core/Button';
-import Badge from '@material-ui/core/Badge';
 import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
+import CartButton from 'components/CartButton';
 
 const styles = theme => ({
   homeButton: {
@@ -58,7 +58,7 @@ class Header extends Component {
 
   render() {
     const {
-      classes, documentTitle, isAuthenticated, profile, ticketsQuantity,
+      classes, documentTitle, isAuthenticated, profile,
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -84,11 +84,7 @@ class Header extends Component {
             }
           >
             <Link href="/cart" passHref>
-              <IconButton component="a" disabled={ticketsQuantity === 0}>
-                <Badge badgeContent={ticketsQuantity} color="primary">
-                  <ShoppingCart />
-                </Badge>
-              </IconButton>
+              <CartButton />
             </Link>
           </NoSsr>
           {isAuthenticated ?
@@ -139,12 +135,10 @@ Header.propTypes = {
     email: PropTypes.string.isRequired,
     name: PropTypes.string,
   }),
-  ticketsQuantity: PropTypes.number,
 };
 
 Header.defaultProps = {
   profile: null,
-  ticketsQuantity: 0,
 };
 
 export default withStyles(styles)(Header);
