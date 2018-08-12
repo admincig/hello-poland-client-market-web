@@ -71,11 +71,31 @@ class TicketModalController extends Component {
     });
   };
 
+  getTotalPrice = () => {
+    const { ticketsQty } = this.state;
+    const { poolDefinition: { ticketDefinitions } } = this.props;
+
+    return Object.keys(ticketsQty).reduce((acc, entryId) => {
+      const entry = _find(ticketDefinitions, { id: +entryId });
+      const quantity = ticketsQty[entryId];
+
+      let total = 0;
+
+      if (quantity) {
+        total = entry.price * quantity;
+      }
+
+      return acc + total;
+    }, 0);
+  };
+
   render() {
     const { children, ...props } = this.props;
+
     return children({
       ...props,
       ...this.state,
+      totalPrice: this.getTotalPrice(),
       handleTicketsQtyChange: this.handleTicketsQtyChange,
       handleDateChange: this.handleDateChange,
       handlePrevButtonClick: this.handlePrevButtonClick,
