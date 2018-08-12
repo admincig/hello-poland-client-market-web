@@ -110,25 +110,25 @@ const TicketModal = ({
           </div>
           }
           {activeStep === 'tickets' &&
-          <div className={classes.entries}>
-            {poolDefinition.ticketDefinitions.map(entry => (
-              <EntryPickerController
-                key={entry.id}
-                entry={entry}
-                value={ticketsQty[entry.id]}
-                onChange={handleTicketsQtyChange}
-              >
-                {renderProps => (
-                  <EntryPickerView className={classes.entryPicker} {...renderProps} />
-                )}
-              </EntryPickerController>
-            ))}
-          </div>
+            <div className={classes.entries}>
+              {poolDefinition.ticketDefinitions.map(entry => (
+                <EntryPickerController
+                  key={entry.id}
+                  entry={entry}
+                  value={ticketsQty[entry.id]}
+                  onChange={handleTicketsQtyChange}
+                >
+                  {renderProps => (
+                    <EntryPickerView className={classes.entryPicker} {...renderProps} />
+                  )}
+                </EntryPickerController>
+              ))}
+            </div>
           }
         </DialogContent>
         <DialogActions>
           {activeStep === 'tickets' && poolDefinition.cyclicalPool &&
-          <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+            <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
           <Button
             className={classes.nextButton}
