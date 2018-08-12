@@ -2,13 +2,50 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
+import IconButton from '@material-ui/core/IconButton';
+import Typography from '@material-ui/core/Typography';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
-import DialogTitle from '@material-ui/core/DialogTitle';
 import DialogActions from '@material-ui/core/DialogActions';
+import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
+import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
+import Place from '@material-ui/icons/Place';
+import InsertInvitation from '@material-ui/icons/InsertInvitation';
+import Close from '@material-ui/icons/Close';
+import Calendar from 'material-ui-pickers/DatePicker/Calendar';
+import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
+import plLocale from 'date-fns/locale/pl';
+import formatDate from 'utils/formatDate';
+
+const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
 const styles = {
+  paper: {
+    margin: 0,
+    maxWidth: 310,
+  },
+  flexText: {
+    display: 'flex',
+    alignItems: 'center',
+    padding: [[8, 12]],
+
+    '&> svg': {
+      marginRight: 4,
+    },
+  },
+  dialogTitle: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 0,
+    paddingLeft: 16,
+  },
+  dialogContent: {
+    padding: 0,
+    minWidth: 310,
+    overflowX: 'hidden',
+  },
   nextButton: {
     marginLeft: 'auto',
   },
@@ -21,7 +58,10 @@ const TITLES = {
 
 class TicketModal extends Component {
   state = {
-    activeStep: 'calendar',
+    activeStep: this.props.poolDefinition.cyclicalPool ? 'calendar' : 'tickets',
+    date: this.props.poolDefinition.cyclicalPool
+      ? new Date()
+      : new Date(this.props.poolDefinition.startDate),
   };
 
   handleNextButtonClick = () => {
@@ -31,19 +71,20 @@ class TicketModal extends Component {
       });
     } else if (this.props.onSubmit) {
       // TODO: remove this mock
-      const { poolDefinition } = this.props;
-      const { id, name, ticketDefinitions } = poolDefinition;
+      const { poolDefinition, sight } = this.props;
+      const { ticketDefinitions } = poolDefinition;
       const ticket = ticketDefinitions[0];
       this.props.onSubmit({
-        id,
-        name,
+        id: sight.id,
+        name: sight.name,
+        city: sight.city,
         entries: [
           {
             id: ticket.id,
             name: ticket.name,
             price: ticket.price,
             quantity: 1,
-            date: '2018-01-30T01:00:00+01:00',
+            date: this.state.date.toISOString(),
           },
         ],
       });
@@ -56,29 +97,62 @@ class TicketModal extends Component {
     });
   };
 
+  handleCloseButtonClick = () => {
+    const { onBackdropClick } = this.props;
+    if (onBackdropClick) {
+      onBackdropClick();
+    }
+  };
+
+  handleDateChange = (date) => {
+    this.setState({ date });
+  };
+
   render() {
     const {
-      classes, poolDefinition, onSubmit, ...props
+      classes, poolDefinition, sight, onSubmit, ...props
     } = this.props;
     return (
-      <Dialog {...props}>
-        <DialogTitle>{TITLES[this.state.activeStep]}</DialogTitle>
-        <DialogContent>
+      <Dialog PaperProps={{ className: classes.paper }} {...props}>
+        <div className={classes.dialogTitle}>
+          <Typography variant="title" color="primary">{TITLES[this.state.activeStep]}</Typography>
+          <IconButton onClick={this.handleCloseButtonClick}>
+            <Close />
+          </IconButton>
+        </div>
+        <Typography className={classes.flexText} color="textSecondary">
+          <Place />
+          {sight.name}, {sight.city}
+        </Typography>
+        {this.state.activeStep === 'tickets' &&
+          <Typography className={classes.flexText} color="textSecondary">
+            <InsertInvitation />
+            {formatDate(this.state.date)}
+          </Typography>
+        }
+        <DialogContent className={classes.dialogContent}>
           {this.state.activeStep === 'calendar' ?
-            <DialogContentText>
-              Data
-            </DialogContentText>
+            <Calendar
+              utils={dateFnsUtils}
+              date={this.state.date}
+              onChange={this.handleDateChange}
+              leftArrowIcon={<KeyboardArrowLeft />}
+              rightArrowIcon={<KeyboardArrowRight />}
+              disablePast
+            />
             :
             <DialogContentText>
               Bilety
             </DialogContentText>
           }
-          <pre>
-            {JSON.stringify(poolDefinition, null, 2)}
-          </pre>
+          {this.state.activeStep === 'tickets' &&
+            <pre>
+              {JSON.stringify(poolDefinition, null, 2)}
+            </pre>
+          }
         </DialogContent>
         <DialogActions>
-          {this.state.activeStep === 'tickets' &&
+          {this.state.activeStep === 'tickets' && poolDefinition.cyclicalPool &&
             <Button color="primary" onClick={this.handlePrevButtonClick}>Wróć</Button>
           }
           <Button
@@ -99,12 +173,27 @@ class TicketModal extends Component {
 
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  poolDefinition: PropTypes.shape({}),
+  poolDefinition: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    ticketDefinitions: PropTypes.arrayOf((
+      PropTypes.shape({})
+    )).isRequired,
+    cyclicalPool: PropTypes.bool.isRequired,
+    startDate: PropTypes.string.isRequired,
+  }),
+  sight: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+    city: PropTypes.string.isRequired,
+  }).isRequired,
+  onBackdropClick: PropTypes.func,
   onSubmit: PropTypes.func,
 };
 
 TicketModal.defaultProps = {
   poolDefinition: null,
+  onBackdropClick: null,
   onSubmit: null,
 };
 
