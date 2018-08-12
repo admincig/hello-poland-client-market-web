@@ -29,6 +29,11 @@ class TicketModalController extends Component {
     }, 0);
   };
 
+  getTotalTickertsQty = () => {
+    const { ticketsQty } = this.state;
+    return Object.values(ticketsQty).reduce((sum, qty) => sum + qty, 0);
+  };
+
   nextStep = () => {
     this.setState({
       activeStep: this.state.activeStep + 1,
@@ -96,6 +101,7 @@ class TicketModalController extends Component {
       ...props,
       ...this.state,
       totalPrice: this.getTotalPrice(),
+      totalTicketsQty: this.getTotalTickertsQty(),
       handleTicketsQtyChange: this.handleTicketsQtyChange,
       handleDateChange: this.handleDateChange,
       handlePrevButtonClick: this.handlePrevButtonClick,
