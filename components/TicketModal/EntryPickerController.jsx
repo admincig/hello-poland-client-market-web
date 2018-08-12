@@ -6,17 +6,16 @@ class EntryPickerController extends Component {
   handleRemoveButtonClick = () => {
     const { onChange, value } = this.props;
     const entryId = this.props.entry.id;
-    if (onChange) {
-      onChange({ entryId, value: value - 1 > 0 ? value - 1 : 0 });
-    }
+
+
+    onChange({ entryId, value: value - 1 > 0 ? value - 1 : 0 });
   };
 
   handleAddButtonClick = () => {
     const { onChange, value } = this.props;
     const entryId = this.props.entry.id;
-    if (onChange) {
-      onChange({ entryId, value: value + 1 });
-    }
+
+    onChange({ entryId, value: value + 1 });
   };
 
   render() {
