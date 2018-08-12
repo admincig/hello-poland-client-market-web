@@ -58,7 +58,14 @@ const Cart = ({
             : 'Koszyk jest pusty'
           }
         </Typography>
-        <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
+        <Button
+          color="primary"
+          variant="contained"
+          size="large"
+          disabled={tickets.length === 0}
+        >
+          Przejdź do płatności
+        </Button>
       </NoSsr>
     </Content>
   </Layout>
