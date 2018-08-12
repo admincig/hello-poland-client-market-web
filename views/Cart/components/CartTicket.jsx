@@ -29,7 +29,9 @@ const styles = {
   },
 };
 
-const CartTicket = ({ classes, className, ticket, ...props }) => {
+const CartTicket = ({
+  classes, className, ticket, onDelete, ...props
+}) => {
   const { name, city, entries } = ticket;
 
   return (
@@ -50,7 +52,10 @@ const CartTicket = ({ classes, className, ticket, ...props }) => {
           ))}
         </div>
       </CardContent>
-      <IconButton className={classes.deleteButton}>
+      <IconButton
+        className={classes.deleteButton}
+        onClick={() => onDelete(ticket.id, ticket.entries)}
+      >
         <DeleteOutline />
       </IconButton>
     </Card>
@@ -60,6 +65,7 @@ const CartTicket = ({ classes, className, ticket, ...props }) => {
 CartTicket.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
+  onDelete: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     name: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,
