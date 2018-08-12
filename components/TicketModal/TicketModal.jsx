@@ -16,9 +16,9 @@ import Calendar from 'material-ui-pickers/DatePicker/Calendar';
 import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
 import plLocale from 'date-fns/locale/pl';
 import formatDate from 'utils/formatDate';
-import _find from 'lodash/find';
 import EntryPickerController from './EntryPickerController';
 import EntryPickerView from './EntryPickerView';
+import TicketModalController from './TicketModalController';
 
 const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
 
@@ -71,71 +71,6 @@ const TITLES = {
 };
 
 class TicketModal extends Component {
-  state = {
-    activeStep: this.props.poolDefinition.cyclicalPool ? 'calendar' : 'tickets',
-    date: this.props.poolDefinition.cyclicalPool
-      ? new Date()
-      : new Date(this.props.poolDefinition.startDate),
-    ticketsQty: {},
-  };
-
-  handleNextButtonClick = () => {
-    if (this.state.activeStep === 'calendar') {
-      this.setState({
-        activeStep: 'tickets',
-      });
-    } else if (this.props.onSubmit) {
-      const { poolDefinition, sight } = this.props;
-      const { ticketDefinitions } = poolDefinition;
-
-      const date = this.state.date.toISOString();
-
-      const entries = Object.keys(this.state.ticketsQty).map((entryId) => {
-        const entry = _find(ticketDefinitions, { id: +entryId });
-        return {
-          id: entry.id,
-          name: entry.name,
-          price: entry.price,
-          quantity: this.state.ticketsQty[entryId],
-          date,
-        };
-      });
-
-      this.props.onSubmit({
-        id: sight.id,
-        name: sight.name,
-        city: sight.city,
-        entries,
-      });
-    }
-  };
-
-  handlePrevButtonClick = () => {
-    this.setState({
-      activeStep: 'calendar',
-    });
-  };
-
-  handleCloseButtonClick = () => {
-    const { onBackdropClick } = this.props;
-    if (onBackdropClick) {
-      onBackdropClick();
-    }
-  };
-
-  handleDateChange = (date) => {
-    this.setState({ date });
-  };
-
-  handleTicketsQtyChange = ({ entryId, value }) => {
-    this.setState({
-      ticketsQty: {
-        ...this.state.ticketsQty,
-        [entryId]: value,
-      },
-    });
-  };
-
   render() {
     const {
       classes, poolDefinition, sight, onSubmit, ...props
@@ -143,67 +78,77 @@ class TicketModal extends Component {
 
     const { ticketDefinitions } = poolDefinition;
     return (
-      <Dialog PaperProps={{ className: classes.paper }} {...props}>
-        <div className={classes.dialogTitle}>
-          <Typography variant="title" color="primary">{TITLES[this.state.activeStep]}</Typography>
-          <IconButton onClick={this.handleCloseButtonClick}>
-            <Close />
-          </IconButton>
-        </div>
-        <Typography className={classes.flexText} color="textSecondary">
-          <Place />
-          {sight.name}, {sight.city}
-        </Typography>
-        <Typography className={classes.flexText} color="textSecondary">
-          <InsertInvitation />
-          {formatDate(this.state.date)}
-        </Typography>
-        <DialogContent className={classes.dialogContent}>
-          {this.state.activeStep === 'calendar' &&
-            <div className={classes.calendar}>
-              <Calendar
-                utils={dateFnsUtils}
-                date={this.state.date}
-                onChange={this.handleDateChange}
-                leftArrowIcon={<KeyboardArrowLeft />}
-                rightArrowIcon={<KeyboardArrowRight />}
-                disablePast
-              />
-            </div>
-          }
-          {this.state.activeStep === 'tickets' &&
-            <div className={classes.entries}>
-              {ticketDefinitions.map(entry => (
-                <EntryPickerController
-                  key={entry.id}
-                  entry={entry}
-                  value={this.state.ticketsQty[entry.id]}
-                  onChange={this.handleTicketsQtyChange}
-                >
-                  {renderProps => (
-                    <EntryPickerView className={classes.entryPicker} {...renderProps} />
-                  )}
-                </EntryPickerController>
-              ))}
-            </div>
-          }
-        </DialogContent>
-        <DialogActions>
-          {this.state.activeStep === 'tickets' && poolDefinition.cyclicalPool &&
-            <Button color="primary" onClick={this.handlePrevButtonClick}>Wróć</Button>
-          }
-          <Button
-            className={classes.nextButton}
-            color="primary"
-            onClick={this.handleNextButtonClick}
+      <TicketModalController poolDefinition={poolDefinition} sight={sight} onSubmit={onSubmit}>
+        {({
+          activeStep, date, ticketsQty,
+          handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
+        }) => (
+          <Dialog
+            PaperProps={{ className: classes.paper }}
+            {...props}
           >
-            {this.state.activeStep === 'calendar'
-              ? 'Dalej'
-              : 'Dodaj do koszyka'
-            }
-          </Button>
-        </DialogActions>
-      </Dialog>
+            <div className={classes.dialogTitle}>
+              <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
+              <IconButton onClick={props.onBackdropClick}>
+                <Close />
+              </IconButton>
+            </div>
+            <Typography className={classes.flexText} color="textSecondary">
+              <Place />
+              {sight.name}, {sight.city}
+            </Typography>
+            <Typography className={classes.flexText} color="textSecondary">
+              <InsertInvitation />
+              {formatDate(date)}
+            </Typography>
+            <DialogContent className={classes.dialogContent}>
+              {activeStep === 'calendar' &&
+              <div className={classes.calendar}>
+                <Calendar
+                  utils={dateFnsUtils}
+                  date={date}
+                  onChange={handleDateChange}
+                  leftArrowIcon={<KeyboardArrowLeft />}
+                  rightArrowIcon={<KeyboardArrowRight />}
+                  disablePast
+                />
+              </div>
+              }
+              {activeStep === 'tickets' &&
+              <div className={classes.entries}>
+                {ticketDefinitions.map(entry => (
+                  <EntryPickerController
+                    key={entry.id}
+                    entry={entry}
+                    value={ticketsQty[entry.id]}
+                    onChange={handleTicketsQtyChange}
+                  >
+                    {renderProps => (
+                      <EntryPickerView className={classes.entryPicker} {...renderProps} />
+                    )}
+                  </EntryPickerController>
+                ))}
+              </div>
+              }
+            </DialogContent>
+            <DialogActions>
+              {activeStep === 'tickets' && poolDefinition.cyclicalPool &&
+                <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+              }
+              <Button
+                className={classes.nextButton}
+                color="primary"
+                onClick={handleNextButtonClick}
+              >
+                {activeStep === 'calendar'
+                  ? 'Dalej'
+                  : 'Dodaj do koszyka'
+                }
+              </Button>
+            </DialogActions>
+          </Dialog>
+        )}
+      </TicketModalController>
     );
   }
 }
@@ -218,7 +163,7 @@ TicketModal.propTypes = {
     )).isRequired,
     cyclicalPool: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
-  }),
+  }).isRequired,
   sight: PropTypes.shape({
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
@@ -229,7 +174,6 @@ TicketModal.propTypes = {
 };
 
 TicketModal.defaultProps = {
-  poolDefinition: null,
   onBackdropClick: null,
   onSubmit: null,
 };
