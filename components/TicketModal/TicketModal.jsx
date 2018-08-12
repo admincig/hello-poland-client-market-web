@@ -103,8 +103,8 @@ const TicketModal = ({
               utils={dateFnsUtils}
               date={date}
               onChange={handleDateChange}
-              leftArrowIcon={<KeyboardArrowLeft/>}
-              rightArrowIcon={<KeyboardArrowRight/>}
+              leftArrowIcon={<KeyboardArrowLeft />}
+              rightArrowIcon={<KeyboardArrowRight />}
               disablePast
             />
           </div>
