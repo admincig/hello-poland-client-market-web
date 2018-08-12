@@ -15,11 +15,15 @@ const styles = {
   root: {
     position: 'relative',
   },
-  listItem: {
+  entry: {
     display: 'flex',
     justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  listItemText: {
+  entryName: {
+    flex: '0 1 auto',
+  },
+  entryQuantity: {
     flex: '0 0 auto',
   },
   deleteButton: {
@@ -43,9 +47,9 @@ const CartTicket = ({
       <CardContent>
         <div>
           {entries.map(entry => (
-            <div key={entry.id} className={classes.listItem}>
-              <Typography className={classes.listItemText}>{entry.name}</Typography>
-              <Typography className={classes.listItemText}>
+            <div key={entry.id} className={classes.entry}>
+              <Typography className={classes.entryName}>{entry.name}</Typography>
+              <Typography className={classes.entryQuantity}>
                 {formatPrice(entry.price)} x {entry.quantity}
               </Typography>
             </div>
