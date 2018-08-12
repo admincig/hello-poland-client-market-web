@@ -11,6 +11,7 @@ import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import formatDate from 'utils/formatDate';
+import formatPrice from 'utils/formatPrice';
 // TODO: get EntryPickerController from oommons
 import EntryPickerController from './EntryPickerController';
 import EntryPickerView from './EntryPickerView';
@@ -41,7 +42,7 @@ const styles = {
   },
   dialogContent: {
     padding: 0,
-    maxHeight: '60vh',
+    maxHeight: '50vh',
     overflow: 'auto',
   },
   calendar: {
@@ -50,10 +51,15 @@ const styles = {
     overflow: 'hidden',
   },
   entries: {
-    padding: 16,
+    padding: [[16, 16, 0]],
   },
   entryPicker: {
     marginBottom: 16,
+  },
+  totalPrice: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    padding: [[8, 16]],
   },
   nextButton: {
     marginLeft: 'auto',
@@ -74,7 +80,7 @@ const TicketModal = ({
     onSubmit={onSubmit}
   >
     {({
-      activeStep, date, ticketsQty,
+      activeStep, date, ticketsQty, totalPrice,
       handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
     }) => (
       <Dialog
@@ -127,7 +133,13 @@ const TicketModal = ({
             </div>
           }
         </DialogContent>
-        <DialogActions>
+        {activeStep === 2 &&
+          <Typography variant="title" className={classes.totalPrice}>
+            <span>Suma:</span>
+            <span>{formatPrice(totalPrice)}</span>
+          </Typography>
+        }
+        <DialogActions disableActionSpacing>
           {activeStep === 2 && poolDefinition.cyclicalPool &&
             <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
