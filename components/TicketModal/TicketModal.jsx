@@ -56,6 +56,10 @@ const styles = {
   entryPicker: {
     marginBottom: 16,
   },
+  ticketsQtyError: {
+    textAlign: 'right',
+    padding: [[8, 16, 0]],
+  },
   totalPrice: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -134,10 +138,17 @@ const TicketModal = ({
           }
         </DialogContent>
         {activeStep === 2 &&
-          <Typography variant="title" className={classes.totalPrice}>
-            <span>Suma:</span>
-            <span>{formatPrice(totalPrice)}</span>
-          </Typography>
+          <React.Fragment>
+            {totalTicketsQty === 0 &&
+              <Typography color="error" className={classes.ticketsQtyError}>
+                Należy wybrać bilet
+              </Typography>
+            }
+            <Typography variant="title" className={classes.totalPrice}>
+              <span>Suma:</span>
+              <span>{formatPrice(totalPrice)}</span>
+            </Typography>
+          </React.Fragment>
         }
         <DialogActions disableActionSpacing>
           {activeStep === 2 && poolDefinition.cyclicalPool &&
