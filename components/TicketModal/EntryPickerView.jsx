@@ -36,7 +36,7 @@ const styles = {
 
 function EntryPickerView({
   classes, className, entry, value,
-  handleRemoveButtonClick, handleAddButtonClick, ...props
+  onRemoveButtonClick, onAddButtonClick, ...props
 }) {
   return (
     <Paper className={classNames(classes.root, className)} {...props}>
@@ -52,14 +52,14 @@ function EntryPickerView({
         <IconButton
           disabled={value === 0}
           color="primary"
-          onClick={handleRemoveButtonClick}
+          onClick={onRemoveButtonClick}
         >
           <RemoveCircleOutline color="inherit" />
         </IconButton>
         <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
         <IconButton
           color="primary"
-          onClick={handleAddButtonClick}
+          onClick={onAddButtonClick}
         >
           <AddCircleOutline color="inherit" />
         </IconButton>
@@ -75,8 +75,8 @@ EntryPickerView.propTypes = {
     name: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
   }).isRequired,
-  handleAddButtonClick: PropTypes.func.isRequired,
-  handleRemoveButtonClick: PropTypes.func.isRequired,
+  onAddButtonClick: PropTypes.func.isRequired,
+  onRemoveButtonClick: PropTypes.func.isRequired,
   value: PropTypes.number,
 };
 

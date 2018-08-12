@@ -108,12 +108,18 @@ const TicketModal = ({
               {poolDefinition.ticketDefinitions.map(entry => (
                 <EntryPickerController
                   key={entry.id}
-                  entry={entry}
+                  entryId={entry.id}
                   value={ticketsQty[entry.id]}
                   onChange={handleTicketsQtyChange}
                 >
-                  {renderProps => (
-                    <EntryPickerView className={classes.entryPicker} {...renderProps} />
+                  {({ value, handleAddButtonClick, handleRemoveButtonClick }) => (
+                    <EntryPickerView
+                      value={value}
+                      entry={entry}
+                      className={classes.entryPicker}
+                      onAddButtonClick={handleAddButtonClick}
+                      onRemoveButtonClick={handleRemoveButtonClick}
+                    />
                   )}
                 </EntryPickerController>
               ))}
