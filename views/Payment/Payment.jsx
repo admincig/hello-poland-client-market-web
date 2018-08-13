@@ -1,6 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Layout from 'components/Layout';
+import Content from 'components/Layout/Content';
+import Typography from '@material-ui/core/Typography';
 
 const styles = {
   root: {
@@ -9,9 +12,11 @@ const styles = {
 };
 
 const Payment = ({ classes }) => (
-  <div>
-    Payment
-  </div>
+  <Layout className={classes.root}>
+    <Content>
+      <Typography variant="headline" color="primary">Zamówienie</Typography>
+    </Content>
+  </Layout>
 );
 
 Payment.propTypes = {
