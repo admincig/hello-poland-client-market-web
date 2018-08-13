@@ -80,11 +80,11 @@ class TicketModalController extends Component {
     this.setState({ date });
   };
 
-  handleTicketsQtyChange = ({ entryId, value }) => {
+  handleTicketsQtyChange = ({ id, value }) => {
     this.setState({
       ticketsQty: {
         ...this.state.ticketsQty,
-        [entryId]: value,
+        [id]: value,
       },
     });
   };

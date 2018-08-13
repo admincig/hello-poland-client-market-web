@@ -69,7 +69,7 @@ class Header extends Component {
       <AppBar color="secondary">
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <Link href="/" passHref>
+            <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
             <Typography variant="title" color="primary" className={classes.title}>
@@ -83,7 +83,7 @@ class Header extends Component {
               </IconButton>
             }
           >
-            <Link href="/cart" passHref>
+            <Link href="/cart" passHref prefetch>
               <CartButton />
             </Link>
           </NoSsr>
@@ -116,7 +116,7 @@ class Header extends Component {
               </Menu>
             </React.Fragment>
             :
-            <Link href="/login" passHref>
+            <Link href="/login" passHref prefetch>
               <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
             </Link>
           }
