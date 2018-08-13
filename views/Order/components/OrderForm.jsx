@@ -11,12 +11,15 @@ const styles = {
 };
 
 class OrderForm extends Component {
+  state = {
+
+  };
   render() {
     const { classes } = this.props;
     return (
       <form noValidate autoComplete="off">
-        <TextField name="name" fullWidth margin="normal" label="Imię" required />
-        <TextField name="surname" fullWidth margin="normal" label="Nazwisko" required />
+        <TextField name="firstName" fullWidth margin="normal" label="Imię" required />
+        <TextField name="lastName" fullWidth margin="normal" label="Nazwisko" required />
         <TextField name="phone" fullWidth margin="normal" label="Numer telefonu" type="tel" />
         <TextField name="email" fullWidth margin="normal" label="Adres e-mail" required type="email" />
         <TextField name="country" fullWidth margin="normal" label="Kraj" />
