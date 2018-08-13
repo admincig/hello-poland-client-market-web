@@ -87,11 +87,12 @@ const TITLES = {
 const AGREEMENTS = [
   {
     id: 1,
-    content: 'Akceptuję regulamin 1. Jest to bardzo długi regulamin, bo ma więcej niż jedną linijkę tekstu.',
-    url: 'https://hello-poland.pl',
+    text: 'Akceptuję regulamin 1. {link} Jest to bardzo długi regulamin, bo ma więcej niż jedną linijkę tekstu.',
+    linkUrl: 'https://hello-poland.pl',
+    linkText: 'Regulamin',
     required: true,
   },
-  { id: 2, content: 'Akceptuję regulamin 2', required: false },
+  { id: 2, text: 'Akceptuję regulamin 2', required: false },
 ];
 
 function allAgreementsAccepted(agreements, checkedAgreements) {
@@ -193,11 +194,13 @@ const TicketModal = ({
                 />
                 <Typography>
                   {agreement.required ? '* ' : ''}
-                  {agreement.content}
-                  {' '}
-                  {agreement.url &&
-                    <a href={agreement.url} target="_blank">Szczegóły</a>
+                  {/* part before link */}
+                  {agreement.text.split('{link}')[0]}
+                  {agreement.linkUrl &&
+                    <a href={agreement.linkUrl} target="_blank">{agreement.linkText || agreement.linkUrl}</a>
                   }
+                  {/* part after link */}
+                  {agreement.text.split('{link}')[1]}
                 </Typography>
               </div>
             ))}
