@@ -84,12 +84,18 @@ const TITLES = {
 };
 
 const AGREEMENTS = [
-  { id: 1, content: 'Akceptuję regulamin 1' },
-  { id: 2, content: 'Akceptuję regulamin 2' },
+  { id: 1, content: 'Akceptuję regulamin 1. Jest to bardzo długi regulamin, bo ma więcej niż jedną linijkę tekstu', required: true },
+  { id: 2, content: 'Akceptuję regulamin 2', required: false },
 ];
 
 function allAgreementsAccepted(agreements, checkedAgreements) {
-  return agreements.every(({ id }) => checkedAgreements[id] === true);
+  return agreements.every(({ id, required }) => {
+    if (required) {
+      return checkedAgreements[id] === true;
+    }
+
+    return true;
+  });
 }
 
 const TicketModal = ({
@@ -180,7 +186,7 @@ const TicketModal = ({
                   onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
                 />
                 <Typography>
-                  {agreement.content}
+                  {agreement.content} {agreement.required ? '*' : ''}
                 </Typography>
               </div>
             ))}
