@@ -10,6 +10,7 @@ import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import { selectors as cartSelectors, actions as cartActions } from '@hello-poland/commons/redux/cart';
+import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
@@ -69,17 +70,17 @@ class Cart extends Component {
             }
           >
             {tickets.length > 0 &&
-            <div className={classes.cardsContainer}>
-              {tickets.map(ticket => (
-                <CartTicket
-                  ticket={ticket}
-                  className={classes.card}
-                  // ticket.id isn't unique, so we generate unique keys by joining name and date
-                  key={`${ticket.name}-${ticket.entries[0].date}`}
-                  onDelete={() => this.openDeleteDialog(ticket)}
-                />
-              ))}
-            </div>
+              <div className={classes.cardsContainer}>
+                {tickets.map(ticket => (
+                  <CartTicket
+                    ticket={ticket}
+                    className={classes.card}
+                    // ticket.id isn't unique, so we generate unique keys by joining name and date
+                    key={`${ticket.name}-${ticket.entries[0].date}`}
+                    onDelete={() => this.openDeleteDialog(ticket)}
+                  />
+                ))}
+              </div>
             }
             <Typography gutterBottom variant="title">
               {tickets.length > 0
@@ -87,14 +88,16 @@ class Cart extends Component {
                 : 'Koszyk jest pusty'
               }
             </Typography>
-            <Button
-              color="primary"
-              variant="contained"
-              size="large"
-              disabled={tickets.length === 0}
-            >
-              Przejdź do płatności
-            </Button>
+            <Link href="/order" passHref prefetch>
+              <Button
+                color="primary"
+                variant="contained"
+                size="large"
+                disabled={tickets.length === 0}
+              >
+                Przejdź do płatności
+              </Button>
+            </Link>
           </NoSsr>
           <DeleteTicketDialog
             open={this.state.openDeleteDialog}
