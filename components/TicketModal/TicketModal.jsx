@@ -88,6 +88,10 @@ const AGREEMENTS = [
   { id: 2, content: 'Akceptuję regulamin 2' },
 ];
 
+function allAgreementsAccepted(agreements, checkedAgreements) {
+  return agreements.every(({ id }) => checkedAgreements[id] === true);
+}
+
 const TicketModal = ({
   classes, poolDefinition, sightEvent, onSubmit, onClose, ...props
 }) => (
@@ -190,7 +194,9 @@ const TicketModal = ({
             className={classes.nextButton}
             color="primary"
             onClick={handleNextButtonClick}
-            disabled={activeStep === 2 && totalTicketsQty === 0}
+            disabled={activeStep === 2 &&
+              (totalTicketsQty === 0 || !allAgreementsAccepted(AGREEMENTS, checkedAgreements))
+            }
           >
             {activeStep === 1
               ? 'Dalej'
