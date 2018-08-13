@@ -8,7 +8,8 @@ class TicketModalController extends Component {
     date: this.props.poolDefinition.cyclicalPool
       ? new Date()
       : new Date(this.props.poolDefinition.startDate),
-    ticketsQty: {},
+    ticketsQty: {}, // [entryId]: ticketsQty<Number>
+    checkedAgreements: {}, // [agreementId]: checked<Boolean>
   };
 
   getTotalPrice = () => {
@@ -94,6 +95,15 @@ class TicketModalController extends Component {
     });
   };
 
+  handleAgreementChange = (agreementId, value) => {
+    this.setState({
+      checkedAgreements: {
+        ...this.state.checkedAgreements,
+        [agreementId]: value,
+      },
+    });
+  };
+
   render() {
     const { children, ...props } = this.props;
 
@@ -102,6 +112,7 @@ class TicketModalController extends Component {
       ...this.state,
       totalPrice: this.getTotalPrice(),
       totalTicketsQty: this.getTotalTickertsQty(),
+      handleAgreementChange: this.handleAgreementChange,
       handleTicketsQtyChange: this.handleTicketsQtyChange,
       handleDateChange: this.handleDateChange,
       handlePrevButtonClick: this.handlePrevButtonClick,
