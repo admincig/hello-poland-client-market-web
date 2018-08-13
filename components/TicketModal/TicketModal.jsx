@@ -11,6 +11,7 @@ import Checkbox from '@material-ui/core/Checkbox';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
+import ExternalLink from 'components/ExternalLink';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 // TODO: get EntryPickerController from oommons
@@ -197,7 +198,9 @@ const TicketModal = ({
                   {/* part before link */}
                   {agreement.text.split('{link}')[0]}
                   {agreement.linkUrl &&
-                    <a href={agreement.linkUrl} target="_blank">{agreement.linkText || agreement.linkUrl}</a>
+                    <ExternalLink href={agreement.linkUrl}>
+                      {agreement.linkText || agreement.linkUrl}
+                    </ExternalLink>
                   }
                   {/* part after link */}
                   {agreement.text.split('{link}')[1]}
