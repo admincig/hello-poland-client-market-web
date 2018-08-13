@@ -97,8 +97,9 @@ const TicketModal = ({
     onSubmit={onSubmit}
   >
     {({
-      activeStep, date, ticketsQty, totalPrice, totalTicketsQty,
+      activeStep, date, ticketsQty, totalPrice, totalTicketsQty, checkedAgreements,
       handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
+      handleAgreementChange,
     }) => (
       <Dialog
         PaperProps={{ className: classes.paper }}
@@ -167,7 +168,13 @@ const TicketModal = ({
           <div className={classes.agreements}>
             {AGREEMENTS.map(agreement => (
               <div key={agreement.id} className={classes.agreement}>
-                <Checkbox color="primary" defaultValue={false} />
+                <Checkbox
+                  color="primary"
+                  // convert id to string
+                  value={`${agreement.id}`}
+                  checked={checkedAgreements[agreement.id]}
+                  onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
+                />
                 <Typography>
                   {agreement.content}
                 </Typography>
