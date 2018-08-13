@@ -85,7 +85,6 @@ class TicketCard extends Component {
     const frequency = parseTicketPool(
       {
         ...poolDefinition,
-        isCyclic: poolDefinition.cyclicalPool,
       },
       i18n,
     ).toUpperCase();

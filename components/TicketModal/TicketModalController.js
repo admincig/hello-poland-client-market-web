@@ -4,8 +4,8 @@ import _find from 'lodash/find';
 
 class TicketModalController extends Component {
   state = {
-    activeStep: this.props.poolDefinition.cyclicalPool ? 1 : 2,
-    date: this.props.poolDefinition.cyclicalPool
+    activeStep: this.props.poolDefinition.isCyclic ? 1 : 2,
+    date: this.props.poolDefinition.isCyclic
       ? new Date()
       : new Date(this.props.poolDefinition.startDate),
     ticketsQty: {}, // [entryId]: ticketsQty<Number>
@@ -129,7 +129,7 @@ TicketModalController.propTypes = {
     ticketDefinitions: PropTypes.arrayOf((
       PropTypes.shape({})
     )).isRequired,
-    cyclicalPool: PropTypes.bool.isRequired,
+    isCyclic: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
   }).isRequired,
   sightEvent: PropTypes.shape({

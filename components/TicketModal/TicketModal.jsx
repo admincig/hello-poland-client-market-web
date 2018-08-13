@@ -209,7 +209,7 @@ const TicketModal = ({
           </div>
         }
         <DialogActions disableActionSpacing>
-          {activeStep === 2 && poolDefinition.cyclicalPool &&
+          {activeStep === 2 && poolDefinition.isCyclic &&
             <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
           <Button
@@ -239,7 +239,7 @@ TicketModal.propTypes = {
     ticketDefinitions: PropTypes.arrayOf((
       PropTypes.shape({})
     )).isRequired,
-    cyclicalPool: PropTypes.bool.isRequired,
+    isCyclic: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
   }).isRequired,
   sightEvent: PropTypes.shape({
