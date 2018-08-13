@@ -7,6 +7,7 @@ import Typography from '@material-ui/core/Typography';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogActions from '@material-ui/core/DialogActions';
+import Checkbox from '@material-ui/core/Checkbox';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
@@ -65,6 +66,11 @@ const styles = {
     justifyContent: 'space-between',
     padding: [[8, 16]],
   },
+  agreement: {
+    display: 'flex',
+    alignItems: 'center',
+    paddingRight: 16,
+  },
   nextButton: {
     marginLeft: 'auto',
   },
@@ -74,6 +80,11 @@ const TITLES = {
   1: 'Wybierz datę',
   2: 'Wybierz bilety',
 };
+
+const AGREEMENTS = [
+  { id: 1, content: 'Akceptuję regulamin 1' },
+  { id: 2, content: 'Akceptuję regulamin 2' },
+];
 
 const TicketModal = ({
   classes, poolDefinition, sightEvent, onSubmit, onClose, ...props
@@ -149,6 +160,18 @@ const TicketModal = ({
               <span>{formatPrice(totalPrice)}</span>
             </Typography>
           </React.Fragment>
+        }
+        {activeStep === 2 &&
+          <div className={classes.agreements}>
+            {AGREEMENTS.map(agreement => (
+              <div key={agreement.id} className={classes.agreement}>
+                <Checkbox color="primary" defaultValue={false} />
+                <Typography>
+                  {agreement.content}
+                </Typography>
+              </div>
+            ))}
+          </div>
         }
         <DialogActions disableActionSpacing>
           {activeStep === 2 && poolDefinition.cyclicalPool &&
