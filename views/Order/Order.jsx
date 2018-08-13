@@ -11,7 +11,7 @@ const styles = {
   },
 };
 
-const Payment = ({ classes }) => (
+const Order = ({ classes }) => (
   <Layout className={classes.root}>
     <Content>
       <Typography variant="headline" color="primary">Zamówienie</Typography>
@@ -19,12 +19,12 @@ const Payment = ({ classes }) => (
   </Layout>
 );
 
-Payment.propTypes = {
+Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
 };
 
-Payment.defaultProps = {
+Order.defaultProps = {
 
 };
 
-export default withStyles(styles)(Payment);
+export default withStyles(styles)(Order);

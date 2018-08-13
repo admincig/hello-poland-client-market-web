@@ -56,7 +56,7 @@ const Cart = ({ classes, tickets, totalPrice }) => (
             : 'Koszyk jest pusty'
           }
         </Typography>
-        <Link href="/payment" passHref prefetch>
+        <Link href="/order" passHref prefetch>
           <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
         </Link>
       </NoSsr>
