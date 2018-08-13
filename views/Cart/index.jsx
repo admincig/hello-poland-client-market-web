@@ -10,6 +10,7 @@ import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
+import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
 
@@ -55,7 +56,9 @@ const Cart = ({ classes, tickets, totalPrice }) => (
             : 'Koszyk jest pusty'
           }
         </Typography>
-        <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
+        <Link href="/order" passHref prefetch>
+          <Button color="primary" variant="contained" size="large">Przejdź do płatności</Button>
+        </Link>
       </NoSsr>
     </Content>
   </Layout>
