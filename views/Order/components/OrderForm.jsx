@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
-import TextField from '@material-ui/core/TextField';
 import Button from '@material-ui/core/Button';
+import FormikTextField from 'components/FormikTextField';
 import { Formik } from 'formik';
 
 const styles = {
@@ -44,15 +44,6 @@ function validate(values) {
   return errors;
 }
 
-function hasError(fieldName, touched, errors) {
-  return touched[fieldName] ? !!errors[fieldName] : false;
-}
-
-function getErrorMessage(fieldName, touched, errors) {
-  return touched[fieldName] ? errors[fieldName] : '';
-}
-
-
 class OrderForm extends Component {
   render() {
     const { classes } = this.props;
@@ -68,46 +59,48 @@ class OrderForm extends Component {
           handleBlur,
         }) => (
           <form noValidate autoComplete="off" className={classes.root}>
-            <TextField
+            <FormikTextField
               value={values.firstName}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={hasError('firstName', touched, errors)}
-              helperText={getErrorMessage('firstName', touched, errors)}
+              error={errors.firstName}
+              touched={touched.firstName}
               name="firstName"
               fullWidth
               margin="normal"
               label="Imię"
               required
             />
-            <TextField
+            <FormikTextField
               value={values.lastName}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={hasError('lastName', touched, errors)}
-              helperText={getErrorMessage('lastName', touched, errors)}
+              error={errors.lastName}
+              touched={touched.lastName}
               name="lastName"
               fullWidth
               margin="normal"
               label="Nazwisko"
               required
             />
-            <TextField
+            <FormikTextField
               value={values.phone}
               onChange={handleChange}
               onBlur={handleBlur}
+              error={errors.phone}
+              touched={touched.phone}
               name="phone"
               fullWidth
               margin="normal"
               label="Numer telefonu"
               type="tel"
             />
-            <TextField
+            <FormikTextField
               value={values.email}
               onChange={handleChange}
               onBlur={handleBlur}
-              error={hasError('email', touched, errors)}
-              helperText={getErrorMessage('email', touched, errors)}
+              error={errors.email}
+              touched={touched.email}
               name="email"
               fullWidth
               margin="normal"
@@ -115,19 +108,23 @@ class OrderForm extends Component {
               required
               type="email"
             />
-            <TextField
+            <FormikTextField
               value={values.country}
               onChange={handleChange}
               onBlur={handleBlur}
+              error={errors.country}
+              touched={touched.country}
               name="country"
               fullWidth
               margin="normal"
               label="Kraj"
             />
-            <TextField
+            <FormikTextField
               value={values.city}
               onChange={handleChange}
               onBlur={handleBlur}
+              error={errors.city}
+              touched={touched.city}
               name="city"
               fullWidth
               margin="normal"
