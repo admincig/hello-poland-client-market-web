@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
@@ -44,99 +44,94 @@ function validate(values) {
   return errors;
 }
 
-class OrderForm extends Component {
-  render() {
-    const { classes } = this.props;
-    return (
-      <Formik
-        initialValues={initialFormValues}
-        validate={validate}
-        render={({
-          values,
-          errors,
-          touched,
-          handleChange,
-          handleBlur,
-        }) => (
-          <form noValidate autoComplete="off" className={classes.root}>
-            <FormikTextField
-              value={values.firstName}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={errors.firstName}
-              touched={touched.firstName}
-              name="firstName"
-              fullWidth
-              margin="normal"
-              label="Imię"
-              required
-            />
-            <FormikTextField
-              value={values.lastName}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={errors.lastName}
-              touched={touched.lastName}
-              name="lastName"
-              fullWidth
-              margin="normal"
-              label="Nazwisko"
-              required
-            />
-            <FormikTextField
-              value={values.phone}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={errors.phone}
-              touched={touched.phone}
-              name="phone"
-              fullWidth
-              margin="normal"
-              label="Numer telefonu"
-              type="tel"
-            />
-            <FormikTextField
-              value={values.email}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={errors.email}
-              touched={touched.email}
-              name="email"
-              fullWidth
-              margin="normal"
-              label="Adres e-mail"
-              required
-              type="email"
-            />
-            <FormikTextField
-              value={values.country}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={errors.country}
-              touched={touched.country}
-              name="country"
-              fullWidth
-              margin="normal"
-              label="Kraj"
-            />
-            <FormikTextField
-              value={values.city}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              error={errors.city}
-              touched={touched.city}
-              name="city"
-              fullWidth
-              margin="normal"
-              label="Miasto"
-            />
-            <Button variant="contained" color="primary">Dalej</Button>
-          </form>
-        )}
-      />
-    );
-  }
-}
+const OrderForm = ({ classes }) => (
+  <Formik
+    initialValues={initialFormValues}
+    validate={validate}
+    render={({
+      values,
+      errors,
+      touched,
+      handleChange,
+      handleBlur,
+    }) => (
+      <form noValidate autoComplete="off" className={classes.root}>
+        <FormikTextField
+          value={values.firstName}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.firstName}
+          touched={touched.firstName}
+          name="firstName"
+          fullWidth
+          margin="normal"
+          label="Imię"
+          required
+        />
+        <FormikTextField
+          value={values.lastName}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.lastName}
+          touched={touched.lastName}
+          name="lastName"
+          fullWidth
+          margin="normal"
+          label="Nazwisko"
+          required
+        />
+        <FormikTextField
+          value={values.phone}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.phone}
+          touched={touched.phone}
+          name="phone"
+          fullWidth
+          margin="normal"
+          label="Numer telefonu"
+          type="tel"
+        />
+        <FormikTextField
+          value={values.email}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.email}
+          touched={touched.email}
+          name="email"
+          fullWidth
+          margin="normal"
+          label="Adres e-mail"
+          required
+          type="email"
+        />
+        <FormikTextField
+          value={values.country}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.country}
+          touched={touched.country}
+          name="country"
+          fullWidth
+          margin="normal"
+          label="Kraj"
+        />
+        <FormikTextField
+          value={values.city}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          error={errors.city}
+          touched={touched.city}
+          name="city"
+          fullWidth
+          margin="normal"
+          label="Miasto"
+        />
+        <Button variant="contained" color="primary">Dalej</Button>
+      </form>
+    )}
+  />
+);
 
 OrderForm.propTypes = {
   classes: PropTypes.shape({}).isRequired,
