@@ -48,20 +48,9 @@ const OrderForm = ({ classes }) => (
   <Formik
     initialValues={initialFormValues}
     validate={validate}
-    render={({
-      values,
-      errors,
-      touched,
-      handleChange,
-      handleBlur,
-    }) => (
-      <form noValidate autoComplete="off" className={classes.root}>
+    render={() => (
+      <form autoComplete="off" className={classes.root}>
         <FormikTextField
-          value={values.firstName}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={errors.firstName}
-          touched={touched.firstName}
           name="firstName"
           fullWidth
           margin="normal"
@@ -69,11 +58,6 @@ const OrderForm = ({ classes }) => (
           required
         />
         <FormikTextField
-          value={values.lastName}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={errors.lastName}
-          touched={touched.lastName}
           name="lastName"
           fullWidth
           margin="normal"
@@ -81,11 +65,6 @@ const OrderForm = ({ classes }) => (
           required
         />
         <FormikTextField
-          value={values.phone}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={errors.phone}
-          touched={touched.phone}
           name="phone"
           fullWidth
           margin="normal"
@@ -93,11 +72,6 @@ const OrderForm = ({ classes }) => (
           type="tel"
         />
         <FormikTextField
-          value={values.email}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={errors.email}
-          touched={touched.email}
           name="email"
           fullWidth
           margin="normal"
@@ -106,22 +80,12 @@ const OrderForm = ({ classes }) => (
           type="email"
         />
         <FormikTextField
-          value={values.country}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={errors.country}
-          touched={touched.country}
           name="country"
           fullWidth
           margin="normal"
           label="Kraj"
         />
         <FormikTextField
-          value={values.city}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          error={errors.city}
-          touched={touched.city}
           name="city"
           fullWidth
           margin="normal"
