@@ -10,6 +10,7 @@ import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
+import Router from 'next/router';
 import Tickets from './components/Tickets';
 
 const styles = {
@@ -46,6 +47,7 @@ class SightEvents extends Component {
   handleTicketSubmit = (ticket) => {
     this.closeTicketModal();
     this.props.addTicketToCart(ticket);
+    Router.push('/cart');
   };
 
   render() {
