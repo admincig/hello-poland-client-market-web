@@ -83,6 +83,7 @@ const TITLES = {
   2: 'Wybierz bilety',
 };
 
+// TODO: remove this mock when agreements will be available in API
 const AGREEMENTS = [
   {
     id: 1,
