@@ -47,7 +47,7 @@ const EventList = ({
   <div {...other}>
     <div className={classes.header}>
       <Typography color="primary" variant="title">{title}</Typography>
-      <Link href={path} passHref>
+      <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
           Zobacz wszystkie
           <ArrowRightIcon color="primary" />
@@ -64,7 +64,7 @@ const EventList = ({
           id, ...event
         } = item;
         return (
-          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref>
+          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
             <EventCard
               component="a"
               className={classes.card}

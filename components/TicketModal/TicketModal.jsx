@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
@@ -6,24 +6,26 @@ import IconButton from '@material-ui/core/IconButton';
 import Typography from '@material-ui/core/Typography';
 import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
-import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogActions from '@material-ui/core/DialogActions';
-import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
-import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
+import Checkbox from '@material-ui/core/Checkbox';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
-import Calendar from 'material-ui-pickers/DatePicker/Calendar';
-import DateFnsUtils from 'utils/mui-pickers-date-fns-utils';
-import plLocale from 'date-fns/locale/pl';
+import ExternalLink from 'components/ExternalLink';
 import formatDate from 'utils/formatDate';
-
-const dateFnsUtils = new DateFnsUtils({ locale: plLocale });
+import formatPrice from 'utils/formatPrice';
+import Counter from '@hello-poland/commons/Counter';
+import EntryPickerView from './EntryPickerView';
+import TicketModalController from './TicketModalController';
+import Calendar from './Calendar';
 
 const styles = {
   paper: {
     margin: 0,
-    maxWidth: 310,
+    maxWidth: 500,
+    width: '100%',
+    maxHeight: '100%',
+    overflowY: 'auto',
   },
   flexText: {
     display: 'flex',
@@ -43,8 +45,33 @@ const styles = {
   },
   dialogContent: {
     padding: 0,
-    minWidth: 310,
-    overflowX: 'hidden',
+    maxHeight: '50vh',
+    overflow: 'auto',
+  },
+  calendar: {
+    width: 310,
+    margin: '0 auto',
+    overflow: 'hidden',
+  },
+  entries: {
+    padding: [[16, 16, 0]],
+  },
+  entryPicker: {
+    marginBottom: 16,
+  },
+  ticketsQtyError: {
+    textAlign: 'right',
+    padding: [[8, 16, 0]],
+  },
+  totalPrice: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    padding: [[8, 16]],
+  },
+  agreement: {
+    display: 'flex',
+    alignItems: 'center',
+    paddingRight: 16,
   },
   nextButton: {
     marginLeft: 'auto',
@@ -52,124 +79,157 @@ const styles = {
 };
 
 const TITLES = {
-  calendar: 'Wybierz datę',
-  tickets: 'Wybierz bilety',
+  1: 'Wybierz datę',
+  2: 'Wybierz bilety',
 };
 
-class TicketModal extends Component {
-  state = {
-    activeStep: this.props.poolDefinition.cyclicalPool ? 'calendar' : 'tickets',
-    date: this.props.poolDefinition.cyclicalPool
-      ? new Date()
-      : new Date(this.props.poolDefinition.startDate),
-  };
+// TODO: remove this mock when agreements will be available in API
+const AGREEMENTS = [
+  {
+    id: 1,
+    text: 'Akceptuję regulamin 1. {link} Jest to bardzo długi regulamin, bo ma więcej niż jedną linijkę tekstu.',
+    linkUrl: 'https://hello-poland.pl',
+    linkText: 'Regulamin',
+    required: true,
+  },
+  { id: 2, text: 'Akceptuję regulamin 2', required: false },
+];
 
-  handleNextButtonClick = () => {
-    if (this.state.activeStep === 'calendar') {
-      this.setState({
-        activeStep: 'tickets',
-      });
-    } else if (this.props.onSubmit) {
-      // TODO: remove this mock
-      const { poolDefinition, sight } = this.props;
-      const { ticketDefinitions } = poolDefinition;
-      const ticket = ticketDefinitions[0];
-      this.props.onSubmit({
-        id: sight.id,
-        name: sight.name,
-        city: sight.city,
-        entries: [
-          {
-            id: ticket.id,
-            name: ticket.name,
-            price: ticket.price,
-            quantity: 1,
-            date: this.state.date.toISOString(),
-          },
-        ],
-      });
+function hasAcceptedAgreements(agreements, checkedAgreements) {
+  return agreements.every(({ id, required }) => {
+    if (required) {
+      return checkedAgreements[id] === true;
     }
-  };
 
-  handlePrevButtonClick = () => {
-    this.setState({
-      activeStep: 'calendar',
-    });
-  };
+    return true;
+  });
+}
 
-  handleCloseButtonClick = () => {
-    const { onBackdropClick } = this.props;
-    if (onBackdropClick) {
-      onBackdropClick();
-    }
-  };
-
-  handleDateChange = (date) => {
-    this.setState({ date });
-  };
-
-  render() {
-    const {
-      classes, poolDefinition, sight, onSubmit, ...props
-    } = this.props;
-    return (
-      <Dialog PaperProps={{ className: classes.paper }} {...props}>
+const TicketModal = ({
+  classes, poolDefinition, sightEvent, onSubmit, onClose, ...props
+}) => (
+  <TicketModalController
+    poolDefinition={poolDefinition}
+    sightEvent={sightEvent}
+    onSubmit={onSubmit}
+  >
+    {({
+      activeStep, date, ticketsQty, totalPrice, totalTicketsQty, checkedAgreements,
+      handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
+      handleAgreementChange,
+    }) => (
+      <Dialog
+        PaperProps={{ className: classes.paper }}
+        {...props}
+      >
         <div className={classes.dialogTitle}>
-          <Typography variant="title" color="primary">{TITLES[this.state.activeStep]}</Typography>
-          <IconButton onClick={this.handleCloseButtonClick}>
+          <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
+          <IconButton onClick={onClose}>
             <Close />
           </IconButton>
         </div>
         <Typography className={classes.flexText} color="textSecondary">
           <Place />
-          {sight.name}, {sight.city}
+          {sightEvent.name}, {sightEvent.city}
         </Typography>
-        {this.state.activeStep === 'tickets' &&
-          <Typography className={classes.flexText} color="textSecondary">
-            <InsertInvitation />
-            {formatDate(this.state.date)}
-          </Typography>
-        }
+        <Typography className={classes.flexText} color="textSecondary">
+          <InsertInvitation />
+          {formatDate(date)}
+        </Typography>
         <DialogContent className={classes.dialogContent}>
-          {this.state.activeStep === 'calendar' ?
+          {activeStep === 1 &&
+          <div className={classes.calendar}>
             <Calendar
-              utils={dateFnsUtils}
-              date={this.state.date}
-              onChange={this.handleDateChange}
-              leftArrowIcon={<KeyboardArrowLeft />}
-              rightArrowIcon={<KeyboardArrowRight />}
-              disablePast
+              date={date}
+              onChange={handleDateChange}
             />
-            :
-            <DialogContentText>
-              Bilety
-            </DialogContentText>
+          </div>
           }
-          {this.state.activeStep === 'tickets' &&
-            <pre>
-              {JSON.stringify(poolDefinition, null, 2)}
-            </pre>
+          {activeStep === 2 &&
+            <div className={classes.entries}>
+              {poolDefinition.ticketDefinitions.map(entry => (
+                <Counter
+                  value={ticketsQty[entry.id]}
+                  onChange={handleTicketsQtyChange}
+                  key={entry.id}
+                  id={entry.id}
+                >
+                  {({ value, increase, decrease }) => (
+                    <EntryPickerView
+                      value={value}
+                      entry={entry}
+                      className={classes.entryPicker}
+                      onAddButtonClick={increase}
+                      onRemoveButtonClick={decrease}
+                    />
+                  )}
+                </Counter>
+              ))}
+            </div>
           }
         </DialogContent>
-        <DialogActions>
-          {this.state.activeStep === 'tickets' && poolDefinition.cyclicalPool &&
-            <Button color="primary" onClick={this.handlePrevButtonClick}>Wróć</Button>
+        {activeStep === 2 &&
+          <React.Fragment>
+            {totalTicketsQty === 0 &&
+              <Typography color="error" className={classes.ticketsQtyError}>
+                Należy wybrać bilet
+              </Typography>
+            }
+            <Typography variant="title" className={classes.totalPrice}>
+              <span>Suma:</span>
+              <span>{formatPrice(totalPrice)}</span>
+            </Typography>
+          </React.Fragment>
+        }
+        {activeStep === 2 &&
+          <div className={classes.agreements}>
+            {AGREEMENTS.map(agreement => (
+              <div key={agreement.id} className={classes.agreement}>
+                <Checkbox
+                  color="primary"
+                  // convert id to string
+                  value={`${agreement.id}`}
+                  checked={checkedAgreements[agreement.id]}
+                  onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
+                />
+                <Typography>
+                  {agreement.required ? '* ' : ''}
+                  {/* part before link */}
+                  {agreement.text.split('{link}')[0]}
+                  {agreement.linkUrl &&
+                    <ExternalLink href={agreement.linkUrl}>
+                      {agreement.linkText || agreement.linkUrl}
+                    </ExternalLink>
+                  }
+                  {/* part after link */}
+                  {agreement.text.split('{link}')[1]}
+                </Typography>
+              </div>
+            ))}
+          </div>
+        }
+        <DialogActions disableActionSpacing>
+          {activeStep === 2 && poolDefinition.cyclicalPool &&
+            <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
           <Button
             className={classes.nextButton}
             color="primary"
-            onClick={this.handleNextButtonClick}
+            onClick={handleNextButtonClick}
+            disabled={activeStep === 2 &&
+              (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
+            }
           >
-            {this.state.activeStep === 'calendar'
+            {activeStep === 1
               ? 'Dalej'
               : 'Dodaj do koszyka'
             }
           </Button>
         </DialogActions>
       </Dialog>
-    );
-  }
-}
+    )}
+  </TicketModalController>
+);
 
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
@@ -181,19 +241,17 @@ TicketModal.propTypes = {
     )).isRequired,
     cyclicalPool: PropTypes.bool.isRequired,
     startDate: PropTypes.string.isRequired,
-  }),
-  sight: PropTypes.shape({
+  }).isRequired,
+  sightEvent: PropTypes.shape({
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     city: PropTypes.string.isRequired,
   }).isRequired,
-  onBackdropClick: PropTypes.func,
+  onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
 };
 
 TicketModal.defaultProps = {
-  poolDefinition: null,
-  onBackdropClick: null,
   onSubmit: null,
 };
 

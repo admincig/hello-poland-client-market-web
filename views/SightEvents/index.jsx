@@ -10,6 +10,7 @@ import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
+import Router from 'next/router';
 import Tickets from './components/Tickets';
 
 const styles = {
@@ -46,6 +47,7 @@ class SightEvents extends Component {
   handleTicketSubmit = (ticket) => {
     this.closeTicketModal();
     this.props.addTicketToCart(ticket);
+    Router.push('/cart');
   };
 
   render() {
@@ -63,9 +65,9 @@ class SightEvents extends Component {
               {this.state.openTicketModal &&
                 <TicketModal
                   open
-                  onBackdropClick={this.closeTicketModal}
+                  onClose={this.closeTicketModal}
                   poolDefinition={this.state.selectedTicket}
-                  sight={{
+                  sightEvent={{
                     id: sightEvent.id,
                     name: sightEvent.name,
                     city: sightEvent.location ? sightEvent.location.city : '',

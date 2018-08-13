@@ -11,9 +11,9 @@ import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import ShoppingCart from '@material-ui/icons/ShoppingCart';
 import Button from '@material-ui/core/Button';
-import Badge from '@material-ui/core/Badge';
 import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
+import CartButton from 'components/CartButton';
 
 const styles = theme => ({
   homeButton: {
@@ -58,7 +58,7 @@ class Header extends Component {
 
   render() {
     const {
-      classes, documentTitle, isAuthenticated, profile, ticketsQuantity,
+      classes, documentTitle, isAuthenticated, profile,
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -69,7 +69,7 @@ class Header extends Component {
       <AppBar color="secondary">
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <Link href="/" passHref>
+            <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
             <Typography variant="title" color="primary" className={classes.title}>
@@ -83,12 +83,8 @@ class Header extends Component {
               </IconButton>
             }
           >
-            <Link href="/cart" passHref>
-              <IconButton component="a" disabled={ticketsQuantity === 0}>
-                <Badge badgeContent={ticketsQuantity} color="primary">
-                  <ShoppingCart />
-                </Badge>
-              </IconButton>
+            <Link href="/cart" passHref prefetch>
+              <CartButton />
             </Link>
           </NoSsr>
           {isAuthenticated ?
@@ -120,7 +116,7 @@ class Header extends Component {
               </Menu>
             </React.Fragment>
             :
-            <Link href="/login" passHref>
+            <Link href="/login" passHref prefetch>
               <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
             </Link>
           }
@@ -139,12 +135,10 @@ Header.propTypes = {
     email: PropTypes.string.isRequired,
     name: PropTypes.string,
   }),
-  ticketsQuantity: PropTypes.number,
 };
 
 Header.defaultProps = {
   profile: null,
-  ticketsQuantity: 0,
 };
 
 export default withStyles(styles)(Header);
