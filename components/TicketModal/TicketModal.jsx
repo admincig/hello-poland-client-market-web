@@ -96,7 +96,7 @@ const AGREEMENTS = [
   { id: 2, text: 'Akceptuję regulamin 2', required: false },
 ];
 
-function allAgreementsAccepted(agreements, checkedAgreements) {
+function hasAcceptedAgreements(agreements, checkedAgreements) {
   return agreements.every(({ id, required }) => {
     if (required) {
       return checkedAgreements[id] === true;
@@ -218,7 +218,7 @@ const TicketModal = ({
             color="primary"
             onClick={handleNextButtonClick}
             disabled={activeStep === 2 &&
-              (totalTicketsQty === 0 || !allAgreementsAccepted(AGREEMENTS, checkedAgreements))
+              (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
             }
           >
             {activeStep === 1
