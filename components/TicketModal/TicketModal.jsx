@@ -24,6 +24,8 @@ const styles = {
     margin: 0,
     maxWidth: 500,
     width: '100%',
+    maxHeight: '100%',
+    overflowY: 'auto',
   },
   flexText: {
     display: 'flex',
