@@ -12,7 +12,6 @@ import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
-// TODO: get Counter from oommons
 import Counter from '@hello-poland/commons/Counter';
 import EntryPickerView from './EntryPickerView';
 import TicketModalController from './TicketModalController';
