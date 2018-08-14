@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
@@ -24,24 +24,29 @@ const styles = {
   },
 };
 
-const Order = ({ classes, isAuthenticated, entries, sendOrder }) => (
-  <Layout>
-    <Content>
-      <Typography variant="headline" color="primary">Zamówienie</Typography>
-      {!isAuthenticated &&
-        <div className={classes.loginEncouragement}>
-          <Typography gutterBottom>
-            Nie trać czasu na wpisywanie danych - zaloguj się teraz!
-          </Typography>
-          <Link href="/login" passHref>
-            <Button variant="contained" color="primary">Zaloguj</Button>
-          </Link>
-        </div>
-      }
-      <OrderForm />
-    </Content>
-  </Layout>
-);
+class Order extends Component {
+  render() {
+    const { classes, isAuthenticated, entries, sendOrder} = this.props;
+    return (
+      <Layout>
+        <Content>
+          <Typography variant="headline" color="primary">Zamówienie</Typography>
+          {!isAuthenticated &&
+            <div className={classes.loginEncouragement}>
+              <Typography gutterBottom>
+                Nie trać czasu na wpisywanie danych - zaloguj się teraz!
+              </Typography>
+              <Link href="/login" passHref>
+                <Button variant="contained" color="primary">Zaloguj</Button>
+              </Link>
+            </div>
+          }
+          <OrderForm />
+        </Content>
+      </Layout>
+    );
+  }
+}
 
 Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
