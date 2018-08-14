@@ -31,13 +31,11 @@ const initialFormValues = {
   city: '',
 };
 
-const OrderForm = ({ classes }) => (
+const OrderForm = ({ classes, onSubmit }) => (
   <Formik
     initialValues={initialFormValues}
     validationSchema={schema}
-    onSubmit={() => {
-      alert('submit');
-    }}
+    onSubmit={onSubmit}
   >
     {({ handleSubmit }) => (
       <OrderFormView className={classes.root} onSubmit={handleSubmit} />
@@ -47,6 +45,7 @@ const OrderForm = ({ classes }) => (
 
 OrderForm.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  onSubmit: PropTypes.func.isRequired,
 };
 
 OrderForm.defaultProps = {

@@ -25,8 +25,17 @@ const styles = {
 };
 
 class Order extends Component {
+  handleSubmit = (formData) => {
+    const { entries, sendOrder } = this.props;
+
+    sendOrder({
+      entries: entries.map(({ id, date, quantity }) => ({ id, date, quantity })),
+      details: formData,
+    });
+  };
+
   render() {
-    const { classes, isAuthenticated, entries, sendOrder} = this.props;
+    const { classes, isAuthenticated } = this.props;
     return (
       <Layout>
         <Content>
@@ -41,7 +50,7 @@ class Order extends Component {
               </Link>
             </div>
           }
-          <OrderForm />
+          <OrderForm onSubmit={this.handleSubmit} />
         </Content>
       </Layout>
     );
