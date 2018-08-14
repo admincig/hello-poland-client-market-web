@@ -1,5 +1,6 @@
 import React from 'react';
 import Button from '@material-ui/core/Button';
+// TODO: use FormikTextField from commons
 import FormikTextField from 'components/FormikTextField';
 
 const commonProps = {
