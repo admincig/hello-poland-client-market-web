@@ -1,5 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
+import { connect } from 'react-redux';
+import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
@@ -18,18 +21,20 @@ const styles = {
   },
 };
 
-const Order = ({ classes }) => (
+const Order = ({ classes, isAuthenticated }) => (
   <Layout>
     <Content>
       <Typography variant="headline" color="primary">Zamówienie</Typography>
-      <div className={classes.loginEncouragement}>
-        <Typography gutterBottom>
-          Nie trać czasu na wpisywanie danych - zaloguj się teraz!
-        </Typography>
-        <Link href="/login" passHref>
-          <Button variant="contained" color="primary">Zaloguj</Button>
-        </Link>
-      </div>
+      {!isAuthenticated &&
+        <div className={classes.loginEncouragement}>
+          <Typography gutterBottom>
+            Nie trać czasu na wpisywanie danych - zaloguj się teraz!
+          </Typography>
+          <Link href="/login" passHref>
+            <Button variant="contained" color="primary">Zaloguj</Button>
+          </Link>
+        </div>
+      }
       <OrderForm />
     </Content>
   </Layout>
@@ -37,10 +42,19 @@ const Order = ({ classes }) => (
 
 Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  isAuthenticated: PropTypes.bool.isRequired,
 };
 
 Order.defaultProps = {
 
 };
 
-export default withStyles(styles)(Order);
+
+const mapStateToProps = state => ({
+  isAuthenticated: profileSelectors.isAuthenticated(state),
+});
+
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps),
+)(Order);
