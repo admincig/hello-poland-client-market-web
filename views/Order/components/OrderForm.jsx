@@ -1,9 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Button from '@material-ui/core/Button';
-import FormikTextField from 'components/FormikTextField';
 import { Formik } from 'formik';
+import OrderFormView from './OrderFormView';
 
 const styles = {
   root: {
@@ -44,57 +43,14 @@ function validate(values) {
   return errors;
 }
 
+
 const OrderForm = ({ classes }) => (
   <Formik
     initialValues={initialFormValues}
     validate={validate}
-    render={() => (
-      <form autoComplete="off" className={classes.root}>
-        <FormikTextField
-          name="firstName"
-          fullWidth
-          margin="normal"
-          label="Imię"
-          required
-        />
-        <FormikTextField
-          name="lastName"
-          fullWidth
-          margin="normal"
-          label="Nazwisko"
-          required
-        />
-        <FormikTextField
-          name="phone"
-          fullWidth
-          margin="normal"
-          label="Numer telefonu"
-          type="tel"
-        />
-        <FormikTextField
-          name="email"
-          fullWidth
-          margin="normal"
-          label="Adres e-mail"
-          required
-          type="email"
-        />
-        <FormikTextField
-          name="country"
-          fullWidth
-          margin="normal"
-          label="Kraj"
-        />
-        <FormikTextField
-          name="city"
-          fullWidth
-          margin="normal"
-          label="Miasto"
-        />
-        <Button variant="contained" color="primary">Dalej</Button>
-      </form>
-    )}
-  />
+  >
+    <OrderFormView className={classes.root} />
+  </Formik>
 );
 
 OrderForm.propTypes = {
