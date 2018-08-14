@@ -45,7 +45,9 @@ const Order = ({ classes, isAuthenticated, entries, sendOrder }) => (
 
 Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  entries: PropTypes.arrayOf(PropTypes.object).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  sendOrder: PropTypes.func.isRequired,
 };
 
 Order.defaultProps = {
