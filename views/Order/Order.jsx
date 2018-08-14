@@ -9,6 +9,9 @@ import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Link from 'next/link';
+// TODO: import order from commons
+import { actions as orderActions } from 'redux/order';
+import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import OrderForm from './components/OrderForm';
 
 const styles = {
@@ -21,7 +24,7 @@ const styles = {
   },
 };
 
-const Order = ({ classes, isAuthenticated }) => (
+const Order = ({ classes, isAuthenticated, entries, sendOrder }) => (
   <Layout>
     <Content>
       <Typography variant="headline" color="primary">Zamówienie</Typography>
@@ -51,10 +54,15 @@ Order.defaultProps = {
 
 
 const mapStateToProps = state => ({
+  entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
 });
 
+const mapDispatchToProps = {
+  sendOrder: orderActions.sendOrder,
+};
+
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps),
+  connect(mapStateToProps, mapDispatchToProps),
 )(Order);
