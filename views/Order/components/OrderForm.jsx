@@ -2,7 +2,15 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { Formik } from 'formik';
+import yupObject from 'yup/lib/object';
+import yupString from 'yup/lib/string';
 import OrderFormView from './OrderFormView';
+
+const schema = yupObject().shape({
+  firstName: yupString().min(3).max(100).required(),
+  lastName: yupString().min(3).max(100).required(),
+  email: yupString().email().required(),
+});
 
 const styles = {
   root: {
@@ -19,35 +27,10 @@ const initialFormValues = {
   city: '',
 };
 
-function validate(values) {
-  const errors = {};
-
-  if (!values.email) {
-    errors.email = 'Pole jest wymagane';
-  } else if (values.email.length <= 3) {
-    errors.email = 'Wartość musi mieć więcej niż 3 znaków';
-  }
-
-  if (!values.firstName) {
-    errors.firstName = 'Pole jest wymagane';
-  } else if (values.firstName.length <= 3) {
-    errors.firstName = 'Wartość musi mieć więcej niż 3 znaków';
-  }
-
-  if (!values.lastName) {
-    errors.lastName = 'Pole jest wymagane';
-  } else if (values.lastName.length <= 3) {
-    errors.lastName = 'Wartość musi mieć więcej niż 3 znaków';
-  }
-
-  return errors;
-}
-
-
 const OrderForm = ({ classes }) => (
   <Formik
     initialValues={initialFormValues}
-    validate={validate}
+    validationSchema={schema}
     onSubmit={() => {
       alert('submit');
     }}
