@@ -144,7 +144,7 @@ const sendOrderLogic = createLogic({
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => sendOrderSuccess({ hash: data.hash, order: payload.data }))
+      .then(({ data }) => sendOrderSuccess(data))
       .catch(({ response: { data, status } }) => sendOrderFailure(data, status));
   },
 });
