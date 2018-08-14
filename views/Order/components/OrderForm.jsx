@@ -48,8 +48,13 @@ const OrderForm = ({ classes }) => (
   <Formik
     initialValues={initialFormValues}
     validate={validate}
+    onSubmit={() => {
+      alert('submit');
+    }}
   >
-    <OrderFormView className={classes.root} />
+    {({ handleSubmit }) => (
+      <OrderFormView className={classes.root} onSubmit={handleSubmit} />
+    )}
   </Formik>
 );
 

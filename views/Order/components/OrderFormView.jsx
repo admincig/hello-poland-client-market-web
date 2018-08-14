@@ -9,14 +9,14 @@ const commonProps = {
 };
 
 const OrderFormView = props => (
-  <form autoComplete="off" {...props}>
+  <form autoComplete="off" noValidate {...props}>
     <FormikTextField name="firstName" label="Imię" required {...commonProps} />
     <FormikTextField name="lastName" label="Nazwisko" required {...commonProps} />
     <FormikTextField name="phone" label="Numer telefonu" type="tel" {...commonProps} />
     <FormikTextField name="email" label="Adres e-mail" required type="email" {...commonProps} />
     <FormikTextField name="country" label="Kraj" {...commonProps} />
     <FormikTextField name="city" label="Miasto" {...commonProps} />
-    <Button variant="contained" color="primary">Dalej</Button>
+    <Button variant="contained" color="primary" type="submit">Dalej</Button>
   </form>
 );
 
