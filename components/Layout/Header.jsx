@@ -9,12 +9,26 @@ import Menu from '@material-ui/core/Menu';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
-import HomeIcon from '@material-ui/icons/Home';
+import ShoppingCart from '@material-ui/icons/ShoppingCart';
+import Button from '@material-ui/core/Button';
+import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
+import CartButton from 'components/CartButton';
 
 const styles = theme => ({
-  container: {
-    marginBottom: theme.spacing.unit,
+  homeButton: {
+    backgroundImage: 'url(/static/images/logo.png)',
+    backgroundSize: 'contain',
+    width: 64,
+    height: 64,
+  },
+  title: {
+    [theme.breakpoints.down('xs')]: {
+      display: 'none',
+    },
+  },
+  loginButton: {
+    marginLeft: 'auto',
   },
 });
 
@@ -52,28 +66,33 @@ class Header extends Component {
     const isMenuOpen = Boolean(menuAnchorEl);
 
     return (
-      <AppBar position="static" className={classes.container} color="secondary">
-        <Toolbar>
+      <AppBar color="secondary">
+        <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <Link href="/" passHref>
-              <IconButton color="primary" aria-label="Home" component="a">
-                <HomeIcon />
-              </IconButton>
+            <Link href="/" passHref prefetch>
+              <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
-            <Typography variant="title" color="primary">
+            <Typography variant="title" color="primary" className={classes.title}>
               {documentTitle}
             </Typography>
           </Grid>
-          {isAuthenticated &&
-            <Grid container alignItems="center" justify="flex-end">
-              <Typography variant="subheading" color="inherit">
-                {name || email}
-              </Typography>
+          <NoSsr
+            fallback={
+              <IconButton disabled>
+                <ShoppingCart />
+              </IconButton>
+            }
+          >
+            <Link href="/cart" passHref prefetch>
+              <CartButton />
+            </Link>
+          </NoSsr>
+          {isAuthenticated ?
+            <React.Fragment>
               <IconButton
                 aria-owns={isMenuOpen ? 'menu-appbar' : null}
                 aria-haspopup="true"
                 onClick={this.handleMenuOpen}
-                color="inherit"
               >
                 <AccountCircle style={{ fontSize: 36 }} />
               </IconButton>
@@ -92,9 +111,14 @@ class Header extends Component {
                 open={isMenuOpen}
                 onClose={this.handleMenuClose}
               >
+                <MenuItem disabled>{name || email}</MenuItem>
                 <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
               </Menu>
-            </Grid>
+            </React.Fragment>
+            :
+            <Link href="/login" passHref prefetch>
+              <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+            </Link>
           }
         </Toolbar>
       </AppBar>
