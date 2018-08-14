@@ -1,3 +1,5 @@
+/* eslint-disable no-template-curly-in-string */
+
 const mixed = {
   required: 'Pole jest wymagane',
 };
