@@ -4,7 +4,11 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import { Formik } from 'formik';
 import yupObject from 'yup/lib/object';
 import yupString from 'yup/lib/string';
+import setLocale from 'yup/lib/setLocale';
+import plLocale from 'utils/yup-locale-pl';
 import OrderFormView from './OrderFormView';
+
+setLocale(plLocale);
 
 const schema = yupObject().shape({
   firstName: yupString().min(3).max(100).required(),
