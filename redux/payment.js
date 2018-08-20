@@ -1,6 +1,6 @@
 import { createLogic } from 'redux-logic';
 // TODO: import order from commons
-import { selectors as orderSelectors, types as orderTypes } from 'redux/order';
+import { /* selectors as orderSelectors, */ types as orderTypes } from 'redux/order';
 
 export const name = 'payment';
 const prefix = `${name}/`;
@@ -50,9 +50,8 @@ function reducer(state = initialState, action) {
 const registerTransactionLogic = createLogic({
   type: orderTypes.SEND_ORDER_SUCCESS,
   latest: true,
-  process({ action: { data }, httpClient, cancelled$, getState: getStoreState }) {
-    debugger;
-    const { hash, order } = data;
+  process({ action: { data }, httpClient, cancelled$ }) {
+    const { hash /* , order */ } = data;
     const payload = {
       url: 'https://secure.przelewy24.pl/trnRegister',
       method: 'post',
