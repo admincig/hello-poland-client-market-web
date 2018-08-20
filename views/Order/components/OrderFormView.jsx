@@ -1,7 +1,7 @@
 import React from 'react';
 import Button from '@material-ui/core/Button';
-// TODO: use FormikTextField from commons
-import FormikTextField from 'components/FormikTextField';
+import { TextField } from 'formik-material-ui';
+import { Field } from 'formik';
 
 const commonProps = {
   fullWidth: true,
@@ -10,12 +10,12 @@ const commonProps = {
 
 const OrderFormView = props => (
   <form autoComplete="off" noValidate {...props}>
-    <FormikTextField name="firstName" label="Imię" required {...commonProps} />
-    <FormikTextField name="lastName" label="Nazwisko" required {...commonProps} />
-    <FormikTextField name="phone" label="Numer telefonu" type="tel" {...commonProps} />
-    <FormikTextField name="email" label="Adres e-mail" required type="email" {...commonProps} />
-    <FormikTextField name="country" label="Kraj" {...commonProps} />
-    <FormikTextField name="city" label="Miasto" {...commonProps} />
+    <Field name="firstName" label="Imię" required component={TextField} {...commonProps} />
+    <Field name="lastName" label="Nazwisko" required component={TextField} {...commonProps} />
+    <Field name="phone" label="Numer telefonu" type="tel" component={TextField} {...commonProps} />
+    <Field name="email" label="Adres e-mail" required type="email" component={TextField} {...commonProps} />
+    <Field name="country" label="Kraj" component={TextField} {...commonProps} />
+    <Field name="city" label="Miasto" component={TextField} {...commonProps} />
     <Button variant="contained" color="primary" type="submit">Dalej</Button>
   </form>
 );
