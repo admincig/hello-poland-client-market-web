@@ -144,6 +144,7 @@ const sendOrderLogic = createLogic({
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
+      // TODO: apply this change to commons
       .then(({ data }) => sendOrderSuccess({ hash: data.hash, order: payload.data }))
       .catch(({ response: { data, status } }) => sendOrderFailure(data, status));
   },
