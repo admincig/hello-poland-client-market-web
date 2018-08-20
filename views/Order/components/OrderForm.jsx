@@ -37,9 +37,7 @@ const OrderForm = ({ classes, onSubmit }) => (
     validationSchema={schema}
     onSubmit={onSubmit}
   >
-    {({ handleSubmit }) => (
-      <OrderFormView className={classes.root} onSubmit={handleSubmit} />
-    )}
+    <OrderFormView className={classes.root} />
   </Formik>
 );
 

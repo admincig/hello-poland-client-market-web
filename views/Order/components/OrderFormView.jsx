@@ -1,7 +1,7 @@
 import React from 'react';
 import Button from '@material-ui/core/Button';
 import { TextField } from 'formik-material-ui';
-import { Field } from 'formik';
+import { Form, Field } from 'formik';
 
 const commonProps = {
   fullWidth: true,
@@ -9,7 +9,7 @@ const commonProps = {
 };
 
 const OrderFormView = props => (
-  <form autoComplete="off" noValidate {...props}>
+  <Form autoComplete="off" noValidate {...props}>
     <Field name="firstName" label="Imię" required component={TextField} {...commonProps} />
     <Field name="lastName" label="Nazwisko" required component={TextField} {...commonProps} />
     <Field name="phone" label="Numer telefonu" type="tel" component={TextField} {...commonProps} />
@@ -17,7 +17,7 @@ const OrderFormView = props => (
     <Field name="country" label="Kraj" component={TextField} {...commonProps} />
     <Field name="city" label="Miasto" component={TextField} {...commonProps} />
     <Button variant="contained" color="primary" type="submit">Dalej</Button>
-  </form>
+  </Form>
 );
 
 export default OrderFormView;
