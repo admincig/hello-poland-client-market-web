@@ -5,6 +5,8 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import ArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 import Link from 'next/link';
+import CircularProgress from '@material-ui/core/CircularProgress';
+import Loader from 'components/Loader';
 import EventCard from '../EventCard';
 
 const styles = {
@@ -26,6 +28,8 @@ const styles = {
     WebkitOverflowScrolling: 'touch',
     // add padding to make card shadows visible
     paddingBottom: 5,
+    position: 'relative',
+    minHeight: 230,
   },
   card: {
     flex: '0 0 250px',
@@ -55,24 +59,28 @@ const EventList = ({
       </Link>
     </div>
     <div className={classes.list}>
-      {list.map((item, index) => {
-        if (index > limit - 1) {
-          return null;
-        }
+      {list.length > 0 ?
+        (list.map((item, index) => {
+          if (index > limit - 1) {
+            return null;
+          }
 
-        const {
-          id, ...event
-        } = item;
-        return (
-          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
-            <EventCard
-              component="a"
-              className={classes.card}
-              data={event}
-            />
-          </Link>
-        );
-      })}
+          const {
+            id, ...event
+          } = item;
+          return (
+            <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
+              <EventCard
+                component="a"
+                className={classes.card}
+                data={event}
+              />
+            </Link>
+          );
+        }))
+        :
+        <Loader />
+      }
     </div>
   </div>
 );
