@@ -5,7 +5,6 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import ArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 import Link from 'next/link';
-import CircularProgress from '@material-ui/core/CircularProgress';
 import Loader from 'components/Loader';
 import EventCard from '../EventCard';
 
