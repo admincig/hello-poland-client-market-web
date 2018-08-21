@@ -9,7 +9,7 @@ const styles = {
     width: '100%',
     padding: [[0, 8]],
     margin: '0 auto',
-    maxWidth: 800,
+    maxWidth: 1200,
   },
 };
 

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import Loader from 'components/Loader';
 import EventCard from '../EventCard';
 
-const styles = {
+const styles = theme => ({
   header: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -31,7 +31,7 @@ const styles = {
     minHeight: 230,
   },
   card: {
-    flex: '0 0 250px',
+    flex: '0 0 32%',
     margin: [[0, 8]],
     cursor: 'pointer',
     textDecoration: 'none',
@@ -41,8 +41,11 @@ const styles = {
     '&:last-child': {
       marginRight: 0,
     },
+    [theme.breakpoints.down('sm')]: {
+      flex: '0 0 250px',
+    },
   },
-};
+});
 
 const EventList = ({
   classes, list, title, path, limit, ...other
