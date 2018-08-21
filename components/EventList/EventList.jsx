@@ -7,7 +7,7 @@ import ArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 import Link from 'next/link';
 import EventCard from '../EventCard';
 
-const styles = (theme) => ({
+const styles = theme => ({
   header: {
     display: 'flex',
     justifyContent: 'space-between',
