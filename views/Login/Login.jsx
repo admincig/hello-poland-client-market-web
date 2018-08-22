@@ -8,6 +8,7 @@ import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import LoginSocialButton from 'components/LoginSocialButton';
 import { actions as profileActions } from '@hello-poland/commons/redux/profile';
+import config from 'config';
 
 const styles = {
   loginButtons: {
@@ -30,15 +31,20 @@ class Login extends Component {
     if (!gapi) { return; }
 
     gapi.load('auth2', () => {
-      // Retrieve the singleton for the GoogleAuth library and set up the client.
-      const auth2 = gapi.auth2.init({
-        client_id: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
-      });
+      const { googleClientId } = config.public.auth || {};
 
-      auth2.signIn().then((user) => {
-        const socialMediaAccessToken = user.getAuthResponse().id_token;
-        this.props.login({ socialMediaAccessToken });
-      });
+      if (googleClientId) {
+        const auth2 = gapi.auth2.init({
+          client_id: googleClientId,
+        });
+
+        auth2.signIn().then((user) => {
+          const socialMediaAccessToken = user.getAuthResponse().id_token;
+          this.props.login({ socialMediaAccessToken });
+        });
+      } else {
+        console.error('googleClientId is missing in config.public.auth');
+      }
     });
   };
 
