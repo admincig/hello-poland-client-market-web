@@ -10,6 +10,7 @@ import LoginSocialButton from 'components/LoginSocialButton';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
 import Router from 'next/router';
+import NProgress from 'nprogress';
 
 const styles = {
   loginButtons: {
@@ -26,6 +27,10 @@ const styles = {
 };
 
 class Login extends Component {
+  state = {
+    disableLoginButtons: false,
+  };
+
   componentDidUpdate() {
     if (this.props.isAuthenticated) {
       Router.push('/');
@@ -33,11 +38,20 @@ class Login extends Component {
   }
 
   handleLoginSuccess = () => {
+    NProgress.done();
     Router.push('/');
+  };
+
+  handleLoginFailure = () => {
+    NProgress.done();
+    this.setState({ disableLoginButtons: false });
   };
 
   handleGoogleLoginButtonClick = () => {
     const { gapi } = window;
+
+    this.setState({ disableLoginButtons: true });
+    NProgress.start();
 
     if (!gapi) { return; }
 
@@ -49,10 +63,12 @@ class Login extends Component {
           client_id: googleClientId,
         });
 
-        auth2.signIn().then((user) => {
-          const socialMediaAccessToken = user.getAuthResponse().id_token;
-          this.props.login({ socialMediaAccessToken }, {}, this.handleLoginSuccess);
-        });
+        auth2.signIn()
+          .then((user) => {
+            const socialMediaAccessToken = user.getAuthResponse().id_token;
+            this.props.login({ socialMediaAccessToken }, {}, this.handleLoginSuccess);
+          })
+          .catch(this.handleLoginFailure);
       } else {
         console.error('googleClientId is missing in config.public.auth');
       }
@@ -74,6 +90,7 @@ class Login extends Component {
               className={classes.loginButton}
               color="#4867aa"
               iconUrl="/static/images/icon-facebook-2x.png"
+              disabled={this.state.disableLoginButtons}
             >
               Zaloguj się przez Facebook
             </LoginSocialButton>
@@ -82,6 +99,7 @@ class Login extends Component {
               iconUrl="/static/images/icon-google-2x.png"
               color="#ea4336"
               onClick={this.handleGoogleLoginButtonClick}
+              disabled={this.state.disableLoginButtons}
             >
               Zaloguj się przez Google
             </LoginSocialButton>
