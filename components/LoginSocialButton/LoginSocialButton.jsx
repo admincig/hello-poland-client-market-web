@@ -1,0 +1,52 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import withStyles from '@material-ui/core/styles/withStyles';
+import Button from '@material-ui/core/Button';
+import classNames from 'classnames';
+
+const styles = {
+  root: {
+    textTransform: 'none',
+    paddingTop: 12,
+    paddingBottom: 12,
+    color: 'white',
+  },
+  icon: {
+    width: 24,
+    height: 24,
+    backgroundPosition: 'center',
+    backgroundSize: '24px 24px',
+    marginRight: 12,
+  },
+};
+
+const LoginSocialButton = ({
+  classes, className, color, children, iconUrl, ...props
+}) => {
+  const style = props.disabled ? null : { backgroundColor: color };
+  return (
+    <Button
+      className={classNames(classes.root, className)}
+      variant="contained"
+      color="inherit"
+      style={style}
+      {...props}
+    >
+      <span style={{ backgroundImage: `url(${iconUrl})` }} className={classes.icon} />
+      {children}
+    </Button>
+  );
+};
+
+LoginSocialButton.propTypes = {
+  className: PropTypes.string,
+  classes: PropTypes.shape({}).isRequired,
+  children: PropTypes.node.isRequired,
+  iconUrl: PropTypes.string.isRequired,
+};
+
+LoginSocialButton.defaultProps = {
+  className: '',
+};
+
+export default withStyles(styles)(LoginSocialButton);
