@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
@@ -20,32 +20,37 @@ const styles = {
   },
 };
 
-const Login = ({ classes }) => (
-  <Layout>
-    <Content>
-      <Typography variant="headline" color="primary" gutterBottom>Zaloguj</Typography>
-      <Typography variant="subheading" gutterBottom>
-        Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!
-      </Typography>
-      <div className={classes.loginButtons}>
-        <LoginSocialButton
-          className={classes.loginButton}
-          color="#4867aa"
-          iconUrl="/static/images/icon-facebook-2x.png"
-        >
-          Zaloguj się przez Facebook
-        </LoginSocialButton>
-        <LoginSocialButton
-          className={classes.loginButton}
-          iconUrl="/static/images/icon-google-2x.png"
-          color="#ea4336"
-        >
-          Zaloguj się przez Google
-        </LoginSocialButton>
-      </div>
-    </Content>
-  </Layout>
-);
+class Login extends Component {
+  render() {
+    const { classes } = this.props;
+    return (
+      <Layout>
+        <Content>
+          <Typography variant="headline" color="primary" gutterBottom>Zaloguj</Typography>
+          <Typography variant="subheading" gutterBottom>
+            Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!
+          </Typography>
+          <div className={classes.loginButtons}>
+            <LoginSocialButton
+              className={classes.loginButton}
+              color="#4867aa"
+              iconUrl="/static/images/icon-facebook-2x.png"
+            >
+              Zaloguj się przez Facebook
+            </LoginSocialButton>
+            <LoginSocialButton
+              className={classes.loginButton}
+              iconUrl="/static/images/icon-google-2x.png"
+              color="#ea4336"
+            >
+              Zaloguj się przez Google
+            </LoginSocialButton>
+          </div>
+        </Content>
+      </Layout>
+    );
+  }
+}
 
 Login.propTypes = {
   classes: PropTypes.shape({}).isRequired,
