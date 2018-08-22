@@ -14,6 +14,7 @@ import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
 import CartButton from 'components/CartButton';
+import Router from 'next/router';
 
 const styles = theme => ({
   homeButton: {
@@ -38,14 +39,14 @@ class Header extends Component {
   };
 
   handleLogout = () => {
-    const { onLogout } = this.props;
+    const { logout } = this.props;
     const { menuAnchorEl } = this.state;
 
     if (menuAnchorEl) {
       this.handleMenuClose();
     }
 
-    onLogout();
+    logout(null, {}, () => Router.push('/'));
   };
 
   handleMenuOpen = (event) => {
@@ -130,7 +131,7 @@ Header.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   documentTitle: PropTypes.string.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
-  onLogout: PropTypes.func.isRequired,
+  logout: PropTypes.func.isRequired,
   profile: PropTypes.shape({
     email: PropTypes.string.isRequired,
     name: PropTypes.string,

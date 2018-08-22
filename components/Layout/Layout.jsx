@@ -1,23 +1,18 @@
 import React, { Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Router from 'next/router';
 import { selectors as viewSelectors } from 'redux/view';
-import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
+import { selectors as profileSelectors, actions as profileActions } from '@hello-poland/commons/redux/profile';
 import Header from './Header';
 
 const Layout = ({
-  children, documentTitle, isAuthenticated, profile,
+  children, documentTitle, isAuthenticated, logout, profile,
 }) => (
   <Fragment>
     <Header
       documentTitle={documentTitle}
       isAuthenticated={isAuthenticated}
-      onLogout={() => {
-        if (isAuthenticated) {
-          Router.push('/logout');
-        }
-      }}
+      logout={logout}
       profile={profile}
     />
     {children}
@@ -31,6 +26,7 @@ Layout.propTypes = {
   ]).isRequired,
   documentTitle: PropTypes.string.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  logout: PropTypes.func.isRequired,
   profile: PropTypes.shape({}),
 };
 
@@ -44,4 +40,8 @@ const mapStateToProps = state => ({
   profile: profileSelectors.getProfile(state),
 });
 
-export default connect(mapStateToProps)(Layout);
+const mapDispatchToProps = {
+  logout: profileActions.logout,
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(Layout);
