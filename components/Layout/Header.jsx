@@ -12,6 +12,7 @@ import AccountCircle from '@material-ui/icons/AccountCircle';
 import ShoppingCart from '@material-ui/icons/ShoppingCart';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
+import CircularProgress from '@material-ui/core/CircularProgress';
 import Link from 'next/link';
 import CartButton from 'components/CartButton';
 import Router from 'next/router';
@@ -79,48 +80,48 @@ class Header extends Component {
           </Grid>
           <NoSsr
             fallback={
-              <IconButton disabled>
-                <ShoppingCart />
-              </IconButton>
+              <div>
+                <CircularProgress />
+              </div>
             }
           >
             <Link href="/cart" passHref prefetch>
               <CartButton />
             </Link>
+            {isAuthenticated ?
+              <React.Fragment>
+                <IconButton
+                  aria-owns={isMenuOpen ? 'menu-appbar' : null}
+                  aria-haspopup="true"
+                  onClick={this.handleMenuOpen}
+                >
+                  <AccountCircle style={{ fontSize: 36 }} />
+                </IconButton>
+                <Menu
+                  id="menu-appbar"
+                  anchorEl={menuAnchorEl}
+                  getContentAnchorEl={null}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right',
+                  }}
+                  transformOrigin={{
+                    vertical: 'top',
+                    horizontal: 'right',
+                  }}
+                  open={isMenuOpen}
+                  onClose={this.handleMenuClose}
+                >
+                  <MenuItem disabled>{name || email}</MenuItem>
+                  <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
+                </Menu>
+              </React.Fragment>
+              :
+              <Link href="/login" passHref prefetch>
+                <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+              </Link>
+            }
           </NoSsr>
-          {isAuthenticated ?
-            <React.Fragment>
-              <IconButton
-                aria-owns={isMenuOpen ? 'menu-appbar' : null}
-                aria-haspopup="true"
-                onClick={this.handleMenuOpen}
-              >
-                <AccountCircle style={{ fontSize: 36 }} />
-              </IconButton>
-              <Menu
-                id="menu-appbar"
-                anchorEl={menuAnchorEl}
-                getContentAnchorEl={null}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'right',
-                }}
-                transformOrigin={{
-                  vertical: 'top',
-                  horizontal: 'right',
-                }}
-                open={isMenuOpen}
-                onClose={this.handleMenuClose}
-              >
-                <MenuItem disabled>{name || email}</MenuItem>
-                <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
-              </Menu>
-            </React.Fragment>
-            :
-            <Link href="/login" passHref prefetch>
-              <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
-            </Link>
-          }
         </Toolbar>
       </AppBar>
     );
