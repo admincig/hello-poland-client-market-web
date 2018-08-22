@@ -7,7 +7,7 @@ import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import LoginSocialButton from 'components/LoginSocialButton';
-import { actions as profileActions } from '@hello-poland/commons/redux/profile';
+import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
 import Router from 'next/router';
 
@@ -26,6 +26,12 @@ const styles = {
 };
 
 class Login extends Component {
+  componentDidUpdate() {
+    if (this.props.isAuthenticated) {
+      Router.push('/');
+    }
+  }
+
   handleLoginSuccess = () => {
     Router.push('/');
   };
@@ -54,7 +60,8 @@ class Login extends Component {
   };
 
   render() {
-    const { classes } = this.props;
+    const { classes, isAuthenticated } = this.props;
+
     return (
       <Layout>
         <Content>
@@ -87,6 +94,7 @@ class Login extends Component {
 
 Login.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  isAuthenticated: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
 };
 
@@ -94,6 +102,9 @@ Login.defaultProps = {
 
 };
 
+const mapStateToProps = state => ({
+  isAuthenticated: profileSelectors.isAuthenticated(state),
+});
 
 const mapDispatchToProps = {
   login: profileActions.login,
@@ -101,5 +112,5 @@ const mapDispatchToProps = {
 
 export default compose(
   withStyles(styles),
-  connect(null, mapDispatchToProps),
+  connect(mapStateToProps, mapDispatchToProps),
 )(Login);
