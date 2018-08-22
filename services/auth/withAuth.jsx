@@ -4,7 +4,6 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import Router from 'next/router';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
-import { withLocalStorageProfile } from '../redux/profileSubscriber';
 
 export default ({ redirectURL }) => (View) => {
   class ViewWithAuth extends React.Component {
@@ -13,19 +12,12 @@ export default ({ redirectURL }) => (View) => {
     };
 
     componentDidMount() {
-      this.rehydrateProfile();
       this.handleInitAuthRedirection();
     }
 
     componentDidUpdate() {
       this.handleAuthRedirection();
     }
-
-    rehydrateProfile = () => {
-      const { store } = this.context;
-
-      withLocalStorageProfile(store);
-    };
 
     handleAuthRedirection = () => {
       const { isAuthenticated } = this.props;
