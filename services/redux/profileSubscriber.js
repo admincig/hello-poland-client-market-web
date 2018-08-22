@@ -1,7 +1,4 @@
-import {
-  actions as profileActions,
-  types as profileTypes,
-} from '@hello-poland/commons/redux/profile';
+import { types as profileTypes } from '@hello-poland/commons/redux/profile';
 
 const LS_KEY = 'profile';
 
