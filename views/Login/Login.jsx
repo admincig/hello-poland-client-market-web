@@ -9,6 +9,7 @@ import Typography from '@material-ui/core/Typography';
 import LoginSocialButton from 'components/LoginSocialButton';
 import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import config from 'config';
+import Router from 'next/router';
 
 const styles = {
   loginButtons: {
@@ -25,6 +26,10 @@ const styles = {
 };
 
 class Login extends Component {
+  handleLoginSuccess = () => {
+    Router.push('/');
+  };
+
   handleGoogleLoginButtonClick = () => {
     const { gapi } = window;
 
@@ -40,7 +45,7 @@ class Login extends Component {
 
         auth2.signIn().then((user) => {
           const socialMediaAccessToken = user.getAuthResponse().id_token;
-          this.props.login({ socialMediaAccessToken });
+          this.props.login({ socialMediaAccessToken }, {}, this.handleLoginSuccess);
         });
       } else {
         console.error('googleClientId is missing in config.public.auth');
