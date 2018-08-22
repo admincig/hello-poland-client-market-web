@@ -29,18 +29,13 @@ export default store => () => {
   }
 };
 
-export const withLocalStorageProfile = ({ dispatch }) => {
-  if (window) {
-    const ls = window.localStorage;
-    const lsProfile = ls.getItem(LS_KEY);
-
-    if (lsProfile) {
-      const { loginSuccess } = profileActions;
-      const { credentials, isAuthenticated } = JSON.parse(lsProfile);
-
-      if (isAuthenticated) {
-        dispatch(loginSuccess(credentials));
-      }
-    }
+export const getPersistedProfileState = () => {
+  let profileState;
+  try {
+    profileState = JSON.parse(localStorage.getItem(LS_KEY));
+  } catch (e) {
+    profileState = null;
   }
+
+  return profileState;
 };

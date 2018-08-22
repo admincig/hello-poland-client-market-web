@@ -9,7 +9,6 @@ import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import { Provider } from 'react-redux';
-import { withLocalStorageProfile } from 'services/redux/profileSubscriber';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -38,8 +37,6 @@ class MyApp extends App {
     if (jssStyles && jssStyles.parentNode) {
       jssStyles.parentNode.removeChild(jssStyles);
     }
-
-    withLocalStorageProfile(this.props.reduxStore);
   }
 
   render() {

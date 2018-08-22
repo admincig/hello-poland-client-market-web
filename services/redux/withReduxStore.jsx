@@ -3,6 +3,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import initializeStore from './store';
 import { getPersistedCartState } from './cartSubscriber';
+import { getPersistedProfileState } from './profileSubscriber';
 
 const isServer = typeof window === 'undefined';
 const __NEXT_REDUX_STORE__ = '__NEXT_REDUX_STORE__';
@@ -16,10 +17,12 @@ function getOrCreateStore(initialState) {
   // Create store if unavailable on the client and set it on the window object
   if (!window[__NEXT_REDUX_STORE__]) {
     const persistedCartState = getPersistedCartState();
+    const persistedProfileState = getPersistedProfileState();
 
     window[__NEXT_REDUX_STORE__] = initializeStore({
       ...initialState,
       cart: persistedCartState || initialState.cart,
+      profile: persistedProfileState || initialState.profile,
     });
   }
   return window[__NEXT_REDUX_STORE__];
