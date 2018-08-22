@@ -21,6 +21,21 @@ const styles = {
 };
 
 class Login extends Component {
+  handleGoogleLoginButtonClick = () => {
+    const gapi = window.gapi;
+    if (!gapi) { return; }
+
+    gapi.load('auth2', () => {
+      // Retrieve the singleton for the GoogleAuth library and set up the client.
+      const auth2 = gapi.auth2.init({
+        client_id: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
+        // cookiepolicy: 'single_host_origin',
+        // Request scopes in addition to 'profile' and 'email'
+        // scope: 'additional_scope'
+      });
+    });
+  };
+
   render() {
     const { classes } = this.props;
     return (
@@ -42,6 +57,7 @@ class Login extends Component {
               className={classes.loginButton}
               iconUrl="/static/images/icon-google-2x.png"
               color="#ea4336"
+              onClick={this.handleGoogleLoginButtonClick}
             >
               Zaloguj się przez Google
             </LoginSocialButton>
