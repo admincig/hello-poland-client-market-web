@@ -41,12 +41,15 @@ const LoginSocialButton = ({
 LoginSocialButton.propTypes = {
   className: PropTypes.string,
   classes: PropTypes.shape({}).isRequired,
+  color: PropTypes.string.isRequired,
   children: PropTypes.node.isRequired,
+  disabled: PropTypes.bool,
   iconUrl: PropTypes.string.isRequired,
 };
 
 LoginSocialButton.defaultProps = {
   className: '',
+  disabled: false,
 };
 
 export default withStyles(styles)(LoginSocialButton);
