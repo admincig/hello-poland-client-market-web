@@ -1,10 +1,13 @@
 import React, { Component } from 'react';
+import { compose } from 'redux';
+import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import LoginSocialButton from 'components/LoginSocialButton';
+import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 
 const styles = {
   loginButtons: {
@@ -22,16 +25,19 @@ const styles = {
 
 class Login extends Component {
   handleGoogleLoginButtonClick = () => {
-    const gapi = window.gapi;
+    const { gapi } = window;
+
     if (!gapi) { return; }
 
     gapi.load('auth2', () => {
       // Retrieve the singleton for the GoogleAuth library and set up the client.
       const auth2 = gapi.auth2.init({
         client_id: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
-        // cookiepolicy: 'single_host_origin',
-        // Request scopes in addition to 'profile' and 'email'
-        // scope: 'additional_scope'
+      });
+
+      auth2.signIn().then((user) => {
+        const socialMediaAccessToken = user.getAuthResponse().id_token;
+        this.props.login({ socialMediaAccessToken });
       });
     });
   };
@@ -70,10 +76,19 @@ class Login extends Component {
 
 Login.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  login: PropTypes.func.isRequired,
 };
 
 Login.defaultProps = {
 
 };
 
-export default withStyles(styles)(Login);
+
+const mapDispatchToProps = {
+  login: profileActions.login,
+};
+
+export default compose(
+  withStyles(styles),
+  connect(null, mapDispatchToProps),
+)(Login);
