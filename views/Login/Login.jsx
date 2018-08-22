@@ -60,7 +60,7 @@ class Login extends Component {
   };
 
   render() {
-    const { classes, isAuthenticated } = this.props;
+    const { classes } = this.props;
 
     return (
       <Layout>
