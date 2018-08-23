@@ -10,8 +10,9 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Link from 'next/link';
 // TODO: import order from commons
-import { actions as orderActions } from 'redux/order';
+import { actions as orderActions, selectors as orderSelectors } from 'redux/order';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
+import parseP24Transaction from 'services/parseP24Transaction';
 import OrderForm from './components/OrderForm';
 
 const styles = {
@@ -33,6 +34,32 @@ class Order extends Component {
       details: formData,
     });
   };
+
+  submitPaymentForm = ({ transactionParams }) => {
+    const form = document.createElement('form');
+    const params = parseP24Transaction(transactionParams);
+
+    form.setAttribute('method', 'post');
+    form.setAttribute('action', 'https://sandbox.przelewy24.pl/trnDirect');
+
+    Object.keys(params).forEach((key) => {
+      const input = document.createElement('input');
+      input.setAttribute('type', 'hidden');
+      input.setAttribute('name', key);
+      input.setAttribute('value', params[key]);
+      form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+
+    form.submit();
+  };
+
+  componentDidUpdate(prevProps) {
+    if (prevProps.transaction !== this.props.transaction) {
+      this.submitPaymentForm(this.props.transaction);
+    }
+  }
 
   render() {
     const { classes, isAuthenticated } = this.props;
@@ -62,6 +89,7 @@ Order.propTypes = {
   entries: PropTypes.arrayOf(PropTypes.object).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   sendOrder: PropTypes.func.isRequired,
+  transaction: PropTypes.shape({}).isRequired,
 };
 
 Order.defaultProps = {
@@ -72,6 +100,7 @@ Order.defaultProps = {
 const mapStateToProps = state => ({
   entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
+  transaction: orderSelectors.getTransaction(state),
 });
 
 const mapDispatchToProps = {
