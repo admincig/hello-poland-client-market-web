@@ -10,9 +10,9 @@ function parseP24Transaction({
   urlStatus,
   passageCart,
   crc,
+  sign,
 }) {
-
-  const sign = md5(`${sessionId}|${merchantId}|${amount}|${currency}|${crc}`);
+  const p24Sign = sign || md5(`${sessionId}|${merchantId}|${amount}|${currency}|${crc}`);
 
   return {
     p24_merchant_id: merchantId,
@@ -28,7 +28,7 @@ function parseP24Transaction({
     p24_url_return: `${window.location.origin}/payment/success`,
     p24_url_status: urlStatus,
     p24_api_version: 3.2,
-    p24_sign: sign,
+    p24_sign: p24Sign,
     ...passageCart.reduce((acc, cartItem, index) => {
       const itemIndex = index + 1;
       return {
