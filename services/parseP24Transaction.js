@@ -24,7 +24,7 @@ function parseP24Transaction({
     p24_email: email,
     // TODO: get country from transactionParams
     p24_country: 'PL',
-    p24_url_return: 'https://hpl.fream.pl/return',
+    p24_language: 'pl',
     p24_url_status: urlStatus,
     p24_api_version: 3.2,
     p24_sign: sign,
