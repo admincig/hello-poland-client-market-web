@@ -26,14 +26,11 @@ const styles = {
 };
 
 class Order extends Component {
-  handleSubmit = (formData) => {
-    const { entries, sendOrder } = this.props;
-
-    sendOrder({
-      entries: entries.map(({ id, date, quantity }) => ({ id, date, quantity })),
-      details: formData,
-    });
-  };
+  componentDidUpdate(prevProps) {
+    if (prevProps.transaction !== this.props.transaction) {
+      this.submitPaymentForm(this.props.transaction);
+    }
+  }
 
   submitPaymentForm = ({ transactionParams }) => {
     const form = document.createElement('form');
@@ -55,11 +52,14 @@ class Order extends Component {
     form.submit();
   };
 
-  componentDidUpdate(prevProps) {
-    if (prevProps.transaction !== this.props.transaction) {
-      this.submitPaymentForm(this.props.transaction);
-    }
-  }
+  handleSubmit = (formData) => {
+    const { entries, sendOrder } = this.props;
+
+    sendOrder({
+      entries: entries.map(({ id, date, quantity }) => ({ id, date, quantity })),
+      details: formData,
+    });
+  };
 
   render() {
     const { classes, isAuthenticated } = this.props;
