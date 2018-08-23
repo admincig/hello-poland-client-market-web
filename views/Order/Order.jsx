@@ -28,11 +28,11 @@ const styles = {
 class Order extends Component {
   componentDidUpdate(prevProps) {
     if (prevProps.transaction !== this.props.transaction) {
-      this.submitPaymentForm(this.props.transaction);
+      this.submitHiddenPaymentForm(this.props.transaction);
     }
   }
 
-  submitPaymentForm = ({ transactionParams }) => {
+  submitHiddenPaymentForm = ({ transactionParams }) => {
     const form = document.createElement('form');
     const params = parseP24Transaction(transactionParams);
 
