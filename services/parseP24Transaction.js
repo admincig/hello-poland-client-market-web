@@ -32,6 +32,7 @@ function parseP24Transaction({
     ...passageCart.reduce((acc, cartItem, index) => {
       const itemIndex = index + 1;
       return {
+        ...acc,
         [`p24_name_${itemIndex}`]: cartItem.name,
         [`p24_description_${itemIndex}`]: cartItem.description,
         [`p24_quantity_${itemIndex}`]: cartItem.quantity,
