@@ -20,7 +20,7 @@ const cartSubscriber = store => () => {
   const prevState = currentState;
   currentState = cartSelector.getState(store.getState());
 
-  if (currentState !== prevState && !isServer) {
+  if (!isServer && currentState !== prevState) {
     localStorage.setItem(LS_KEY, JSON.stringify(currentState));
   }
 };

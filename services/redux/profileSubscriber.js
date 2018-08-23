@@ -2,10 +2,10 @@ import { types as profileTypes, name } from '@hello-poland/commons/redux/profile
 
 const LS_KEY = name;
 
-const isNodeProcess = () => Object.prototype.toString.call(global.process) === '[object process]';
+const isServer = typeof window === 'undefined';
 
 export default store => () => {
-  if (!isNodeProcess()) {
+  if (!isServer) {
     const ls = window.localStorage;
     const state = store.getState();
     const { lastAction } = state.config;
