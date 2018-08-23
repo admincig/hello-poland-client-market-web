@@ -32,12 +32,12 @@ class Order extends Component {
     }
   }
 
-  submitHiddenPaymentForm = ({ transactionParams }) => {
+  submitHiddenPaymentForm = ({ transactionParams, isSandbox }) => {
     const form = document.createElement('form');
     const params = parseP24Transaction(transactionParams);
 
     form.setAttribute('method', 'post');
-    form.setAttribute('action', 'https://sandbox.przelewy24.pl/trnDirect');
+    form.setAttribute('action', isSandbox ? 'https://sandbox.przelewy24.pl/trnDirect' : 'https://secure.przelewy24.pl/trnDirect');
 
     Object.keys(params).forEach((key) => {
       const input = document.createElement('input');
