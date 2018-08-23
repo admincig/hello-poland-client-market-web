@@ -1,1 +1,3 @@
-export default dateObj => `${dateObj.toISOString().slice(0, -8)}Z`;
+import format from 'date-fns/format';
+
+export default dateObj => format(dateObj, 'YYYY-MM-DDTHH:mmZ');
