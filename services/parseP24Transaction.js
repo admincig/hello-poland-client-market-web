@@ -38,7 +38,7 @@ function parseP24Transaction({
     p24_url_return: `${window.location.origin}/payment/success`,
     p24_url_status: urlStatus,
     // p24_time_limit
-    // p24_wait_for_result
+    p24_wait_for_result: 1,
     // p24_channel
     // p24_shipping
     // p24_transfer_label
