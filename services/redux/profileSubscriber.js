@@ -1,6 +1,6 @@
-import { types as profileTypes } from '@hello-poland/commons/redux/profile';
+import { types as profileTypes, name } from '@hello-poland/commons/redux/profile';
 
-const LS_KEY = 'profile';
+const LS_KEY = name;
 
 const isNodeProcess = () => Object.prototype.toString.call(global.process) === '[object process]';
 
