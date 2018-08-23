@@ -7,6 +7,11 @@ function parseP24Transaction({
   currency,
   description,
   email,
+  client,
+  address,
+  zip,
+  city,
+  phone,
   urlStatus,
   passageCart,
   crc,
@@ -22,13 +27,24 @@ function parseP24Transaction({
     p24_currency: currency,
     p24_description: description,
     p24_email: email,
-    // TODO: get country from transactionParams
-    p24_country: 'PL',
+    p24_client: client,
+    p24_address: address,
+    p24_zip: zip,
+    p24_city: city,
+    p24_country: 'PL', // TODO: get country from transactionParams
+    p24_phone: phone,
     p24_language: 'pl',
+    // p24_method:
     p24_url_return: `${window.location.origin}/payment/success`,
     p24_url_status: urlStatus,
+    // p24_time_limit
+    // p24_wait_for_result
+    // p24_channel
+    // p24_shipping
+    // p24_transfer_label
     p24_api_version: 3.2,
     p24_sign: p24Sign,
+    // p24_encoding
     ...passageCart.reduce((acc, cartItem, index) => {
       const itemIndex = index + 1;
       return {
