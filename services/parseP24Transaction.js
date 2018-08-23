@@ -25,6 +25,7 @@ function parseP24Transaction({
     // TODO: get country from transactionParams
     p24_country: 'PL',
     p24_language: 'pl',
+    p24_url_return: `${window.location.origin}/payment/success`,
     p24_url_status: urlStatus,
     p24_api_version: 3.2,
     p24_sign: sign,
