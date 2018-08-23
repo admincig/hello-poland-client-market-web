@@ -5,8 +5,7 @@ import config from 'config';
 import createHTTPClient from 'services/httpClient';
 import rootReducer from './rootReducer';
 import logic from './logic';
-import profileSubscriber from './profileSubscriber';
-import cartSubscriber from './cartSubscriber';
+import getPersistedState, { subscribers } from './localStorage';
 
 export default function createInitializedStore(initialState = { config }) {
   const logicMiddleware = createLogicMiddleware(logic);
@@ -18,6 +17,7 @@ export default function createInitializedStore(initialState = { config }) {
       view: {
         title: config.public.name,
       },
+      ...getPersistedState(initialState),
     },
     composeWithDevTools((
       applyMiddleware((
@@ -32,8 +32,7 @@ export default function createInitializedStore(initialState = { config }) {
 
   store.logicMiddleware = logicMiddleware;
 
-  store.subscribe(profileSubscriber(store));
-  store.subscribe(cartSubscriber(store));
+  subscribers.forEach(subscriber => store.subscribe(subscriber(store)));
 
   // Uncomment to debug redux in browser console
   // logicMiddleware.monitor$.subscribe(o$ => console.log(o$));
