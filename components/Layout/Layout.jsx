@@ -5,16 +5,9 @@ import { selectors as viewSelectors } from 'redux/view';
 import { selectors as profileSelectors, actions as profileActions } from '@hello-poland/commons/redux/profile';
 import Header from './Header';
 
-const Layout = ({
-  children, documentTitle, isAuthenticated, logout, profile,
-}) => (
+const Layout = ({ children, ...props }) => (
   <Fragment>
-    <Header
-      documentTitle={documentTitle}
-      isAuthenticated={isAuthenticated}
-      logout={logout}
-      profile={profile}
-    />
+    <Header {...props} />
     {children}
   </Fragment>
 );
@@ -24,15 +17,9 @@ Layout.propTypes = {
     PropTypes.node,
     PropTypes.object,
   ]).isRequired,
-  documentTitle: PropTypes.string.isRequired,
-  isAuthenticated: PropTypes.bool.isRequired,
-  logout: PropTypes.func.isRequired,
-  profile: PropTypes.shape({}),
 };
 
-Layout.defaultProps = {
-  profile: null,
-};
+Layout.defaultProps = {};
 
 const mapStateToProps = state => ({
   documentTitle: viewSelectors.getDocumentTitle(state),
