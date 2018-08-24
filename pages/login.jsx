@@ -1,3 +1,13 @@
 import LoginView from 'views/Login';
 
-export default LoginView;
+const Login = (props) => (
+  <LoginView {...props} />
+);
+
+Login.getInitialProps = ({ query }) => {
+  return {
+    returnUrl: query.returnUrl,
+  };
+};
+
+export default Login;
