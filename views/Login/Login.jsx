@@ -38,11 +38,8 @@ class Login extends Component {
   }
 
   componentDidUpdate() {
-    if (this.props.returnUrl === '/order') {
-      if (this.props.profile && this.props.profile.email) {
-        Router.push(this.props.returnUrl);
-      }
-    } else if (this.props.isAuthenticated) {
+    const { isAuthenticated, profile } = this.props;
+    if (isAuthenticated && profile && profile.email) {
       Router.push(this.props.returnUrl);
     }
   }
