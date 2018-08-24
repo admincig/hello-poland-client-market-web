@@ -1,7 +1,6 @@
 import { logic as cartLogic } from '@hello-poland/commons/redux/cart';
 import { logic as configLogic } from 'redux/config';
-// TODO: import order from commons
-import { logic as orderLogic } from 'redux/order';
+import { logic as orderLogic } from '@hello-poland/commons/redux/order';
 import { logic as profileLogic } from '@hello-poland/commons/redux/profile';
 import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
 import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';

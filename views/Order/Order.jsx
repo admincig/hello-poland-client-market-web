@@ -9,8 +9,7 @@ import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Link from 'next/link';
-// TODO: import order from commons
-import { actions as orderActions, selectors as orderSelectors } from 'redux/order';
+import { actions as orderActions, selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
 import OrderForm from './components/OrderForm';
