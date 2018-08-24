@@ -66,7 +66,12 @@ class Login extends Component {
         auth2.signIn()
           .then((user) => {
             const socialMediaAccessToken = user.getAuthResponse().id_token;
-            this.props.login({ socialMediaAccessToken }, {}, this.handleLoginSuccess);
+            this.props.login({
+              data: {
+                socialMediaAccessToken
+              },
+              onSuccess: this.handleLoginSuccess,
+            });
           })
           .catch(this.handleLoginFailure);
       } else {

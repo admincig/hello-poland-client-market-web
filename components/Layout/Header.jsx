@@ -46,7 +46,7 @@ class Header extends Component {
       this.handleMenuClose();
     }
 
-    logout(null, {}, () => Router.push('/'));
+    logout({ onSuccess: () => Router.push('/') });
   };
 
   handleMenuOpen = (event) => {
