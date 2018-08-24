@@ -68,7 +68,7 @@ class Login extends Component {
             const socialMediaAccessToken = user.getAuthResponse().id_token;
             this.props.login({
               data: {
-                socialMediaAccessToken
+                socialMediaAccessToken,
               },
               onSuccess: this.handleLoginSuccess,
             });
