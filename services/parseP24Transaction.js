@@ -1,5 +1,3 @@
-import md5 from 'md5';
-
 function parseP24Transaction({
   merchantId,
   sessionId,
@@ -14,11 +12,8 @@ function parseP24Transaction({
   phone,
   urlStatus,
   passageCart,
-  crc,
   sign,
 }) {
-  const p24Sign = sign || md5(`${sessionId}|${merchantId}|${amount}|${currency}|${crc}`);
-
   return {
     p24_merchant_id: merchantId,
     p24_pos_id: merchantId,
@@ -43,7 +38,7 @@ function parseP24Transaction({
     // p24_shipping
     // p24_transfer_label
     p24_api_version: 3.2,
-    p24_sign: p24Sign,
+    p24_sign: sign,
     // p24_encoding
     ...passageCart.reduce((acc, cartItem, index) => {
       const itemIndex = index + 1;
