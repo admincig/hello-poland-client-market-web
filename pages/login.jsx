@@ -1,12 +1,15 @@
+import React from 'react';
 import LoginView from 'views/Login';
 
-const Login = (props) => (
+const Login = props => (
   <LoginView {...props} />
 );
 
 Login.getInitialProps = ({ query }) => {
+  const { returnUrl } = query;
+
   return {
-    returnUrl: query.returnUrl,
+    returnUrl,
   };
 };
 

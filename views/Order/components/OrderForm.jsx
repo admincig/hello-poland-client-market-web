@@ -66,6 +66,7 @@ const OrderForm = ({ onSubmit, initialValues }) => (
 
 OrderForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
+  initialValues: PropTypes.shape({}).isRequired,
 };
 
 OrderForm.defaultProps = {};
