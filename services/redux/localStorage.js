@@ -1,7 +1,6 @@
 import { name as profileName } from '@hello-poland/commons/redux/profile';
 import { name as cartName } from '@hello-poland/commons/redux/cart';
-// TODO: import profileSubscriber from commons
-import profileSubscriber, { getPersistedProfileState } from './profileSubscriber';
+import profileSubscriber, { getPersistedProfileState } from '@hello-poland/commons/services/redux/profileSubscriber';
 import cartSubscriber, { getPersistedCartState } from './cartSubscriber';
 
 const isServer = typeof window === 'undefined';
