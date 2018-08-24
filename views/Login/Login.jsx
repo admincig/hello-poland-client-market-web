@@ -31,15 +31,24 @@ class Login extends Component {
     disableLoginButtons: false,
   };
 
-  componentDidUpdate() {
+  componentDidMount() {
     if (this.props.isAuthenticated) {
-      Router.push('/');
+      Router.push(this.props.returnUrl);
+    }
+  }
+
+  componentDidUpdate() {
+    if (this.props.returnUrl === '/order') {
+      if (this.props.profile && this.props.profile.email) {
+        Router.push(this.props.returnUrl);
+      }
+    } else if (this.props.isAuthenticated) {
+      Router.push(this.props.returnUrl);
     }
   }
 
   handleLoginSuccess = () => {
     NProgress.done();
-    Router.push('/');
   };
 
   handleLoginFailure = () => {
@@ -119,14 +128,19 @@ Login.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
+  profile: PropTypes.shape({
+    email: PropTypes.string.isRequired,
+  }).isRequired,
+  returnUrl: PropTypes.string,
 };
 
 Login.defaultProps = {
-
+  returnUrl: '/',
 };
 
 const mapStateToProps = state => ({
   isAuthenticated: profileSelectors.isAuthenticated(state),
+  profile: profileSelectors.getProfile(state),
 });
 
 const mapDispatchToProps = {
