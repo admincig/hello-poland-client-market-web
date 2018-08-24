@@ -3,8 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import Grid from '@material-ui/core/Grid';
 import withStyles from '@material-ui/core/styles/withStyles';
 import EventCard from 'components/EventCard';
@@ -18,7 +17,8 @@ const styles = {
 };
 
 const Sights = ({ classes, sight }) => (
-  <Layout>
+  <React.Fragment>
+    <Header />
     <Content className={classes.content}>
       {(sight && sight.id) ?
         <React.Fragment>
@@ -45,7 +45,7 @@ const Sights = ({ classes, sight }) => (
         <Loader />
       }
     </Content>
-  </Layout>
+  </React.Fragment>
 );
 
 Sights.propTypes = {

@@ -3,8 +3,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import LoginSocialButton from 'components/LoginSocialButton';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
@@ -90,7 +89,8 @@ class Login extends Component {
     const { classes } = this.props;
 
     return (
-      <Layout>
+      <React.Fragment>
+        <Header />
         <Content>
           <Typography variant="headline" color="primary" gutterBottom>Zaloguj</Typography>
           <Typography variant="subheading" gutterBottom>
@@ -116,7 +116,7 @@ class Login extends Component {
             </LoginSocialButton>
           </div>
         </Content>
-      </Layout>
+      </React.Fragment>
     );
   }
 }

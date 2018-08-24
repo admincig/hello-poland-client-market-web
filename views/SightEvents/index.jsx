@@ -2,8 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
@@ -51,7 +50,8 @@ class SightEvents extends Component {
   render() {
     const { classes, sightEvent } = this.props;
     return (
-      <Layout>
+      <React.Fragment>
+        <Header />
         <Content className={classes.content}>
           {(sightEvent && sightEvent.id) ?
             <React.Fragment>
@@ -78,7 +78,7 @@ class SightEvents extends Component {
             <Loader />
           }
         </Content>
-      </Layout>
+      </React.Fragment>
     );
   }
 }

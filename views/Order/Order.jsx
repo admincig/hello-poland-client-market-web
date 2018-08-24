@@ -4,8 +4,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
@@ -47,7 +46,8 @@ class Order extends Component {
     const { classes, isAuthenticated } = this.props;
 
     return (
-      <Layout>
+      <React.Fragment>
+        <Header />
         <Content>
           <Typography variant="headline" color="primary">Zamówienie</Typography>
           <NoSsr>
@@ -64,7 +64,7 @@ class Order extends Component {
             <OrderForm onSubmit={this.handleSubmit} initialValues={this.initialFormValues} />
           </NoSsr>
         </Content>
-      </Layout>
+      </React.Fragment>
     );
   }
 }

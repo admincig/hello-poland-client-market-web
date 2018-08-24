@@ -1,5 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
+import { connect } from 'react-redux';
+import { selectors as viewSelectors } from 'redux/view';
+import { selectors as profileSelectors, actions as profileActions } from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
 import AppBar from '@material-ui/core/AppBar';
 import Grid from '@material-ui/core/Grid';
@@ -142,4 +146,18 @@ Header.defaultProps = {
   profile: null,
 };
 
-export default withStyles(styles)(Header);
+
+const mapStateToProps = state => ({
+  documentTitle: viewSelectors.getDocumentTitle(state),
+  isAuthenticated: profileSelectors.isAuthenticated(state),
+  profile: profileSelectors.getProfile(state),
+});
+
+const mapDispatchToProps = {
+  logout: profileActions.logout,
+};
+
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps, mapDispatchToProps),
+)(Header);
