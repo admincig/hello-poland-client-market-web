@@ -56,7 +56,7 @@ class Order extends Component {
               <Typography gutterBottom>
                 Nie trać czasu na wpisywanie danych - zaloguj się teraz!
               </Typography>
-              <Link href="/login" passHref>
+              <Link href="/login?returnUrl=/order" passHref>
                 <Button variant="contained" color="primary">Zaloguj</Button>
               </Link>
             </div>
