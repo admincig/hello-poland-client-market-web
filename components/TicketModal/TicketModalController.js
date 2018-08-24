@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import PropTypes from 'prop-types';
 import _find from 'lodash/find';
+import getISOStringWithoutSeconds from 'utils/getISOStringWithoutSeconds';
 
 class TicketModalController extends Component {
   state = {
@@ -53,8 +54,7 @@ class TicketModalController extends Component {
     } else if (this.props.onSubmit) {
       const { poolDefinition, sightEvent } = this.props;
       const { ticketDefinitions } = poolDefinition;
-
-      const date = this.state.date.toISOString();
+      const date = getISOStringWithoutSeconds(this.state.date);
 
       const entries = Object.keys(this.state.ticketsQty).map((entryId) => {
         const entry = _find(ticketDefinitions, { id: +entryId });

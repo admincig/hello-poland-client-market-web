@@ -7,7 +7,6 @@ import ResponsiveImage from 'components/ResponsiveImage';
 import Contacts from 'components/Contacts';
 import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
-import classNames from 'classnames';
 
 const styles = ({
   header: {
@@ -30,15 +29,13 @@ const styles = ({
     flex: '0 0 100%',
     width: '100%',
     height: '100%',
+    maxWidth: 850,
     display: 'block',
     marginBottom: 8,
   },
   sectionTitle: {
     paddingTop: 24,
     paddingBottom: 8,
-  },
-  column: {
-    maxWidth: 630,
   },
   ad: {
     flex: '0 1 314px',
@@ -86,10 +83,10 @@ const SpotDetails = ({
         <Typography variant="headline" color="primary">{name}</Typography>
         <StarScore value={score} className={classes.score} />
       </div>
-      {lead && <Typography gutterBottom className={classes.column}>{lead}</Typography>}
+      {lead && <Typography gutterBottom>{lead}</Typography>}
       <div className={classes.imageContainer}>
         <ResponsiveImage
-          className={classNames(classes.image, classes.column)}
+          className={classes.image}
           src={mainImage}
           alt={name}
           title={name}
@@ -97,8 +94,8 @@ const SpotDetails = ({
         <div className={classes.ad} />
       </div>
       <SectionTitle>{descriptionTitle}</SectionTitle>
-      <Typography className={classes.column}>{description}</Typography>
-      <div className={classNames(classes.contactContainer, classes.column)}>
+      <Typography>{description}</Typography>
+      <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
         <div className={classes.adsContainer}>
           <div className={classes.adSmall} />
