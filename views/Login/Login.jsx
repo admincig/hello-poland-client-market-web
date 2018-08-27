@@ -55,7 +55,7 @@ class Login extends Component {
   };
 
   handleGoogleLoginButtonClick = () => {
-
+    const { gapi } = window;
 
     this.setState({ disableLoginButtons: true });
     NProgress.start();
