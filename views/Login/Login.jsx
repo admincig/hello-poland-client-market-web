@@ -32,6 +32,9 @@ const styles = {
     alignItems: 'center',
     paddingRight: 16,
   },
+  regulationsLabel: {
+    cursor: 'pointer',
+  },
 };
 
 class Login extends Component {
@@ -163,11 +166,12 @@ class Login extends Component {
             </LoginSocialButton>
             <div className={classes.regulations}>
               <Checkbox
+                id="regulations"
                 color="primary"
                 checked={!this.state.disableLoginButtons}
                 onChange={this.handleRegulationsCheckboxChange}
               />
-              <Typography>
+              <Typography component="label" for="regulations" className={classes.regulationsLabel}>
                 Akceptuję
                 {' '}
                 <ExternalLink href="https://hello-poland.com.pl/regulamin/">
