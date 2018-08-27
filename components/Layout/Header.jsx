@@ -112,6 +112,13 @@ class Header extends Component {
                   onClose={this.handleMenuClose}
                 >
                   <MenuItem disabled>{name || email}</MenuItem>
+                  <li>
+                    <Link href="/tickets" passHref>
+                      <MenuItem component="a">
+                        Moje Bilety
+                      </MenuItem>
+                    </Link>
+                  </li>
                   <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
                 </Menu>
               </React.Fragment>
