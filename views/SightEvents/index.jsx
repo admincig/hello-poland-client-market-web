@@ -14,9 +14,7 @@ import Router from 'next/router';
 import Tickets from './components/Tickets';
 
 const styles = {
-  content: {
-    maxWidth: 978,
-  },
+  content: {},
 };
 
 class SightEvents extends Component {

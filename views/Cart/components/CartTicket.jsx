@@ -15,6 +15,9 @@ const styles = {
   root: {
     position: 'relative',
   },
+  header: {
+    paddingRight: 48,
+  },
   entry: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -41,6 +44,7 @@ const CartTicket = ({
   return (
     <Card className={classNames(classes.root, className)}{...props}>
       <CardHeader
+        className={classes.header}
         title={`${name}, ${city}`}
         subheader={formatDate(entries[0].date)}
       />

@@ -12,14 +12,17 @@ import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 import formatPrice from 'utils/formatPrice';
 
-const styles = {
+const styles = theme => ({
   root: {
     position: 'relative',
     display: 'block',
     textDecoration: 'none',
   },
   media: {
-    height: 130,
+    height: 230,
+    [theme.breakpoints.down('sm')]: {
+      height: 120,
+    },
   },
   content: {
     padding: 16,
@@ -65,7 +68,7 @@ const styles = {
     top: 8,
     right: 8,
   },
-};
+});
 
 const EventCard = ({
   classes, className, data, showBuyButton, ...other
