@@ -34,10 +34,9 @@ class Login extends Component {
 
   componentDidMount() {
     loadScript('https://connect.facebook.net/en_US/sdk.js');
-    const { gapi } = window;
-    if (gapi) {
-      gapi.load('auth2');
-    }
+    loadScript('https://apis.google.com/js/platform.js', () => {
+      window.gapi.load('auth2');
+    });
   }
 
   componentDidUpdate() {
