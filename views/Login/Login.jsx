@@ -6,7 +6,9 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import Typography from '@material-ui/core/Typography';
+import Checkbox from '@material-ui/core/Checkbox';
 import LoginSocialButton from 'components/LoginSocialButton';
+import ExternalLink from 'components/ExternalLink';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
 import Router from 'next/router';
@@ -24,6 +26,11 @@ const styles = {
     marginBottom: 16,
     minWidth: 240,
     justifyContent: 'normal',
+  },
+  regulations: {
+    display: 'flex',
+    alignItems: 'center',
+    paddingRight: 16,
   },
 };
 
@@ -110,6 +117,12 @@ class Login extends Component {
     }
   };
 
+  handleRegulationsCheckboxChange = (event, checked) => {
+    this.setState({
+      disableLoginButtons: !checked,
+    });
+  };
+
   login = (token) => {
     this.props.login({
       data: {
@@ -148,6 +161,22 @@ class Login extends Component {
             >
               Zaloguj się przez Google
             </LoginSocialButton>
+            <div className={classes.regulations}>
+              <Checkbox
+                color="primary"
+                checked={!this.state.disableLoginButtons}
+                onChange={this.handleRegulationsCheckboxChange}
+              />
+              <Typography>
+                Akceptuję
+                {' '}
+                <ExternalLink href="https://hello-poland.com.pl/regulamin/">
+                  regulamin
+                </ExternalLink>
+                {' '}
+                Hello Poland
+              </Typography>
+            </div>
           </div>
         </Content>
       </Layout>
