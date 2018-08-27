@@ -11,6 +11,7 @@ import { actions as profileActions, selectors as profileSelectors } from '@hello
 import config from 'config';
 import Router from 'next/router';
 import NProgress from 'nprogress';
+import loadScript from 'utils/loadScript';
 
 const styles = {
   loginButtons: {
@@ -32,6 +33,7 @@ class Login extends Component {
   };
 
   componentDidMount() {
+    loadScript('https://connect.facebook.net/en_US/sdk.js');
     const { gapi } = window;
     if (gapi) {
       gapi.load('auth2');
