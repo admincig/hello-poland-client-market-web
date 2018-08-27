@@ -129,7 +129,7 @@ Login.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   login: PropTypes.func.isRequired,
   profile: PropTypes.shape({
-    email: PropTypes.string.isRequired,
+    email: PropTypes.string,
   }).isRequired,
   returnUrl: PropTypes.string,
 };

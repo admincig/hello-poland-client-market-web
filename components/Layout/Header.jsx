@@ -137,7 +137,7 @@ Header.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   logout: PropTypes.func.isRequired,
   profile: PropTypes.shape({
-    email: PropTypes.string.isRequired,
+    email: PropTypes.string,
     name: PropTypes.string,
   }),
 };
