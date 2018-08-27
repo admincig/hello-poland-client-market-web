@@ -31,6 +31,13 @@ class Login extends Component {
     disableLoginButtons: false,
   };
 
+  componentDidMount() {
+    const { gapi } = window;
+    if (gapi) {
+      gapi.load('auth2');
+    }
+  }
+
   componentDidUpdate() {
     if (this.props.isAuthenticated) {
       Router.push('/');
@@ -48,36 +55,34 @@ class Login extends Component {
   };
 
   handleGoogleLoginButtonClick = () => {
-    const { gapi } = window;
+
 
     this.setState({ disableLoginButtons: true });
     NProgress.start();
 
     if (!gapi) { return; }
 
-    gapi.load('auth2', () => {
-      const { googleClientId } = config.public.auth || {};
+    const { googleClientId } = config.public.auth || {};
 
-      if (googleClientId) {
-        const auth2 = gapi.auth2.init({
-          client_id: googleClientId,
-        });
+    if (googleClientId) {
+      const auth2 = gapi.auth2.init({
+        client_id: googleClientId,
+      });
 
-        auth2.signIn()
-          .then((user) => {
-            const socialMediaAccessToken = user.getAuthResponse().id_token;
-            this.props.login({
-              data: {
-                socialMediaAccessToken,
-              },
-              onSuccess: this.handleLoginSuccess,
-            });
-          })
-          .catch(this.handleLoginFailure);
-      } else {
-        console.error('googleClientId is missing in config.public.auth');
-      }
-    });
+      auth2.signIn()
+        .then((user) => {
+          const socialMediaAccessToken = user.getAuthResponse().id_token;
+          this.props.login({
+            data: {
+              socialMediaAccessToken,
+            },
+            onSuccess: this.handleLoginSuccess,
+          });
+        })
+        .catch(this.handleLoginFailure);
+    } else {
+      console.error('googleClientId is missing in config.public.auth');
+    }
   };
 
   render() {
