@@ -171,7 +171,7 @@ class Login extends Component {
                 checked={!this.state.disableLoginButtons}
                 onChange={this.handleRegulationsCheckboxChange}
               />
-              <Typography component="label" for="regulations" className={classes.regulationsLabel}>
+              <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
                 Akceptuję
                 {' '}
                 <ExternalLink href="https://hello-poland.com.pl/regulamin/">
