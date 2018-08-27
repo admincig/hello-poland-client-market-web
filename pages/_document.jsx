@@ -29,6 +29,7 @@ class MyDocument extends Document {
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,500"
           />
           <script src="https://apis.google.com/js/platform.js" async defer />
+          <script src="https://connect.facebook.net/en_US/sdk.js" async defer />
         </Head>
         <body>
           <Main />

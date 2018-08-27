@@ -71,18 +71,48 @@ class Login extends Component {
 
       auth2.signIn()
         .then((user) => {
-          const socialMediaAccessToken = user.getAuthResponse().id_token;
-          this.props.login({
-            data: {
-              socialMediaAccessToken,
-            },
-            onSuccess: this.handleLoginSuccess,
-          });
+          this.login(user.getAuthResponse().id_token);
         })
         .catch(this.handleLoginFailure);
     } else {
       console.error('googleClientId is missing in config.public.auth');
     }
+  };
+
+  handleFacebookLoginButtonClick = () => {
+    const { FB } = window;
+
+    if (!FB) {
+      return;
+    }
+
+    const { facebookAppId } = config.public.auth;
+
+    if (facebookAppId) {
+      FB.init({
+        appId: facebookAppId,
+        cookie: false, // enable cookies to allow the server to access the session
+        xfbml: false, // parse social plugins on this page
+        version: 'v2.8', // use graph api version 2.8
+      });
+
+      FB.login(({ authResponse, status }) => {
+        if (status === 'connected') {
+          this.login(authResponse.accessToken);
+        }
+      }, { scope: 'public_profile,email' });
+    } else {
+      console.error('facebookAppId is missing in config.public.auth');
+    }
+  };
+
+  login = (token) => {
+    this.props.login({
+      data: {
+        socialMediaAccessToken: token,
+      },
+      onSuccess: this.handleLoginSuccess,
+    });
   };
 
   render() {
@@ -100,6 +130,7 @@ class Login extends Component {
               className={classes.loginButton}
               color="#4867aa"
               iconUrl="/static/images/icon-facebook-2x.png"
+              onClick={this.handleFacebookLoginButtonClick}
               disabled={this.state.disableLoginButtons}
             >
               Zaloguj się przez Facebook
