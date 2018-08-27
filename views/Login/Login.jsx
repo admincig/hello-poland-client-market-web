@@ -50,9 +50,10 @@ class Login extends Component {
     Router.push('/');
   };
 
-  handleLoginFailure = () => {
+  handleLoginFailure = (error) => {
     NProgress.done();
     this.setState({ disableLoginButtons: false });
+    console.error(error);
   };
 
   handleGoogleLoginButtonClick = () => {
