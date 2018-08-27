@@ -13,6 +13,7 @@ module.exports = {
     },
     auth: {
       googleClientId: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
+      facebookAppId: '142205959799885',
     },
   },
 };
