@@ -24,7 +24,7 @@ const styles = {
   },
   loginButton: {
     marginBottom: 16,
-    minWidth: 240,
+    minWidth: 256,
     justifyContent: 'normal',
   },
   regulations: {
