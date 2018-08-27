@@ -59,10 +59,12 @@ class Login extends Component {
   handleGoogleLoginButtonClick = () => {
     const { gapi } = window;
 
+    if (!gapi || !gapi.auth2) {
+      return;
+    }
+
     this.setState({ disableLoginButtons: true });
     NProgress.start();
-
-    if (!gapi) { return; }
 
     const { googleClientId } = config.public.auth || {};
 
