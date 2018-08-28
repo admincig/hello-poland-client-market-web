@@ -5,6 +5,7 @@ import order, { name as orderName } from '@hello-poland/commons/redux/order';
 import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
 import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
 import sights, { name as sightsName } from '@hello-poland/commons/redux/sights';
+import tickets, { name as ticketsName } from 'redux/tickets';
 import view, { name as viewName } from 'redux/view';
 
 export default combineReducers({
@@ -18,5 +19,6 @@ export default combineReducers({
     item: {},
     list: [],
   }),
+  [ticketsName]: tickets,
   [viewName]: view,
 });
