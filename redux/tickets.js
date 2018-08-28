@@ -162,20 +162,6 @@ export const actions = {
  * SELECTORS
  */
 
-const getBarcodeById = (state, id) => {
-  const barcodes = getBarcodes(state);
-
-  return barcodes.find(({ id: barcodeId }) => barcodeId === +id) || {};
-};
-
-const getBarcodes = state => getState(state).barcodes;
-
-const getBarcodesByTicketId = (state, id) => {
-  const barcodes = getBarcodes(state);
-
-  return barcodes.filter(({ ticketId }) => ticketId === +id);
-};
-
 /**
  * Returns state
  *
@@ -185,8 +171,22 @@ const getBarcodesByTicketId = (state, id) => {
  */
 const getState = state => state[name];
 
+const getBarcodes = state => getState(state).barcodes;
+
+const getBarcodeById = (state, id) => {
+  const barcodes = getBarcodes(state);
+
+  return barcodes.find(({ id: barcodeId }) => barcodeId === +id) || {};
+};
+
+const getBarcodesByTicketId = (state, id) => {
+  const barcodes = getBarcodes(state);
+
+  return barcodes.filter(({ ticketId }) => ticketId === +id);
+};
+
 const getTicketById = (state, id) => {
-  const items = getState(state).items;
+  const { items } = getState(state);
 
   return items.find(({ id: itemId }) => itemId === +id) || {};
 };
@@ -287,17 +287,19 @@ const initialState = {
 };
 
 const reducer = (state = initialState, action) => {
-  const actions = {
-    [CLEAR_ITEM]: () => ({
-      ...state,
-      barcodes: [],
-      items: [],
-      list: [],
-    }),
-    [CLEAR_TICKETS]: () => ({
-      ...initialState,
-    }),
-    [DELETE_BARCODE]: () => {
+  switch (action.type) {
+    case CLEAR_ITEM:
+      return {
+        ...state,
+        barcodes: [],
+        items: [],
+        list: [],
+      };
+    case CLEAR_TICKETS:
+      return {
+        ...initialState,
+      };
+    case DELETE_BARCODE: {
       const { barcodes } = state;
       const { data: { value } } = action;
       const index = barcodes.findIndex(({ value: barcodeValue }) => barcodeValue === value);
@@ -309,19 +311,21 @@ const reducer = (state = initialState, action) => {
           ...barcodes.slice(index + 1),
         ],
       };
-    },
-    [FETCH_ITEM_SUCCESS]: () => ({
-      ...state,
-      items: [
-        ...state.items,
-        action.data,
-      ],
-    }),
-    [FETCH_LIST_SUCCESS]: () => ({
-      ...state,
-      list: action.data,
-    }),
-    [SET_BARCODE]: () => {
+    }
+    case FETCH_ITEM_SUCCESS:
+      return {
+        ...state,
+        items: [
+          ...state.items,
+          action.data,
+        ],
+      };
+    case FETCH_LIST_SUCCESS:
+      return {
+        ...state,
+        list: action.data,
+      };
+    case SET_BARCODE: {
       const { barcodes } = state;
       const { value } = action.data;
       const index = barcodes.findIndex(({ value: barcodeValue }) => barcodeValue === value);
@@ -334,10 +338,10 @@ const reducer = (state = initialState, action) => {
           ...barcodes.slice(index + 1),
         ],
       };
-    },
-  };
-
-  return (actions[action.type] && actions[action.type]()) || state;
+    }
+    default:
+      return state;
+  }
 };
 
 export default reducer;
