@@ -1,7 +1,7 @@
-import { selectors as cartSelector } from '@hello-poland/commons/redux/cart';
+import { selectors as cartSelector, name } from '@hello-poland/commons/redux/cart';
 
 const isServer = typeof window === 'undefined';
-const LS_KEY = 'cart';
+const LS_KEY = name;
 
 let currentState;
 
@@ -20,7 +20,7 @@ const cartSubscriber = store => () => {
   const prevState = currentState;
   currentState = cartSelector.getState(store.getState());
 
-  if (currentState !== prevState && !isServer) {
+  if (!isServer && currentState !== prevState) {
     localStorage.setItem(LS_KEY, JSON.stringify(currentState));
   }
 };

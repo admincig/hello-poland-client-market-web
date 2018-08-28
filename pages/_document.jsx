@@ -26,8 +26,9 @@ class MyDocument extends Document {
           <meta name="theme-color" content={pageContext.theme.palette.primary.main} />
           <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css?family=Roboto:300,400,500"
+            href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&subset=latin-ext"
           />
+          <script src="https://apis.google.com/js/platform.js" async defer />
         </Head>
         <body>
           <Main />

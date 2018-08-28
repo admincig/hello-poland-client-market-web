@@ -11,5 +11,8 @@ module.exports = {
     axios: {
       baseURL: 'http://localhost:3000/api',
     },
+    auth: {
+      googleClientId: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
+    },
   },
 };

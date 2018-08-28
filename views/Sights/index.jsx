@@ -14,9 +14,7 @@ import Loader from 'components/Loader';
 import Link from 'next/link';
 
 const styles = {
-  content: {
-    maxWidth: 978,
-  },
+  content: {},
 };
 
 const Sights = ({ classes, sight }) => (
