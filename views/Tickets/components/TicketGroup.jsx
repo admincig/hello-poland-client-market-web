@@ -6,8 +6,13 @@ import CardContent from '@material-ui/core/CardContent';
 import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
 import formatDate from 'utils/formatDate';
+import classNames from 'classnames';
 
 const styles = {
+  root: {
+    display: 'block',
+    textDecoration: 'none',
+  },
   entry: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -21,11 +26,13 @@ const styles = {
   },
 };
 
-const TicketGroup = ({ classes, ticket, ...props }) => {
+const TicketGroup = ({
+  classes, className, ticket, ...props
+}) => {
   const { sight, entries, date } = ticket;
 
   return (
-    <Card {...props}>
+    <Card className={classNames(classes.root, className)} {...props}>
       <CardHeader
         className={classes.header}
         title={`${sight.name}, ${sight.location.city}`}
@@ -49,6 +56,7 @@ const TicketGroup = ({ classes, ticket, ...props }) => {
 
 TicketGroup.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  className: PropTypes.string,
   ticket: PropTypes.shape({
     sight: PropTypes.shape({
       location: PropTypes.shape({
@@ -65,7 +73,7 @@ TicketGroup.propTypes = {
 };
 
 TicketGroup.defaultProps = {
-
+  className: '',
 };
 
 export default withStyles(styles)(TicketGroup);

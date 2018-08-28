@@ -3,14 +3,16 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Typography from '@material-ui/core/Typography';
+import Grid from '@material-ui/core/Grid';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
+import Link from 'next/link';
+import TicketGroup from './components/TicketGroup';
 
 const styles = {
-  root: {
-
-  },
+  root: {},
 };
 
 class Tickets extends Component {
@@ -23,12 +25,21 @@ class Tickets extends Component {
   }
 
   render() {
-    const { tickets } = this.props;
+    const { classes, tickets } = this.props;
 
     return (
       <Layout>
         <Content>
-          Bilety
+          <Typography variant="headline" color="primary">Bilety</Typography>
+          <Grid container>
+            {tickets.map(ticket => (
+              <Grid item key={ticket.id}>
+                <Link href={`/tickets/${ticket.id}`} passHref>
+                  <TicketGroup ticket={ticket} className={classes.ticket} component="a" />
+                </Link>
+              </Grid>
+            ))}
+          </Grid>
           <pre>
             {JSON.stringify(tickets, null, 4)}
           </pre>
