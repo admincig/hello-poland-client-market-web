@@ -173,6 +173,7 @@ class Login extends Component {
                 id="regulations"
                 color="primary"
                 checked={this.state.regulationsAccepted}
+                disabled={this.state.regulationsAccepted && this.state.disableLoginButtons}
                 onChange={this.handleRegulationsCheckboxChange}
               />
               <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
