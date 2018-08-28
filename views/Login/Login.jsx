@@ -110,7 +110,7 @@ class Login extends Component {
         appId: facebookAppId,
         cookie: false, // enable cookies to allow the server to access the session
         xfbml: false, // parse social plugins on this page
-        version: 'v2.8', // use graph api version 2.8
+        version: 'v3.1', // graph api version
       });
 
       FB.login(({ authResponse, status }) => {
