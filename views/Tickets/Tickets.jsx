@@ -34,7 +34,7 @@ class Tickets extends Component {
           <Grid container>
             {tickets.map(ticket => (
               <Grid item key={ticket.id}>
-                <Link href={`/tickets/${ticket.id}`} passHref>
+                <Link href={`/tickets?id=${ticket.id}`} as={`/tickets/${ticket.id}`} passHref>
                   <TicketGroup ticket={ticket} className={classes.ticket} component="a" />
                 </Link>
               </Grid>
