@@ -1,6 +1,5 @@
 import axios from 'axios';
-import { compose } from 'redux';
-import { cancellableRequest, interceptors, withRedux } from 'utils/axiosCommons';
+import { cancellableRequest, interceptors } from 'utils/axiosCommons';
 import {
   actions as profileActions,
   selectors as profileSelectors,
@@ -68,8 +67,10 @@ export default function createHTTPClient(store) {
   if (responseInterceptors.length) {
     responseInterceptors.forEach(({ redux, reject, resolve }) => {
       instance.interceptors.response.use(
-        compose(resolve, withRedux(store, redux)),
-        compose(reject, withRedux(store, redux)),
+        args => resolve({ ...args, store, redux }),
+        args => reject({
+          ...args, store, redux, axiosConfig,
+        }),
       );
     });
   }
@@ -77,8 +78,8 @@ export default function createHTTPClient(store) {
   if (requestInterceptors.length) {
     requestInterceptors.forEach(({ redux, reject, resolve }) => {
       instance.interceptors.request.use(
-        compose(resolve, withRedux(store, redux)),
-        compose(reject, withRedux(store, redux)),
+        args => resolve({ ...args, store, redux }),
+        args => reject({ ...args, store, redux }),
       );
     });
   }
