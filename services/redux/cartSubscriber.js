@@ -1,7 +1,8 @@
 import { selectors as cartSelector, name } from '@hello-poland/commons/redux/cart';
 
-const isServer = typeof window === 'undefined';
 const LS_KEY = name;
+
+const isServer = typeof window === 'undefined';
 
 let currentState;
 
