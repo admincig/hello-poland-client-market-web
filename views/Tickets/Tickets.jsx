@@ -51,6 +51,8 @@ class Tickets extends Component {
 
 Tickets.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  fetchTicketsList: PropTypes.func.isRequired,
+  tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 Tickets.defaultProps = {
