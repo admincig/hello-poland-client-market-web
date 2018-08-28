@@ -11,5 +11,9 @@ module.exports = {
     axios: {
       baseURL: 'http://localhost:3000/api',
     },
+    payments: {
+      sandboxUrl: 'https://sandbox.przelewy24.pl/trnDirect',
+      productionUrl: 'https://secure.przelewy24.pl/trnDirect',
+    },
   },
 };

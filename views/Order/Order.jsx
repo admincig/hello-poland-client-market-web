@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { actions as orderActions, selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
+import config from 'config';
 import OrderForm from './components/OrderForm';
 
 const styles = {
@@ -34,9 +35,14 @@ class Order extends Component {
   submitHiddenPaymentForm = ({ transactionParams, isSandbox }) => {
     const form = document.createElement('form');
     const params = parseP24Transaction(transactionParams);
+    const { payments } = config.public;
+
+    if (!payments) {
+      console.error('Missing public.payments key in config');
+    }
 
     form.setAttribute('method', 'post');
-    form.setAttribute('action', isSandbox ? 'https://sandbox.przelewy24.pl/trnDirect' : 'https://secure.przelewy24.pl/trnDirect');
+    form.setAttribute('action', isSandbox ? payments.sandboxUrl : payments.productionUrl);
 
     Object.keys(params).forEach((key) => {
       const input = document.createElement('input');
