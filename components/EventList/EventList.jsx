@@ -62,24 +62,15 @@ const EventList = ({
     </div>
     <div className={classes.list}>
       {list.length > 0 ?
-        (list.map((item, index) => {
-          if (index > limit - 1) {
-            return null;
-          }
-
-          const {
-            id, ...event
-          } = item;
-          return (
-            <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
-              <EventCard
-                component="a"
-                className={classes.card}
-                data={event}
-              />
-            </Link>
-          );
-        }))
+        (list.slice(0, limit).map(({ id, ...event }) => (
+          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
+            <EventCard
+              component="a"
+              className={classes.card}
+              data={event}
+            />
+          </Link>
+        )))
         :
         <Loader />
       }
