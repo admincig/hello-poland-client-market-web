@@ -16,7 +16,10 @@ module.exports = {
         clientId: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
         scope: 'profile email',
       },
-      facebookAppId: '142205959799885',
+      facebook: {
+        appId: '142205959799885',
+        scope: 'public_profile,email',
+      },
     },
   },
 };

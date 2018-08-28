@@ -103,11 +103,11 @@ class Login extends Component {
       return;
     }
 
-    const { facebookAppId } = config.public.auth;
+    const { facebook } = config.public.auth || {};
 
-    if (facebookAppId) {
+    if (facebook && facebook.appId) {
       FB.init({
-        appId: facebookAppId,
+        appId: facebook.appId,
         cookie: false, // enable cookies to allow the server to access the session
         xfbml: false, // parse social plugins on this page
         version: 'v3.1', // graph api version
@@ -117,7 +117,7 @@ class Login extends Component {
         if (status === 'connected') {
           this.login(authResponse.accessToken);
         }
-      }, { scope: 'public_profile,email' });
+      }, { scope: facebook.scope });
     } else {
       console.error('facebookAppId is missing in config.public.auth');
     }
