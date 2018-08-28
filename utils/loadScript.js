@@ -1,11 +1,11 @@
-function loadScript(url, onLoad) {
+function loadScript(url, options = {}) {
   const script = document.createElement('script');
   script.src = url;
   script.defer = true;
   script.async = true;
 
-  if (onLoad) {
-    script.onload = onLoad;
+  if (options.onLoad) {
+    script.onload = options.onLoad;
   }
 
   document.head.appendChild(script);
