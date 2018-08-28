@@ -9,6 +9,7 @@ import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
 import Link from 'next/link';
+import { withRouter } from 'next/router'
 import TicketGroup from './components/TicketGroup';
 
 const styles = {
@@ -17,31 +18,51 @@ const styles = {
 
 class Tickets extends Component {
   componentDidMount() {
-    this.props.fetchTicketsList();
+    if (this.props.id) {
+
+    } else {
+      this.props.fetchTicketsList();
+    }
+  }
+
+  componentDidUpdate(prevPops) {
+    const id = this.props.router.query.id;
+
+    if (id !== prevPops.router.query.id) {
+      if (id) {
+        this.props.fetchTicketItem(id);
+      } else {
+        this.props.fetchTicketsList();
+      }
+    }
   }
 
   componentWillUnmount() {
-
   }
 
   render() {
-    const { classes, tickets } = this.props;
+    const { classes, tickets, ticket, id } = this.props;
 
     return (
       <Layout>
         <Content>
           <Typography variant="headline" color="primary">Bilety</Typography>
-          <Grid container>
-            {tickets.map(ticket => (
-              <Grid item key={ticket.id}>
-                <Link href={`/tickets?id=${ticket.id}`} as={`/tickets/${ticket.id}`} passHref>
-                  <TicketGroup ticket={ticket} className={classes.ticket} component="a" />
-                </Link>
+          {id
+            ? null
+            : (
+              <Grid container>
+                {tickets.map(ticket => (
+                  <Grid item key={ticket.id}>
+                    <Link href={`/tickets?id=${ticket.id}`} as={`/tickets/${ticket.id}`} passHref>
+                      <TicketGroup ticket={ticket} className={classes.ticket} component="a" />
+                    </Link>
+                  </Grid>
+                ))}
               </Grid>
-            ))}
-          </Grid>
+            )
+          }
           <pre>
-            {JSON.stringify(tickets, null, 4)}
+            {JSON.stringify(id ? ticket : tickets, null, 4)}
           </pre>
         </Content>
       </Layout>
@@ -60,15 +81,18 @@ Tickets.defaultProps = {
 };
 
 
-const mapStateToProps = state => ({
+const mapStateToProps = (state, ownProps) => ({
   tickets: ticketsSelectors.getTickets(state),
+  ticket: ticketsSelectors.getTicketById(state, ownProps.id),
 });
 
 const mapDispatchToProps = {
   fetchTicketsList: ticketsActions.fetchTicketsList,
+  fetchTicketItem: ticketsActions.fetchTicketItem,
 };
 
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  withRouter,
 )(Tickets);
