@@ -50,7 +50,7 @@ export const types = {
  * ACTIONS
  */
 
-const clearTicketItem = (id) => ({
+const clearTicketItem = id => ({
   type: CLEAR_ITEM,
   data: {
     id,
@@ -61,7 +61,7 @@ const clearTickets = () => ({
   type: CLEAR_TICKETS,
 });
 
-const deleteTicket = (ticketId) => ({
+const deleteTicket = ticketId => ({
   type: DELETE_TICKET,
   payload: {
     url: `/tickets/${ticketId}`,
@@ -87,7 +87,7 @@ const deleteTicketSuccess = () => ({
   },
 });
 
-const fetchTicketItem = (id) => ({
+const fetchTicketItem = id => ({
   type: FETCH_ITEM,
   payload: {
     url: `/tickets/${id}`,
@@ -168,12 +168,12 @@ const getBarcodeById = (state, id) => {
   return barcodes.find(({ id: barcodeId }) => barcodeId === +id) || {};
 };
 
-const getBarcodes = (state) => getState(state).barcodes;
+const getBarcodes = state => getState(state).barcodes;
 
 const getBarcodesByTicketId = (state, id) => {
   const barcodes = getBarcodes(state);
 
-  return barcodes.filter(({ ticketId: ticketId }) => ticketId === +id);
+  return barcodes.filter(({ ticketId }) => ticketId === +id);
 };
 
 /**
@@ -229,7 +229,7 @@ const deleteTicketLogic = createLogic({
       await httpClient.cancellable(payload, cancelled$);
 
       return deleteTicketSuccess();
-    } catch(error) {
+    } catch (error) {
       return deleteTicketFailure(error);
     }
   },
@@ -247,7 +247,7 @@ const fetchTicketsItemLogic = createLogic({
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
       .then(({ data }) => fetchTicketItemSuccess(data))
-      .catch(({ response: { data, status }}) => fetchTicketItemFailure(data, status));
+      .catch(({ response: { data, status } }) => fetchTicketItemFailure(data, status));
   },
 });
 
@@ -264,7 +264,7 @@ const fetchTicketsListLogic = createLogic({
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
       .then(({ data }) => fetchTicketsListSuccess(data))
-      .catch(({ response: { data, status }}) => fetchTicketsListFailure(data, status));
+      .catch(({ response: { data, status } }) => fetchTicketsListFailure(data, status));
   },
 });
 
@@ -307,14 +307,14 @@ const reducer = (state = initialState, action) => {
         barcodes: [
           ...barcodes.slice(0, index < 0 ? 0 : index),
           ...barcodes.slice(index + 1),
-        ]
-      }
+        ],
+      };
     },
     [FETCH_ITEM_SUCCESS]: () => ({
       ...state,
       items: [
         ...state.items,
-        action.data
+        action.data,
       ],
     }),
     [FETCH_LIST_SUCCESS]: () => ({
