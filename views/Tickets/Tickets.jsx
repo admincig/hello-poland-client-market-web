@@ -18,10 +18,11 @@ const styles = {
 
 class Tickets extends Component {
   componentDidMount() {
-    if (this.props.id) {
-      // fetch item
+    const { id, fetchTicketsList, fetchTicketItem } = this.props;
+    if (id) {
+      fetchTicketItem(id);
     } else {
-      this.props.fetchTicketsList();
+      fetchTicketsList();
     }
   }
 
