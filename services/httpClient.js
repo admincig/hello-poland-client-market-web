@@ -1,11 +1,11 @@
 import axios from 'axios';
 import { compose } from 'redux';
 import { cancellableRequest, interceptors, withRedux } from 'utils/axiosCommons';
-import { selectors as configSelectors } from 'redux/config';
 import {
   actions as profileActions,
   selectors as profileSelectors,
 } from '@hello-poland/commons/redux/profile';
+import config from 'config';
 
 const {
   // errorLogInterceptor,
@@ -37,7 +37,6 @@ const responseInterceptors = [
       actions: profileActions,
       selectors: {
         ...profileSelectors,
-        getAppConfig: configSelectors.getAppConfig,
       },
     },
     reject: JWTHTTPUnauthorizedInterceptor,
@@ -55,9 +54,7 @@ const responseInterceptors = [
 
 export default function createHTTPClient(store) {
   const instance = axios.create();
-  const state = store.getState();
-  const appConfig = configSelectors.getAppConfig(state);
-  const { axios: axiosConfig } = appConfig.public;
+  const { axios: axiosConfig } = config.public;
 
   // Configure axios
   Object.entries(axiosConfig).forEach(([key, value]) => {
