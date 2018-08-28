@@ -9,7 +9,7 @@ import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
 import Link from 'next/link';
-import { withRouter } from 'next/router'
+import { withRouter } from 'next/router';
 import TicketGroup from './components/TicketGroup';
 
 const styles = {
@@ -19,14 +19,15 @@ const styles = {
 class Tickets extends Component {
   componentDidMount() {
     if (this.props.id) {
-
+      // fetch item
     } else {
       this.props.fetchTicketsList();
     }
   }
 
   componentDidUpdate(prevPops) {
-    const id = this.props.router.query.id;
+    const { router } = this.props;
+    const { id } = router.query;
 
     if (id !== prevPops.router.query.id) {
       if (id) {
@@ -41,7 +42,9 @@ class Tickets extends Component {
   }
 
   render() {
-    const { classes, tickets, ticket, id } = this.props;
+    const {
+      classes, ticketsList, ticketItem, id,
+    } = this.props;
 
     return (
       <Layout>
@@ -51,7 +54,7 @@ class Tickets extends Component {
             ? null
             : (
               <Grid container>
-                {tickets.map(ticket => (
+                {ticketsList.map(ticket => (
                   <Grid item key={ticket.id}>
                     <Link href={`/tickets?id=${ticket.id}`} as={`/tickets/${ticket.id}`} passHref>
                       <TicketGroup ticket={ticket} className={classes.ticket} component="a" />
@@ -62,7 +65,7 @@ class Tickets extends Component {
             )
           }
           <pre>
-            {JSON.stringify(id ? ticket : tickets, null, 4)}
+            {JSON.stringify(id ? ticketItem : ticketsList, null, 4)}
           </pre>
         </Content>
       </Layout>
@@ -72,18 +75,22 @@ class Tickets extends Component {
 
 Tickets.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  fetchTicketItem: PropTypes.func.isRequired,
   fetchTicketsList: PropTypes.func.isRequired,
-  tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
+  id: PropTypes.string,
+  router: PropTypes.shape({}).isRequired,
+  ticketItem: PropTypes.shape({}).isRequired,
+  ticketsList: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 Tickets.defaultProps = {
-
+  id: null,
 };
 
 
 const mapStateToProps = (state, ownProps) => ({
-  tickets: ticketsSelectors.getTickets(state),
-  ticket: ticketsSelectors.getTicketById(state, ownProps.id),
+  ticketsList: ticketsSelectors.getTickets(state),
+  ticketItem: ticketsSelectors.getTicketById(state, ownProps.id),
 });
 
 const mapDispatchToProps = {
