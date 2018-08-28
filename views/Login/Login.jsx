@@ -40,6 +40,7 @@ const styles = {
 class Login extends Component {
   state = {
     disableLoginButtons: false,
+    regulationsAccepted: true,
   };
 
   componentDidMount() {
@@ -121,8 +122,11 @@ class Login extends Component {
   };
 
   handleRegulationsCheckboxChange = (event, checked) => {
+    const regulationsAccepted = checked;
+
     this.setState({
-      disableLoginButtons: !checked,
+      regulationsAccepted,
+      disableLoginButtons: !regulationsAccepted,
     });
   };
 
@@ -168,7 +172,7 @@ class Login extends Component {
               <Checkbox
                 id="regulations"
                 color="primary"
-                checked={!this.state.disableLoginButtons}
+                checked={this.state.regulationsAccepted}
                 onChange={this.handleRegulationsCheckboxChange}
               />
               <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
