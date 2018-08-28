@@ -77,11 +77,13 @@ class Login extends Component {
     this.setState({ disableLoginButtons: true });
     NProgress.start();
 
-    const { googleClientId } = config.public.auth || {};
+    const { google } = config.public.auth || {};
 
-    if (googleClientId) {
+    if (google && google.clientId) {
       const auth2 = gapi.auth2.init({
-        client_id: googleClientId,
+        client_id: google.clientId,
+        fetch_basic_profile: false,
+        scope: google.scope,
       });
 
       auth2.signIn()
@@ -90,7 +92,7 @@ class Login extends Component {
         })
         .catch(this.handleLoginFailure);
     } else {
-      console.error('googleClientId is missing in config.public.auth');
+      console.error('googleClientId is missing in config.public.auth.google');
     }
   };
 
