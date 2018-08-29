@@ -39,6 +39,7 @@ const styles = theme => ({
     float: 'right',
     paddingBottom: 8,
     paddingRight: 24,
+    paddingLeft: 24,
   },
 });
 
