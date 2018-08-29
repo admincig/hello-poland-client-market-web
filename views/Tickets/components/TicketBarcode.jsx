@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
-import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
 import formatDate from 'utils/formatDate';
 import classNames from 'classnames';
@@ -13,28 +12,34 @@ const styles = {
   root: {
 
   },
+  content: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    flexWrap: 'wrap',
+  },
+  qr: {
+    flex: '0 0 auto',
+  },
 };
 
 const TicketBarcode = ({
   classes, className, sight, buyer, date, number, name, ...props
 }) => {
-  const data = new QRious({
+  const qrData = new QRious({
     value: number,
     size: 250,
   }).canvas.toDataURL('image/jpeg');
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
-      <CardHeader
-        className={classes.header}
-        title={`${sight.name}, ${sight.location.city}`}
-        subheader={formatDate(date)}
-      />
-      <CardContent>
-        <Typography>{buyer}</Typography>
-        <Typography>{name}</Typography>
-        <Typography>{number}</Typography>
-        <img src={data} alt={number} />
+      <CardContent className={classes.content}>
+        <div>
+          <Typography>{`${sight.name}, ${sight.location.city}`}</Typography>
+          <Typography>{formatDate(date)}</Typography>
+          <Typography>{buyer}</Typography>
+          <Typography>{name}</Typography>
+        </div>
+        <img src={qrData} alt={number} className={classes.qr} />
       </CardContent>
     </Card>
   );
