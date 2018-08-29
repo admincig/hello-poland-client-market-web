@@ -9,6 +9,7 @@ import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
 import { withRouter } from 'next/router';
 import TicketsList from './components/TicketsList';
+import TicketItem from './components/TicketItem';
 import TicketBarcode from './components/TicketBarcode';
 
 const styles = {
@@ -51,17 +52,7 @@ class Tickets extends Component {
         <Content>
           <Typography variant="headline" color="primary">Bilety</Typography>
           {id
-            ? ticketItem.entries &&
-              ticketItem.entries.map(entry =>
-                entry.numbers.map(number => (
-                  <TicketBarcode
-                    number={number}
-                    name={entry.name}
-                    buyer={ticketItem.buyer}
-                    sight={ticketItem.sight}
-                    date={ticketItem.date}
-                  />
-                )))
+            ? ticketItem.entries && <TicketItem data={ticketItem} />
             : <TicketsList data={ticketsList} />
           }
           <pre>
