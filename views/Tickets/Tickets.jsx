@@ -4,13 +4,11 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
-import Grid from '@material-ui/core/Grid';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
-import TicketGroup from './components/TicketGroup';
+import TicketsList from './components/TicketsList';
 import TicketBarcode from './components/TicketBarcode';
 
 const styles = {
@@ -64,17 +62,7 @@ class Tickets extends Component {
                     date={ticketItem.date}
                   />
                 )))
-            : (
-              <Grid container>
-                {ticketsList.map(ticket => (
-                  <Grid item key={ticket.id}>
-                    <Link href={`/tickets?id=${ticket.id}`} as={`/tickets/${ticket.id}`} passHref>
-                      <TicketGroup ticket={ticket} className={classes.ticket} component="a" />
-                    </Link>
-                  </Grid>
-                ))}
-              </Grid>
-            )
+            : <TicketsList data={ticketsList} />
           }
           <pre>
             {JSON.stringify(id ? ticketItem : ticketsList, null, 4)}
