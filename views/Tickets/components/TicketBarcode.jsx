@@ -30,8 +30,8 @@ const styles = theme => ({
     flex: '0 0 auto',
     width: '100%',
     height: '100%',
-    maxWidth: 200,
-    maxHeight: 200,
+    maxWidth: 180,
+    maxHeight: 180,
   },
   number: {
     wordBreak: 'break-word',
@@ -47,7 +47,7 @@ const TicketBarcode = ({
 }) => {
   const qrData = new QRious({
     value: number,
-    size: 200,
+    size: 180,
   }).canvas.toDataURL('image/jpeg');
 
   const { city, street, zipCode } = sight.location;
