@@ -8,6 +8,7 @@ import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
 import { withRouter } from 'next/router';
+import Loader from 'components/Loader';
 import TicketsList from './components/TicketsList';
 import TicketItem from './components/TicketItem';
 
@@ -46,6 +47,8 @@ class Tickets extends Component {
       classes, ticketsList, ticketItem, id,
     } = this.props;
 
+    const showLoader = id ? !ticketItem.entries : ticketsList.length === 0;
+
     return (
       <Layout className={classes.rootw}>
         <Content>
@@ -53,6 +56,9 @@ class Tickets extends Component {
           {id
             ? ticketItem.entries && <TicketItem data={ticketItem} />
             : <TicketsList data={ticketsList} />
+          }
+          {showLoader &&
+            <Loader />
           }
         </Content>
       </Layout>

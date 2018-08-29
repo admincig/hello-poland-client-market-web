@@ -68,7 +68,7 @@ const TicketBarcode = ({
           </div>
           <div className={classes.iconTypography}>
             <Place color="action" />
-            {street} {zipCode} {city}
+            {street}, {zipCode} {city}
           </div>
           <div className={classes.iconTypography}>
             <LocalPlay color="action" />
