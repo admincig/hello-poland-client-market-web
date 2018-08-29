@@ -16,6 +16,7 @@ const styles = theme => ({
     display: 'flex',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
+    pageBreakInside: 'avoid',
   },
   iconTypography: {
     display: 'flex',
