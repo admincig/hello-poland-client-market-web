@@ -66,7 +66,7 @@ class Header extends Component {
 
   render() {
     const {
-      classes, className, documentTitle, isAuthenticated, profile, ...props
+      classes, className, documentTitle, isAuthenticated, logout, profile, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
