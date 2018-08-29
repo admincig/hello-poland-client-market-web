@@ -11,6 +11,7 @@ import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import TicketGroup from './components/TicketGroup';
+import TicketBarcode from './components/TicketBarcode';
 
 const styles = {
   root: {},
@@ -52,7 +53,17 @@ class Tickets extends Component {
         <Content>
           <Typography variant="headline" color="primary">Bilety</Typography>
           {id
-            ? null
+            ? ticketItem.entries &&
+              ticketItem.entries.map(entry =>
+                entry.numbers.map(number => (
+                  <TicketBarcode
+                    number={number}
+                    name={entry.name}
+                    buyer={ticketItem.buyer}
+                    sight={ticketItem.sight}
+                    date={ticketItem.date}
+                  />
+                )))
             : (
               <Grid container>
                 {ticketsList.map(ticket => (
