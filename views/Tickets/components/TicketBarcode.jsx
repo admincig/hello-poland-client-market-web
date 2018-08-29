@@ -9,7 +9,7 @@ import Person from '@material-ui/icons/Person';
 import Place from '@material-ui/icons/Place';
 import LocalPlay from '@material-ui/icons/LocalPlay';
 import formatDate from 'utils/formatDate';
-import QRious from 'qrious';
+import generateQRCodeDataURI from 'services/generateQRCodeDataURI';
 
 const styles = theme => ({
   content: {
@@ -47,10 +47,7 @@ const styles = theme => ({
 const TicketBarcode = ({
   classes, sight, buyer, date, number, name, ...props
 }) => {
-  const qrData = new QRious({
-    value: number,
-    size: 180,
-  }).canvas.toDataURL('image/jpeg');
+  const QRCodeDataURI = generateQRCodeDataURI(number);
 
   const { city, street, zipCode } = sight.location;
 
@@ -76,7 +73,7 @@ const TicketBarcode = ({
             {name}
           </div>
         </div>
-        <img src={qrData} alt={number} className={classes.qr} title={number} />
+        <img src={QRCodeDataURI} alt={number} className={classes.qr} title={number} />
       </CardContent>
       <code className={classes.number}>{number}</code>
     </Card>
