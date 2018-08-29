@@ -54,9 +54,6 @@ class Tickets extends Component {
             ? ticketItem.entries && <TicketItem data={ticketItem} />
             : <TicketsList data={ticketsList} />
           }
-          <pre>
-            {JSON.stringify(id ? ticketItem : ticketsList, null, 4)}
-          </pre>
         </Content>
       </Layout>
     );
