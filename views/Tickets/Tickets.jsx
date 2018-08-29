@@ -49,7 +49,7 @@ class Tickets extends Component {
     return (
       <Layout className={classes.rootw}>
         <Content>
-          <Typography variant="headline" color="primary">Bilety</Typography>
+          <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
           {id
             ? ticketItem.entries && <TicketItem data={ticketItem} />
             : <TicketsList data={ticketsList} />

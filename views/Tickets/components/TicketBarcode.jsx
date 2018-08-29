@@ -4,14 +4,27 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import Typography from '@material-ui/core/Typography';
+import CalendarToday from '@material-ui/icons/CalendarToday';
+import Person from '@material-ui/icons/Person';
+import Place from '@material-ui/icons/Place';
+import LocalPlay from '@material-ui/icons/LocalPlay';
 import formatDate from 'utils/formatDate';
 import QRious from 'qrious';
 
-const styles = {
+const styles = theme => ({
   content: {
     display: 'flex',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
+  },
+  iconTypography: {
+    display: 'flex',
+    alignItems: 'center',
+    margin: [[12, 0]],
+    ...theme.typography.subheading,
+    '& > svg': {
+      marginRight: 8,
+    },
   },
   qr: {
     flex: '0 0 auto',
@@ -20,7 +33,14 @@ const styles = {
     maxWidth: 200,
     maxHeight: 200,
   },
-};
+  number: {
+    wordBreak: 'break-word',
+    marginLeft: 'auto',
+    float: 'right',
+    paddingBottom: 8,
+    paddingRight: 24,
+  },
+});
 
 const TicketBarcode = ({
   classes, sight, buyer, date, number, name, ...props
@@ -30,17 +50,33 @@ const TicketBarcode = ({
     size: 200,
   }).canvas.toDataURL('image/jpeg');
 
+  const { city, street, zipCode } = sight.location;
+
   return (
     <Card {...props}>
       <CardContent className={classes.content}>
         <div>
-          <Typography>{`${sight.name}, ${sight.location.city}`}</Typography>
-          <Typography>{formatDate(date)}</Typography>
-          <Typography>{buyer}</Typography>
-          <Typography>{name}</Typography>
+          <Typography variant="title" color="primary" gutterBottom>{sight.name}</Typography>
+          <div className={classes.iconTypography}>
+            <CalendarToday color="action" />
+            {formatDate(date)}
+          </div>
+          <div className={classes.iconTypography}>
+            <Person color="action" />
+            {buyer}
+          </div>
+          <div className={classes.iconTypography}>
+            <Place color="action" />
+            {street} {zipCode} {city}
+          </div>
+          <div className={classes.iconTypography}>
+            <LocalPlay color="action" />
+            {name}
+          </div>
         </div>
         <img src={qrData} alt={number} className={classes.qr} title={number} />
       </CardContent>
+      <code className={classes.number}>{number}</code>
     </Card>
   );
 };
