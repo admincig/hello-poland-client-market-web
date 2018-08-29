@@ -5,13 +5,9 @@ import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import Typography from '@material-ui/core/Typography';
 import formatDate from 'utils/formatDate';
-import classNames from 'classnames';
 import QRious from 'qrious';
 
 const styles = {
-  root: {
-
-  },
   content: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -19,19 +15,23 @@ const styles = {
   },
   qr: {
     flex: '0 0 auto',
+    width: '100%',
+    height: '100%',
+    maxWidth: 200,
+    maxHeight: 200,
   },
 };
 
 const TicketBarcode = ({
-  classes, className, sight, buyer, date, number, name, ...props
+  classes, sight, buyer, date, number, name, ...props
 }) => {
   const qrData = new QRious({
     value: number,
-    size: 250,
+    size: 200,
   }).canvas.toDataURL('image/jpeg');
 
   return (
-    <Card className={classNames(classes.root, className)} {...props}>
+    <Card {...props}>
       <CardContent className={classes.content}>
         <div>
           <Typography>{`${sight.name}, ${sight.location.city}`}</Typography>
@@ -39,7 +39,7 @@ const TicketBarcode = ({
           <Typography>{buyer}</Typography>
           <Typography>{name}</Typography>
         </div>
-        <img src={qrData} alt={number} className={classes.qr} />
+        <img src={qrData} alt={number} className={classes.qr} title={number} />
       </CardContent>
     </Card>
   );
@@ -48,7 +48,6 @@ const TicketBarcode = ({
 TicketBarcode.propTypes = {
   buyer: PropTypes.string.isRequired,
   classes: PropTypes.shape({}).isRequired,
-  className: PropTypes.string,
   date: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   number: PropTypes.string.isRequired,
@@ -60,8 +59,6 @@ TicketBarcode.propTypes = {
   }).isRequired,
 };
 
-TicketBarcode.defaultProps = {
-  className: '',
-};
+TicketBarcode.defaultProps = {};
 
 export default withStyles(styles)(TicketBarcode);
