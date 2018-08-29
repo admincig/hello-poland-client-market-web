@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import Grid from '@material-ui/core/Grid';
 import Link from 'next/link';
 import TicketGroup from './TicketGroup';
@@ -14,5 +15,11 @@ const TicketsList = ({ data, ...props }) => (
     ))}
   </Grid>
 );
+
+TicketsList.propTypes = {
+  data: PropTypes.arrayOf(PropTypes.object).isRequired,
+};
+
+TicketsList.defaultProps = {};
 
 export default TicketsList;
