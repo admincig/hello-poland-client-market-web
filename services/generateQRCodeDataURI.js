@@ -1,9 +1,10 @@
-import qr from 'qr-image';
+import qrGenerator from 'qrcode-generator';
 
-const generateQRCodeDataURI = (text, options = {}) => {
-  const data = qr.imageSync(text, options);
-  const base64Data = btoa(String.fromCharCode.apply(null, data));
-  return `data:image/png;base64, ${base64Data}`;
+const generateQRCodeDataURI = (text) => {
+  const qr = qrGenerator(0, 'L');
+  qr.addData(text);
+  qr.make();
+  return qr.createDataURL(6, 0);
 };
 
 export default generateQRCodeDataURI;
