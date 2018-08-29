@@ -14,29 +14,40 @@ const styles = {
   },
 };
 
-const TicketBarcode = ({ classes, className, sight, buyer, date, number, name, ...props }) => {
-  return (
-    <Card className={classNames(classes.root, className)} {...props}>
-      <CardHeader
-        className={classes.header}
-        title={`${sight.name}, ${sight.location.city}`}
-        subheader={formatDate(date)}
-      />
-      <CardContent>
-        <Typography>{buyer}</Typography>
-        <Typography>{name}</Typography>
-        <Typography>{number}</Typography>
-      </CardContent>
-    </Card>
-  );
-};
+const TicketBarcode = ({
+  classes, className, sight, buyer, date, number, name, ...props
+}) => (
+  <Card className={classNames(classes.root, className)} {...props}>
+    <CardHeader
+      className={classes.header}
+      title={`${sight.name}, ${sight.location.city}`}
+      subheader={formatDate(date)}
+    />
+    <CardContent>
+      <Typography>{buyer}</Typography>
+      <Typography>{name}</Typography>
+      <Typography>{number}</Typography>
+    </CardContent>
+  </Card>
+);
 
 TicketBarcode.propTypes = {
+  buyer: PropTypes.string.isRequired,
   classes: PropTypes.shape({}).isRequired,
+  className: PropTypes.string,
+  date: PropTypes.string.isRequired,
+  name: PropTypes.string.isRequired,
+  number: PropTypes.string.isRequired,
+  sight: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    location: PropTypes.shape({
+      city: PropTypes.string.isRequired,
+    }).isRequired,
+  }).isRequired,
 };
 
 TicketBarcode.defaultProps = {
-
+  className: '',
 };
 
 export default withStyles(styles)(TicketBarcode);

@@ -10,7 +10,6 @@ import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/
 import { withRouter } from 'next/router';
 import TicketsList from './components/TicketsList';
 import TicketItem from './components/TicketItem';
-import TicketBarcode from './components/TicketBarcode';
 
 const styles = {
   root: {},
@@ -48,7 +47,7 @@ class Tickets extends Component {
     } = this.props;
 
     return (
-      <Layout>
+      <Layout className={classes.rootw}>
         <Content>
           <Typography variant="headline" color="primary">Bilety</Typography>
           {id
