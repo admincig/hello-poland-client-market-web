@@ -7,6 +7,7 @@ import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
 import formatDate from 'utils/formatDate';
 import classNames from 'classnames';
+import QRious from 'qrious';
 
 const styles = {
   root: {
@@ -16,20 +17,28 @@ const styles = {
 
 const TicketBarcode = ({
   classes, className, sight, buyer, date, number, name, ...props
-}) => (
-  <Card className={classNames(classes.root, className)} {...props}>
-    <CardHeader
-      className={classes.header}
-      title={`${sight.name}, ${sight.location.city}`}
-      subheader={formatDate(date)}
-    />
-    <CardContent>
-      <Typography>{buyer}</Typography>
-      <Typography>{name}</Typography>
-      <Typography>{number}</Typography>
-    </CardContent>
-  </Card>
-);
+}) => {
+  const data = new QRious({
+    value: number,
+    size: 250,
+  }).canvas.toDataURL('image/jpeg');
+
+  return (
+    <Card className={classNames(classes.root, className)} {...props}>
+      <CardHeader
+        className={classes.header}
+        title={`${sight.name}, ${sight.location.city}`}
+        subheader={formatDate(date)}
+      />
+      <CardContent>
+        <Typography>{buyer}</Typography>
+        <Typography>{name}</Typography>
+        <Typography>{number}</Typography>
+        <img src={data} alt={number} />
+      </CardContent>
+    </Card>
+  );
+};
 
 TicketBarcode.propTypes = {
   buyer: PropTypes.string.isRequired,
