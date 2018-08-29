@@ -11,6 +11,7 @@ import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
+import Avatar from '@material-ui/core/Avatar';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import Link from 'next/link';
 import CartButton from 'components/CartButton';
@@ -63,7 +64,7 @@ class Header extends Component {
     } = this.props;
     const { menuAnchorEl } = this.state;
 
-    const { email, name } = profile || {};
+    const { email, name, picture } = profile || {};
     const isMenuOpen = Boolean(menuAnchorEl);
 
     return (
@@ -94,7 +95,10 @@ class Header extends Component {
                   aria-haspopup="true"
                   onClick={this.handleMenuOpen}
                 >
-                  <AccountCircle style={{ fontSize: 36 }} />
+                  {picture
+                    ? <Avatar src={picture} />
+                    : <AccountCircle style={{ fontSize: 36 }} />
+                  }
                 </IconButton>
                 <Menu
                   id="menu-appbar"

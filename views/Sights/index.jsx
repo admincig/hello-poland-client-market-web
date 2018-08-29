@@ -29,7 +29,7 @@ const Sights = ({ classes, sight }) => (
             spacing={24}
           >
             {sight.sightEvents && sight.sightEvents.map(event => (
-              <Grid item lg={4} xs={12} key={event.id}>
+              <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
                 <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref prefetch>
                   <EventCard
                     component="a"
