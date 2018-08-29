@@ -5,9 +5,9 @@ import Link from 'next/link';
 import TicketGroup from './TicketGroup';
 
 const TicketsList = ({ data, ...props }) => (
-  <Grid container {...props}>
+  <Grid container spacing={16} {...props}>
     {data.map(ticket => (
-      <Grid item key={ticket.id}>
+      <Grid item lg={6} md={6} sm={6} xs={12} key={ticket.id}>
         <Link href={`/tickets?id=${ticket.id}`} as={`/tickets/${ticket.id}`} passHref>
           <TicketGroup ticket={ticket} component="a" />
         </Link>
