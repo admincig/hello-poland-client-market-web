@@ -5,11 +5,14 @@ import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { Header, Content } from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
+import Checkbox from '@material-ui/core/Checkbox';
 import LoginSocialButton from 'components/LoginSocialButton';
+import ExternalLink from 'components/ExternalLink';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
 import Router from 'next/router';
 import NProgress from 'nprogress';
+import loadScript from 'utils/loadScript';
 
 const styles = {
   loginButtons: {
@@ -20,24 +23,33 @@ const styles = {
   },
   loginButton: {
     marginBottom: 16,
-    minWidth: 240,
+    minWidth: 256,
     justifyContent: 'normal',
+  },
+  regulations: {
+    display: 'flex',
+    alignItems: 'center',
+    paddingRight: 16,
+  },
+  regulationsLabel: {
+    cursor: 'pointer',
   },
 };
 
 class Login extends Component {
   state = {
     disableLoginButtons: false,
+    regulationsAccepted: true,
   };
 
   componentDidMount() {
     if (this.props.isAuthenticated) {
       Router.push(this.props.returnUrl);
     } else {
-      const { gapi } = window;
-      if (gapi) {
-        gapi.load('auth2');
-      }
+      loadScript('https://connect.facebook.net/en_US/sdk.js');
+      loadScript('https://apis.google.com/js/platform.js', {
+        onLoad: () => window.gapi.load('auth2'),
+      });
     }
   }
 
@@ -52,40 +64,84 @@ class Login extends Component {
     NProgress.done();
   };
 
-  handleLoginFailure = () => {
+  handleLoginFailure = (error) => {
     NProgress.done();
     this.setState({ disableLoginButtons: false });
+    console.error(error);
   };
 
   handleGoogleLoginButtonClick = () => {
     const { gapi } = window;
 
+    if (!gapi || !gapi.auth2) {
+      return;
+    }
+
     this.setState({ disableLoginButtons: true });
     NProgress.start();
 
-    if (!gapi) { return; }
+    const { google } = config.public.auth || {};
 
-    const { googleClientId } = config.public.auth || {};
-
-    if (googleClientId) {
+    if (google && google.clientId) {
       const auth2 = gapi.auth2.init({
-        client_id: googleClientId,
+        client_id: google.clientId,
+        fetch_basic_profile: false,
+        scope: google.scope,
       });
 
       auth2.signIn()
         .then((user) => {
-          const socialMediaAccessToken = user.getAuthResponse().id_token;
-          this.props.login({
-            data: {
-              socialMediaAccessToken,
-            },
-            onSuccess: this.handleLoginSuccess,
-          });
+          this.login(user.getAuthResponse().id_token);
         })
         .catch(this.handleLoginFailure);
     } else {
-      console.error('googleClientId is missing in config.public.auth');
+      console.error('googleClientId is missing in config.public.auth.google');
     }
+  };
+
+  handleFacebookLoginButtonClick = () => {
+    const { FB } = window;
+
+    if (!FB) {
+      return;
+    }
+
+    const { facebook } = config.public.auth || {};
+
+    if (facebook && facebook.appId) {
+      FB.init({
+        appId: facebook.appId,
+        cookie: false, // enable cookies to allow the server to access the session
+        xfbml: false, // parse social plugins on this page
+        version: 'v3.1', // graph api version
+      });
+
+      FB.login(({ authResponse, status }) => {
+        if (status === 'connected') {
+          this.login(authResponse.accessToken);
+        }
+      }, { scope: facebook.scope });
+    } else {
+      console.error('facebookAppId is missing in config.public.auth');
+    }
+  };
+
+  handleRegulationsCheckboxChange = (event, checked) => {
+    const regulationsAccepted = checked;
+
+    this.setState({
+      regulationsAccepted,
+      disableLoginButtons: !regulationsAccepted,
+    });
+  };
+
+  login = (token) => {
+    this.props.login({
+      data: {
+        socialMediaAccessToken: token,
+      },
+      onSuccess: this.handleLoginSuccess,
+    });
   };
 
   render() {
@@ -104,6 +160,7 @@ class Login extends Component {
               className={classes.loginButton}
               color="#4867aa"
               iconUrl="/static/images/icon-facebook-2x.png"
+              onClick={this.handleFacebookLoginButtonClick}
               disabled={this.state.disableLoginButtons}
             >
               Zaloguj się przez Facebook
@@ -117,6 +174,24 @@ class Login extends Component {
             >
               Zaloguj się przez Google
             </LoginSocialButton>
+            <div className={classes.regulations}>
+              <Checkbox
+                id="regulations"
+                color="primary"
+                checked={this.state.regulationsAccepted}
+                disabled={this.state.regulationsAccepted && this.state.disableLoginButtons}
+                onChange={this.handleRegulationsCheckboxChange}
+              />
+              <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
+                Akceptuję
+                {' '}
+                <ExternalLink href="https://hello-poland.com.pl/regulamin/">
+                  regulamin
+                </ExternalLink>
+                {' '}
+                Hello Poland
+              </Typography>
+            </div>
           </div>
         </Content>
       </React.Fragment>
