@@ -96,5 +96,5 @@ export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
   withRouter,
-  withAuth(),
+  withAuth({ redirectURL: '/login?returnUrl=/tickets ' }),
 )(Tickets);
