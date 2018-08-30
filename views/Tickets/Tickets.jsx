@@ -44,6 +44,7 @@ class Tickets extends Component {
   }
 
   componentWillUnmount() {
+    this.props.clearTickets();
   }
 
   render() {
@@ -75,6 +76,7 @@ class Tickets extends Component {
 
 Tickets.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  clearTickets: PropTypes.func.isRequired,
   fetchTicketItem: PropTypes.func.isRequired,
   fetchTicketsList: PropTypes.func.isRequired,
   id: PropTypes.string,
@@ -94,6 +96,7 @@ const mapStateToProps = (state, ownProps) => ({
 });
 
 const mapDispatchToProps = {
+  clearTickets: ticketsActions.clearTickets,
   fetchTicketsList: ticketsActions.fetchTicketsList,
   fetchTicketItem: ticketsActions.fetchTicketItem,
 };
