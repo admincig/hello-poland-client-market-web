@@ -4,10 +4,10 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
+import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
 import { actions as orderActions, selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
@@ -66,25 +66,38 @@ class Order extends Component {
     });
   };
 
+  initialFormValues = {
+    firstName: this.props.profile ? this.props.profile.firstName : '',
+    lastName: this.props.profile ? this.props.profile.lastName : '',
+    phone: '',
+    email: this.props.profile ? this.props.profile.email : '',
+    country: 'Polska',
+    city: '',
+  };
+
   render() {
     const { classes, isAuthenticated } = this.props;
+
     return (
-      <Layout>
+      <React.Fragment>
+        <Header />
         <Content>
           <Typography variant="headline" color="primary">Zamówienie</Typography>
-          {!isAuthenticated &&
+          <NoSsr>
+            {!isAuthenticated &&
             <div className={classes.loginEncouragement}>
               <Typography gutterBottom>
                 Nie trać czasu na wpisywanie danych - zaloguj się teraz!
               </Typography>
-              <Link href="/login" passHref>
+              <Link href="/login?returnUrl=/order" passHref>
                 <Button variant="contained" color="primary">Zaloguj</Button>
               </Link>
             </div>
-          }
-          <OrderForm onSubmit={this.handleSubmit} />
+            }
+            <OrderForm onSubmit={this.handleSubmit} initialValues={this.initialFormValues} />
+          </NoSsr>
         </Content>
-      </Layout>
+      </React.Fragment>
     );
   }
 }
@@ -93,6 +106,11 @@ Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   entries: PropTypes.arrayOf(PropTypes.object).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  profile: PropTypes.shape({
+    firstName: PropTypes.string,
+    lastName: PropTypes.string,
+    email: PropTypes.string,
+  }).isRequired,
   sendOrder: PropTypes.func.isRequired,
   transaction: PropTypes.shape({}).isRequired,
 };
@@ -105,6 +123,7 @@ Order.defaultProps = {
 const mapStateToProps = state => ({
   entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
+  profile: profileSelectors.getProfile(state),
   transaction: orderSelectors.getTransaction(state),
 });
 
