@@ -7,12 +7,12 @@ import config from 'config';
 class MyDocument extends Document {
   render() {
     const { pageContext } = this.props;
-    const { name } = config.public;
+    const { title } = config.public;
 
     return (
       <html lang="en">
         <Head>
-          <title>{name}</title>
+          <title>{title}</title>
           <meta charSet="utf-8" />
           {/* Use minimum-scale=1 to enable GPU rasterization */}
           <meta
