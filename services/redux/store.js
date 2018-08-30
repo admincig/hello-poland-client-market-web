@@ -27,7 +27,7 @@ export default function createInitializedStore(initialState = {}) {
   );
 
   logicMiddleware.addDeps({
-    httpClient: createHTTPClient(store),
+    httpClient: createHTTPClient(store, config.public.axios),
   });
 
   store.logicMiddleware = logicMiddleware;

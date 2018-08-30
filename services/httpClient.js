@@ -4,7 +4,6 @@ import {
   actions as profileActions,
   selectors as profileSelectors,
 } from '@hello-poland/commons/redux/profile';
-import config from 'config';
 
 const {
   // errorLogInterceptor,
@@ -51,9 +50,8 @@ const responseInterceptors = [
  * INITIALIZE
  */
 
-export default function createHTTPClient(store) {
+export default function createHTTPClient(store, axiosConfig) {
   const instance = axios.create();
-  const { axios: axiosConfig } = config.public;
 
   // Configure axios
   Object.entries(axiosConfig).forEach(([key, value]) => {
