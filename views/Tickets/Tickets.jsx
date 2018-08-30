@@ -4,8 +4,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import { actions as ticketsActions, selectors as ticketsSelectors } from 'redux/tickets';
 import { withRouter } from 'next/router';
 import Loader from 'components/Loader';
@@ -56,8 +55,9 @@ class Tickets extends Component {
     const showEmptyMessage = !id && ticketsList.length === 0 && this.state.listFetched;
 
     return (
-      <Layout className={classes.root}>
-        <Content>
+      <React.Fragment>
+        <Header />
+        <Content className={classes.root}>
           <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
           {id
             ? ticketItem.entries && <TicketItem data={ticketItem} />
@@ -68,7 +68,7 @@ class Tickets extends Component {
             : showLoader && <Loader />
           }
         </Content>
-      </Layout>
+      </React.Fragment>
     );
   }
 }
