@@ -70,7 +70,8 @@ const fetchPaymentStatusLogic = createLogic({
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchPaymentStatusSuccess(data));
+      .then(({ data }) => fetchPaymentStatusSuccess(data))
+      .catch(error => console.error(error));
   },
 });
 
