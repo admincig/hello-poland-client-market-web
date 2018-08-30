@@ -9,8 +9,10 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
-import { actions as orderActions } from '@hello-poland/commons/redux/order';
+import { actions as orderActions, selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
+import parseP24Transaction from 'services/parseP24Transaction';
+import config from 'config';
 import OrderForm from './components/OrderForm';
 
 const styles = {
@@ -24,6 +26,37 @@ const styles = {
 };
 
 class Order extends Component {
+  componentDidUpdate(prevProps) {
+    if (prevProps.transaction !== this.props.transaction) {
+      this.submitHiddenPaymentForm(this.props.transaction);
+    }
+  }
+
+  submitHiddenPaymentForm = ({ transactionParams, isSandbox }) => {
+    const form = document.createElement('form');
+    const params = parseP24Transaction(transactionParams);
+    const { payments } = config.public;
+
+    if (!payments) {
+      console.error('Missing public.payments key in config');
+    }
+
+    form.setAttribute('method', 'post');
+    form.setAttribute('action', isSandbox ? payments.sandboxUrl : payments.productionUrl);
+
+    Object.keys(params).forEach((key) => {
+      const input = document.createElement('input');
+      input.setAttribute('type', 'hidden');
+      input.setAttribute('name', key);
+      input.setAttribute('value', params[key]);
+      form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+
+    form.submit();
+  };
+
   handleSubmit = (formData) => {
     const { entries, sendOrder } = this.props;
 
@@ -79,6 +112,7 @@ Order.propTypes = {
     email: PropTypes.string,
   }).isRequired,
   sendOrder: PropTypes.func.isRequired,
+  transaction: PropTypes.shape({}).isRequired,
 };
 
 Order.defaultProps = {
@@ -90,6 +124,7 @@ const mapStateToProps = state => ({
   entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
   profile: profileSelectors.getProfile(state),
+  transaction: orderSelectors.getTransaction(state),
 });
 
 const mapDispatchToProps = {
