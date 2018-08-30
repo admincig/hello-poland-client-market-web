@@ -80,7 +80,7 @@ const deleteTicketCancel = () => ({
   type: DELETE_TICKET_CANCEL,
 });
 
-const deleteTicketFailure = ({ data, status }) => ({
+const deleteTicketFailure = ({ data, status } = {}) => ({
   type: DELETE_TICKET_FAILURE,
   error: {
     data,
@@ -113,7 +113,7 @@ const fetchTicketItemCancel = () => ({
   type: FETCH_ITEM_CANCEL,
 });
 
-const fetchTicketItemFailure = ({ data, status }) => ({
+const fetchTicketItemFailure = ({ data, status } = {}) => ({
   type: FETCH_ITEM_FAILURE,
   error: {
     data,
@@ -141,7 +141,7 @@ const fetchTicketsListCancel = () => ({
   type: FETCH_LIST_CANCEL,
 });
 
-const fetchTicketsListFailure = ({ data, status }) => ({
+const fetchTicketsListFailure = ({ data, status } = {}) => ({
   type: FETCH_LIST_FAILURE,
   error: {
     data,
