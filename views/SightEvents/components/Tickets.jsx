@@ -8,16 +8,17 @@ import TicketCard from './TicketCard';
 const Tickets = ({ ticketPoolDefinitions, onBuyButtonClick, ...props }) => (
   <div {...props}>
     <SectionTitle>Bilety</SectionTitle>
-    {ticketPoolDefinitions ?
-      <Grid container spacing={24}>
-        {ticketPoolDefinitions.map(poolDefinition => (
-          <Grid item md={4} sm={6} xs={12} key={poolDefinition.id}>
-            <TicketCard poolDefinition={poolDefinition} onBuyButtonClick={onBuyButtonClick} />
-          </Grid>
-        ))}
-      </Grid>
-      :
-      <Typography>Brak biletów</Typography>
+    {ticketPoolDefinitions
+      ? (
+        <Grid container spacing={24}>
+          {ticketPoolDefinitions.map(poolDefinition => (
+            <Grid item md={4} sm={6} xs={12} key={poolDefinition.id}>
+              <TicketCard poolDefinition={poolDefinition} onBuyButtonClick={onBuyButtonClick} />
+            </Grid>
+          ))}
+        </Grid>
+      )
+      : <Typography>Brak biletów</Typography>
     }
   </div>
 );

@@ -26,9 +26,24 @@ const styles = {
 };
 
 class Order extends Component {
+  constructor(props) {
+    super(props);
+
+    const { profile } = this.props;
+    this.initialFormValues = {
+      firstName: profile ? profile.firstName : '',
+      lastName: profile ? profile.lastName : '',
+      phone: '',
+      email: profile ? profile.email : '',
+      country: 'Polska',
+      city: '',
+    };
+  }
+
   componentDidUpdate(prevProps) {
-    if (prevProps.transaction !== this.props.transaction) {
-      this.submitHiddenPaymentForm(this.props.transaction);
+    const { transaction } = this.props;
+    if (prevProps.transaction !== transaction) {
+      this.submitHiddenPaymentForm(transaction);
     }
   }
 
@@ -66,15 +81,6 @@ class Order extends Component {
     });
   };
 
-  initialFormValues = {
-    firstName: this.props.profile ? this.props.profile.firstName : '',
-    lastName: this.props.profile ? this.props.profile.lastName : '',
-    phone: '',
-    email: this.props.profile ? this.props.profile.email : '',
-    country: 'Polska',
-    city: '',
-  };
-
   render() {
     const { classes, isAuthenticated } = this.props;
 
@@ -84,7 +90,8 @@ class Order extends Component {
         <Content>
           <Typography variant="headline" color="primary">Zamówienie</Typography>
           <NoSsr>
-            {!isAuthenticated &&
+            {!isAuthenticated
+            && (
             <div className={classes.loginEncouragement}>
               <Typography gutterBottom>
                 Nie trać czasu na wpisywanie danych - zaloguj się teraz!
@@ -93,6 +100,7 @@ class Order extends Component {
                 <Button variant="contained" color="primary">Zaloguj</Button>
               </Link>
             </div>
+            )
             }
             <OrderForm onSubmit={this.handleSubmit} initialValues={this.initialFormValues} />
           </NoSsr>
