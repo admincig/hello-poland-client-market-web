@@ -16,6 +16,7 @@ import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import EntryPickerView from './EntryPickerView';
+// TODO: import from commons
 import TicketModalController from './TicketModalController';
 import Calendar from './Calendar';
 
