@@ -9,6 +9,7 @@ import Content from 'components/Layout/Content';
 import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
 import { withRouter } from 'next/router';
 import Loader from 'components/Loader';
+import withAuth from 'services/auth/withAuth';
 import TicketsList from './components/TicketsList';
 import TicketItem from './components/TicketItem';
 
@@ -95,4 +96,5 @@ export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
   withRouter,
+  withAuth(),
 )(Tickets);
