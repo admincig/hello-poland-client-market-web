@@ -24,7 +24,7 @@ class Tickets extends Component {
   componentDidMount() {
     const { id, fetchTicketsList, fetchTicketItem } = this.props;
     if (id) {
-      fetchTicketItem(id);
+      fetchTicketItem({ id });
     } else {
       fetchTicketsList({ onSuccess: () => this.setState({ listFetched: true }) });
     }
@@ -36,7 +36,7 @@ class Tickets extends Component {
 
     if (id !== prevPops.router.query.id) {
       if (id) {
-        this.props.fetchTicketItem(id);
+        this.props.fetchTicketItem({ id });
       } else {
         this.props.fetchTicketsList();
       }
