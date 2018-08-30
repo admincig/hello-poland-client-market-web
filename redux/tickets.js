@@ -63,12 +63,15 @@ const clearTickets = () => ({
   type: CLEAR_TICKETS,
 });
 
-const deleteTicket = ticketId => ({
+const deleteTicket = ({ id, options, onSuccess, onFailure }) => ({
   type: DELETE_TICKET,
   payload: {
-    url: `${apiURL}/${ticketId}`,
+    url: `${apiURL}/${id}`,
     method: 'delete',
+    ...options,
   },
+  onSuccess,
+  onFailure,
 });
 
 const deleteTicketCancel = () => ({
@@ -239,14 +242,27 @@ const deleteTicketLogic = createLogic({
     DELETE_TICKET_CANCEL,
   ],
   latest: true,
-  async process({ action: { payload }, httpClient, cancelled$ }) {
+  async process(
+    { action: { payload, onSuccess, onFailure },httpClient, cancelled$ },
+    dispatch,
+    done,
+  ) {
     try {
       await httpClient.cancellable(payload, cancelled$);
+      dispatch(deleteTicketSuccess());
 
-      return deleteTicketSuccess();
+      if (onSuccess) {
+        onSuccess();
+      }
     } catch ({ response }) {
-      return deleteTicketFailure(response);
+      dispatch(deleteTicketFailure(response));
+
+      if (onFailure) {
+        onFailure();
+      }
     }
+
+    done();
   },
 });
 
