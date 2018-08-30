@@ -1,7 +1,10 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
+import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { Header, Content } from 'components/Layout';
+import { actions as paymentStatusActions, selectors as paymentStatusSelectors } from 'redux/payment-status';
 
 const styles = {
   root: {
@@ -10,13 +13,18 @@ const styles = {
 };
 
 class PaymentStatus extends Component {
+  componentDidMount() {
+    const { sessionId, fetchPaymentStatus } = this.props;
+    fetchPaymentStatus({ sessionId });
+  }
+
   render() {
-    const { classes, sessionId } = this.props;
+    const { classes } = this.props;
+
     return (
       <React.Fragment>
         <Header />
-        {console.log(sessionId)}
-        <Content>
+        <Content className={classes.root}>
           Payment status
         </Content>
       </React.Fragment>
@@ -26,10 +34,22 @@ class PaymentStatus extends Component {
 
 PaymentStatus.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  sessionId: PropTypes.string.isRequired,
+  fetchPaymentStatus: PropTypes.func.isRequired,
 };
 
-PaymentStatus.defaultProps = {
+PaymentStatus.defaultProps = {};
 
-};
 
-export default withStyles(styles)(PaymentStatus);
+const mapStateToProps = state => ({
+  status: paymentStatusSelectors.getPaymentStatus(state),
+});
+
+const mapDispatchToProps = ({
+  fetchPaymentStatus: paymentStatusActions.fetchPaymentStatus,
+});
+
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps, mapDispatchToProps),
+)(PaymentStatus);

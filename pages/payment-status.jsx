@@ -1,8 +1,10 @@
 import PaymentStatusView from 'views/PaymentStatus';
 
 PaymentStatusView.getInitialProps = ({ query }) => {
+  const { sessionId } = query;
+
   return {
-    sessionId: query.sessionId,
+    sessionId,
   };
 };
 

@@ -23,7 +23,7 @@ export const types = {
  */
 
 const fetchPaymentStatus = ({
-  sessionId, options, onSuccess, onFailure
+  sessionId, options,
 } = {}) => ({
   type: FETCH_PAYMENT_STATUS,
   payload: {
@@ -31,8 +31,6 @@ const fetchPaymentStatus = ({
     method: 'get',
     ...options,
   },
-  onSuccess,
-  onFailure,
 });
 
 const fetchPaymentStatusSuccess = data => ({
@@ -92,7 +90,7 @@ const reducer = (state = initialState, action) => {
   switch (action.type) {
     case FETCH_PAYMENT_STATUS_SUCCESS:
       return {
-        status: action.data,
+        status: action.data.status,
       };
     default:
       return state;
