@@ -1,8 +1,10 @@
 import { createLogic } from 'redux-logic';
 import { types as userTypes } from '@hello-poland/commons/redux/profile';
 
+export const apiURL = '/tickets';
+
 export const name = 'tickets';
-const prefix = `shared/${name}/`;
+const prefix = `commons/${name}/`;
 
 
 /*
@@ -64,7 +66,7 @@ const clearTickets = () => ({
 const deleteTicket = ticketId => ({
   type: DELETE_TICKET,
   payload: {
-    url: `/tickets/${ticketId}`,
+    url: `${apiURL}/${ticketId}`,
     method: 'delete',
   },
 });
@@ -82,7 +84,7 @@ const deleteTicketFailure = (data, status) => ({
 const deleteTicketSuccess = () => ({
   type: DELETE_TICKET_SUCCESS,
   payload: {
-    url: '/tickets',
+    url: apiURL,
     method: 'get',
   },
 });
@@ -90,7 +92,7 @@ const deleteTicketSuccess = () => ({
 const fetchTicketItem = id => ({
   type: FETCH_ITEM,
   payload: {
-    url: `/tickets/${id}`,
+    url: `${apiURL}/${id}`,
     method: 'get',
   },
 });
@@ -113,7 +115,7 @@ const fetchTicketItemSuccess = data => ({
 const fetchTicketsList = ({ onSuccess }) => ({
   type: FETCH_LIST,
   payload: {
-    url: '/tickets',
+    url: apiURL,
     method: 'get',
   },
   onSuccess,
@@ -142,7 +144,6 @@ const setBarcode = data => ({
 export const actions = {
   clearTicketItem,
   clearTickets,
-  // deleteBarcode,
   deleteTicket,
   deleteTicketCancel,
   deleteTicketFailure,
