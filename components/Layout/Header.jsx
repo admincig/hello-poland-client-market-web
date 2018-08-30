@@ -70,7 +70,7 @@ class Header extends Component {
 
   render() {
     const {
-      classes, className, documentTitle, isAuthenticated, logout, profile, ...props
+      classes, className, documentTitle, isAuthenticated, logout, loginButtonUrl, profile, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -137,7 +137,7 @@ class Header extends Component {
                 </Menu>
               </React.Fragment>
               :
-              <Link href="/login" passHref prefetch>
+              <Link href={loginButtonUrl} passHref prefetch>
                 <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
               </Link>
             }
@@ -153,6 +153,7 @@ Header.propTypes = {
   className: PropTypes.string,
   documentTitle: PropTypes.string.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  loginButtonUrl: PropTypes.string,
   logout: PropTypes.func.isRequired,
   profile: PropTypes.shape({
     email: PropTypes.string,
@@ -162,6 +163,7 @@ Header.propTypes = {
 
 Header.defaultProps = {
   className: '',
+  loginButtonUrl: '/login',
 };
 
 
