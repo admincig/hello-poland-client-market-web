@@ -32,19 +32,9 @@ const commonProps = {
   margin: 'normal',
 };
 
-
-const initialFormValues = {
-  firstName: '',
-  lastName: '',
-  phone: '',
-  email: '',
-  country: 'Polska',
-  city: '',
-};
-
-const OrderForm = ({ onSubmit }) => (
+const OrderForm = ({ onSubmit, initialValues }) => (
   <Formik
-    initialValues={initialFormValues}
+    initialValues={initialValues}
     validationSchema={schema}
     onSubmit={onSubmit}
   >
@@ -76,6 +66,7 @@ const OrderForm = ({ onSubmit }) => (
 
 OrderForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
+  initialValues: PropTypes.shape({}).isRequired,
 };
 
 OrderForm.defaultProps = {};

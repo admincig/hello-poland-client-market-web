@@ -3,8 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
@@ -59,7 +58,8 @@ class Cart extends Component {
       classes, tickets, totalPrice,
     } = this.props;
     return (
-      <Layout>
+      <React.Fragment>
+        <Header />
         <Content>
           <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
           <NoSsr
@@ -105,7 +105,7 @@ class Cart extends Component {
             onCancel={this.closeDeleteDialog}
           />
         </Content>
-      </Layout>
+      </React.Fragment>
     );
   }
 }
