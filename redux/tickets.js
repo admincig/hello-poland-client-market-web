@@ -75,10 +75,12 @@ const deleteTicketCancel = () => ({
   type: DELETE_TICKET_CANCEL,
 });
 
-const deleteTicketFailure = (data, status) => ({
+const deleteTicketFailure = ({ data, status }) => ({
   type: DELETE_TICKET_FAILURE,
-  data,
-  status,
+  error: {
+    data,
+    status,
+  },
 });
 
 const deleteTicketSuccess = () => ({
@@ -238,8 +240,8 @@ const deleteTicketLogic = createLogic({
       await httpClient.cancellable(payload, cancelled$);
 
       return deleteTicketSuccess();
-    } catch (error) {
-      return deleteTicketFailure(error);
+    } catch ({ response }) {
+      return deleteTicketFailure(response);
     }
   },
 });
