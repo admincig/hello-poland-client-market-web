@@ -121,13 +121,15 @@ const fetchTicketItemSuccess = data => ({
   data,
 });
 
-const fetchTicketsList = ({ onSuccess }) => ({
+const fetchTicketsList = ({ options, onSuccess, onFailure } = {}) => ({
   type: FETCH_LIST,
   payload: {
     url: apiURL,
     method: 'get',
+    ...options,
   },
   onSuccess,
+  onFailure,
 });
 
 const fetchTicketsListCancel = () => ({
