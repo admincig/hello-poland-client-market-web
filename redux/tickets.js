@@ -256,6 +256,7 @@ const fetchTicketsItemLogic = createLogic({
   ],
   cancelType: [
     FETCH_ITEM_CANCEL,
+    CLEAR_TICKETS,
     userTypes.LOGOUT_SUCCESS,
   ],
   latest: true,
@@ -289,6 +290,7 @@ const fetchTicketsListLogic = createLogic({
   ],
   cancelType: [
     FETCH_LIST_CANCEL,
+    CLEAR_TICKETS,
     userTypes.LOGOUT_SUCCESS,
   ],
   latest: true,
