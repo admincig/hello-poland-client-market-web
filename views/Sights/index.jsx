@@ -3,8 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
-import Layout from 'components/Layout';
-import Content from 'components/Layout/Content';
+import { Header, Content } from 'components/Layout';
 import Grid from '@material-ui/core/Grid';
 import withStyles from '@material-ui/core/styles/withStyles';
 import EventCard from 'components/EventCard';
@@ -14,13 +13,12 @@ import Loader from 'components/Loader';
 import Link from 'next/link';
 
 const styles = {
-  content: {
-    maxWidth: 978,
-  },
+  content: {},
 };
 
 const Sights = ({ classes, sight }) => (
-  <Layout>
+  <React.Fragment>
+    <Header />
     <Content className={classes.content}>
       {(sight && sight.id) ?
         <React.Fragment>
@@ -31,7 +29,7 @@ const Sights = ({ classes, sight }) => (
             spacing={24}
           >
             {sight.sightEvents && sight.sightEvents.map(event => (
-              <Grid item lg={4} xs={12} key={event.id}>
+              <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
                 <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref prefetch>
                   <EventCard
                     component="a"
@@ -47,7 +45,7 @@ const Sights = ({ classes, sight }) => (
         <Loader />
       }
     </Content>
-  </Layout>
+  </React.Fragment>
 );
 
 Sights.propTypes = {
