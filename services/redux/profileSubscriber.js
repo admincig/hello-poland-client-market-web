@@ -1,10 +1,7 @@
-import { selectors as profileSelectors, name } from '@hello-poland/commons/redux/profile';
+import { name } from '@hello-poland/commons/redux/profile';
+import createSubscriber from './createSubscriber';
 
 const LS_KEY = name;
-
-const isServer = typeof window === 'undefined';
-
-let currentState;
 
 export const getPersistedProfileState = () => {
   let profileState;
@@ -17,13 +14,6 @@ export const getPersistedProfileState = () => {
   return profileState;
 };
 
-const profileSubscriber = store => () => {
-  const prevState = currentState;
-  currentState = profileSelectors.getState(store.getState());
-
-  if (!isServer && currentState !== prevState) {
-    localStorage.setItem(LS_KEY, JSON.stringify(currentState));
-  }
-};
+const profileSubscriber = createSubscriber(name, LS_KEY);
 
 export default profileSubscriber;
