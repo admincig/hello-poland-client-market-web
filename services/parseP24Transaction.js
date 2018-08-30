@@ -31,7 +31,7 @@ function parseP24Transaction({
     p24_language: 'pl',
     // p24_method:
     // TODO: replace it with payment finish page
-    p24_url_return: `${window.location.origin}/`,
+    p24_url_return: `${window.location.origin}/payment-status/${sessionId}`,
     p24_url_status: urlStatus,
     // p24_time_limit
     p24_wait_for_result: 1,

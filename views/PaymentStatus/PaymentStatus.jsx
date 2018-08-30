@@ -9,9 +9,10 @@ const styles = {
   },
 };
 
-const PaymentStatus = ({ classes }) => (
+const PaymentStatus = ({ classes, sessionId }) => (
   <React.Fragment>
     <Header />
+    {console.log(sessionId)}
     <Content>
       Payment status
     </Content>
