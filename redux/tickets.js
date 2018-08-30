@@ -63,7 +63,9 @@ const clearTickets = () => ({
   type: CLEAR_TICKETS,
 });
 
-const deleteTicket = ({ id, options, onSuccess, onFailure }) => ({
+const deleteTicket = ({
+  id, options, onSuccess, onFailure,
+}) => ({
   type: DELETE_TICKET,
   payload: {
     url: `${apiURL}/${id}`,
@@ -243,7 +245,7 @@ const deleteTicketLogic = createLogic({
   ],
   latest: true,
   async process(
-    { action: { payload, onSuccess, onFailure },httpClient, cancelled$ },
+    { action: { payload, onSuccess, onFailure }, httpClient, cancelled$ },
     dispatch,
     done,
   ) {
