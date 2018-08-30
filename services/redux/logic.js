@@ -4,6 +4,7 @@ import { logic as orderLogic } from '@hello-poland/commons/redux/order';
 import { logic as profileLogic } from '@hello-poland/commons/redux/profile';
 import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
 import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';
+// TODO: import from commons
 import { logic as tocketsLogic } from 'redux/tickets';
 import { logic as viewLogic } from 'redux/view';
 

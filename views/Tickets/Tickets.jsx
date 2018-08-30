@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import { Header, Content } from 'components/Layout';
+// TODO: import from commons
 import { actions as ticketsActions, selectors as ticketsSelectors } from 'redux/tickets';
 import { withRouter } from 'next/router';
 import Loader from 'components/Loader';
