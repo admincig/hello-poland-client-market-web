@@ -4,14 +4,19 @@ import _find from 'lodash/find';
 import getISOStringWithoutSeconds from 'utils/getISOStringWithoutSeconds';
 
 class TicketModalController extends Component {
-  state = {
-    activeStep: this.props.poolDefinition.isCyclic ? 1 : 2,
-    date: this.props.poolDefinition.isCyclic
-      ? new Date()
-      : new Date(this.props.poolDefinition.startDate),
-    ticketsQty: {}, // [entryId]: ticketsQty<Number>
-    checkedAgreements: {}, // [agreementId]: checked<Boolean>
-  };
+  constructor(props) {
+    super(props);
+    const { poolDefinition } = this.props;
+
+    this.state = {
+      activeStep: poolDefinition.isCyclic ? 1 : 2,
+      date: poolDefinition.isCyclic
+        ? new Date()
+        : new Date(poolDefinition.startDate),
+      ticketsQty: {}, // [entryId]: ticketsQty<Number>
+      checkedAgreements: {}, // [agreementId]: checked<Boolean>
+    };
+  }
 
   getTotalPrice = () => {
     const { ticketsQty } = this.state;
