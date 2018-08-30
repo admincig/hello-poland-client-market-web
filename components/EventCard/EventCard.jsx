@@ -100,10 +100,12 @@ const EventCard = ({
           </Typography>
         </div>
       </CardContent>
-      {showBuyButton &&
-        <CardActions className={classes.actions}>
-          <Button color="primary" fullWidth>Kup bilet</Button>
-        </CardActions>
+      {showBuyButton
+        && (
+          <CardActions className={classes.actions}>
+            <Button color="primary" fullWidth>Kup bilet</Button>
+          </CardActions>
+        )
       }
       <StarScore className={classes.score} value={score} />
     </Card>
