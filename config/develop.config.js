@@ -12,7 +12,14 @@ module.exports = {
       baseURL: 'http://localhost:3000/api',
     },
     auth: {
-      googleClientId: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
+      google: {
+        clientId: '319066854009-shv7nogo8kuqa602kp62jhfe74jdkrv2.apps.googleusercontent.com',
+        scope: 'profile email',
+      },
+      facebook: {
+        appId: '142205959799885',
+        scope: 'public_profile,email',
+      },
     },
     payments: {
       sandboxUrl: 'https://sandbox.przelewy24.pl/trnDirect',

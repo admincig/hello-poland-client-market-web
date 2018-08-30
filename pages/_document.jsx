@@ -28,7 +28,6 @@ class MyDocument extends Document {
             rel="stylesheet"
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&subset=latin-ext"
           />
-          <script src="https://apis.google.com/js/platform.js" async defer />
         </Head>
         <body>
           <Main />
