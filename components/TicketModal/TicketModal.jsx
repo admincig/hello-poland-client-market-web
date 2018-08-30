@@ -73,6 +73,9 @@ const styles = {
     alignItems: 'center',
     paddingRight: 16,
   },
+  checkboxLabel: {
+    cursor: 'pointer',
+  },
   nextButton: {
     marginLeft: 'auto',
   },
@@ -187,12 +190,17 @@ const TicketModal = ({
               <div key={agreement.id} className={classes.agreement}>
                 <Checkbox
                   color="primary"
+                  id={`agreement-${agreement.id}`}
                   // convert id to string
                   value={`${agreement.id}`}
                   checked={checkedAgreements[agreement.id]}
                   onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
                 />
-                <Typography>
+                <Typography
+                  component="label"
+                  htmlFor={`agreement-${agreement.id}`}
+                  className={classes.checkboxLabel}
+                >
                   {agreement.required ? '* ' : ''}
                   {/* part before link */}
                   {agreement.text.split('{link}')[0]}
