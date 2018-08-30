@@ -136,10 +136,12 @@ const fetchTicketsListCancel = () => ({
   type: FETCH_LIST_CANCEL,
 });
 
-const fetchTicketsListFailure = (data, status) => ({
+const fetchTicketsListFailure = ({ data, status }) => ({
   type: FETCH_LIST_FAILURE,
-  data,
-  status,
+  error: {
+    data,
+    status,
+  },
 });
 
 const fetchTicketsListSuccess = data => ({
@@ -272,11 +274,9 @@ const fetchTicketsItemLogic = createLogic({
       })
       .catch(({ response }) => {
         dispatch(fetchTicketItemFailure(response));
-
         if (onFailure) {
           onFailure();
         }
-
         done();
       });
   },
@@ -292,15 +292,26 @@ const fetchTicketsListLogic = createLogic({
     userTypes.LOGOUT_SUCCESS,
   ],
   latest: true,
-  process({ action: { payload, onSuccess }, httpClient, cancelled$ }) {
+  process(
+    { action: { payload, onSuccess, onFailure }, httpClient, cancelled$ },
+    dispatch,
+    done,
+  ) {
     return httpClient.cancellable(payload, cancelled$)
       .then(({ data }) => {
+        dispatch(fetchTicketsListSuccess(data));
         if (onSuccess) {
           onSuccess();
         }
-        return fetchTicketsListSuccess(data);
+        done();
       })
-      .catch(({ response: { data, status } }) => fetchTicketsListFailure(data, status));
+      .catch(({ response }) => {
+        dispatch(fetchTicketsListFailure(response));
+        if (onFailure) {
+          onFailure();
+        }
+        done();
+      });
   },
 });
 
