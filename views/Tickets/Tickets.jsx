@@ -6,7 +6,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Layout from 'components/Layout';
 import Content from 'components/Layout/Content';
-import { selectors as ticketsSelectors, actions as ticketsActions } from 'redux/tickets';
+import { actions as ticketsActions, selectors as ticketsSelectors } from 'redux/tickets';
 import { withRouter } from 'next/router';
 import Loader from 'components/Loader';
 import withAuth from 'services/auth/withAuth';
@@ -18,12 +18,16 @@ const styles = {
 };
 
 class Tickets extends Component {
+  state = {
+    listFetched: false,
+  };
+
   componentDidMount() {
     const { id, fetchTicketsList, fetchTicketItem } = this.props;
     if (id) {
       fetchTicketItem(id);
     } else {
-      fetchTicketsList();
+      fetchTicketsList({ onSuccess: () => this.setState({ listFetched: true }) });
     }
   }
 
@@ -49,17 +53,19 @@ class Tickets extends Component {
     } = this.props;
 
     const showLoader = id ? !ticketItem.entries : ticketsList.length === 0;
+    const showEmptyMessage = !id && ticketsList.length === 0 && this.state.listFetched;
 
     return (
-      <Layout className={classes.rootw}>
+      <Layout className={classes.root}>
         <Content>
           <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
           {id
             ? ticketItem.entries && <TicketItem data={ticketItem} />
-            : <TicketsList data={ticketsList} />
+            : ticketsList.length > 0 && <TicketsList data={ticketsList} />
           }
-          {showLoader &&
-            <Loader />
+          {showEmptyMessage
+            ? <Typography variant="subheading">Brak kupionych biletów</Typography>
+            : showLoader && <Loader />
           }
         </Content>
       </Layout>

@@ -110,12 +110,13 @@ const fetchTicketItemSuccess = data => ({
   data,
 });
 
-const fetchTicketsList = () => ({
+const fetchTicketsList = ({ onSuccess }) => ({
   type: FETCH_LIST,
   payload: {
     url: '/tickets',
     method: 'get',
   },
+  onSuccess,
 });
 
 const fetchTicketsListCancel = () => ({
@@ -261,9 +262,14 @@ const fetchTicketsListLogic = createLogic({
     userTypes.LOGOUT_SUCCESS,
   ],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
+  process({ action: { payload, onSuccess }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchTicketsListSuccess(data))
+      .then(({ data }) => {
+        if (onSuccess) {
+          onSuccess();
+        }
+        return fetchTicketsListSuccess(data);
+      })
       .catch(({ response: { data, status } }) => fetchTicketsListFailure(data, status));
   },
 });
