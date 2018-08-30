@@ -42,37 +42,40 @@ class TicketModalController extends Component {
   };
 
   nextStep = () => {
-    this.setState({
-      activeStep: this.state.activeStep + 1,
-    });
+    this.setState(state => ({
+      activeStep: state.activeStep + 1,
+    }));
   };
 
   prevStep = () => {
-    this.setState({
-      activeStep: this.state.activeStep - 1,
-    });
+    this.setState(state => ({
+      activeStep: state.activeStep - 1,
+    }));
   };
 
   handleNextButtonClick = () => {
-    if (this.state.activeStep <= this.props.steps - 1) {
+    const { activeStep } = this.state;
+    const { steps, onSubmit } = this.props;
+
+    if (activeStep <= steps - 1) {
       this.nextStep();
-    } else if (this.props.onSubmit) {
+    } else if (onSubmit) {
+      const { date, ticketsQty } = this.state;
       const { poolDefinition, sightEvent } = this.props;
       const { ticketDefinitions } = poolDefinition;
-      const date = getISOStringWithoutSeconds(this.state.date);
 
-      const entries = Object.keys(this.state.ticketsQty).map((entryId) => {
+      const entries = Object.keys(ticketsQty).map((entryId) => {
         const entry = _find(ticketDefinitions, { id: +entryId });
         return {
           id: entry.id,
           name: entry.name,
           price: entry.price,
-          quantity: this.state.ticketsQty[entryId],
-          date,
+          quantity: ticketsQty[entryId],
+          date: getISOStringWithoutSeconds(date),
         };
       });
 
-      this.props.onSubmit({
+      onSubmit({
         id: sightEvent.id,
         name: sightEvent.name,
         city: sightEvent.city,
@@ -82,7 +85,8 @@ class TicketModalController extends Component {
   };
 
   handlePrevButtonClick = () => {
-    if (this.state.activeStep > 1) {
+    const { activeStep } = this.state;
+    if (activeStep > 1) {
       this.prevStep();
     }
   };
@@ -92,21 +96,21 @@ class TicketModalController extends Component {
   };
 
   handleTicketsQtyChange = ({ id, value }) => {
-    this.setState({
+    this.setState(state => ({
       ticketsQty: {
-        ...this.state.ticketsQty,
+        ...state.ticketsQty,
         [id]: value,
       },
-    });
+    }));
   };
 
   handleAgreementChange = (agreementId, value) => {
-    this.setState({
+    this.setState(state => ({
       checkedAgreements: {
-        ...this.state.checkedAgreements,
+        ...state.checkedAgreements,
         [agreementId]: value,
       },
-    });
+    }));
   };
 
   render() {
