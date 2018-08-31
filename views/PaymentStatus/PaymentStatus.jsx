@@ -7,6 +7,7 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import { Header, Content } from 'components/Layout';
 import { selectors as paymentStatusSelectors } from 'redux/payment-status';
+import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
 
 const styles = {
@@ -23,6 +24,13 @@ const styles = {
 };
 
 class PaymentStatus extends Component {
+  componentDidMount() {
+    const { paymentStatus, clearCart } = this.props;
+
+    if (paymentStatus === 'COMFIRMED') {
+      clearCart();
+    }
+  }
   render() {
     const { classes, paymentStatus } = this.props;
     const success = paymentStatus === 'CONFIRMED';
@@ -63,6 +71,7 @@ class PaymentStatus extends Component {
 
 PaymentStatus.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  clearCart: PropTypes.func.isRequired,
   paymentStatus: PropTypes.string,
 };
 
@@ -75,7 +84,11 @@ const mapStateToProps = state => ({
   paymentStatus: paymentStatusSelectors.getPaymentStatus(state),
 });
 
+const mapDispatchToProps = {
+  clearCart: cartActions.clearSightEntries,
+};
+
 export default compose(
   withStyles(styles),
-  connect(mapStateToProps),
+  connect(mapStateToProps, mapDispatchToProps),
 )(PaymentStatus);
