@@ -25,30 +25,35 @@ const styles = {
 class PaymentStatus extends Component {
   render() {
     const { classes, paymentStatus } = this.props;
+    const success = paymentStatus === 'CONFIRMED';
 
     return (
       <React.Fragment>
         <Header />
         <Content className={classes.content}>
-          {paymentStatus === 'CONFIRMED'
-            && <img title="Sukces" alt="Sukces" src="/static/images/success.png" className={classes.image} />
+          {success
+            ? <img title="Sukces" alt="Sukces" src="/static/images/success.png" className={classes.image} />
+            : <img title="Błąd" alt="Błąd" src="/static/images/out-of-tickets.png" className={classes.image} />
           }
-          {
-            paymentStatus === 'CONFIRMED'
-            && (
-              <React.Fragment>
-                <Typography gutterBottom>
-                  Wszystko gotowe, baw się dobrze!
-                </Typography>
-                <Typography gutterBottom>
-                  Twoja transakcja zonstała zaakceptowana.
-                  Bilet znajdziesz w zakładce &lsquo;Moje Bilety&rsquo;
-                </Typography>
-              </React.Fragment>
-            )
-          }
-          <Link href="/tickets" passHref prefetch>
-            <Button component="a" variant="contained" color="primary">Zobacz bilety</Button>
+          <Typography gutterBottom>
+            {success
+              ? 'Wszystko gotowe, baw się dobrze!'
+              : 'Wystąpił błąd podczas przetwarzania zamówienia.'
+            }
+          </Typography>
+          <Typography gutterBottom>
+            {success
+              ? 'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce &lsquo;Moje Bilety&rsquo;'
+              : 'Spróbuj ponownie za jakiś czas.'
+            }
+          </Typography>
+          <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
+            <Button component="a" variant="contained" color="primary">
+              {success
+                ? 'Zobacz bilety'
+                : 'Wróć do koszyka'
+              }
+            </Button>
           </Link>
         </Content>
       </React.Fragment>
@@ -58,10 +63,12 @@ class PaymentStatus extends Component {
 
 PaymentStatus.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  paymentStatus: PropTypes.string.isRequired,
+  paymentStatus: PropTypes.string,
 };
 
-PaymentStatus.defaultProps = {};
+PaymentStatus.defaultProps = {
+  paymentStatus: null,
+};
 
 
 const mapStateToProps = state => ({
