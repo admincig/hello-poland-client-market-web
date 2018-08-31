@@ -12,6 +12,10 @@ module.exports = [
     path: '/sight-events/:id',
   },
   {
+    page: '/tickets',
+    path: '/tickets/:id',
+  },
+  {
     page: '/payment-status',
     path: '/payment-status/:sessionId',
   },

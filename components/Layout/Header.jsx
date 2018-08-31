@@ -17,11 +17,17 @@ import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Avatar from '@material-ui/core/Avatar';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import Link from 'next/link';
 import CartButton from 'components/CartButton';
+import Link from 'next/link';
 import Router from 'next/router';
+import classNames from 'classnames';
 
 const styles = theme => ({
+  root: {
+    '@media print': {
+      position: 'absolute',
+    },
+  },
   homeButton: {
     backgroundImage: 'url(/static/images/logo.png)',
     backgroundSize: 'contain',
@@ -56,6 +62,7 @@ class Header extends Component {
 
   handleMenuOpen = (event) => {
     this.setState({ menuAnchorEl: event.currentTarget });
+    Router.prefetch('/tickets');
   };
 
   handleMenuClose = () => {
@@ -64,7 +71,7 @@ class Header extends Component {
 
   render() {
     const {
-      classes, documentTitle, isAuthenticated, profile,
+      classes, className, documentTitle, isAuthenticated, logout, loginButtonUrl, profile, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -72,7 +79,7 @@ class Header extends Component {
     const isMenuOpen = Boolean(menuAnchorEl);
 
     return (
-      <AppBar color="secondary">
+      <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
             <Link href="/" passHref prefetch>
@@ -103,7 +110,7 @@ class Header extends Component {
                     {picture
                       ? <Avatar src={picture} />
                       : <AccountCircle style={{ fontSize: 36 }} />
-                    }
+                  }
                   </IconButton>
                   <Menu
                     id="menu-appbar"
@@ -121,12 +128,19 @@ class Header extends Component {
                     onClose={this.handleMenuClose}
                   >
                     <MenuItem disabled>{name || email}</MenuItem>
+                    <li>
+                      <Link href="/tickets" passHref>
+                        <MenuItem component="a">
+                        Moje Bilety
+                        </MenuItem>
+                      </Link>
+                    </li>
                     <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
                   </Menu>
                 </React.Fragment>
               )
               : (
-                <Link href="/login" passHref prefetch>
+                <Link href={loginButtonUrl} passHref prefetch>
                   <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
                 </Link>
               )
@@ -140,17 +154,20 @@ class Header extends Component {
 
 Header.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  className: PropTypes.string,
   documentTitle: PropTypes.string.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  loginButtonUrl: PropTypes.string,
   logout: PropTypes.func.isRequired,
   profile: PropTypes.shape({
     email: PropTypes.string,
     name: PropTypes.string,
-  }),
+  }).isRequired,
 };
 
 Header.defaultProps = {
-  profile: null,
+  className: '',
+  loginButtonUrl: '/login',
 };
 
 
