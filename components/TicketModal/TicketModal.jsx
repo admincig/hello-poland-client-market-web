@@ -16,6 +16,7 @@ import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import EntryPickerView from './EntryPickerView';
+// TODO: import from commons
 import TicketModalController from './TicketModalController';
 import Calendar from './Calendar';
 
@@ -133,56 +134,64 @@ const TicketModal = ({
         </div>
         <Typography className={classes.flexText} color="textSecondary">
           <Place />
-          {sightEvent.name}, {sightEvent.city}
+          {`${sightEvent.name}, ${sightEvent.city}`}
         </Typography>
         <Typography className={classes.flexText} color="textSecondary">
           <InsertInvitation />
           {formatDate(date)}
         </Typography>
         <DialogContent className={classes.dialogContent}>
-          {activeStep === 1 &&
-          <div className={classes.calendar}>
-            <Calendar
-              date={date}
-              onChange={handleDateChange}
-            />
-          </div>
+          {activeStep === 1
+            && (
+              <div className={classes.calendar}>
+                <Calendar
+                  date={date}
+                  onChange={handleDateChange}
+                />
+              </div>
+            )
           }
-          {activeStep === 2 &&
-            <div className={classes.entries}>
-              {poolDefinition.ticketDefinitions.map(entry => (
-                <Counter
-                  value={ticketsQty[entry.id]}
-                  onChange={handleTicketsQtyChange}
-                  key={entry.id}
-                  id={entry.id}
-                >
-                  {({ value, increase, decrease }) => (
-                    <EntryPickerView
-                      value={value}
-                      entry={entry}
-                      className={classes.entryPicker}
-                      onAddButtonClick={increase}
-                      onRemoveButtonClick={decrease}
-                    />
-                  )}
-                </Counter>
-              ))}
-            </div>
+          {activeStep === 2
+            && (
+              <div className={classes.entries}>
+                {poolDefinition.ticketDefinitions.map(entry => (
+                  <Counter
+                    value={ticketsQty[entry.id]}
+                    onChange={handleTicketsQtyChange}
+                    key={entry.id}
+                    id={entry.id}
+                  >
+                    {({ value, increase, decrease }) => (
+                      <EntryPickerView
+                        value={value}
+                        entry={entry}
+                        className={classes.entryPicker}
+                        onAddButtonClick={increase}
+                        onRemoveButtonClick={decrease}
+                      />
+                    )}
+                  </Counter>
+                ))}
+              </div>
+            )
           }
         </DialogContent>
-        {activeStep === 2 &&
-          <React.Fragment>
-            {totalTicketsQty === 0 &&
-              <Typography color="error" className={classes.ticketsQtyError}>
-                Należy wybrać bilet
+        {activeStep === 2
+          && (
+            <React.Fragment>
+              {totalTicketsQty === 0
+              && (
+                <Typography color="error" className={classes.ticketsQtyError}>
+                  Należy wybrać bilet
+                </Typography>
+              )
+              }
+              <Typography variant="title" className={classes.totalPrice}>
+                <span>Suma:</span>
+                <span>{formatPrice(totalPrice)}</span>
               </Typography>
-            }
-            <Typography variant="title" className={classes.totalPrice}>
-              <span>Suma:</span>
-              <span>{formatPrice(totalPrice)}</span>
-            </Typography>
-          </React.Fragment>
+            </React.Fragment>
+          )
         }
         {activeStep === 2 &&
           <div className={classes.agreements}>
@@ -217,15 +226,15 @@ const TicketModal = ({
           </div>
         }
         <DialogActions disableActionSpacing>
-          {activeStep === 2 && poolDefinition.isCyclic &&
-            <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+          {activeStep === 2 && poolDefinition.isCyclic
+            && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
           <Button
             className={classes.nextButton}
             color="primary"
             onClick={handleNextButtonClick}
-            disabled={activeStep === 2 &&
-              (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
+            disabled={activeStep === 2
+              && (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
             }
           >
             {activeStep === 1

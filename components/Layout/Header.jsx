@@ -90,11 +90,11 @@ class Header extends Component {
             </Typography>
           </Grid>
           <NoSsr
-            fallback={
+            fallback={(
               <div>
                 <CircularProgress />
               </div>
-            }
+            )}
           >
             <Link href="/cart" passHref prefetch>
               <CartButton />

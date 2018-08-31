@@ -49,7 +49,8 @@ class Cart extends Component {
 
   handleDeleteAccept = () => {
     const { ticketToDelete } = this.state;
-    this.props.deleteSightEntries(ticketToDelete.id, ticketToDelete.entries);
+    const { deleteSightEntries } = this.props;
+    deleteSightEntries(ticketToDelete.id, ticketToDelete.entries);
     this.closeDeleteDialog();
   };
 
@@ -57,30 +58,35 @@ class Cart extends Component {
     const {
       classes, tickets, totalPrice,
     } = this.props;
+
+    const { openDeleteDialog } = this.state;
+
     return (
       <React.Fragment>
         <Header />
         <Content>
           <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
           <NoSsr
-            fallback={
+            fallback={(
               <div className={classes.cardsContainer}>
                 <CircularProgress />
               </div>
-            }
+            )}
           >
-            {tickets.length > 0 &&
-              <div className={classes.cardsContainer}>
-                {tickets.map(ticket => (
-                  <CartTicket
-                    ticket={ticket}
-                    className={classes.card}
-                    // ticket.id isn't unique, so we generate unique keys by joining name and date
-                    key={`${ticket.name}-${ticket.entries[0].date}`}
-                    onDelete={() => this.openDeleteDialog(ticket)}
-                  />
-                ))}
-              </div>
+            {tickets.length > 0
+              && (
+                <div className={classes.cardsContainer}>
+                  {tickets.map(ticket => (
+                    <CartTicket
+                      ticket={ticket}
+                      className={classes.card}
+                      // ticket.id isn't unique, so we generate unique keys by joining name and date
+                      key={`${ticket.name}-${ticket.entries[0].date}`}
+                      onDelete={() => this.openDeleteDialog(ticket)}
+                    />
+                  ))}
+                </div>
+              )
             }
             <Typography gutterBottom variant="title">
               {tickets.length > 0
@@ -100,7 +106,7 @@ class Cart extends Component {
             </Link>
           </NoSsr>
           <DeleteTicketDialog
-            open={this.state.openDeleteDialog}
+            open={openDeleteDialog}
             onAccept={this.handleDeleteAccept}
             onCancel={this.closeDeleteDialog}
           />

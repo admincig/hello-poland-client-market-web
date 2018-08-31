@@ -61,8 +61,8 @@ const EventList = ({
       </Link>
     </div>
     <div className={classes.list}>
-      {list.length > 0 ?
-        (list.slice(0, limit).map(({ id, ...event }) => (
+      {list.length > 0
+        ? (list.slice(0, limit).map(({ id, ...event }) => (
           <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
             <EventCard
               component="a"
@@ -71,8 +71,7 @@ const EventList = ({
             />
           </Link>
         )))
-        :
-        <Loader />
+        : <Loader />
       }
     </div>
   </div>
