@@ -115,8 +115,8 @@ const TicketModal = ({
     onSubmit={onSubmit}
   >
     {({
-      activeStep, date, ticketsQty, totalPrice, totalTicketsQty, checkedAgreements,
-      handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
+      activeStep, date, entries, totalPrice, totalTicketsQty, checkedAgreements,
+      handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
       handleAgreementChange,
     }) => (
       <Dialog
@@ -153,8 +153,8 @@ const TicketModal = ({
               <div className={classes.entries}>
                 {poolDefinition.ticketDefinitions.map(entry => (
                   <Counter
-                    value={ticketsQty[entry.id]}
-                    onChange={handleTicketsQtyChange}
+                    value={entries[entry.id] ? entries[entry.id].quantity : 0}
+                    onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
                     key={entry.id}
                     id={entry.id}
                   >
@@ -177,11 +177,11 @@ const TicketModal = ({
           && (
             <React.Fragment>
               {totalTicketsQty === 0
-              && (
-                <Typography color="error" className={classes.ticketsQtyError}>
-                  Należy wybrać bilet
-                </Typography>
-              )
+                && (
+                  <Typography color="error" className={classes.ticketsQtyError}>
+                    Należy wybrać bilet
+                  </Typography>
+                )
               }
               <Typography variant="title" className={classes.totalPrice}>
                 <span>Suma:</span>

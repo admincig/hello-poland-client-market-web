@@ -13,18 +13,18 @@ class TicketModalController extends Component {
       date: poolDefinition.isCyclic
         ? new Date()
         : new Date(poolDefinition.startDate),
-      ticketsQty: {}, // [entryId]: ticketsQty<Number>
+      entries: {}, // [entryId]: { quantity: <Number> }
       checkedAgreements: {}, // [agreementId]: checked<Boolean>
     };
   }
 
   getTotalPrice = () => {
-    const { ticketsQty } = this.state;
+    const { entries } = this.state;
     const { poolDefinition: { ticketDefinitions } } = this.props;
 
-    return Object.keys(ticketsQty).reduce((acc, entryId) => {
+    return Object.keys(entries).reduce((acc, entryId) => {
       const entry = _find(ticketDefinitions, { id: +entryId });
-      const quantity = ticketsQty[entryId];
+      const { quantity } = entries[entryId];
 
       let total = 0;
 
@@ -37,8 +37,8 @@ class TicketModalController extends Component {
   };
 
   getTotalTickertsQty = () => {
-    const { ticketsQty } = this.state;
-    return Object.values(ticketsQty).reduce((sum, qty) => sum + qty, 0);
+    const { entries } = this.state;
+    return Object.values(entries).reduce((sum, { quantity }) => sum + quantity, 0);
   };
 
   nextStep = () => {
@@ -60,17 +60,17 @@ class TicketModalController extends Component {
     if (activeStep <= steps - 1) {
       this.nextStep();
     } else if (onSubmit) {
-      const { date, ticketsQty } = this.state;
+      const { date, entries } = this.state;
       const { poolDefinition, sightEvent } = this.props;
       const { ticketDefinitions } = poolDefinition;
 
-      const entries = Object.keys(ticketsQty).map((entryId) => {
+      const entriesArray = Object.keys(entries).map((entryId) => {
         const entry = _find(ticketDefinitions, { id: +entryId });
         return {
           id: entry.id,
           name: entry.name,
           price: entry.price,
-          quantity: ticketsQty[entryId],
+          quantity: entries[entryId].quantity,
           date: getISOStringWithoutSeconds(date),
         };
       });
@@ -79,7 +79,7 @@ class TicketModalController extends Component {
         id: sightEvent.id,
         name: sightEvent.name,
         city: sightEvent.city,
-        entries,
+        entries: entriesArray,
       });
     }
   };
@@ -95,11 +95,14 @@ class TicketModalController extends Component {
     this.setState({ date });
   };
 
-  handleTicketsQtyChange = ({ id, value }) => {
+  handleEntryChange = (id, values) => {
     this.setState(state => ({
-      ticketsQty: {
-        ...state.ticketsQty,
-        [id]: value,
+      entries: {
+        ...state.entries,
+        [id]: {
+          ...state.entries[id],
+          ...values,
+        },
       },
     }));
   };
@@ -122,7 +125,7 @@ class TicketModalController extends Component {
       totalPrice: this.getTotalPrice(),
       totalTicketsQty: this.getTotalTickertsQty(),
       handleAgreementChange: this.handleAgreementChange,
-      handleTicketsQtyChange: this.handleTicketsQtyChange,
+      handleEntryChange: this.handleEntryChange,
       handleDateChange: this.handleDateChange,
       handlePrevButtonClick: this.handlePrevButtonClick,
       handleNextButtonClick: this.handleNextButtonClick,
