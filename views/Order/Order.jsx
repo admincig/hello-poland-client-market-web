@@ -67,10 +67,10 @@ class Order extends Component {
   };
 
   initialFormValues = {
-    firstName: this.props.profile ? this.props.profile.firstName : '',
-    lastName: this.props.profile ? this.props.profile.lastName : '',
+    firstName: this.props.profile.firstName || '',
+    lastName: this.props.profile.lastName || '',
     phone: '',
-    email: this.props.profile ? this.props.profile.email : '',
+    email: this.props.profile.firstName || '',
     country: 'Polska',
     city: '',
   };
