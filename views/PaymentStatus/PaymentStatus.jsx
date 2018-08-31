@@ -27,7 +27,7 @@ class PaymentStatus extends Component {
   componentDidMount() {
     const { paymentStatus, clearCart } = this.props;
 
-    if (paymentStatus === 'COMFIRMED') {
+    if (paymentStatus === 'CONFIRMED') {
       clearCart();
     }
   }
