@@ -91,7 +91,7 @@ const reducer = (state = initialState, action) => {
   switch (action.type) {
     case FETCH_PAYMENT_STATUS_SUCCESS:
       return {
-        status: action.data.status,
+        status: action.data.order_status,
       };
     default:
       return state;
