@@ -138,7 +138,7 @@ class Login extends Component {
 
   login = (token) => {
     const { login } = this.props;
-    login.login({
+    login({
       data: {
         socialMediaAccessToken: token,
       },
