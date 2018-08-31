@@ -15,9 +15,8 @@ import ExternalLink from 'components/ExternalLink';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
+import TicketModalController from '@hello-poland/commons/TicketModalController';
 import EntryPickerView from './EntryPickerView';
-// TODO: import from commons
-import TicketModalController from './TicketModalController';
 import Calendar from './Calendar';
 
 const styles = {
