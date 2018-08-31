@@ -41,6 +41,20 @@ class TicketModalController extends Component {
     return Object.values(entries).reduce((sum, { quantity }) => sum + quantity, 0);
   };
 
+  getEntriesByPropName = (propertyName) => {
+    const { entries } = this.state;
+
+    return Object.keys(entries).reduce((acc, entryId) => {
+      const propertyValue = entries[entryId][propertyName];
+
+      if (propertyValue !== undefined) {
+        acc[entryId] = propertyValue;
+      }
+
+      return acc;
+    }, {});
+  };
+
   nextStep = () => {
     this.setState(state => ({
       activeStep: state.activeStep + 1,
@@ -129,6 +143,7 @@ class TicketModalController extends Component {
       handleDateChange: this.handleDateChange,
       handlePrevButtonClick: this.handlePrevButtonClick,
       handleNextButtonClick: this.handleNextButtonClick,
+      getEntriesByPropName: this.getEntriesByPropName,
     });
   }
 }
