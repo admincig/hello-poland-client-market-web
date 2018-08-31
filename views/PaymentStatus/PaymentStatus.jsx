@@ -30,6 +30,7 @@ class PaymentStatus extends Component {
       clearCart();
     }
   }
+
   render() {
     const { classes, paymentStatus } = this.props;
     const success = paymentStatus === 'CONFIRMED';
