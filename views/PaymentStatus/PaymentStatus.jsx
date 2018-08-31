@@ -18,8 +18,7 @@ const styles = {
     textAlign: 'center',
   },
   image: {
-    width: '100%',
-    height: '100%',
+    height: 290,
   },
 };
 
