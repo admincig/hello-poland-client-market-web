@@ -55,6 +55,30 @@ class TicketModalController extends Component {
     }, {});
   };
 
+  generateCartItem = () => {
+    const { date, entries } = this.state;
+    const { poolDefinition, sightEvent } = this.props;
+    const { ticketDefinitions } = poolDefinition;
+
+    const entriesArray = Object.keys(entries).map((entryId) => {
+      const entry = _find(ticketDefinitions, { id: +entryId });
+      return {
+        id: entry.id,
+        name: entry.name,
+        price: entry.price,
+        quantity: entries[entryId].quantity,
+        date: getISOStringWithoutSeconds(date),
+      };
+    });
+
+    return {
+      id: sightEvent.id,
+      name: sightEvent.name,
+      city: sightEvent.city,
+      entries: entriesArray,
+    };
+  };
+
   nextStep = () => {
     this.setState(state => ({
       activeStep: state.activeStep + 1,
@@ -74,27 +98,8 @@ class TicketModalController extends Component {
     if (activeStep <= steps - 1) {
       this.nextStep();
     } else if (onSubmit) {
-      const { date, entries } = this.state;
-      const { poolDefinition, sightEvent } = this.props;
-      const { ticketDefinitions } = poolDefinition;
-
-      const entriesArray = Object.keys(entries).map((entryId) => {
-        const entry = _find(ticketDefinitions, { id: +entryId });
-        return {
-          id: entry.id,
-          name: entry.name,
-          price: entry.price,
-          quantity: entries[entryId].quantity,
-          date: getISOStringWithoutSeconds(date),
-        };
-      });
-
-      onSubmit({
-        id: sightEvent.id,
-        name: sightEvent.name,
-        city: sightEvent.city,
-        entries: entriesArray,
-      });
+      const cartItem = this.generateCartItem();
+      onSubmit(cartItem);
     }
   };
 
