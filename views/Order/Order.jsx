@@ -15,6 +15,8 @@ import parseP24Transaction from 'services/parseP24Transaction';
 import config from 'config';
 import OrderForm from './components/OrderForm';
 
+const LOGIN_BUTTON_URL = '/login?returnUrl=/order';
+
 const styles = {
   loginEncouragement: {
     display: 'flex',
@@ -86,7 +88,7 @@ class Order extends Component {
 
     return (
       <React.Fragment>
-        <Header />
+        <Header loginButtonUrl={LOGIN_BUTTON_URL} />
         <Content>
           <Typography variant="headline" color="primary">Zamówienie</Typography>
           <NoSsr>
@@ -96,7 +98,7 @@ class Order extends Component {
               <Typography gutterBottom>
                 Nie trać czasu na wpisywanie danych - zaloguj się teraz!
               </Typography>
-              <Link href="/login?returnUrl=/order" passHref>
+              <Link href={LOGIN_BUTTON_URL} passHref>
                 <Button variant="contained" color="primary">Zaloguj</Button>
               </Link>
             </div>

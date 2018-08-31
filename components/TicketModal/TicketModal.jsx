@@ -74,6 +74,9 @@ const styles = {
     alignItems: 'center',
     paddingRight: 16,
   },
+  checkboxLabel: {
+    cursor: 'pointer',
+  },
   nextButton: {
     marginLeft: 'auto',
   },
@@ -192,33 +195,38 @@ const TicketModal = ({
         }
         {activeStep === 2
           && (
-            <div className={classes.agreements}>
-              {AGREEMENTS.map(agreement => (
-                <div key={agreement.id} className={classes.agreement}>
-                  <Checkbox
-                    color="primary"
-                    // convert id to string
-                    value={`${agreement.id}`}
-                    checked={checkedAgreements[agreement.id]}
-                    onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
-                  />
-                  <Typography>
-                    {agreement.required ? '* ' : ''}
-                    {/* part before link */}
-                    {agreement.text.split('{link}')[0]}
-                    {agreement.linkUrl
-                      && (
-                        <ExternalLink href={agreement.linkUrl}>
-                          {agreement.linkText || agreement.linkUrl}
-                        </ExternalLink>
-                      )
-                    }
-                    {/* part after link */}
-                    {agreement.text.split('{link}')[1]}
-                  </Typography>
-                </div>
-              ))}
-            </div>
+          <div className={classes.agreements}>
+            {AGREEMENTS.map(agreement => (
+              <div key={agreement.id} className={classes.agreement}>
+                <Checkbox
+                  color="primary"
+                  id={`agreement-${agreement.id}`}
+                  // convert id to string
+                  value={`${agreement.id}`}
+                  checked={checkedAgreements[agreement.id]}
+                  onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
+                />
+                <Typography
+                  component="label"
+                  htmlFor={`agreement-${agreement.id}`}
+                  className={classes.checkboxLabel}
+                >
+                  {agreement.required ? '* ' : ''}
+                  {/* part before link */}
+                  {agreement.text.split('{link}')[0]}
+                  {agreement.linkUrl
+                    && (
+                    <ExternalLink href={agreement.linkUrl}>
+                      {agreement.linkText || agreement.linkUrl}
+                    </ExternalLink>
+                    )
+                  }
+                  {/* part after link */}
+                  {agreement.text.split('{link}')[1]}
+                </Typography>
+              </div>
+            ))}
+          </div>
           )
         }
         <DialogActions disableActionSpacing>
