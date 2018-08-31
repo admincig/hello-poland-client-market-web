@@ -39,10 +39,12 @@ class PaymentStatus extends Component {
       <React.Fragment>
         <Header />
         <Content className={classes.content}>
-          {success
-            ? <img title="Sukces" alt="Sukces" src="/static/images/success.png" className={classes.image} />
-            : <img title="Błąd" alt="Błąd" src="/static/images/out-of-tickets.png" className={classes.image} />
-          }
+          <img
+            className={classes.image}
+            title={success ? 'Sukces' : 'Błąd'}
+            alt={success ? 'Sukces' : 'Błąd'}
+            src={success ? '/static/images/success.png' : '/static/images/out-of-tickets.png'}
+          />
           <Typography gutterBottom>
             {success
               ? 'Wszystko gotowe, baw się dobrze!'
