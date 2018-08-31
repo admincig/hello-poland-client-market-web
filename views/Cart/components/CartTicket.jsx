@@ -42,7 +42,7 @@ const CartTicket = ({
   const { name, city, entries } = ticket;
 
   return (
-    <Card className={classNames(classes.root, className)}{...props}>
+    <Card className={classNames(classes.root, className)} {...props}>
       <CardHeader
         className={classes.header}
         title={`${name}, ${city}`}
@@ -54,7 +54,7 @@ const CartTicket = ({
             <div key={entry.id} className={classes.entry}>
               <Typography className={classes.entryName}>{entry.name}</Typography>
               <Typography className={classes.entryQuantity}>
-                {formatPrice(entry.price)} x {entry.quantity}
+                {`${formatPrice(entry.price)} x ${entry.quantity}`}
               </Typography>
             </div>
           ))}

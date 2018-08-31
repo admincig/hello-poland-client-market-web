@@ -72,8 +72,9 @@ const i18n = {
 
 class TicketCard extends Component {
   handleBuyButtonClick = () => {
-    if (this.props.onBuyButtonClick) {
-      this.props.onBuyButtonClick(this.props.poolDefinition);
+    const { onBuyButtonClick, poolDefinition } = this.props;
+    if (onBuyButtonClick) {
+      onBuyButtonClick(poolDefinition);
     }
   };
 
