@@ -53,7 +53,7 @@ export const actions = {
  */
 
 const getState = state => state[name];
-const getPaymentStatus = state => getState(state);
+const getPaymentStatus = state => getState(state).status;
 
 export const selectors = {
   getState,

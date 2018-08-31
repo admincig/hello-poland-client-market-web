@@ -19,13 +19,13 @@ class PaymentStatus extends Component {
   }
 
   render() {
-    const { classes } = this.props;
+    const { classes, paymentStatus } = this.props;
 
     return (
       <React.Fragment>
         <Header />
         <Content className={classes.root}>
-          Payment status
+          Payment status: {paymentStatus}
         </Content>
       </React.Fragment>
     );
@@ -36,13 +36,14 @@ PaymentStatus.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   sessionId: PropTypes.string.isRequired,
   fetchPaymentStatus: PropTypes.func.isRequired,
+  paymentStatus: PropTypes.string.isRequired,
 };
 
 PaymentStatus.defaultProps = {};
 
 
 const mapStateToProps = state => ({
-  status: paymentStatusSelectors.getPaymentStatus(state),
+  paymentStatus: paymentStatusSelectors.getPaymentStatus(state),
 });
 
 const mapDispatchToProps = ({
