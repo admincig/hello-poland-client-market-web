@@ -27,7 +27,7 @@ const fetchPaymentStatus = ({
 } = {}) => ({
   type: FETCH_PAYMENT_STATUS,
   payload: {
-    url: `/orders/confirmation/${sessionId}`,
+    url: `/orders/status/${sessionId}`,
     method: 'get',
     ...options,
   },
