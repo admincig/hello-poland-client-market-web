@@ -193,7 +193,8 @@ const TicketModal = ({
             </React.Fragment>
           )
         }
-        {activeStep === 2 &&
+        {activeStep === 2
+          && (
           <div className={classes.agreements}>
             {AGREEMENTS.map(agreement => (
               <div key={agreement.id} className={classes.agreement}>
@@ -213,10 +214,12 @@ const TicketModal = ({
                   {agreement.required ? '* ' : ''}
                   {/* part before link */}
                   {agreement.text.split('{link}')[0]}
-                  {agreement.linkUrl &&
+                  {agreement.linkUrl
+                    && (
                     <ExternalLink href={agreement.linkUrl}>
                       {agreement.linkText || agreement.linkUrl}
                     </ExternalLink>
+                    )
                   }
                   {/* part after link */}
                   {agreement.text.split('{link}')[1]}
@@ -224,6 +227,7 @@ const TicketModal = ({
               </div>
             ))}
           </div>
+          )
         }
         <DialogActions disableActionSpacing>
           {activeStep === 2 && poolDefinition.isCyclic

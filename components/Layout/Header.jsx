@@ -99,48 +99,51 @@ class Header extends Component {
             <Link href="/cart" passHref prefetch>
               <CartButton />
             </Link>
-            {isAuthenticated ?
-              <React.Fragment>
-                <IconButton
-                  aria-owns={isMenuOpen ? 'menu-appbar' : null}
-                  aria-haspopup="true"
-                  onClick={this.handleMenuOpen}
-                >
-                  {picture
-                    ? <Avatar src={picture} />
-                    : <AccountCircle style={{ fontSize: 36 }} />
+            {isAuthenticated
+              ? (
+                <React.Fragment>
+                  <IconButton
+                    aria-owns={isMenuOpen ? 'menu-appbar' : null}
+                    aria-haspopup="true"
+                    onClick={this.handleMenuOpen}
+                  >
+                    {picture
+                      ? <Avatar src={picture} />
+                      : <AccountCircle style={{ fontSize: 36 }} />
                   }
-                </IconButton>
-                <Menu
-                  id="menu-appbar"
-                  anchorEl={menuAnchorEl}
-                  getContentAnchorEl={null}
-                  anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'right',
-                  }}
-                  transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                  }}
-                  open={isMenuOpen}
-                  onClose={this.handleMenuClose}
-                >
-                  <MenuItem disabled>{name || email}</MenuItem>
-                  <li>
-                    <Link href="/tickets" passHref>
-                      <MenuItem component="a">
+                  </IconButton>
+                  <Menu
+                    id="menu-appbar"
+                    anchorEl={menuAnchorEl}
+                    getContentAnchorEl={null}
+                    anchorOrigin={{
+                      vertical: 'bottom',
+                      horizontal: 'right',
+                    }}
+                    transformOrigin={{
+                      vertical: 'top',
+                      horizontal: 'right',
+                    }}
+                    open={isMenuOpen}
+                    onClose={this.handleMenuClose}
+                  >
+                    <MenuItem disabled>{name || email}</MenuItem>
+                    <li>
+                      <Link href="/tickets" passHref>
+                        <MenuItem component="a">
                         Moje Bilety
-                      </MenuItem>
-                    </Link>
-                  </li>
-                  <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
-                </Menu>
-              </React.Fragment>
-              :
-              <Link href={loginButtonUrl} passHref prefetch>
-                <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
-              </Link>
+                        </MenuItem>
+                      </Link>
+                    </li>
+                    <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
+                  </Menu>
+                </React.Fragment>
+              )
+              : (
+                <Link href={loginButtonUrl} passHref prefetch>
+                  <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+                </Link>
+              )
             }
           </NoSsr>
         </Toolbar>

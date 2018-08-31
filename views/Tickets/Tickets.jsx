@@ -32,20 +32,21 @@ class Tickets extends Component {
   }
 
   componentDidUpdate(prevPops) {
-    const { router } = this.props;
+    const { router, fetchTicketItem, fetchTicketsList } = this.props;
     const { id } = router.query;
 
     if (id !== prevPops.router.query.id) {
       if (id) {
-        this.props.fetchTicketItem({ id });
+        fetchTicketItem({ id });
       } else {
-        this.props.fetchTicketsList();
+        fetchTicketsList();
       }
     }
   }
 
   componentWillUnmount() {
-    this.props.clearTickets();
+    const { clearTickets } = this.props;
+    clearTickets();
   }
 
   render() {
@@ -53,8 +54,10 @@ class Tickets extends Component {
       classes, ticketsList, ticketItem, id,
     } = this.props;
 
+    const { listFetched } = this.state;
+
     const showLoader = id ? !ticketItem.entries : ticketsList.length === 0;
-    const showEmptyMessage = !id && ticketsList.length === 0 && this.state.listFetched;
+    const showEmptyMessage = !id && ticketsList.length === 0 && listFetched;
 
     return (
       <React.Fragment>

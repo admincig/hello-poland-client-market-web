@@ -11,18 +11,17 @@ const styles = {
 
 const TicketItem = ({ classes, data, ...props }) => (
   <div {...props}>
-    {data.entries.map(entry =>
-      entry.numbers.map(number => (
-        <TicketBarcode
-          className={classes.ticketBarcode}
-          key={number}
-          number={number}
-          name={entry.name}
-          buyer={data.buyer}
-          sight={data.sight}
-          date={data.date}
-        />
-      )))
+    {data.entries.map(entry => entry.numbers.map(number => (
+      <TicketBarcode
+        className={classes.ticketBarcode}
+        key={number}
+        number={number}
+        name={entry.name}
+        buyer={data.buyer}
+        sight={data.sight}
+        date={data.date}
+      />
+    )))
     }
   </div>
 );
