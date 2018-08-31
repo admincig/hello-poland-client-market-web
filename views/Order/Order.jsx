@@ -70,7 +70,7 @@ class Order extends Component {
     firstName: this.props.profile.firstName || '',
     lastName: this.props.profile.lastName || '',
     phone: '',
-    email: this.props.profile.firstName || '',
+    email: this.props.profile.email || '',
     country: 'Polska',
     city: '',
   };
