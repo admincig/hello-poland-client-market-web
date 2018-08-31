@@ -43,8 +43,9 @@ class Login extends Component {
   };
 
   componentDidMount() {
-    if (this.props.isAuthenticated) {
-      Router.push(this.props.returnUrl);
+    const { isAuthenticated, returnUrl } = this.props;
+    if (isAuthenticated) {
+      Router.push(returnUrl);
     } else {
       loadScript('https://connect.facebook.net/en_US/sdk.js');
       loadScript('https://apis.google.com/js/platform.js', {
@@ -54,9 +55,9 @@ class Login extends Component {
   }
 
   componentDidUpdate() {
-    const { isAuthenticated, profile } = this.props;
+    const { isAuthenticated, profile, returnUrl } = this.props;
     if (isAuthenticated && profile && profile.email) {
-      Router.push(this.props.returnUrl);
+      Router.push(returnUrl);
     }
   }
 
@@ -136,7 +137,8 @@ class Login extends Component {
   };
 
   login = (token) => {
-    this.props.login({
+    const { login } = this.props;
+    login.login({
       data: {
         socialMediaAccessToken: token,
       },
@@ -146,6 +148,7 @@ class Login extends Component {
 
   render() {
     const { classes } = this.props;
+    const { disableLoginButtons, regulationsAccepted } = this.state;
 
     return (
       <React.Fragment>
@@ -161,7 +164,7 @@ class Login extends Component {
               color="#4867aa"
               iconUrl="/static/images/icon-facebook-2x.png"
               onClick={this.handleFacebookLoginButtonClick}
-              disabled={this.state.disableLoginButtons}
+              disabled={disableLoginButtons}
             >
               Zaloguj się przez Facebook
             </LoginSocialButton>
@@ -170,7 +173,7 @@ class Login extends Component {
               iconUrl="/static/images/icon-google-2x.png"
               color="#ea4336"
               onClick={this.handleGoogleLoginButtonClick}
-              disabled={this.state.disableLoginButtons}
+              disabled={disableLoginButtons}
             >
               Zaloguj się przez Google
             </LoginSocialButton>
@@ -178,8 +181,8 @@ class Login extends Component {
               <Checkbox
                 id="regulations"
                 color="primary"
-                checked={this.state.regulationsAccepted}
-                disabled={this.state.regulationsAccepted && this.state.disableLoginButtons}
+                checked={regulationsAccepted}
+                disabled={regulationsAccepted && disableLoginButtons}
                 onChange={this.handleRegulationsCheckboxChange}
               />
               <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>

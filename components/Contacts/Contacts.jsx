@@ -9,9 +9,13 @@ const Contacts = ({
   <div {...props}>
     <SectionTitle>Informacje ogólne</SectionTitle>
     <Typography>{location.street}</Typography>
-    <Typography>{location.zipCode} {location.city}</Typography>
-    {phone && <Typography>tel: {phone}</Typography>}
-    {email && <Typography>e-mail: {email}</Typography>}
+    <Typography>
+      {location.zipCode}
+      {' '}
+      {location.city}
+    </Typography>
+    {phone && <Typography>{`tel: ${phone}`}</Typography>}
+    {email && <Typography>{`e-mail: ${email}`}</Typography>}
   </div>
 );
 

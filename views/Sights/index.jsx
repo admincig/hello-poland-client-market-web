@@ -20,29 +20,30 @@ const Sights = ({ classes, sight }) => (
   <React.Fragment>
     <Header />
     <Content className={classes.content}>
-      {(sight && sight.id) ?
-        <React.Fragment>
-          <SpotDetails data={sight} descriptionTitle="Opis atrakcji" />
-          <SectionTitle>Wydarzenia</SectionTitle>
-          <Grid
-            container
-            spacing={24}
-          >
-            {sight.sightEvents && sight.sightEvents.map(event => (
-              <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
-                <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref prefetch>
-                  <EventCard
-                    component="a"
-                    data={event}
-                    showBuyButton
-                  />
-                </Link>
-              </Grid>
-            ))}
-          </Grid>
-        </React.Fragment>
-        :
-        <Loader />
+      {(sight && sight.id)
+        ? (
+          <React.Fragment>
+            <SpotDetails data={sight} descriptionTitle="Opis atrakcji" />
+            <SectionTitle>Wydarzenia</SectionTitle>
+            <Grid
+              container
+              spacing={24}
+            >
+              {sight.sightEvents && sight.sightEvents.map(event => (
+                <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
+                  <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref prefetch>
+                    <EventCard
+                      component="a"
+                      data={event}
+                      showBuyButton
+                    />
+                  </Link>
+                </Grid>
+              ))}
+            </Grid>
+          </React.Fragment>
+        )
+        : <Loader />
       }
     </Content>
   </React.Fragment>

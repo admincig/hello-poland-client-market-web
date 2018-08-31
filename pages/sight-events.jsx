@@ -19,7 +19,8 @@ class SightEvents extends React.Component {
   };
 
   componentWillUnmount() {
-    this.props.clearItem();
+    const { clearItem } = this.props;
+    clearItem();
   }
 
   render() {

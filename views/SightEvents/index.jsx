@@ -42,40 +42,46 @@ class SightEvents extends Component {
   };
 
   handleTicketSubmit = (ticket) => {
+    const { addTicketToCart } = this.props;
     this.closeTicketModal();
-    this.props.addTicketToCart(ticket);
+    addTicketToCart(ticket);
     Router.push('/cart');
   };
 
   render() {
     const { classes, sightEvent } = this.props;
+    const { openTicketModal, selectedTicket } = this.state;
+
     return (
       <React.Fragment>
         <Header />
         <Content className={classes.content}>
-          {(sightEvent && sightEvent.id) ?
-            <React.Fragment>
-              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-              <Tickets
-                ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
-                onBuyButtonClick={this.handleBuyButtonClick}
-              />
-              {this.state.openTicketModal &&
-                <TicketModal
-                  open
-                  onClose={this.closeTicketModal}
-                  poolDefinition={this.state.selectedTicket}
-                  sightEvent={{
-                    id: sightEvent.id,
-                    name: sightEvent.name,
-                    city: sightEvent.location ? sightEvent.location.city : '',
-                  }}
-                  onSubmit={this.handleTicketSubmit}
+          {(sightEvent && sightEvent.id)
+            ? (
+              <React.Fragment>
+                <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+                <Tickets
+                  ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
+                  onBuyButtonClick={this.handleBuyButtonClick}
                 />
+                {openTicketModal
+                  && (
+                    <TicketModal
+                      open
+                      onClose={this.closeTicketModal}
+                      poolDefinition={selectedTicket}
+                      sightEvent={{
+                        id: sightEvent.id,
+                        name: sightEvent.name,
+                        city: sightEvent.location ? sightEvent.location.city : '',
+                      }}
+                      onSubmit={this.handleTicketSubmit}
+                    />
+                  )
               }
-            </React.Fragment>
-            :
-            <Loader />
+              </React.Fragment>
+            )
+            : <Loader />
           }
         </Content>
       </React.Fragment>

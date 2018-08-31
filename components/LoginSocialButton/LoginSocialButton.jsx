@@ -27,7 +27,8 @@ const styles = {
 const LoginSocialButton = ({
   classes, className, color, children, iconUrl, ...props
 }) => {
-  const style = props.disabled ? null : { backgroundColor: color };
+  const { disabled } = props;
+  const style = disabled ? null : { backgroundColor: color };
   return (
     <Button
       className={classNames(classes.root, className)}
