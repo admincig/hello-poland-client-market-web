@@ -27,8 +27,9 @@ const styles = {
 
 class Order extends Component {
   componentDidUpdate(prevProps) {
-    if (prevProps.transaction !== this.props.transaction) {
-      this.submitHiddenPaymentForm(this.props.transaction);
+    const { transaction } = this.props;
+    if (prevProps.transaction !== transaction && transaction.transactionParams) {
+      this.submitHiddenPaymentForm(transaction);
     }
   }
 
