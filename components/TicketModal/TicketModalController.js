@@ -9,8 +9,8 @@ class TicketModalController extends Component {
     const { poolDefinition } = this.props;
 
     this.state = {
-      activeStep: poolDefinition.isCyclic ? 1 : 2,
-      date: poolDefinition.isCyclic
+      activeStep: poolDefinition.frequencyData ? 1 : 2,
+      date: poolDefinition.frequencyData
         ? new Date()
         : new Date(poolDefinition.startDate),
       entries: {}, // [entryId]: { quantity: <Number> }
@@ -156,7 +156,7 @@ TicketModalController.propTypes = {
     ticketDefinitions: PropTypes.arrayOf((
       PropTypes.shape({})
     )).isRequired,
-    isCyclic: PropTypes.bool.isRequired,
+    frequencyData: PropTypes.shape({}).isRequired,
     startDate: PropTypes.string.isRequired,
   }).isRequired,
   sightEvent: PropTypes.shape({
