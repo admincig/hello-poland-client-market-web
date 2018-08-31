@@ -15,9 +15,8 @@ import ExternalLink from 'components/ExternalLink';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
+import TicketModalController from '@hello-poland/commons/TicketModalController';
 import EntryPickerView from './EntryPickerView';
-// TODO: import from commons
-import TicketModalController from './TicketModalController';
 import Calendar from './Calendar';
 
 const styles = {
@@ -118,30 +117,33 @@ const TicketModal = ({
     onSubmit={onSubmit}
   >
     {({
-      activeStep, date, ticketsQty, totalPrice, totalTicketsQty, checkedAgreements,
-      handleNextButtonClick, handlePrevButtonClick, handleTicketsQtyChange, handleDateChange,
-      handleAgreementChange,
-    }) => (
-      <Dialog
-        PaperProps={{ className: classes.paper }}
-        {...props}
-      >
-        <div className={classes.dialogTitle}>
-          <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
-          <IconButton onClick={onClose}>
-            <Close />
-          </IconButton>
-        </div>
-        <Typography className={classes.flexText} color="textSecondary">
-          <Place />
-          {`${sightEvent.name}, ${sightEvent.city}`}
-        </Typography>
-        <Typography className={classes.flexText} color="textSecondary">
-          <InsertInvitation />
-          {formatDate(date)}
-        </Typography>
-        <DialogContent className={classes.dialogContent}>
-          {activeStep === 1
+      activeStep, date, totalPrice, totalTicketsQty, checkedAgreements,
+      handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
+      handleAgreementChange, getEntriesByPropName,
+    }) => {
+      const entriesQty = getEntriesByPropName('quantity');
+
+      return (
+        <Dialog
+          PaperProps={{ className: classes.paper }}
+          {...props}
+        >
+          <div className={classes.dialogTitle}>
+            <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
+            <IconButton onClick={onClose}>
+              <Close />
+            </IconButton>
+          </div>
+          <Typography className={classes.flexText} color="textSecondary">
+            <Place />
+            {`${sightEvent.name}, ${sightEvent.city}`}
+          </Typography>
+          <Typography className={classes.flexText} color="textSecondary">
+            <InsertInvitation />
+            {formatDate(date)}
+          </Typography>
+          <DialogContent className={classes.dialogContent}>
+            {activeStep === 1
             && (
               <div className={classes.calendar}>
                 <Calendar
@@ -150,14 +152,14 @@ const TicketModal = ({
                 />
               </div>
             )
-          }
-          {activeStep === 2
+            }
+            {activeStep === 2
             && (
               <div className={classes.entries}>
                 {poolDefinition.ticketDefinitions.map(entry => (
                   <Counter
-                    value={ticketsQty[entry.id]}
-                    onChange={handleTicketsQtyChange}
+                    value={entriesQty[entry.id]}
+                    onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
                     key={entry.id}
                     id={entry.id}
                   >
@@ -174,9 +176,9 @@ const TicketModal = ({
                 ))}
               </div>
             )
-          }
-        </DialogContent>
-        {activeStep === 2
+            }
+          </DialogContent>
+          {activeStep === 2
           && (
             <React.Fragment>
               {totalTicketsQty === 0
@@ -192,63 +194,64 @@ const TicketModal = ({
               </Typography>
             </React.Fragment>
           )
-        }
-        {activeStep === 2
-          && (
-          <div className={classes.agreements}>
-            {AGREEMENTS.map(agreement => (
-              <div key={agreement.id} className={classes.agreement}>
-                <Checkbox
-                  color="primary"
-                  id={`agreement-${agreement.id}`}
-                  // convert id to string
-                  value={`${agreement.id}`}
-                  checked={checkedAgreements[agreement.id]}
-                  onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
-                />
-                <Typography
-                  component="label"
-                  htmlFor={`agreement-${agreement.id}`}
-                  className={classes.checkboxLabel}
-                >
-                  {agreement.required ? '* ' : ''}
-                  {/* part before link */}
-                  {agreement.text.split('{link}')[0]}
-                  {agreement.linkUrl
-                    && (
-                    <ExternalLink href={agreement.linkUrl}>
-                      {agreement.linkText || agreement.linkUrl}
-                    </ExternalLink>
-                    )
-                  }
-                  {/* part after link */}
-                  {agreement.text.split('{link}')[1]}
-                </Typography>
-              </div>
-            ))}
-          </div>
-          )
-        }
-        <DialogActions disableActionSpacing>
-          {activeStep === 2 && poolDefinition.isCyclic
-            && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
           }
-          <Button
-            className={classes.nextButton}
-            color="primary"
-            onClick={handleNextButtonClick}
-            disabled={activeStep === 2
+          {activeStep === 2
+          && (
+            <div className={classes.agreements}>
+              {AGREEMENTS.map(agreement => (
+                <div key={agreement.id} className={classes.agreement}>
+                  <Checkbox
+                    color="primary"
+                    id={`agreement-${agreement.id}`}
+                    // convert id to string
+                    value={`${agreement.id}`}
+                    checked={checkedAgreements[agreement.id]}
+                    onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
+                  />
+                  <Typography
+                    component="label"
+                    htmlFor={`agreement-${agreement.id}`}
+                    className={classes.checkboxLabel}
+                  >
+                    {agreement.required ? '* ' : ''}
+                    {/* part before link */}
+                    {agreement.text.split('{link}')[0]}
+                    {agreement.linkUrl
+                    && (
+                      <ExternalLink href={agreement.linkUrl}>
+                        {agreement.linkText || agreement.linkUrl}
+                      </ExternalLink>
+                    )
+                    }
+                    {/* part after link */}
+                    {agreement.text.split('{link}')[1]}
+                  </Typography>
+                </div>
+              ))}
+            </div>
+          )
+          }
+          <DialogActions disableActionSpacing>
+            {activeStep === 2 && poolDefinition.isCyclic
+            && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+            }
+            <Button
+              className={classes.nextButton}
+              color="primary"
+              onClick={handleNextButtonClick}
+              disabled={activeStep === 2
               && (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
-            }
-          >
-            {activeStep === 1
-              ? 'Dalej'
-              : 'Dodaj do koszyka'
-            }
-          </Button>
-        </DialogActions>
-      </Dialog>
-    )}
+              }
+            >
+              {activeStep === 1
+                ? 'Dalej'
+                : 'Dodaj do koszyka'
+              }
+            </Button>
+          </DialogActions>
+        </Dialog>
+      );
+    }}
   </TicketModalController>
 );
 
