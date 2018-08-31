@@ -53,7 +53,7 @@ class PaymentStatus extends Component {
           </Typography>
           <Typography gutterBottom>
             {success
-              ? 'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce &lsquo;Moje Bilety&rsquo;'
+              ? "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce 'Moje Bilety'"
               : 'Spróbuj ponownie za jakiś czas.'
             }
           </Typography>
