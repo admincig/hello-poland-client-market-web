@@ -8,23 +8,42 @@ import Typography from '@material-ui/core/Typography';
 import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 
-const styles = {
+const styles = theme => ({
   root: {
     display: 'flex',
     marginBottom: 16,
     textDecoration: 'none',
+    flexDirection: 'column',
+    [theme.breakpoints.up('sm')]: {
+      flexDirection: 'row',
+    },
   },
   media: {
-    width: 200,
     height: 200,
+    flex: '0 0 100%',
+    [theme.breakpoints.up('sm')]: {
+      maxWidth: 200,
+    },
   },
-};
+  content: {
+    flex: '1 1 auto',
+  },
+  title: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  score: {
+  },
+});
 
 function SightListItem({
   classes, className, data, ...props
 }) {
   const {
-    lead, mainImage, name, score,
+    lead, location, mainImage, name, score,
   } = data;
 
   return (
@@ -33,10 +52,15 @@ function SightListItem({
         image={mainImage ? mainImage.vga : '/static/images/photo-placeholder.png'}
         className={classes.media}
       />
-      <CardContent>
-        <Typography color="primary" variant="title" gutterBottom>{name}</Typography>
+      <CardContent className={classes.content}>
+        <div className={classes.title}>
+          <Typography color="primary" variant="title">{name}</Typography>
+          <StarScore value={score} className={classes.score} />
+        </div>
+        <Typography variant="caption" gutterBottom>
+          {`${location.street}, ${location.zipCode} ${location.city}`}
+        </Typography>
         <Typography>{lead}</Typography>
-        <StarScore value={score} />
       </CardContent>
     </Card>
   );
