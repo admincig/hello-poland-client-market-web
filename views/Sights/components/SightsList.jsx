@@ -15,8 +15,8 @@ const SightsList = ({ classes, data }) => (
   <div className={classes.root}>
     <TextField fullWidth />
     {data.map(item => (
-      <Link href={`/sights?id=${item.id}`} as={`/sights/${item.id}`} passHref>
-        <SightListItem data={item} key={item.id} component="a" />
+      <Link href={`/sights?id=${item.id}`} as={`/sights/${item.id}`} passHref key={item.id}>
+        <SightListItem data={item} component="a" />
       </Link>
     ))}
     <pre>{JSON.stringify(data, null, 4)}</pre>
