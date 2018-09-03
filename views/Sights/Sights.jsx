@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
@@ -13,31 +13,27 @@ const styles = {
   content: {},
 };
 
-class Sights extends Component {
-  render() {
-    const {
-      classes, id, sight, sights,
-    } = this.props;
+function Sights({
+  classes, id, sight, sights,
+}) {
+  let dataLoaded = true;
 
-    let dataLoaded = true;
-
-    if (id) {
-      dataLoaded = sight && sight.id === id;
-    }
-
-    return (
-      <React.Fragment>
-        <Header />
-        <Content className={classes.content}>
-          {id
-            ? dataLoaded && <Sight data={sight} />
-            : <SightsList data={sights} />
-          }
-          {!dataLoaded && <Loader />}
-        </Content>
-      </React.Fragment>
-    );
+  if (id) {
+    dataLoaded = sight && sight.id === id;
   }
+
+  return (
+    <React.Fragment>
+      <Header />
+      <Content className={classes.content}>
+        {id
+          ? dataLoaded && <Sight data={sight} />
+          : <SightsList data={sights} />
+        }
+        {!dataLoaded && <Loader />}
+      </Content>
+    </React.Fragment>
+  );
 }
 
 Sights.propTypes = {
