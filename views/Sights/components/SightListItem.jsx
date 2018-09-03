@@ -6,11 +6,13 @@ import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import StarScore from 'components/StarScore';
+import classNames from 'classnames';
 
 const styles = {
   root: {
     display: 'flex',
     marginBottom: 16,
+    textDecoration: 'none',
   },
   media: {
     width: 200,
@@ -18,13 +20,15 @@ const styles = {
   },
 };
 
-function SightListItem({ classes, data }) {
+function SightListItem({
+  classes, className, data, ...props
+}) {
   const {
-    id, lead, mainImage, name, score,
+    lead, mainImage, name, score,
   } = data;
 
   return (
-    <Card className={classes.root}>
+    <Card className={classNames(classes.root, className)} {...props}>
       <CardMedia
         image={mainImage ? mainImage.vga : '/static/images/photo-placeholder.png'}
         className={classes.media}
@@ -40,6 +44,7 @@ function SightListItem({ classes, data }) {
 
 SightListItem.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  className: PropTypes.string,
   data: PropTypes.shape({
     id: PropTypes.number.isRequired,
     lead: PropTypes.string.isRequired,
@@ -50,7 +55,7 @@ SightListItem.propTypes = {
 };
 
 SightListItem.defaultProps = {
-
+  className: '',
 };
 
 export default withStyles(styles)(SightListItem);

@@ -2,27 +2,22 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import TextField from '@material-ui/core/TextField';
+import Link from 'next/link';
 import SightListItem from './SightListItem';
 
 const styles = {
   root: {
 
   },
-  card: {
-    display: 'flex',
-    marginBottom: 16,
-  },
-  media: {
-    width: 200,
-    height: 200,
-  },
 };
 
 const SightsList = ({ classes, data }) => (
-  <div>
+  <div className={classes.root}>
     <TextField fullWidth />
     {data.map(item => (
-      <SightListItem data={item} key={item.id} />
+      <Link href={`/sights?id=${item.id}`} as={`/sights/${item.id}`} passHref>
+        <SightListItem data={item} key={item.id} component="a" />
+      </Link>
     ))}
     <pre>{JSON.stringify(data, null, 4)}</pre>
   </div>
