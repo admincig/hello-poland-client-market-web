@@ -11,6 +11,8 @@ class Sights extends React.Component {
 
     if (id) {
       store.dispatch(sightsActions.fetchItem(id));
+    } else {
+      store.dispatch(sightsActions.fetchList());
     }
 
     return {
