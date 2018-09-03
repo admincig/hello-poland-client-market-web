@@ -30,7 +30,6 @@ const Sight = ({ data }) => (
 );
 
 Sight.propTypes = {
-  classes: PropTypes.shape({}).isRequired,
   data: PropTypes.shape({
     sightEvents: PropTypes.array,
   }).isRequired,

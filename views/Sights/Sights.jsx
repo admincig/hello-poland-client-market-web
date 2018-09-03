@@ -12,26 +12,43 @@ const styles = {
   content: {},
 };
 
-const Sights = ({ classes, sight }) => (
-  <React.Fragment>
-    <Header />
-    <Content className={classes.content}>
-      {(sight && sight.id)
-        ? <Sight data={sight} />
-        : <Loader />
-      }
-    </Content>
-  </React.Fragment>
-);
+function Sights({ classes, id, sight, sights }) {
+  let dataLoaded;
+
+  if (id) {
+    dataLoaded = sight && sight.id;
+  } else {
+    dataLoaded = sights.length > 0;
+  }
+
+  return (
+    <React.Fragment>
+      <Header />
+      <Content className={classes.content}>
+        {id
+          ? dataLoaded && <Sight data={sight} />
+          : dataLoaded && <pre>{JSON.stringify(sights, null, 4)}</pre>
+        }
+        {!dataLoaded && <Loader />}
+      </Content>
+    </React.Fragment>
+  );
+}
 
 Sights.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  id: PropTypes.number,
   sight: PropTypes.shape({}).isRequired,
+};
+
+Sights.defaultProps = {
+  id: null,
 };
 
 
 const mapStateToProps = state => ({
   sight: sightsSelectors.getSight(state),
+  sights: sightsSelectors.getSights(state),
 });
 
 export default compose(
