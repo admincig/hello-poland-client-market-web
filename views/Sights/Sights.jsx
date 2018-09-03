@@ -19,7 +19,7 @@ function Sights({
   let dataLoaded;
 
   if (id) {
-    dataLoaded = sight && sight.id;
+    dataLoaded = sight && sight.id === id;
   } else {
     dataLoaded = sights.length > 0;
   }
