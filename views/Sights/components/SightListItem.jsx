@@ -55,9 +55,13 @@ function SightListItem({
           <Typography color="primary" variant="title">{name}</Typography>
           <StarScore value={score} />
         </div>
-        <Typography variant="caption" gutterBottom>
-          {`${location.street}, ${location.zipCode} ${location.city}`}
-        </Typography>
+        {location
+          && (
+            <Typography variant="caption" gutterBottom>
+              {`${location.street}, ${location.zipCode} ${location.city}`}
+            </Typography>
+          )
+        }
         <Typography>{lead}</Typography>
       </CardContent>
     </Card>
