@@ -49,7 +49,7 @@ class Order extends Component {
       this.submitHiddenPaymentForm(transaction);
     }
 
-    if (orderError !== prevProps.orderError && orderError.status === 409) {
+    if (orderError !== prevProps.orderError) {
       Router.push('/order/status');
     }
   }
