@@ -1,4 +1,3 @@
-import React from 'react';
 import SightsView from 'views/Sights';
 import { actions as sightsActions } from '@hello-poland/commons/redux/sights';
 
