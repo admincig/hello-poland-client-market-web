@@ -7,6 +7,7 @@ import { Header, Content } from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Loader from 'components/Loader';
 import Sight from './components/Sight';
+import SightsList from './components/SightsList';
 
 const styles = {
   content: {},
@@ -29,7 +30,7 @@ function Sights({
       <Content className={classes.content}>
         {id
           ? dataLoaded && <Sight data={sight} />
-          : dataLoaded && <pre>{JSON.stringify(sights, null, 4)}</pre>
+          : dataLoaded && <SightsList data={sights} />
         }
         {!dataLoaded && <Loader />}
       </Content>
