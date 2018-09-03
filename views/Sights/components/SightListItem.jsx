@@ -35,8 +35,6 @@ const styles = theme => ({
     alignItems: 'center',
     marginBottom: 8,
   },
-  score: {
-  },
 });
 
 function SightListItem({
@@ -55,7 +53,7 @@ function SightListItem({
       <CardContent className={classes.content}>
         <div className={classes.title}>
           <Typography color="primary" variant="title">{name}</Typography>
-          <StarScore value={score} className={classes.score} />
+          <StarScore value={score} />
         </div>
         <Typography variant="caption" gutterBottom>
           {`${location.street}, ${location.zipCode} ${location.city}`}
