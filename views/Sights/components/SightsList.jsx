@@ -4,6 +4,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Input from '@material-ui/core/Input';
 import Paper from '@material-ui/core/Paper';
 import Link from 'next/link';
+import createSlug from 'utils/createSlug';
 import SightListItem from './SightListItem';
 
 const styles = {
@@ -22,11 +23,15 @@ const SightsList = ({ classes, data }) => (
       fullWidth
       placeholder="Szukaj..."
     />
-    {data.map(item => (
-      <Link href={`/sights?id=${item.id}`} as={`/sights/${item.id}`} passHref key={item.id}>
-        <SightListItem data={item} component="a" />
-      </Link>
-    ))}
+    {data.map((item) => {
+      const slug = createSlug(item.name, item.id);
+
+      return (
+        <Link href={`/sights?slug=${slug}`} as={`/sights/${slug}`} passHref key={item.id}>
+          <SightListItem data={item} component="a" />
+        </Link>
+      );
+    })}
   </div>
 );
 

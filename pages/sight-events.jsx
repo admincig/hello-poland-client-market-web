@@ -1,8 +1,9 @@
 import SightEventsView from 'views/SightEvents';
 import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
+import getIdFromSlug from 'utils/getIdFromSlug';
 
 SightEventsView.getInitialProps = ({ store, query }) => {
-  const id = query.id ? +query.id : null;
+  const id = getIdFromSlug(query.slug);
 
   if (id) {
     store.dispatch(sightEventsActions.fetchItem(id));
