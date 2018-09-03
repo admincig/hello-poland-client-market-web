@@ -5,6 +5,7 @@ import SpotDetails from 'components/SpotDetails';
 import SectionTitle from 'components/SectionTitle';
 import Grid from '@material-ui/core/Grid';
 import Link from 'next/link';
+import createSlug from 'utils/createSlug';
 
 const Sight = ({ data }) => (
   <React.Fragment>
@@ -14,17 +15,20 @@ const Sight = ({ data }) => (
       container
       spacing={24}
     >
-      {data.sightEvents && data.sightEvents.map(event => (
-        <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
-          <Link href={`/sight-events?id=${event.id}`} as={`/sight-events/${event.id}`} key={event.id} passHref prefetch>
-            <EventCard
-              component="a"
-              data={event}
-              showBuyButton
-            />
-          </Link>
-        </Grid>
-      ))}
+      {data.sightEvents && data.sightEvents.map((event) => {
+        const slug = createSlug(event.name, event.id);
+        return (
+          <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
+            <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} key={event.id} passHref prefetch>
+              <EventCard
+                component="a"
+                data={event}
+                showBuyButton
+              />
+            </Link>
+          </Grid>
+        );
+      })}
     </Grid>
   </React.Fragment>
 );
