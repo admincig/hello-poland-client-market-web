@@ -8,7 +8,13 @@ SightsView.getInitialProps = ({ store, query }) => {
   if (id) {
     store.dispatch(sightsActions.fetchItem(id));
   } else {
-    store.dispatch(sightsActions.fetchList());
+    const { q } = query;
+
+    if (q) {
+      store.dispatch(sightsActions.fetchSearchResults({ searchQuery: q }));
+    } else {
+      store.dispatch(sightsActions.fetchList());
+    }
   }
 
   return {

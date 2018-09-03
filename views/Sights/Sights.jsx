@@ -19,20 +19,19 @@ class Sights extends Component {
       classes, id, sight, sights,
     } = this.props;
 
-    let dataLoaded;
+    let dataLoaded = true;
 
     if (id) {
       dataLoaded = sight && sight.id === id;
-    } else {
-      dataLoaded = sights.length > 0;
     }
+
     return (
       <React.Fragment>
         <Header />
         <Content className={classes.content}>
           {id
             ? dataLoaded && <Sight data={sight} />
-            : dataLoaded && <SightsList data={sights} />
+            : <SightsList data={sights} />
           }
           {!dataLoaded && <Loader />}
         </Content>
