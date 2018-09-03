@@ -1,0 +1,82 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import withStyles from '@material-ui/core/styles/withStyles';
+import Input from '@material-ui/core/Input';
+import Paper from '@material-ui/core/Paper';
+import Button from '@material-ui/core/Button';
+import IconButton from '@material-ui/core/IconButton';
+import ClearIcon from '@material-ui/icons/Clear';
+
+const styles = {
+  root: {
+    display: 'flex',
+    marginBottom: 16,
+  },
+  paper: {
+    flex: '1 1 auto',
+    display: 'flex',
+  },
+  input: {
+    padding: [[8, 16]],
+  },
+  submitButton: {
+    flex: '0 0 120px',
+    marginLeft: 16,
+  },
+};
+
+class Search extends React.Component {
+  handleInputKeyDown = (event) => {
+    const { onSubmit } = this.props;
+    if (event.key === 'Enter') {
+      onSubmit();
+    }
+  };
+
+  render() {
+    const {
+      classes, value, onChange, onSubmit, onClear, ...props
+    } = this.props;
+
+    return (
+      <div className={classes.root} {...props}>
+        <Paper className={classes.paper}>
+          <Input
+            className={classes.input}
+            disableUnderline
+            fullWidth
+            placeholder="Szukaj..."
+            value={value}
+            onChange={onChange}
+            onKeyDown={this.handleInputKeyDown}
+          />
+          {value.length > 0
+            && <IconButton onClick={onClear}><ClearIcon /></IconButton>
+          }
+        </Paper>
+        <Button
+          variant="contained"
+          color="primary"
+          className={classes.submitButton}
+          onClick={onSubmit}
+        >
+          Szukaj
+        </Button>
+      </div>
+    );
+  }
+}
+
+Search.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
+  value: PropTypes.string.isRequired,
+  onChange: PropTypes.func.isRequired,
+  onClear: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func.isRequired,
+};
+
+Search.defaultProps = {
+
+};
+
+export default withStyles(styles)(Search);

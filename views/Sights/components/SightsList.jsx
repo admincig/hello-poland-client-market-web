@@ -2,34 +2,16 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Input from '@material-ui/core/Input';
-import Paper from '@material-ui/core/Paper';
 import Typography from '@material-ui/core/Typography';
-import Button from '@material-ui/core/Button';
-import IconButton from '@material-ui/core/IconButton';
-import ClearIcon from '@material-ui/icons/Clear';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
 import SightListItem from './SightListItem';
+import Search from './Search';
 
 const styles = {
-  search: {
-    display: 'flex',
-    marginBottom: 16,
-  },
-  paper: {
-    flex: '1 1 auto',
-    display: 'flex',
-  },
-  searchInput: {
-    padding: [[8, 16]],
-  },
-  searchButton: {
-    flex: '0 0 120px',
-    marginLeft: 16,
-  },
+
 };
 
 class SightsList extends Component {
@@ -62,12 +44,6 @@ class SightsList extends Component {
     });
   };
 
-  handleSearchKeyDown = (event) => {
-    if (event.key === 'Enter') {
-      this.handleSearchSubmit();
-    }
-  };
-
   handleSearchSubmit = () => {
     const { router } = this.props;
     const { searchQuery } = this.state;
@@ -88,30 +64,12 @@ class SightsList extends Component {
 
     return (
       <div className={classes.root}>
-        <div className={classes.search}>
-          <Paper className={classes.paper}>
-            <Input
-              className={classes.searchInput}
-              disableUnderline
-              fullWidth
-              placeholder="Szukaj..."
-              value={searchQuery}
-              onChange={this.handleSearchInputChange}
-              onKeyDown={this.handleSearchKeyDown}
-            />
-            {searchQuery.length > 0
-              && <IconButton onClick={this.handleClearButtonClick}><ClearIcon /></IconButton>
-            }
-          </Paper>
-          <Button
-            variant="contained"
-            color="primary"
-            className={classes.searchButton}
-            onClick={this.handleSearchSubmit}
-          >
-            Szukaj
-          </Button>
-        </div>
+        <Search
+          value={searchQuery}
+          onChange={this.handleSearchInputChange}
+          onSubmit={this.handleSearchSubmit}
+          onClear={this.handleClearButtonClick}
+        />
         {!isLoading && data.map((item) => {
           const slug = createSlug(item.name, item.id);
 
