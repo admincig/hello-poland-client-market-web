@@ -24,7 +24,7 @@ class Sights extends React.Component {
   }
 
   render() {
-    return <SightsView />;
+    return <SightsView {...this.props} />;
   }
 }
 
