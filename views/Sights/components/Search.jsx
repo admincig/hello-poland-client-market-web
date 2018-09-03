@@ -18,9 +18,12 @@ const styles = {
   },
   input: {
     padding: [[8, 16]],
+    '&> input': {
+      width: '100%',
+    },
   },
   submitButton: {
-    flex: '0 0 120px',
+    flex: '0 1 120px',
     marginLeft: 16,
   },
 };
