@@ -12,7 +12,9 @@ const styles = {
   content: {},
 };
 
-function Sights({ classes, id, sight, sights }) {
+function Sights({
+  classes, id, sight, sights,
+}) {
   let dataLoaded;
 
   if (id) {
@@ -39,6 +41,7 @@ Sights.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   id: PropTypes.number,
   sight: PropTypes.shape({}).isRequired,
+  sights: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
 Sights.defaultProps = {
