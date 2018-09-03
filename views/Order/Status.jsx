@@ -14,7 +14,7 @@ const styles = {
   content: {
     display: 'block',
     margin: '16px auto',
-    maxWidth: 450,
+    maxWidth: 350,
     textAlign: 'center',
   },
   image: {
@@ -31,10 +31,6 @@ class Status extends Component {
     }
   }
 
-  handleRefreshClick = () => {
-    window.location.reload();
-  };
-
   render() {
     const { classes, paymentStatus } = this.props;
     const success = paymentStatus === 'CONFIRMED';
@@ -43,45 +39,32 @@ class Status extends Component {
       <React.Fragment>
         <Header />
         <Content className={classes.content}>
-          {paymentStatus === 'NEW'
-            ? (
-              <React.Fragment>
-                <Typography variant="title" gutterBottom>Transakcja oczekuje na potwierdzenie</Typography>
-                <Typography variant="subheading" gutterBottom>Naciśnij poniższy przycisk, aby sprawdzić status</Typography>
-                <Button onClick={this.handleRefreshClick} color="primary" variant="contained">Odśwież</Button>
-              </React.Fragment>
-            )
-            : (
-              <React.Fragment>
-                <img
-                  className={classes.image}
-                  title={success ? 'Sukces' : 'Błąd'}
-                  alt={success ? 'Sukces' : 'Błąd'}
-                  src={success ? '/static/images/success.png' : '/static/images/out-of-tickets.png'}
-                />
-                <Typography gutterBottom>
-                  {success
-                    ? 'Wszystko gotowe, baw się dobrze!'
-                    : 'Wystąpił błąd podczas przetwarzania zamówienia.'
-                  }
-                </Typography>
-                <Typography gutterBottom>
-                  {success
-                    ? 'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce "Moje Bilety"'
-                    : 'Spróbuj ponownie za jakiś czas.'
-                  }
-                </Typography>
-                <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
-                  <Button component="a" variant="contained" color="primary">
-                    {success
-                      ? 'Zobacz bilety'
-                      : 'Wróć do koszyka'
-                    }
-                  </Button>
-                </Link>
-              </React.Fragment>
-            )
-          }
+          <img
+            className={classes.image}
+            title={success ? 'Sukces' : 'Błąd'}
+            alt={success ? 'Sukces' : 'Błąd'}
+            src={success ? '/static/images/success.png' : '/static/images/out-of-tickets.png'}
+          />
+          <Typography gutterBottom>
+            {success
+              ? 'Wszystko gotowe, baw się dobrze!'
+              : 'Wystąpił błąd podczas przetwarzania zamówienia.'
+            }
+          </Typography>
+          <Typography gutterBottom>
+            {success
+              ? 'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce "Moje Bilety"'
+              : 'Spróbuj ponownie za jakiś czas.'
+            }
+          </Typography>
+          <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
+            <Button component="a" variant="contained" color="primary">
+              {success
+                ? 'Zobacz bilety'
+                : 'Wróć do koszyka'
+              }
+            </Button>
+          </Link>
         </Content>
       </React.Fragment>
     );
