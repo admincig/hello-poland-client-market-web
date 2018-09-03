@@ -19,7 +19,6 @@ const SightsList = ({ classes, data }) => (
         <SightListItem data={item} component="a" />
       </Link>
     ))}
-    <pre>{JSON.stringify(data, null, 4)}</pre>
   </div>
 );
 
