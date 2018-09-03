@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Input from '@material-ui/core/Input';
@@ -14,26 +14,31 @@ const styles = {
   },
 };
 
-const SightsList = ({ classes, data }) => (
-  <div className={classes.root}>
-    <Paper
-      className={classes.search}
-      component={Input}
-      disableUnderline
-      fullWidth
-      placeholder="Szukaj..."
-    />
-    {data.map((item) => {
-      const slug = createSlug(item.name, item.id);
+class SightsList extends Component {
+  render() {
+    const { classes, data } = this.props;
+    return (
+      <div className={classes.root}>
+        <Paper
+          className={classes.search}
+          component={Input}
+          disableUnderline
+          fullWidth
+          placeholder="Szukaj..."
+        />
+        {data.map((item) => {
+          const slug = createSlug(item.name, item.id);
 
-      return (
-        <Link href={`/sights?slug=${slug}`} as={`/sights/${slug}`} passHref key={item.id}>
-          <SightListItem data={item} component="a" />
-        </Link>
-      );
-    })}
-  </div>
-);
+          return (
+            <Link href={`/sights?slug=${slug}`} as={`/sights/${slug}`} passHref key={item.id}>
+              <SightListItem data={item} component="a" />
+            </Link>
+          );
+        })}
+      </div>
+    );
+  }
+}
 
 SightsList.propTypes = {
   classes: PropTypes.shape({}).isRequired,
