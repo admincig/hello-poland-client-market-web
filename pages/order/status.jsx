@@ -1,7 +1,7 @@
-import PaymentStatusView from 'views/PaymentStatus';
+import OrderStatusView from 'views/Order/Status';
 import { actions as paymentStatusActions } from 'redux/payment-status';
 
-PaymentStatusView.getInitialProps = ({ store, query }) => {
+OrderStatusView.getInitialProps = ({ store, query }) => {
   const { sessionId } = query;
 
   if (sessionId) {
@@ -13,4 +13,4 @@ PaymentStatusView.getInitialProps = ({ store, query }) => {
   };
 };
 
-export default PaymentStatusView;
+export default OrderStatusView;

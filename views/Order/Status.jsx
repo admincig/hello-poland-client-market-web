@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
-import { Header, Content } from 'components/Layout';
+import { Header, Content } from 'components/Layout/index';
 import { selectors as paymentStatusSelectors } from 'redux/payment-status';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
@@ -22,7 +22,7 @@ const styles = {
   },
 };
 
-class PaymentStatus extends Component {
+class Status extends Component {
   componentDidMount() {
     const { paymentStatus, clearCart } = this.props;
 
@@ -71,13 +71,13 @@ class PaymentStatus extends Component {
   }
 }
 
-PaymentStatus.propTypes = {
+Status.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   clearCart: PropTypes.func.isRequired,
   paymentStatus: PropTypes.string,
 };
 
-PaymentStatus.defaultProps = {
+Status.defaultProps = {
   paymentStatus: null,
 };
 
@@ -93,4 +93,4 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
-)(PaymentStatus);
+)(Status);
