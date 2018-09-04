@@ -12,6 +12,7 @@ import CalendarToday from '@material-ui/icons/CalendarToday';
 import LocalPlay from '@material-ui/icons/LocalPlay';
 import GroupAdd from '@material-ui/icons/GroupAdd';
 import Link from 'next/link';
+import { withRouter } from 'next/router';
 import { Content, Header } from './index';
 
 const MENU_ITEMS = [
@@ -34,7 +35,7 @@ const MENU_ITEMS = [
     label: 'Inspiracje', href: '/inspirations', Icon: LocalPlay, disabled: true,
   },
   {
-    label: 'Stwórz swój pakiet', href: '/', Icon: GroupAdd, disabled: true,
+    label: 'Stwórz swój pakiet', href: '/pack', Icon: GroupAdd, disabled: true,
   },
 ];
 
@@ -56,7 +57,7 @@ class Layout extends Component {
   };
 
   render() {
-    const { HeaderProps, children } = this.props;
+    const { HeaderProps, children, router } = this.props;
     const { isMenuOpened } = this.state;
 
     return (
@@ -71,7 +72,7 @@ class Layout extends Component {
                 }) => (
                   <li key={label}>
                     <Link href={href} passHref>
-                      <ListItem button component="a" {...props}>
+                      <ListItem button component="a" selected={router.asPath === href} {...props}>
                         {Icon
                           && <Icon color="action" />
                         }
@@ -99,4 +100,4 @@ Layout.defaultProps = {
   HeaderProps: {},
 };
 
-export default Layout;
+export default withRouter(Layout);
