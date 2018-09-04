@@ -13,6 +13,7 @@ import Menu from '@material-ui/core/Menu';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
+import MenuIcon from '@material-ui/icons/Menu';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Avatar from '@material-ui/core/Avatar';
@@ -71,7 +72,8 @@ class Header extends Component {
 
   render() {
     const {
-      classes, className, documentTitle, isAuthenticated, logout, loginButtonUrl, profile, ...props
+      classes, className, documentTitle, isAuthenticated, logout,
+      loginButtonUrl, onMenuButtonClick, profile, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -82,6 +84,7 @@ class Header extends Component {
       <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
+            <IconButton onClick={onMenuButtonClick} aria-label="Otwórz menu"><MenuIcon /></IconButton>
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
