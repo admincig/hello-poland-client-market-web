@@ -3,7 +3,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { Header, Content } from 'components/Layout';
+import Layout from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Checkbox from '@material-ui/core/Checkbox';
 import LoginSocialButton from 'components/LoginSocialButton';
@@ -150,53 +150,50 @@ class Login extends Component {
     const { disableLoginButtons, regulationsAccepted } = this.state;
 
     return (
-      <React.Fragment>
-        <Header />
-        <Content>
-          <Typography variant="headline" color="primary" gutterBottom>Zaloguj</Typography>
-          <Typography variant="subheading" gutterBottom>
-            Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!
-          </Typography>
-          <div className={classes.loginButtons}>
-            <LoginSocialButton
-              className={classes.loginButton}
-              color="#4867aa"
-              iconUrl="/static/images/icon-facebook-2x.png"
-              onClick={this.handleFacebookLoginButtonClick}
-              disabled={disableLoginButtons}
-            >
-              Zaloguj się przez Facebook
-            </LoginSocialButton>
-            <LoginSocialButton
-              className={classes.loginButton}
-              iconUrl="/static/images/icon-google-2x.png"
-              color="#ea4336"
-              onClick={this.handleGoogleLoginButtonClick}
-              disabled={disableLoginButtons}
-            >
-              Zaloguj się przez Google
-            </LoginSocialButton>
-            <div className={classes.regulations}>
-              <Checkbox
-                id="regulations"
-                color="primary"
-                checked={regulationsAccepted}
-                disabled={regulationsAccepted && disableLoginButtons}
-                onChange={this.handleRegulationsCheckboxChange}
-              />
-              <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
-                Akceptuję
-                {' '}
-                <ExternalLink href="https://hello-poland.com.pl/regulamin/">
-                  regulamin
-                </ExternalLink>
-                {' '}
-                Hello Poland
-              </Typography>
-            </div>
+      <Layout>
+        <Typography variant="headline" color="primary" gutterBottom>Zaloguj</Typography>
+        <Typography variant="subheading" gutterBottom>
+          Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!
+        </Typography>
+        <div className={classes.loginButtons}>
+          <LoginSocialButton
+            className={classes.loginButton}
+            color="#4867aa"
+            iconUrl="/static/images/icon-facebook-2x.png"
+            onClick={this.handleFacebookLoginButtonClick}
+            disabled={disableLoginButtons}
+          >
+            Zaloguj się przez Facebook
+          </LoginSocialButton>
+          <LoginSocialButton
+            className={classes.loginButton}
+            iconUrl="/static/images/icon-google-2x.png"
+            color="#ea4336"
+            onClick={this.handleGoogleLoginButtonClick}
+            disabled={disableLoginButtons}
+          >
+            Zaloguj się przez Google
+          </LoginSocialButton>
+          <div className={classes.regulations}>
+            <Checkbox
+              id="regulations"
+              color="primary"
+              checked={regulationsAccepted}
+              disabled={regulationsAccepted && disableLoginButtons}
+              onChange={this.handleRegulationsCheckboxChange}
+            />
+            <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
+              Akceptuję
+              {' '}
+              <ExternalLink href="https://hello-poland.com.pl/regulamin/">
+                regulamin
+              </ExternalLink>
+              {' '}
+              Hello Poland
+            </Typography>
           </div>
-        </Content>
-      </React.Fragment>
+        </div>
+      </Layout>
     );
   }
 }

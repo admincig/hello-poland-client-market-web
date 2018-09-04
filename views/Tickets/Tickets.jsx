@@ -4,7 +4,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
-import { Header, Content } from 'components/Layout';
+import Layout from 'components/Layout';
 import { actions as ticketsActions, selectors as ticketsSelectors } from '@hello-poland/commons/redux/tickets';
 import { withRouter } from 'next/router';
 import Loader from 'components/Loader';
@@ -59,20 +59,17 @@ class Tickets extends Component {
     const showEmptyMessage = !id && ticketsList.length === 0 && listFetched;
 
     return (
-      <React.Fragment>
-        <Header />
-        <Content className={classes.root}>
-          <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
-          {id
-            ? ticketItem.entries && <TicketItem data={ticketItem} />
-            : ticketsList.length > 0 && <TicketsList data={ticketsList} />
-          }
-          {showEmptyMessage
-            ? <Typography variant="subheading">Brak kupionych biletów</Typography>
-            : showLoader && <Loader />
-          }
-        </Content>
-      </React.Fragment>
+      <Layout>
+        <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
+        {id
+          ? ticketItem.entries && <TicketItem data={ticketItem} />
+          : ticketsList.length > 0 && <TicketsList data={ticketsList} />
+        }
+        {showEmptyMessage
+          ? <Typography variant="subheading">Brak kupionych biletów</Typography>
+          : showLoader && <Loader />
+        }
+      </Layout>
     );
   }
 }

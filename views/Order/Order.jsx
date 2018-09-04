@@ -4,7 +4,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { Header, Content } from 'components/Layout';
+import Layout from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
@@ -87,27 +87,25 @@ class Order extends Component {
     const { classes, isAuthenticated } = this.props;
 
     return (
-      <React.Fragment>
-        <Header loginButtonUrl={LOGIN_BUTTON_URL} />
-        <Content>
-          <Typography variant="headline" color="primary">Zamówienie</Typography>
-          <NoSsr>
-            {!isAuthenticated
+      // TODO support header props
+      <Layout loginButtonUrl={LOGIN_BUTTON_URL}>
+        <Typography variant="headline" color="primary">Zamówienie</Typography>
+        <NoSsr>
+          {!isAuthenticated
             && (
-            <div className={classes.loginEncouragement}>
-              <Typography gutterBottom>
-                Nie trać czasu na wpisywanie danych - zaloguj się teraz!
-              </Typography>
-              <Link href={LOGIN_BUTTON_URL} passHref>
-                <Button variant="contained" color="primary">Zaloguj</Button>
-              </Link>
-            </div>
+              <div className={classes.loginEncouragement}>
+                <Typography gutterBottom>
+                  Nie trać czasu na wpisywanie danych - zaloguj się teraz!
+                </Typography>
+                <Link href={LOGIN_BUTTON_URL} passHref>
+                  <Button variant="contained" color="primary">Zaloguj</Button>
+                </Link>
+              </div>
             )
-            }
-            <OrderForm onSubmit={this.handleSubmit} initialValues={this.initialFormValues} />
-          </NoSsr>
-        </Content>
-      </React.Fragment>
+          }
+          <OrderForm onSubmit={this.handleSubmit} initialValues={this.initialFormValues} />
+        </NoSsr>
+      </Layout>
     );
   }
 }
