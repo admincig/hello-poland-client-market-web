@@ -86,7 +86,6 @@ class Login extends Component {
     if (google && google.clientId) {
       const auth2 = gapi.auth2.init({
         client_id: google.clientId,
-        fetch_basic_profile: false,
         scope: google.scope,
       });
 
