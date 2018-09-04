@@ -68,10 +68,15 @@ const fetchPaymentStatusLogic = createLogic({
   type: FETCH_PAYMENT_STATUS,
   cancelType: [FETCH_PAYMENT_STATUS_CANCEL],
   latest: true,
-  process({ action: { payload }, httpClient, cancelled$ }) {
-    return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchPaymentStatusSuccess(data))
-      .catch(error => console.error(error));
+  async process({ action: { payload }, httpClient, cancelled$ }, dispatch, done) {
+    try {
+      const { data } = await httpClient.cancellable(payload, cancelled$);
+      dispatch(fetchPaymentStatusSuccess(data));
+    } catch (error) {
+      console.error(error);
+    }
+
+    done();
   },
 });
 
