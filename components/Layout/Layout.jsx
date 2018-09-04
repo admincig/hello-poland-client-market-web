@@ -1,0 +1,83 @@
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+import Drawer from '@material-ui/core/Drawer';
+import List from '@material-ui/core/List';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemText from '@material-ui/core/ListItemText';
+import Home from '@material-ui/icons/Home';
+import Web from '@material-ui/icons/Web';
+import LocalOffer from '@material-ui/icons/LocalOffer';
+import Place from '@material-ui/icons/Place';
+import CalendarToday from '@material-ui/icons/CalendarToday';
+import LocalPlay from '@material-ui/icons/LocalPlay';
+import GroupAdd from '@material-ui/icons/GroupAdd';
+import Link from 'next/link';
+import { Content, Header } from './index';
+
+const MENU_ITEMS = [
+  { label: 'Główna', href: '/', Icon: Home },
+  { label: 'Newsy', href: '/news', Icon: Web },
+  { label: 'Bilety', href: '/tickets', Icon: LocalOffer },
+  { label: 'Atrakcje', href: '/sight', Icon: Place },
+  { label: 'Wydarzenia', href: '/sight-events', Icon: CalendarToday },
+  { label: 'Inspiracje', href: '/inspirations', Icon: LocalPlay },
+  { label: 'Stwórz swój pakiet', href: '/', Icon: GroupAdd },
+];
+
+class Layout extends Component {
+  state = {
+    isMenuOpened: false,
+  };
+
+  openMenu = () => {
+    this.setState({
+      isMenuOpened: true,
+    });
+  };
+
+  closeMenu = () => {
+    this.setState({
+      isMenuOpened: false,
+    });
+  };
+
+  render() {
+    const { children } = this.props;
+    const { isMenuOpened } = this.state;
+
+    return (
+      <React.Fragment>
+        <Header onMenuButtonClick={this.openMenu} />
+        <Content>
+          <Drawer variant="temporary" open={isMenuOpened} onClose={this.closeMenu}>
+            <nav>
+              <List>
+                {MENU_ITEMS.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <Link href={href} passHref>
+                      <ListItem button component="a">
+                        {Icon
+                          && <Icon color="action" />
+                        }
+                        <ListItemText primary={label} />
+                      </ListItem>
+                    </Link>
+                  </li>
+                ))}
+              </List>
+            </nav>
+          </Drawer>
+          {children}
+        </Content>
+      </React.Fragment>
+    );
+  }
+}
+
+Layout.propTypes = {
+  children: PropTypes.node.isRequired,
+};
+
+Layout.defaultProps = {};
+
+export default Layout;
