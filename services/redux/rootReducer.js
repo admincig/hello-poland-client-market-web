@@ -5,8 +5,7 @@ import order, { name as orderName } from '@hello-poland/commons/redux/order';
 import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
 import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
 import sights, { name as sightsName } from '@hello-poland/commons/redux/sights';
-// TODO: import from commons
-import tickets, { name as ticketsName } from 'redux/tickets';
+import tickets, { name as ticketsName } from '@hello-poland/commons/redux/tickets';
 import view, { name as viewName } from 'redux/view';
 
 export default combineReducers({
