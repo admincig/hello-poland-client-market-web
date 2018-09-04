@@ -16,21 +16,17 @@ const styles = {
 function Sights({
   classes, id, sight, sights,
 }) {
-  let dataLoaded = true;
-
-  if (id) {
-    dataLoaded = sight && sight.id === id;
-  }
+  const itemLoaded = sight && sight.id === id;
 
   return (
     <React.Fragment>
       <Header />
       <Content className={classes.content}>
         {id
-          ? dataLoaded && <Sight data={sight} />
+          ? itemLoaded && <Sight data={sight} />
           : <SightsList data={sights} />
         }
-        {!dataLoaded && <Loader />}
+        {id && !itemLoaded && <Loader />}
       </Content>
     </React.Fragment>
   );
