@@ -50,7 +50,7 @@ class Tickets extends Component {
 
   render() {
     const {
-      classes, ticketsList, ticketItem, id,
+      ticketsList, ticketItem, id,
     } = this.props;
 
     const { listFetched } = this.state;
