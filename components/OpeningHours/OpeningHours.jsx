@@ -43,7 +43,7 @@ const OpeningHours = ({
             <div className={classes.row} key={dayName}>
               <Typography variant="body2">{dayName}</Typography>
               {day
-                ? <Typography>{day.openTime} - {day.closeTime}</Typography>
+                ? <Typography>{`${day.openTime} - ${day.closeTime}`}</Typography>
                 : <Typography color="error">Nieczynne</Typography>
               }
             </div>

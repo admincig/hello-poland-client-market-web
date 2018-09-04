@@ -14,16 +14,21 @@ const styles = {
   icon: {
     width: 24,
     height: 24,
-    backgroundPosition: 'center',
+    backgroundPosition: 'left',
     backgroundSize: '24px 24px',
+    backgroundRepeat: 'no-repeat',
     marginRight: 12,
+    borderRight: '1px solid rgba(255, 255, 255, 0.5)',
+    boxSizing: 'initial',
+    paddingRight: 12,
   },
 };
 
 const LoginSocialButton = ({
   classes, className, color, children, iconUrl, ...props
 }) => {
-  const style = props.disabled ? null : { backgroundColor: color };
+  const { disabled } = props;
+  const style = disabled ? null : { backgroundColor: color };
   return (
     <Button
       className={classNames(classes.root, className)}

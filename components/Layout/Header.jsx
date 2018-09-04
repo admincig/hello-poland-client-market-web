@@ -1,5 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
+import { connect } from 'react-redux';
+import { selectors as viewSelectors } from 'redux/view';
+import { selectors as profileSelectors, actions as profileActions } from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
 import AppBar from '@material-ui/core/AppBar';
 import Grid from '@material-ui/core/Grid';
@@ -11,12 +15,19 @@ import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
+import Avatar from '@material-ui/core/Avatar';
 import CircularProgress from '@material-ui/core/CircularProgress';
-import Link from 'next/link';
 import CartButton from 'components/CartButton';
+import Link from 'next/link';
 import Router from 'next/router';
+import classNames from 'classnames';
 
 const styles = theme => ({
+  root: {
+    '@media print': {
+      position: 'absolute',
+    },
+  },
   homeButton: {
     backgroundImage: 'url(/static/images/logo.png)',
     backgroundSize: 'contain',
@@ -51,6 +62,7 @@ class Header extends Component {
 
   handleMenuOpen = (event) => {
     this.setState({ menuAnchorEl: event.currentTarget });
+    Router.prefetch('/tickets');
   };
 
   handleMenuClose = () => {
@@ -59,15 +71,15 @@ class Header extends Component {
 
   render() {
     const {
-      classes, documentTitle, isAuthenticated, profile,
+      classes, className, documentTitle, isAuthenticated, logout, loginButtonUrl, profile, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
-    const { email, name } = profile || {};
+    const { email, name, picture } = profile || {};
     const isMenuOpen = Boolean(menuAnchorEl);
 
     return (
-      <AppBar color="secondary">
+      <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
             <Link href="/" passHref prefetch>
@@ -78,47 +90,60 @@ class Header extends Component {
             </Typography>
           </Grid>
           <NoSsr
-            fallback={
+            fallback={(
               <div>
                 <CircularProgress />
               </div>
-            }
+            )}
           >
             <Link href="/cart" passHref prefetch>
               <CartButton />
             </Link>
-            {isAuthenticated ?
-              <React.Fragment>
-                <IconButton
-                  aria-owns={isMenuOpen ? 'menu-appbar' : null}
-                  aria-haspopup="true"
-                  onClick={this.handleMenuOpen}
-                >
-                  <AccountCircle style={{ fontSize: 36 }} />
-                </IconButton>
-                <Menu
-                  id="menu-appbar"
-                  anchorEl={menuAnchorEl}
-                  getContentAnchorEl={null}
-                  anchorOrigin={{
-                    vertical: 'bottom',
-                    horizontal: 'right',
-                  }}
-                  transformOrigin={{
-                    vertical: 'top',
-                    horizontal: 'right',
-                  }}
-                  open={isMenuOpen}
-                  onClose={this.handleMenuClose}
-                >
-                  <MenuItem disabled>{name || email}</MenuItem>
-                  <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
-                </Menu>
-              </React.Fragment>
-              :
-              <Link href="/login" passHref prefetch>
-                <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
-              </Link>
+            {isAuthenticated
+              ? (
+                <React.Fragment>
+                  <IconButton
+                    aria-owns={isMenuOpen ? 'menu-appbar' : null}
+                    aria-haspopup="true"
+                    onClick={this.handleMenuOpen}
+                  >
+                    {picture
+                      ? <Avatar src={picture} />
+                      : <AccountCircle style={{ fontSize: 36 }} />
+                  }
+                  </IconButton>
+                  <Menu
+                    id="menu-appbar"
+                    anchorEl={menuAnchorEl}
+                    getContentAnchorEl={null}
+                    anchorOrigin={{
+                      vertical: 'bottom',
+                      horizontal: 'right',
+                    }}
+                    transformOrigin={{
+                      vertical: 'top',
+                      horizontal: 'right',
+                    }}
+                    open={isMenuOpen}
+                    onClose={this.handleMenuClose}
+                  >
+                    <MenuItem disabled>{name || email}</MenuItem>
+                    <li>
+                      <Link href="/tickets" passHref>
+                        <MenuItem component="a">
+                        Moje Bilety
+                        </MenuItem>
+                      </Link>
+                    </li>
+                    <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
+                  </Menu>
+                </React.Fragment>
+              )
+              : (
+                <Link href={loginButtonUrl} passHref prefetch>
+                  <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+                </Link>
+              )
             }
           </NoSsr>
         </Toolbar>
@@ -129,17 +154,34 @@ class Header extends Component {
 
 Header.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  className: PropTypes.string,
   documentTitle: PropTypes.string.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  loginButtonUrl: PropTypes.string,
   logout: PropTypes.func.isRequired,
   profile: PropTypes.shape({
-    email: PropTypes.string.isRequired,
+    email: PropTypes.string,
     name: PropTypes.string,
-  }),
+  }).isRequired,
 };
 
 Header.defaultProps = {
-  profile: null,
+  className: '',
+  loginButtonUrl: '/login',
 };
 
-export default withStyles(styles)(Header);
+
+const mapStateToProps = state => ({
+  documentTitle: viewSelectors.getDocumentTitle(state),
+  isAuthenticated: profileSelectors.isAuthenticated(state),
+  profile: profileSelectors.getProfile(state),
+});
+
+const mapDispatchToProps = {
+  logout: profileActions.logout,
+};
+
+export default compose(
+  withStyles(styles),
+  connect(mapStateToProps, mapDispatchToProps),
+)(Header);

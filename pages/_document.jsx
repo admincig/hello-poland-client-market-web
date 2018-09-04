@@ -7,19 +7,19 @@ import config from 'config';
 class MyDocument extends Document {
   render() {
     const { pageContext } = this.props;
-    const { name } = config.public;
+    const { title } = config.public;
 
     return (
       <html lang="en">
         <Head>
-          <title>{name}</title>
+          <title>{title}</title>
           <meta charSet="utf-8" />
           {/* Use minimum-scale=1 to enable GPU rasterization */}
           <meta
             name="viewport"
             content={
-            'user-scalable=0, initial-scale=1, ' +
-            'minimum-scale=1, width=device-width, height=device-height'
+            'user-scalable=0, initial-scale=1, '
+            + 'minimum-scale=1, width=device-width, height=device-height'
           }
           />
           <link rel="manifest" href="/static/manifest.json" />
@@ -28,7 +28,6 @@ class MyDocument extends Document {
             rel="stylesheet"
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&subset=latin-ext"
           />
-          <script src="https://apis.google.com/js/platform.js" async defer />
         </Head>
         <body>
           <Main />
@@ -66,7 +65,7 @@ MyDocument.getInitialProps = (ctx) => {
   let pageContext;
   const page = ctx.renderPage((Component) => {
     const WrappedComponent = (props) => {
-      // eslint-disable-next-line prefer-destructuring
+      // eslint-disable-next-line prefer-destructuring,react/destructuring-assignment
       pageContext = props.pageContext;
       return <Component {...props} />;
     };
