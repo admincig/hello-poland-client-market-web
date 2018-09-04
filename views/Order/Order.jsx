@@ -17,6 +17,10 @@ import OrderForm from './components/OrderForm';
 
 const LOGIN_BUTTON_URL = '/login?returnUrl=/order';
 
+const HeaderProps = {
+  loginButtonUrl: LOGIN_BUTTON_URL,
+};
+
 const styles = {
   loginEncouragement: {
     display: 'flex',
@@ -87,8 +91,7 @@ class Order extends Component {
     const { classes, isAuthenticated } = this.props;
 
     return (
-      // TODO support header props
-      <Layout loginButtonUrl={LOGIN_BUTTON_URL}>
+      <Layout HeaderProps={HeaderProps}>
         <Typography variant="headline" color="primary">Zamówienie</Typography>
         <NoSsr>
           {!isAuthenticated

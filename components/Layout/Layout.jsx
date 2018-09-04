@@ -42,12 +42,12 @@ class Layout extends Component {
   };
 
   render() {
-    const { children } = this.props;
+    const { HeaderProps, children } = this.props;
     const { isMenuOpened } = this.state;
 
     return (
       <React.Fragment>
-        <Header onMenuButtonClick={this.openMenu} />
+        <Header onMenuButtonClick={this.openMenu} {...HeaderProps} />
         <Content>
           <Drawer variant="temporary" open={isMenuOpened} onClose={this.closeMenu}>
             <nav>
@@ -76,8 +76,11 @@ class Layout extends Component {
 
 Layout.propTypes = {
   children: PropTypes.node.isRequired,
+  HeaderProps: PropTypes.shape({}),
 };
 
-Layout.defaultProps = {};
+Layout.defaultProps = {
+  HeaderProps: {},
+};
 
 export default Layout;
