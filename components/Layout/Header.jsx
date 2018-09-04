@@ -132,9 +132,9 @@ class Header extends Component {
                   >
                     <MenuItem disabled>{name || email}</MenuItem>
                     <li>
-                      <Link href="/tickets" passHref>
-                        <MenuItem component="a">
-                        Moje Bilety
+                      <Link href="/settings" passHref>
+                        <MenuItem component="a" disabled>
+                          Ustawienia
                         </MenuItem>
                       </Link>
                     </li>
