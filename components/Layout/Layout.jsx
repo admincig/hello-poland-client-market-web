@@ -15,13 +15,27 @@ import Link from 'next/link';
 import { Content, Header } from './index';
 
 const MENU_ITEMS = [
-  { label: 'Główna', href: '/', Icon: Home },
-  { label: 'Newsy', href: '/news', Icon: Web },
-  { label: 'Bilety', href: '/tickets', Icon: LocalOffer },
-  { label: 'Atrakcje', href: '/sight', Icon: Place },
-  { label: 'Wydarzenia', href: '/sight-events', Icon: CalendarToday },
-  { label: 'Inspiracje', href: '/inspirations', Icon: LocalPlay },
-  { label: 'Stwórz swój pakiet', href: '/', Icon: GroupAdd },
+  {
+    label: 'Główna', href: '/', Icon: Home,
+  },
+  {
+    label: 'Newsy', href: '/news', Icon: Web, disabled: true,
+  },
+  {
+    label: 'Bilety', href: '/tickets', Icon: LocalOffer,
+  },
+  {
+    label: 'Atrakcje', href: '/sights', Icon: Place,
+  },
+  {
+    label: 'Wydarzenia', href: '/sight-events', Icon: CalendarToday,
+  },
+  {
+    label: 'Inspiracje', href: '/inspirations', Icon: LocalPlay, disabled: true,
+  },
+  {
+    label: 'Stwórz swój pakiet', href: '/', Icon: GroupAdd, disabled: true,
+  },
 ];
 
 class Layout extends Component {
@@ -52,10 +66,12 @@ class Layout extends Component {
           <Drawer variant="temporary" open={isMenuOpened} onClose={this.closeMenu}>
             <nav>
               <List>
-                {MENU_ITEMS.map(({ label, href, Icon }) => (
+                {MENU_ITEMS.map(({
+                  label, href, Icon, ...props
+                }) => (
                   <li key={label}>
                     <Link href={href} passHref>
-                      <ListItem button component="a">
+                      <ListItem button component="a" {...props}>
                         {Icon
                           && <Icon color="action" />
                         }
