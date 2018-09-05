@@ -15,4 +15,8 @@ module.exports = [
     page: '/tickets',
     path: '/tickets/:id',
   },
+  {
+    page: '/order/status',
+    path: '/order/status/:sessionId',
+  },
 ];
