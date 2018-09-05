@@ -8,6 +8,7 @@ import CardMedia from '@material-ui/core/CardMedia';
 import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import EventCardContent from 'components/EventCard/EventCardContent';
+import Link from 'next/link';
 
 const styles = {
   root: {
@@ -22,21 +23,27 @@ const SuggestedEvents = ({ classes, events, ...props }) => (
   <div {...props}>
     <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
     <Grid container spacing={16}>
-      {events.map(event => (
-        <Grid item key={event.id} lg={4}>
-          <Card>
-            <CardMedia
-              className={classes.cardMedia}
-              image={event.mainImage.vga}
-            />
-            <EventCardContent data={event} />
-            <CardActions>
-              <Button>Dodaj do koszyka</Button>
-              <Button>Szczegóły</Button>
-            </CardActions>
-          </Card>
-        </Grid>
-      ))}
+      {events.map(event => {
+        const { id } = event;
+
+        return (
+          <Grid item key={event.id} lg={4}>
+            <Card>
+              <CardMedia
+                className={classes.cardMedia}
+                image={event.mainImage.vga}
+              />
+              <EventCardContent data={event} />
+              <CardActions disableActionSpacing>
+                <Button>Dodaj do koszyka</Button>
+                <Link href={`/sight-events?id=${id}`} as={`/sight-events/${id}`} passHref prefetch>
+                  <Button component="a">Szczegóły</Button>
+                </Link>
+              </CardActions>
+            </Card>
+          </Grid>
+        );
+      })}
     </Grid>
     <pre>{JSON.stringify(events.map(({ name }) => name), null, 4)}</pre>
   </div>
