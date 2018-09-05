@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose, bindActionCreators } from 'redux';
 import { connect } from 'react-redux';
-import Layout from 'components/Layout';
+import { Header, Content } from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
@@ -49,39 +49,42 @@ class SightEvents extends Component {
   };
 
   render() {
-    const { sightEvent } = this.props;
+    const { classes, id, sightEvent } = this.props;
     const { openTicketModal, selectedTicket } = this.state;
 
     return (
-      <Layout>
-        {(sightEvent && sightEvent.id)
-          ? (
-            <React.Fragment>
-              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
-              <Tickets
-                ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
-                onBuyButtonClick={this.handleBuyButtonClick}
-              />
-              {openTicketModal
-                && (
-                  <TicketModal
-                    open
-                    onClose={this.closeTicketModal}
-                    poolDefinition={selectedTicket}
-                    sightEvent={{
-                      id: sightEvent.id,
-                      name: sightEvent.name,
-                      city: sightEvent.location ? sightEvent.location.city : '',
-                    }}
-                    onSubmit={this.handleTicketSubmit}
-                  />
-                )
-            }
-            </React.Fragment>
-          )
-          : <Loader />
-        }
-      </Layout>
+      <React.Fragment>
+        <Header />
+        <Content className={classes.content}>
+          {(sightEvent && sightEvent.id === id)
+            ? (
+              <React.Fragment>
+                <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+                <Tickets
+                  ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
+                  onBuyButtonClick={this.handleBuyButtonClick}
+                />
+                {openTicketModal
+                  && (
+                    <TicketModal
+                      open
+                      onClose={this.closeTicketModal}
+                      poolDefinition={selectedTicket}
+                      sightEvent={{
+                        id: sightEvent.id,
+                        name: sightEvent.name,
+                        city: sightEvent.location ? sightEvent.location.city : '',
+                      }}
+                      onSubmit={this.handleTicketSubmit}
+                    />
+                  )
+              }
+              </React.Fragment>
+            )
+            : <Loader />
+          }
+        </Content>
+      </React.Fragment>
     );
   }
 }
@@ -89,8 +92,14 @@ class SightEvents extends Component {
 SightEvents.propTypes = {
   addTicketToCart: PropTypes.func.isRequired,
   classes: PropTypes.shape({}).isRequired,
+  id: PropTypes.number,
   sightEvent: PropTypes.shape({}).isRequired,
 };
+
+SightEvents.defaultProps = {
+  id: null,
+};
+
 
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
