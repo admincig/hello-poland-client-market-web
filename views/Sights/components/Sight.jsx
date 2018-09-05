@@ -12,7 +12,7 @@ const Sight = ({ data, currentId }) => {
   if (data && data.id === currentId) {
     return (
       <React.Fragment>
-        <SpotDetails data={data} descriptionTitle="Opis atrakcji"/>
+        <SpotDetails data={data} descriptionTitle="Opis atrakcji" />
         <SectionTitle>Wydarzenia</SectionTitle>
         <Grid
           container
