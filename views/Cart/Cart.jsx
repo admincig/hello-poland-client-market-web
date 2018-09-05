@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
-import { Header, Content } from 'components/Layout';
+import Layout from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
@@ -80,57 +80,54 @@ class Cart extends Component {
     const { openDeleteDialog } = this.state;
 
     return (
-      <React.Fragment>
-        <Header />
-        <Content>
-          <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
-          <NoSsr
-            fallback={(
+      <Layout>
+        <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
+        <NoSsr
+          fallback={(
+            <div className={classes.cardsContainer}>
+              <CircularProgress />
+            </div>
+          )}
+        >
+          {tickets.length > 0
+            && (
               <div className={classes.cardsContainer}>
-                <CircularProgress />
+                {tickets.map(ticket => (
+                  <CartTicket
+                    ticket={ticket}
+                    className={classes.card}
+                    // ticket.id isn't unique, so we generate unique keys by joining name and date
+                    key={`${ticket.name}-${ticket.entries[0].date}`}
+                    onDelete={() => this.openDeleteDialog(ticket)}
+                  />
+                ))}
               </div>
-            )}
-          >
+            )
+          }
+          <Typography gutterBottom variant="title">
             {tickets.length > 0
-              && (
-                <div className={classes.cardsContainer}>
-                  {tickets.map(ticket => (
-                    <CartTicket
-                      ticket={ticket}
-                      className={classes.card}
-                      // ticket.id isn't unique, so we generate unique keys by joining name and date
-                      key={`${ticket.name}-${ticket.entries[0].date}`}
-                      onDelete={() => this.openDeleteDialog(ticket)}
-                    />
-                  ))}
-                </div>
-              )
+              ? `Do zapłaty: ${formatPrice(totalPrice)}`
+              : 'Koszyk jest pusty'
             }
-            <Typography gutterBottom variant="title">
-              {tickets.length > 0
-                ? `Do zapłaty: ${formatPrice(totalPrice)}`
-                : 'Koszyk jest pusty'
-              }
-            </Typography>
-            <Link href="/order" passHref prefetch>
-              <Button
-                color="primary"
-                variant="contained"
-                size="large"
-                disabled={tickets.length === 0}
-              >
-                Przejdź do płatności
-              </Button>
-            </Link>
-            <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
-          </NoSsr>
-          <DeleteTicketDialog
-            open={openDeleteDialog}
-            onAccept={this.handleDeleteAccept}
-            onCancel={this.closeDeleteDialog}
-          />
-        </Content>
-      </React.Fragment>
+          </Typography>
+          <Link href="/order" passHref prefetch>
+            <Button
+              color="primary"
+              variant="contained"
+              size="large"
+              disabled={tickets.length === 0}
+            >
+              Przejdź do płatności
+            </Button>
+          </Link>
+          <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
+        </NoSsr>
+        <DeleteTicketDialog
+          open={openDeleteDialog}
+          onAccept={this.handleDeleteAccept}
+          onCancel={this.closeDeleteDialog}
+        />
+      </Layout>
     );
   }
 }
