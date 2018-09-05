@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
-import { Header, Content } from 'components/Layout/index';
+import Layout from 'components/Layout';
 import { selectors as paymentStatusSelectors } from 'redux/payment-status';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
@@ -36,9 +36,8 @@ class Status extends Component {
     const success = paymentStatus === 'CONFIRMED';
 
     return (
-      <React.Fragment>
-        <Header />
-        <Content className={classes.content}>
+      <Layout>
+        <div className={classes.content}>
           <img
             className={classes.image}
             title={success ? 'Sukces' : 'Błąd'}
@@ -65,8 +64,8 @@ class Status extends Component {
               }
             </Button>
           </Link>
-        </Content>
-      </React.Fragment>
+        </div>
+      </Layout>
     );
   }
 }
