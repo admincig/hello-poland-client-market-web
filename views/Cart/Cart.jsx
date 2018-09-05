@@ -12,6 +12,7 @@ import { selectors as cartSelectors, actions as cartActions } from '@hello-polan
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
+import SuggestedEvents from './components/SuggestedEvents';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
 
 const styles = {
@@ -104,6 +105,8 @@ class Cart extends Component {
                 Przejdź do płatności
               </Button>
             </Link>
+
+            <SuggestedEvents />
           </NoSsr>
           <DeleteTicketDialog
             open={openDeleteDialog}
