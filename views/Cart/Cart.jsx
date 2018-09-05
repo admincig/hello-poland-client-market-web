@@ -27,6 +27,9 @@ const styles = {
     width: '100%',
     marginBottom: 16,
   },
+  suggestedEvents: {
+    marginTop: 48,
+  },
 };
 
 class Cart extends Component {
@@ -119,8 +122,7 @@ class Cart extends Component {
                 Przejdź do płatności
               </Button>
             </Link>
-
-            <SuggestedEvents events={suggestedEvents} />
+            <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
           </NoSsr>
           <DeleteTicketDialog
             open={openDeleteDialog}

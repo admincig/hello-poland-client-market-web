@@ -35,7 +35,7 @@ const SuggestedEvents = ({ classes, events, ...props }) => (
               />
               <EventCardContent data={event} />
               <CardActions disableActionSpacing>
-                <Button>Dodaj do koszyka</Button>
+                <Button color="primary">Dodaj do koszyka</Button>
                 <Link href={`/sight-events?id=${id}`} as={`/sight-events/${id}`} passHref prefetch>
                   <Button component="a">Szczegóły</Button>
                 </Link>
