@@ -16,7 +16,7 @@ const MenuDrawer = ({ menuItems, currentPath, ...props }) => {
             label, href, Icon, ...other
           }) => (
             <li key={label}>
-              <Link href={href} passHref prefetch>
+              <Link href={href} passHref prefetch={!other.disabled}>
                 <ListItem button component="a" selected={currentPath === href} onClick={onClose} {...other}>
                   {Icon
                     && <Icon color="action" />
