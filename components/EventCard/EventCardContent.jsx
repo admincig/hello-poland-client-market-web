@@ -43,13 +43,13 @@ const styles = {
   },
 };
 
-const EventCardContent = ({ classes, data }) => {
+const EventCardContent = ({ classes, data, ...props }) => {
   const { name } = data;
   const minPrice = data.minPrice || 0;
   const { city } = data.location || {};
 
   return (
-    <CardContent className={classes.root}>
+    <CardContent className={classes.root} {...props}>
       <Typography variant="subheading" component="h2" className={classes.title}>
         {name}
       </Typography>
