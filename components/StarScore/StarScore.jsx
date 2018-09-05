@@ -29,7 +29,11 @@ const StarScore = ({ value, ...other }) => {
 };
 
 StarScore.propTypes = {
-  value: PropTypes.number.isRequired,
+  value: PropTypes.number,
+};
+
+StarScore.defaultProps = {
+  value: 0,
 };
 
 export default StarScore;

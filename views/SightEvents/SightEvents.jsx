@@ -49,14 +49,14 @@ class SightEvents extends Component {
   };
 
   render() {
-    const { classes, sightEvent } = this.props;
+    const { classes, id, sightEvent } = this.props;
     const { openTicketModal, selectedTicket } = this.state;
 
     return (
       <React.Fragment>
         <Header />
         <Content className={classes.content}>
-          {(sightEvent && sightEvent.id)
+          {(sightEvent && sightEvent.id === id)
             ? (
               <React.Fragment>
                 <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
@@ -92,8 +92,14 @@ class SightEvents extends Component {
 SightEvents.propTypes = {
   addTicketToCart: PropTypes.func.isRequired,
   classes: PropTypes.shape({}).isRequired,
+  id: PropTypes.number,
   sightEvent: PropTypes.shape({}).isRequired,
 };
+
+SightEvents.defaultProps = {
+  id: null,
+};
+
 
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
