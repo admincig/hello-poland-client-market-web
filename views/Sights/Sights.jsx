@@ -5,7 +5,6 @@ import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
 import { Header, Content } from 'components/Layout';
 import withStyles from '@material-ui/core/styles/withStyles';
-import Loader from 'components/Loader';
 import Sight from './components/Sight';
 import SightsList from './components/SightsList';
 
@@ -16,17 +15,14 @@ const styles = {
 function Sights({
   classes, id, sight, sights,
 }) {
-  const itemLoaded = sight && sight.id === id;
-
   return (
     <React.Fragment>
       <Header />
       <Content className={classes.content}>
         {id
-          ? itemLoaded && <Sight data={sight} />
+          ? <Sight data={sight} currentId={id} />
           : <SightsList data={sights} />
         }
-        {id && !itemLoaded && <Loader />}
       </Content>
     </React.Fragment>
   );
