@@ -9,6 +9,7 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Link from 'next/link';
+import Router from 'next/router';
 import { actions as orderActions, selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
@@ -37,19 +38,23 @@ class Order extends Component {
 
     const { profile } = this.props;
     this.initialFormValues = {
-      firstName: profile ? profile.firstName : '',
-      lastName: profile ? profile.lastName : '',
+      firstName: profile.firstName || '',
+      lastName: profile.lastName || '',
       phone: '',
-      email: profile ? profile.email : '',
+      email: profile.email || '',
       country: 'Polska',
       city: '',
     };
   }
 
   componentDidUpdate(prevProps) {
-    const { transaction } = this.props;
-    if (prevProps.transaction !== transaction) {
+    const { transaction, orderError } = this.props;
+    if (prevProps.transaction !== transaction && transaction.transactionParams) {
       this.submitHiddenPaymentForm(transaction);
+    }
+
+    if (orderError !== prevProps.orderError) {
+      Router.push('/order/status');
     }
   }
 
@@ -117,6 +122,9 @@ Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   entries: PropTypes.arrayOf(PropTypes.object).isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
+  orderError: PropTypes.shape({
+    status: PropTypes.number,
+  }),
   profile: PropTypes.shape({
     firstName: PropTypes.string,
     lastName: PropTypes.string,
@@ -127,13 +135,14 @@ Order.propTypes = {
 };
 
 Order.defaultProps = {
-
+  orderError: null,
 };
 
 
 const mapStateToProps = state => ({
   entries: cartSelectors.getTicketEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
+  orderError: orderSelectors.getError(state),
   profile: profileSelectors.getProfile(state),
   transaction: orderSelectors.getTransaction(state),
 });
