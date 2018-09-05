@@ -30,6 +30,7 @@ const MenuDrawer = ({ menuItems, currentPath, ...props }) => (
 );
 
 MenuDrawer.propTypes = {
+  currentPath: PropTypes.string.isRequired,
   menuItems: PropTypes.arrayOf(PropTypes.shape({
     label: PropTypes.string.isRequired,
     href: PropTypes.string.isRequired,
