@@ -23,7 +23,7 @@ const SuggestedEvents = ({ classes, events, ...props }) => (
   <div {...props}>
     <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
     <Grid container spacing={16}>
-      {events.map(event => {
+      {events.map((event) => {
         const { id } = event;
 
         return (
