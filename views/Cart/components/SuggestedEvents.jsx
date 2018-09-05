@@ -8,6 +8,7 @@ import CardMedia from '@material-ui/core/CardMedia';
 import CardActions from '@material-ui/core/CardActions';
 import Button from '@material-ui/core/Button';
 import EventCardContent from 'components/EventCard/EventCardContent';
+import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
 
 const styles = {
@@ -20,8 +21,20 @@ const styles = {
 };
 
 class SuggestedEvents extends Component {
+  state = {
+    selectedEventId: null,
+  };
+
+  handleButButtonClick = (eventId) => {
+    this.setState({
+      selectedEventId: eventId,
+    });
+  };
+
   render() {
     const { classes, events, ...props } = this.props;
+    const { selectedEventId } = this.state;
+
     return (
       <div {...props}>
         <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
@@ -36,9 +49,9 @@ class SuggestedEvents extends Component {
                     className={classes.cardMedia}
                     image={event.mainImage.vga}
                   />
-                  <EventCardContent data={event}/>
+                  <EventCardContent data={event} />
                   <CardActions disableActionSpacing>
-                    <Button color="primary">Dodaj do koszyka</Button>
+                    <Button color="primary" onClick={() => this.handleButButtonClick(event.id)}>Dodaj do koszyka</Button>
                     <Link href={`/sight-events?id=${id}`} as={`/sight-events/${id}`} passHref prefetch>
                       <Button component="a">Szczegóły</Button>
                     </Link>
@@ -48,7 +61,13 @@ class SuggestedEvents extends Component {
             );
           })}
         </Grid>
-        <pre>{JSON.stringify(events.map(({name}) => name), null, 4)}</pre>
+        {selectedEventId
+          && (
+            <TicketModal
+              open
+            />
+          )
+        }
       </div>
     );
   }
