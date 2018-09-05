@@ -1,9 +1,5 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import Drawer from '@material-ui/core/Drawer';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
 import Home from '@material-ui/icons/Home';
 import Web from '@material-ui/icons/Web';
 import LocalOffer from '@material-ui/icons/LocalOffer';
@@ -11,9 +7,10 @@ import Place from '@material-ui/icons/Place';
 import CalendarToday from '@material-ui/icons/CalendarToday';
 import LocalPlay from '@material-ui/icons/LocalPlay';
 import GroupAdd from '@material-ui/icons/GroupAdd';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
-import { Content, Header } from './index';
+import Content from './Content';
+import Header from './Header';
+import MenuDrawer from './MenuDrawer';
 
 const MENU_ITEMS = [
   {
@@ -64,26 +61,12 @@ class Layout extends Component {
       <React.Fragment>
         <Header onMenuButtonClick={this.openMenu} {...HeaderProps} />
         <Content>
-          <Drawer variant="temporary" open={isMenuOpened} onClose={this.closeMenu}>
-            <nav>
-              <List>
-                {MENU_ITEMS.map(({
-                  label, href, Icon, ...props
-                }) => (
-                  <li key={label}>
-                    <Link href={href} passHref prefetch>
-                      <ListItem button component="a" selected={router.asPath === href} {...props}>
-                        {Icon
-                          && <Icon color="action" />
-                        }
-                        <ListItemText primary={label} />
-                      </ListItem>
-                    </Link>
-                  </li>
-                ))}
-              </List>
-            </nav>
-          </Drawer>
+          <MenuDrawer
+            menuItems={MENU_ITEMS}
+            open={isMenuOpened}
+            onClose={this.closeMenu}
+            currentPath={router.asPath}
+          />
           {children}
         </Content>
       </React.Fragment>
