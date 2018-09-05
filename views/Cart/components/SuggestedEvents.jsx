@@ -9,14 +9,16 @@ const styles = {
   },
 };
 
-const SuggestedEvents = ({ classes, ...props }) => (
+const SuggestedEvents = ({ classes, events, ...props }) => (
   <div {...props}>
     <Typography variant="title">Proponowane wydarzenia</Typography>
+    <pre>{JSON.stringify(events.map(({ name }) => name), null, 4)}</pre>
   </div>
 );
 
 SuggestedEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  events: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 SuggestedEvents.defaultProps = {

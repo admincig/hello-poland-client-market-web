@@ -60,9 +60,9 @@ class Cart extends Component {
     const { sightEvents, tickets } = this.props;
     const eventsIdsInCart = tickets.map(({ id }) => id);
 
-    const suggestedEvents = sightEvents.filter((event) => {
-      return !eventsIdsInCart.some(id => event.id === id);
-    });
+    const suggestedEvents = sightEvents.filter(
+      event => !eventsIdsInCart.some(id => event.id === id),
+    );
 
     return suggestedEvents;
   };
@@ -120,8 +120,7 @@ class Cart extends Component {
               </Button>
             </Link>
 
-            <SuggestedEvents />
-            <pre>{JSON.stringify(suggestedEvents.map(({ name }) => name), null, 4)}</pre>
+            <SuggestedEvents events={suggestedEvents} />
           </NoSsr>
           <DeleteTicketDialog
             open={openDeleteDialog}
@@ -137,13 +136,12 @@ class Cart extends Component {
 Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   deleteSightEntries: PropTypes.func.isRequired,
+  sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
   tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
   totalPrice: PropTypes.number.isRequired,
 };
 
-Cart.defaultProps = {
-
-};
+Cart.defaultProps = {};
 
 
 const mapStateToProps = state => ({
