@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
@@ -19,35 +19,40 @@ const styles = {
   },
 };
 
-const SuggestedEvents = ({ classes, events, ...props }) => (
-  <div {...props}>
-    <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
-    <Grid container spacing={16}>
-      {events.map((event) => {
-        const { id } = event;
+class SuggestedEvents extends Component {
+  render() {
+    const { classes, events, ...props } = this.props;
+    return (
+      <div {...props}>
+        <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
+        <Grid container spacing={16}>
+          {events.map((event) => {
+            const { id } = event;
 
-        return (
-          <Grid item key={event.id} lg={4}>
-            <Card>
-              <CardMedia
-                className={classes.cardMedia}
-                image={event.mainImage.vga}
-              />
-              <EventCardContent data={event} />
-              <CardActions disableActionSpacing>
-                <Button color="primary">Dodaj do koszyka</Button>
-                <Link href={`/sight-events?id=${id}`} as={`/sight-events/${id}`} passHref prefetch>
-                  <Button component="a">Szczegóły</Button>
-                </Link>
-              </CardActions>
-            </Card>
-          </Grid>
-        );
-      })}
-    </Grid>
-    <pre>{JSON.stringify(events.map(({ name }) => name), null, 4)}</pre>
-  </div>
-);
+            return (
+              <Grid item key={event.id} lg={4}>
+                <Card>
+                  <CardMedia
+                    className={classes.cardMedia}
+                    image={event.mainImage.vga}
+                  />
+                  <EventCardContent data={event}/>
+                  <CardActions disableActionSpacing>
+                    <Button color="primary">Dodaj do koszyka</Button>
+                    <Link href={`/sight-events?id=${id}`} as={`/sight-events/${id}`} passHref prefetch>
+                      <Button component="a">Szczegóły</Button>
+                    </Link>
+                  </CardActions>
+                </Card>
+              </Grid>
+            );
+          })}
+        </Grid>
+        <pre>{JSON.stringify(events.map(({name}) => name), null, 4)}</pre>
+      </div>
+    );
+  }
+}
 
 SuggestedEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
