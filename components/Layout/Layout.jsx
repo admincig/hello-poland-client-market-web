@@ -71,7 +71,7 @@ class Layout extends Component {
                   label, href, Icon, ...props
                 }) => (
                   <li key={label}>
-                    <Link href={href} passHref>
+                    <Link href={href} passHref prefetch>
                       <ListItem button component="a" selected={router.asPath === href} {...props}>
                         {Icon
                           && <Icon color="action" />
