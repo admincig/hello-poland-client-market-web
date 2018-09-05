@@ -1,35 +1,25 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { compose } from 'redux';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
-import { Header, Content } from 'components/Layout';
-import withStyles from '@material-ui/core/styles/withStyles';
+import Layout from 'components/Layout';
 import Sight from './components/Sight';
 import SightsList from './components/SightsList';
 
-const styles = {
-  content: {},
-};
-
 function Sights({
-  classes, id, sight, sights,
+  id, sight, sights,
 }) {
   return (
-    <React.Fragment>
-      <Header />
-      <Content className={classes.content}>
-        {id
-          ? <Sight data={sight} currentId={id} />
-          : <SightsList data={sights} />
-        }
-      </Content>
-    </React.Fragment>
+    <Layout>
+      {id
+        ? <Sight data={sight} currentId={id} />
+        : <SightsList data={sights} />
+      }
+    </Layout>
   );
 }
 
 Sights.propTypes = {
-  classes: PropTypes.shape({}).isRequired,
   id: PropTypes.number,
   sight: PropTypes.shape({}).isRequired,
   sights: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
@@ -45,7 +35,4 @@ const mapStateToProps = state => ({
   sights: sightsSelectors.getSights(state),
 });
 
-export default compose(
-  withStyles(styles),
-  connect(mapStateToProps),
-)(Sights);
+export default connect(mapStateToProps)(Sights);
