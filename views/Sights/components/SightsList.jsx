@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
-import SightListItem from './SightListItem';
+import SightsListItem from './SightsListItem';
 import Search from './Search';
 
 const styles = {
@@ -75,7 +75,7 @@ class SightsList extends Component {
 
           return (
             <Link href={`/sights?slug=${slug}`} as={`/sights/${slug}`} passHref key={item.id}>
-              <SightListItem data={item} component="a" />
+              <SightsListItem data={item} component="a" />
             </Link>
           );
         })}

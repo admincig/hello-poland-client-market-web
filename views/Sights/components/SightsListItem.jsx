@@ -37,7 +37,7 @@ const styles = theme => ({
   },
 });
 
-function SightListItem({
+function SightsListItem({
   classes, className, data, ...props
 }) {
   const {
@@ -68,7 +68,7 @@ function SightListItem({
   );
 }
 
-SightListItem.propTypes = {
+SightsListItem.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.shape({
@@ -80,8 +80,8 @@ SightListItem.propTypes = {
   }).isRequired,
 };
 
-SightListItem.defaultProps = {
+SightsListItem.defaultProps = {
   className: '',
 };
 
-export default withStyles(styles)(SightListItem);
+export default withStyles(styles)(SightsListItem);
