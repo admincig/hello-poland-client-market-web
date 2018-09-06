@@ -45,7 +45,7 @@ class TicketModalController extends Component {
       return new Date(poolDefinitions[0].startDate);
     }
 
-    return null;
+    return new Date(poolDefinitions[0].startDate);
   };
 
   getInitialEntries = (cartItem) => {
