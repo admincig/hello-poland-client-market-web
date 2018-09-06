@@ -6,7 +6,7 @@ SightEventsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
 
   if (id) {
-    store.dispatch(sightEventsActions.fetchItem(id));
+    store.dispatch(sightEventsActions.fetchItem({ id }));
   }
 
   return {

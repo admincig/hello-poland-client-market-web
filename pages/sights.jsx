@@ -6,12 +6,12 @@ SightsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
 
   if (id) {
-    store.dispatch(sightsActions.fetchItem(id));
+    store.dispatch(sightsActions.fetchItem({ id }));
   } else {
     const { q } = query;
 
     if (q) {
-      store.dispatch(sightsActions.fetchSearchResults({ searchQuery: q }));
+      store.dispatch(sightsActions.fetchSearchResults({ data: { searchQuery: q } }));
     } else {
       store.dispatch(sightsActions.fetchList());
     }

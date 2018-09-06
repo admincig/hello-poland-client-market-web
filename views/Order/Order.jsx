@@ -86,10 +86,12 @@ class Order extends Component {
   handleSubmit = (formData) => {
     const { entries, sendOrder } = this.props;
 
-    sendOrder({
+    const data = {
       entries: entries.map(({ id, date, quantity }) => ({ id, date, quantity })),
       details: formData,
-    });
+    };
+
+    sendOrder({ data });
   };
 
   render() {
