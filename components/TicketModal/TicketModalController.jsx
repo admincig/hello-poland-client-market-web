@@ -204,7 +204,7 @@ class TicketModalController extends Component {
         name: entry.name,
         price: entry.price,
         quantity: entries[entry.id].quantity,
-        date: format(date, "YYYY-MM-dd'T'HH:mmZ"),
+        date: format(date, 'YYYY-MM-DDTHH:mmZ'),
       };
     });
 
