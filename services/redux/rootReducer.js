@@ -10,7 +10,7 @@ import view, { name as viewName } from 'redux/view';
 
 export default combineReducers({
   [cartName]: cart(),
-  [orderName]: order,
+  [orderName]: order(),
   [paymentStatusName]: paymentStatus,
   [profileName]: profile(),
   [sightEventsName]: sightEvents(),
