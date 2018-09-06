@@ -306,9 +306,12 @@ class TicketModalController extends Component {
   render() {
     const { children, ...props } = this.props;
 
+    const isFetching = props.sightEvent.id !== props.sightEventId;
+
     return children({
       ...props,
       ...this.state,
+      isFetching,
       totalPrice: this.getTotalPrice(),
       totalTicketsQty: this.getTotalTicketsQty(),
       handleAgreementChange: this.handleAgreementChange,
