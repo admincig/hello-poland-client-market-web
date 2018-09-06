@@ -7,6 +7,7 @@ import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
 import IconButton from '@material-ui/core/IconButton';
 import DeleteOutline from '@material-ui/icons/DeleteOutline';
+import Edit from '@material-ui/icons/Edit';
 import classNames from 'classnames';
 import formatPrice from 'utils/formatPrice';
 import formatDate from 'utils/formatDate';
@@ -29,7 +30,7 @@ const styles = {
   entryQuantity: {
     flex: '0 0 auto',
   },
-  deleteButton: {
+  actions: {
     position: 'absolute',
     top: 0,
     right: 0,
@@ -60,12 +61,15 @@ const CartTicket = ({
           ))}
         </div>
       </CardContent>
-      <IconButton
-        className={classes.deleteButton}
-        onClick={onDelete}
-      >
-        <DeleteOutline />
-      </IconButton>
+      <div className={classes.actions}>
+        <IconButton>
+          <Edit />
+        </IconButton>
+        <IconButton onClick={onDelete}>
+          <DeleteOutline />
+        </IconButton>
+      </div>
+
     </Card>
   );
 };
