@@ -3,10 +3,18 @@ import PropTypes from 'prop-types';
 import format from 'date-fns/format';
 import _find from 'lodash/find';
 import _uniqBy from 'lodash/uniqBy';
+import { connect } from 'react-redux';
+import { selectors as sightEventsSelectors, actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 
 class TicketModalController extends Component {
   constructor(props) {
     super(props);
+
+    const { sightEventId, sightEvent, fetchSightEvent } = this.props;
+
+    if (sightEvent.id !== sightEventId) {
+      fetchSightEvent({ id: sightEventId });
+    }
 
     this.state = {
       activeStep: this.getInitialActiveStep(),
@@ -18,14 +26,15 @@ class TicketModalController extends Component {
   }
 
   getInitialActiveStep = () => {
-    const { poolDefinitions } = this.props;
+    const { sightEvent } = this.props;
+    const { ticketPoolDefinitions } = sightEvent;
 
     if (!this.isPoolValid()) {
       return 0;
     }
 
     const isPoolSingle = this.isPoolSingle();
-    const isPoolCyclic = this.isPoolCyclic(poolDefinitions[0].id);
+    const isPoolCyclic = this.isPoolCyclic(ticketPoolDefinitions[0].id);
 
     if (isPoolSingle && !isPoolCyclic) {
       return 3;
@@ -36,16 +45,18 @@ class TicketModalController extends Component {
   };
 
   getInitialDate = () => {
-    const { poolDefinitions } = this.props;
+    const { sightEvent } = this.props;
+    const { ticketPoolDefinitions } = sightEvent;
+
     const isPoolValid = this.isPoolValid();
     const isPoolSingle = this.isPoolSingle();
-    const isPoolCyclic = this.isPoolCyclic(poolDefinitions[0].id);
+    const isPoolCyclic = this.isPoolCyclic(ticketPoolDefinitions[0].id);
 
     if (isPoolValid && isPoolSingle && !isPoolCyclic) {
-      return new Date(poolDefinitions[0].startDate);
+      return new Date(ticketPoolDefinitions[0].startDate);
     }
 
-    return new Date(poolDefinitions[0].startDate);
+    return new Date(ticketPoolDefinitions[0].startDate);
   };
 
   getInitialEntries = (cartItem) => {
@@ -70,20 +81,21 @@ class TicketModalController extends Component {
 
   getInitialPoolId = () => {
     if (this.isPoolSingle()) {
-      const { poolDefinitions } = this.props;
+      const { sightEvent: { ticketPoolDefinitions } } = this.props;
 
-      return poolDefinitions[0].id;
+      return ticketPoolDefinitions[0].id;
     }
 
     return null;
   };
 
   getTicketDefinitions = (poolId) => {
-    const { poolDefinitions } = this.props;
-    let pools = [...poolDefinitions];
+    const { sightEvent: { ticketPoolDefinitions } } = this.props;
+
+    let pools = [...ticketPoolDefinitions];
 
     if (poolId) {
-      pools = [_find(poolDefinitions, { id: +poolId })];
+      pools = [_find(ticketPoolDefinitions, { id: +poolId })];
     }
 
     const ticketDefs = pools.reduce((acc, pool) => {
@@ -143,6 +155,10 @@ class TicketModalController extends Component {
     const { sightEvent: { agreements } } = this.props;
     const { checkedAgreements } = this.state;
 
+    if (!agreements || agreements.length === 0) {
+      return true;
+    }
+
     return agreements.every(({ id, required }) => {
       if (required) {
         return checkedAgreements[id] === true;
@@ -155,22 +171,22 @@ class TicketModalController extends Component {
   isDateValid = date => date != null;
 
   isPoolCyclic = (poolId) => {
-    const { poolDefinitions } = this.props;
-    const poolDefinition = _find(poolDefinitions, { id: +poolId });
+    const { sightEvent: { ticketPoolDefinitions } } = this.props;
+    const poolDefinitions = _find(ticketPoolDefinitions, { id: +poolId });
 
-    return !!(poolDefinition && poolDefinition.frequencyData);
+    return !!(poolDefinitions && poolDefinitions.frequencyData);
   };
 
   isPoolSingle = () => {
-    const { poolDefinitions } = this.props;
+    const { sightEvent: { ticketPoolDefinitions } } = this.props;
 
-    return poolDefinitions.length === 1;
+    return ticketPoolDefinitions.length === 1;
   };
 
   isPoolValid = () => {
-    const { poolDefinitions } = this.props;
+    const { sightEvent: { ticketPoolDefinitions } } = this.props;
 
-    return Array.isArray(poolDefinitions) && poolDefinitions.length > 0;
+    return Array.isArray(ticketPoolDefinitions) && ticketPoolDefinitions.length > 0;
   };
 
   isNextButtonActive = () => {
@@ -211,7 +227,7 @@ class TicketModalController extends Component {
     return {
       id: sightEvent.id,
       name: sightEvent.name,
-      city: sightEvent.city,
+      city: sightEvent.location.city,
       entries: entriesArray,
     };
   };
@@ -311,22 +327,26 @@ class TicketModalController extends Component {
 TicketModalController.propTypes = {
   cartItem: PropTypes.shape({}),
   children: PropTypes.func.isRequired,
-  poolDefinitions: PropTypes.arrayOf(PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    ticketDefinitions: PropTypes.arrayOf(
-      PropTypes.shape({}),
-    ).isRequired,
-    frequencyData: PropTypes.shape({}),
-    startDate: PropTypes.string.isRequired,
-  })).isRequired,
+  fetchSightEvent: PropTypes.func.isRequired,
+  sightEventId: PropTypes.number.isRequired,
   sightEvent: PropTypes.shape({
     id: PropTypes.number.isRequired,
     agreements: PropTypes.arrayOf(
       PropTypes.shape({}),
     ),
     name: PropTypes.string.isRequired,
-    city: PropTypes.string.isRequired,
+    location: PropTypes.shape({
+      city: PropTypes.string.isRequired,
+    }).isRequired,
+    ticketPoolDefinitions: PropTypes.arrayOf(PropTypes.shape({
+      id: PropTypes.number.isRequired,
+      name: PropTypes.string.isRequired,
+      ticketDefinitions: PropTypes.arrayOf(
+        PropTypes.shape({}),
+      ).isRequired,
+      frequencyData: PropTypes.shape({}),
+      startDate: PropTypes.string.isRequired,
+    })).isRequired,
   }).isRequired,
   steps: PropTypes.number,
   onSubmit: PropTypes.func.isRequired,
@@ -338,4 +358,13 @@ TicketModalController.defaultProps = {
 };
 
 
-export default TicketModalController;
+const mapStateToProps = state => ({
+  sightEvent: sightEventsSelectors.getSightEvent(state),
+});
+
+const mapDispatchToProps = {
+  fetchSightEvent: sightEventsActions.fetchItem,
+};
+
+
+export default connect(mapStateToProps, mapDispatchToProps)(TicketModalController);

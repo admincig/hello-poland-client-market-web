@@ -90,19 +90,20 @@ const TITLES = {
 };
 
 const TicketModal = ({
-  classes, poolDefinitions, sightEvent, onSubmit, onClose, ...props
+  classes, onSubmit, onClose, sightEventId, ...props
 }) => (
   <TicketModalController
-    poolDefinitions={poolDefinitions}
-    sightEvent={sightEvent}
     onSubmit={onSubmit}
+    sightEventId={sightEventId}
   >
     {({
       activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
       handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
       handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
+      sightEvent,
     }) => {
       const entriesQty = getEntriesByPropName('quantity');
+      const { ticketPoolDefinitions } = sightEvent;
 
       return (
         <Dialog
@@ -142,7 +143,7 @@ const TicketModal = ({
             {activeStep === 3
               && (
                 <div className={classes.entries}>
-                  {_find(poolDefinitions, { id: +poolId }).ticketDefinitions.map(entry => (
+                  {_find(ticketPoolDefinitions, { id: +poolId }).ticketDefinitions.map(entry => (
                     <Counter
                       value={entriesQty[entry.id]}
                       onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
@@ -184,7 +185,7 @@ const TicketModal = ({
           {activeStep === 3
             && (
               <div className={classes.agreements}>
-                {sightEvent.agreements.map(agreement => (
+                {sightEvent.agreements && sightEvent.agreements.map(agreement => (
                   <div key={agreement.id} className={classes.agreement}>
                     <Checkbox
                       color="primary"
@@ -241,20 +242,6 @@ const TicketModal = ({
 
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  // poolDefinitions: PropTypes.shape({
-  //   id: PropTypes.number.isRequired,
-  //   name: PropTypes.string.isRequired,
-  //   ticketDefinitions: PropTypes.arrayOf((
-  //     PropTypes.shape({})
-  //   )).isRequired,
-  //   isCyclic: PropTypes.bool.isRequired,
-  //   startDate: PropTypes.string.isRequired,
-  // }).isRequired,
-  sightEvent: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    city: PropTypes.string.isRequired,
-  }).isRequired,
   onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
 };
