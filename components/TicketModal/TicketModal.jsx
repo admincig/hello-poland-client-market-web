@@ -15,6 +15,7 @@ import ExternalLink from 'components/ExternalLink';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
+import _find from 'lodash/find';
 // TODO: import from commons
 import TicketModalController from './TicketModalController';
 import EntryPickerView from './EntryPickerView';
@@ -84,20 +85,9 @@ const styles = {
 
 const TITLES = {
   1: 'Wybierz datę',
-  2: 'Wybierz bilety',
+  2: 'Wybierz czas',
+  3: 'Wybierz bilety',
 };
-
-// TODO: remove this mock when agreements will be available in API
-const AGREEMENTS = [
-  {
-    id: 1,
-    text: 'Akceptuję regulamin 1. {link} Jest to bardzo długi regulamin, bo ma więcej niż jedną linijkę tekstu.',
-    linkUrl: 'https://hello-poland.pl',
-    linkText: 'Regulamin',
-    required: true,
-  },
-  { id: 2, text: 'Akceptuję regulamin 2', required: false },
-];
 
 function hasAcceptedAgreements(agreements, checkedAgreements) {
   return agreements.every(({ id, required }) => {
@@ -110,17 +100,17 @@ function hasAcceptedAgreements(agreements, checkedAgreements) {
 }
 
 const TicketModal = ({
-  classes, poolDefinition, sightEvent, onSubmit, onClose, ...props
+  classes, poolDefinitions, sightEvent, onSubmit, onClose, ...props
 }) => (
   <TicketModalController
-    poolDefinition={poolDefinition}
+    poolDefinitions={poolDefinitions}
     sightEvent={sightEvent}
     onSubmit={onSubmit}
   >
     {({
-      activeStep, date, totalPrice, totalTicketsQty, checkedAgreements,
+      activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
       handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
-      handleAgreementChange, getEntriesByPropName,
+      handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
     }) => {
       const entriesQty = getEntriesByPropName('quantity');
 
@@ -145,106 +135,114 @@ const TicketModal = ({
           </Typography>
           <DialogContent className={classes.dialogContent}>
             {activeStep === 1
-            && (
-              <div className={classes.calendar}>
-                <Calendar
-                  date={date}
-                  onChange={handleDateChange}
-                />
-              </div>
-            )
+              && (
+                <div className={classes.calendar}>
+                  <Calendar
+                    date={date || new Date()}
+                    onChange={handleDateChange}
+                  />
+                </div>
+              )
             }
             {activeStep === 2
+              && (
+                <div>
+
+                </div>
+              )
+            }
+            {activeStep === 3
+              && (
+                <div className={classes.entries}>
+                  {_find(poolDefinitions, { id: +poolId }).ticketDefinitions.map(entry => {
+                    // return null;
+                    return (
+                      <Counter
+                        value={entriesQty[entry.id]}
+                        onChange={({id, value}) => handleEntryChange(id, {quantity: value})}
+                        key={entry.id}
+                        id={entry.id}
+                      >
+                        {({value, increase, decrease}) => (
+                          <EntryPickerView
+                            value={value}
+                            entry={entry}
+                            className={classes.entryPicker}
+                            onAddButtonClick={increase}
+                            onRemoveButtonClick={decrease}
+                          />
+                        )}
+                      </Counter>
+                    )
+                  })}
+                </div>
+              )
+            }
+          </DialogContent>
+          {activeStep === 3
             && (
-              <div className={classes.entries}>
-                {poolDefinition.ticketDefinitions.map(entry => (
-                  <Counter
-                    value={entriesQty[entry.id]}
-                    onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
-                    key={entry.id}
-                    id={entry.id}
-                  >
-                    {({ value, increase, decrease }) => (
-                      <EntryPickerView
-                        value={value}
-                        entry={entry}
-                        className={classes.entryPicker}
-                        onAddButtonClick={increase}
-                        onRemoveButtonClick={decrease}
-                      />
-                    )}
-                  </Counter>
+              <React.Fragment>
+                {totalTicketsQty === 0
+                  && (
+                    <Typography color="error" className={classes.ticketsQtyError}>
+                      Należy wybrać bilet
+                    </Typography>
+                  )
+                }
+                <Typography variant="title" className={classes.totalPrice}>
+                  <span>Suma:</span>
+                  <span>{formatPrice(totalPrice)}</span>
+                </Typography>
+              </React.Fragment>
+            )
+          }
+          {activeStep === 3
+            && (
+              <div className={classes.agreements}>
+                {sightEvent.agreements.map(agreement => (
+                  <div key={agreement.id} className={classes.agreement}>
+                    <Checkbox
+                      color="primary"
+                      id={`agreement-${agreement.id}`}
+                      // convert id to string
+                      value={`${agreement.id}`}
+                      checked={checkedAgreements[agreement.id]}
+                      onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
+                    />
+                    <Typography
+                      component="label"
+                      htmlFor={`agreement-${agreement.id}`}
+                      className={classes.checkboxLabel}
+                    >
+                      {agreement.required ? '* ' : ''}
+                      {/* part before link */}
+                      {agreement.text.split('{link}')[0]}
+                      {agreement.linkUrl
+                      && (
+                        <ExternalLink href={agreement.linkUrl}>
+                          {agreement.linkText || agreement.linkUrl}
+                        </ExternalLink>
+                      )
+                      }
+                      {/* part after link */}
+                      {agreement.text.split('{link}')[1]}
+                    </Typography>
+                  </div>
                 ))}
               </div>
             )
-            }
-          </DialogContent>
-          {activeStep === 2
-          && (
-            <React.Fragment>
-              {totalTicketsQty === 0
-              && (
-                <Typography color="error" className={classes.ticketsQtyError}>
-                  Należy wybrać bilet
-                </Typography>
-              )
-              }
-              <Typography variant="title" className={classes.totalPrice}>
-                <span>Suma:</span>
-                <span>{formatPrice(totalPrice)}</span>
-              </Typography>
-            </React.Fragment>
-          )
-          }
-          {activeStep === 2
-          && (
-            <div className={classes.agreements}>
-              {AGREEMENTS.map(agreement => (
-                <div key={agreement.id} className={classes.agreement}>
-                  <Checkbox
-                    color="primary"
-                    id={`agreement-${agreement.id}`}
-                    // convert id to string
-                    value={`${agreement.id}`}
-                    checked={checkedAgreements[agreement.id]}
-                    onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
-                  />
-                  <Typography
-                    component="label"
-                    htmlFor={`agreement-${agreement.id}`}
-                    className={classes.checkboxLabel}
-                  >
-                    {agreement.required ? '* ' : ''}
-                    {/* part before link */}
-                    {agreement.text.split('{link}')[0]}
-                    {agreement.linkUrl
-                    && (
-                      <ExternalLink href={agreement.linkUrl}>
-                        {agreement.linkText || agreement.linkUrl}
-                      </ExternalLink>
-                    )
-                    }
-                    {/* part after link */}
-                    {agreement.text.split('{link}')[1]}
-                  </Typography>
-                </div>
-              ))}
-            </div>
-          )
           }
           <DialogActions disableActionSpacing>
-            {activeStep === 2 && poolDefinition.isCyclic
-            && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+            {activeStep > 1 && isPrevButtonActive
+              && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
             }
             <Button
               className={classes.nextButton}
               color="primary"
               onClick={handleNextButtonClick}
-              disabled={activeStep === 2
-              && (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
-              }
+              disabled={!isNextButtonActive}
             >
-              {activeStep === 1
+              {activeStep <= 2
                 ? 'Dalej'
                 : 'Dodaj do koszyka'
               }
@@ -258,15 +256,15 @@ const TicketModal = ({
 
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  poolDefinition: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    ticketDefinitions: PropTypes.arrayOf((
-      PropTypes.shape({})
-    )).isRequired,
-    isCyclic: PropTypes.bool.isRequired,
-    startDate: PropTypes.string.isRequired,
-  }).isRequired,
+  // poolDefinitions: PropTypes.shape({
+  //   id: PropTypes.number.isRequired,
+  //   name: PropTypes.string.isRequired,
+  //   ticketDefinitions: PropTypes.arrayOf((
+  //     PropTypes.shape({})
+  //   )).isRequired,
+  //   isCyclic: PropTypes.bool.isRequired,
+  //   startDate: PropTypes.string.isRequired,
+  // }).isRequired,
   sightEvent: PropTypes.shape({
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
