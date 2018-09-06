@@ -1,19 +1,20 @@
+import reduxUtils from '@hello-poland/commons/utils/redux';
 import { logic as cartLogic } from '@hello-poland/commons/redux/cart';
 import { logic as orderLogic } from '@hello-poland/commons/redux/order';
 import { logic as paymentStatusLogic } from 'redux/payment-status';
 import { logic as profileLogic } from '@hello-poland/commons/redux/profile';
 import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
 import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';
-import { logic as tocketsLogic } from '@hello-poland/commons/redux/tickets';
+import { logic as ticketsLogic } from '@hello-poland/commons/redux/tickets';
 import { logic as viewLogic } from 'redux/view';
 
-export default Object.values({
+export default reduxUtils.parseReduxLogic({
   cartLogic,
   orderLogic,
   paymentStatusLogic,
   profileLogic,
   sightEventsLogic,
   sightsLogic,
-  tocketsLogic,
+  ticketsLogic,
   viewLogic,
-}).reduce((acc, obj) => [...acc, ...Object.values(obj)], []);
+});
