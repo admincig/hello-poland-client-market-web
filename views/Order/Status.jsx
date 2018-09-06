@@ -7,6 +7,7 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Layout from 'components/Layout';
 import { selectors as paymentStatusSelectors } from 'redux/payment-status';
+import { selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
 
@@ -32,7 +33,8 @@ class Status extends Component {
   }
 
   render() {
-    const { classes, paymentStatus } = this.props;
+    const { classes, paymentStatus, orderError } = this.props;
+    const orderErrorMessage = orderError && orderError.data && orderError.data.message;
     const success = paymentStatus === 'CONFIRMED';
 
     return (
@@ -53,7 +55,7 @@ class Status extends Component {
           <Typography gutterBottom>
             {success
               ? 'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce "Moje Bilety"'
-              : 'Spróbuj ponownie za jakiś czas.'
+              : (orderErrorMessage || 'Spróbuj ponownie za jakiś czas.')
             }
           </Typography>
           <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
@@ -73,15 +75,18 @@ class Status extends Component {
 Status.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   clearCart: PropTypes.func.isRequired,
+  orderError: PropTypes.shape({}),
   paymentStatus: PropTypes.string,
 };
 
 Status.defaultProps = {
+  orderError: null,
   paymentStatus: null,
 };
 
 
 const mapStateToProps = state => ({
+  orderError: orderSelectors.getError(state),
   paymentStatus: paymentStatusSelectors.getPaymentStatus(state),
 });
 
