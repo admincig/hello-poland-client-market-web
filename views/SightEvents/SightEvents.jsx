@@ -9,7 +9,6 @@ import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
 import Router from 'next/router';
-import Tickets from './components/Tickets';
 
 // TODO: remove this mock when agreements will be available in API
 const AGREEMENTS = [

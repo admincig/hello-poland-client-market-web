@@ -89,16 +89,6 @@ const TITLES = {
   3: 'Wybierz bilety',
 };
 
-function hasAcceptedAgreements(agreements, checkedAgreements) {
-  return agreements.every(({ id, required }) => {
-    if (required) {
-      return checkedAgreements[id] === true;
-    }
-
-    return true;
-  });
-}
-
 const TicketModal = ({
   classes, poolDefinitions, sightEvent, onSubmit, onClose, ...props
 }) => (
@@ -146,35 +136,30 @@ const TicketModal = ({
             }
             {activeStep === 2
               && (
-                <div>
-
-                </div>
+                <div />
               )
             }
             {activeStep === 3
               && (
                 <div className={classes.entries}>
-                  {_find(poolDefinitions, { id: +poolId }).ticketDefinitions.map(entry => {
-                    // return null;
-                    return (
-                      <Counter
-                        value={entriesQty[entry.id]}
-                        onChange={({id, value}) => handleEntryChange(id, {quantity: value})}
-                        key={entry.id}
-                        id={entry.id}
-                      >
-                        {({value, increase, decrease}) => (
-                          <EntryPickerView
-                            value={value}
-                            entry={entry}
-                            className={classes.entryPicker}
-                            onAddButtonClick={increase}
-                            onRemoveButtonClick={decrease}
-                          />
-                        )}
-                      </Counter>
-                    )
-                  })}
+                  {_find(poolDefinitions, { id: +poolId }).ticketDefinitions.map(entry => (
+                    <Counter
+                      value={entriesQty[entry.id]}
+                      onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
+                      key={entry.id}
+                      id={entry.id}
+                    >
+                      {({ value, increase, decrease }) => (
+                        <EntryPickerView
+                          value={value}
+                          entry={entry}
+                          className={classes.entryPicker}
+                          onAddButtonClick={increase}
+                          onRemoveButtonClick={decrease}
+                        />
+                      )}
+                    </Counter>
+                  ))}
                 </div>
               )
             }
