@@ -6,15 +6,15 @@ import Typography from '@material-ui/core/Typography';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
-import Loader from 'components/Loader';
-import SightsListItem from './SightsListItem';
+import Loader from 'components/Loader/index';
+import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
 const styles = {
 
 };
 
-class SightsList extends Component {
+class SearchableList extends Component {
   constructor(props) {
     super(props);
 
@@ -92,17 +92,17 @@ class SightsList extends Component {
   }
 }
 
-SightsList.propTypes = {
+SearchableList.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   data: PropTypes.arrayOf(PropTypes.object).isRequired,
   router: PropTypes.shape({}).isRequired,
 };
 
-SightsList.defaultProps = {
+SearchableList.defaultProps = {
 
 };
 
 export default compose(
   withStyles(styles),
   withRouter,
-)(SightsList);
+)(SearchableList);

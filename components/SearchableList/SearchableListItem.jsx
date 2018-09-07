@@ -5,7 +5,7 @@ import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
-import StarScore from 'components/StarScore';
+import StarScore from 'components/StarScore/index';
 import classNames from 'classnames';
 
 const styles = theme => ({
@@ -37,7 +37,7 @@ const styles = theme => ({
   },
 });
 
-function SightsListItem({
+function SearchableListItem({
   classes, className, data, ...props
 }) {
   const {
@@ -68,7 +68,7 @@ function SightsListItem({
   );
 }
 
-SightsListItem.propTypes = {
+SearchableListItem.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.shape({
@@ -80,8 +80,8 @@ SightsListItem.propTypes = {
   }).isRequired,
 };
 
-SightsListItem.defaultProps = {
+SearchableListItem.defaultProps = {
   className: '',
 };
 
-export default withStyles(styles)(SightsListItem);
+export default withStyles(styles)(SearchableListItem);
