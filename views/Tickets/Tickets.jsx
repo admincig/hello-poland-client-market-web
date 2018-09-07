@@ -4,8 +4,9 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
-import Layout from 'components/Layout';
-import { actions as ticketsActions, selectors as ticketsSelectors } from '@hello-poland/commons/redux/tickets';
+import { Header, Content } from 'components/Layout';
+// TODO: import from commons
+import { actions as ticketsActions, selectors as ticketsSelectors } from 'redux/tickets';
 import { withRouter } from 'next/router';
 import Loader from 'components/Loader';
 import withAuth from 'services/auth/withAuth';
@@ -50,7 +51,7 @@ class Tickets extends Component {
 
   render() {
     const {
-      ticketsList, ticketItem, id,
+      classes, ticketsList, ticketItem, id,
     } = this.props;
 
     const { listFetched } = this.state;
@@ -59,17 +60,20 @@ class Tickets extends Component {
     const showEmptyMessage = !id && ticketsList.length === 0 && listFetched;
 
     return (
-      <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
-        {id
-          ? ticketItem.entries && <TicketItem data={ticketItem} />
-          : ticketsList.length > 0 && <TicketsList data={ticketsList} />
-        }
-        {showEmptyMessage
-          ? <Typography variant="subheading">Brak kupionych biletów</Typography>
-          : showLoader && <Loader />
-        }
-      </Layout>
+      <React.Fragment>
+        <Header />
+        <Content className={classes.root}>
+          <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
+          {id
+            ? ticketItem.entries && <TicketItem data={ticketItem} />
+            : ticketsList.length > 0 && <TicketsList data={ticketsList} />
+          }
+          {showEmptyMessage
+            ? <Typography variant="subheading">Brak kupionych biletów</Typography>
+            : showLoader && <Loader />
+          }
+        </Content>
+      </React.Fragment>
     );
   }
 }

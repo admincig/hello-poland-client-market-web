@@ -16,6 +16,7 @@ const initialState = {
 };
 
 const appState = {
+  config: {},
   [name]: initialState,
 };
 

@@ -1,18 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import Layout from 'components/Layout';
+import { Header, Content } from 'components/Layout';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import EventList from 'components/EventList/EventList';
 
-
 function HomeView({ sights, sightEvents }) {
   return (
-    <Layout>
-      <EventList list={sights} title="Atrakcje" path="/sights" />
-      <EventList list={sightEvents} title="Wydarzenia" path="/sight-events" />
-    </Layout>
+    <React.Fragment>
+      <Header />
+      <Content>
+        <EventList list={sights} title="Atrakcje" path="/sights" />
+        <EventList list={sightEvents} title="Wydarzenia" path="/sight-events" />
+      </Content>
+    </React.Fragment>
   );
 }
 

@@ -1,11 +1,28 @@
-import { name } from '@hello-poland/commons/redux/cart';
-import createSubscriber from './createSubscriber';
-import createPersistedStateGetter from './createPersistedStateGetter';
+import { selectors as cartSelector, name } from '@hello-poland/commons/redux/cart';
 
+const isServer = typeof window === 'undefined';
 const LS_KEY = name;
 
-export const getPersistedCartState = createPersistedStateGetter(LS_KEY);
+let currentState;
 
-const cartSubscriber = createSubscriber(name, LS_KEY);
+export const getPersistedCartState = () => {
+  let cartState;
+  try {
+    cartState = JSON.parse(localStorage.getItem(LS_KEY));
+  } catch (e) {
+    cartState = null;
+  }
+
+  return cartState;
+};
+
+const cartSubscriber = store => () => {
+  const prevState = currentState;
+  currentState = cartSelector.getState(store.getState());
+
+  if (!isServer && currentState !== prevState) {
+    localStorage.setItem(LS_KEY, JSON.stringify(currentState));
+  }
+};
 
 export default cartSubscriber;

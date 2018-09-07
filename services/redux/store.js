@@ -1,13 +1,13 @@
 import { applyMiddleware, createStore } from 'redux';
 import { composeWithDevTools } from 'redux-devtools-extension';
 import { createLogicMiddleware } from 'redux-logic';
-import createHTTPClient from 'services/httpClient';
 import config from 'config';
+import createHTTPClient from 'services/httpClient';
 import rootReducer from './rootReducer';
 import logic from './logic';
 import getPersistedState, { subscribers } from './localStorage';
 
-export default function createInitializedStore(initialState = {}) {
+export default function createInitializedStore(initialState = { config }) {
   const logicMiddleware = createLogicMiddleware(logic);
 
   const store = createStore(
@@ -27,7 +27,7 @@ export default function createInitializedStore(initialState = {}) {
   );
 
   logicMiddleware.addDeps({
-    httpClient: createHTTPClient(store, config.public.axios),
+    httpClient: createHTTPClient(store),
   });
 
   store.logicMiddleware = logicMiddleware;

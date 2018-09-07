@@ -6,7 +6,6 @@ import Button from '@material-ui/core/Button';
 import ArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 import Link from 'next/link';
 import Loader from 'components/Loader';
-import createSlug from 'utils/createSlug';
 import EventCard from '../EventCard';
 
 const styles = theme => ({
@@ -63,18 +62,15 @@ const EventList = ({
     </div>
     <div className={classes.list}>
       {list.length > 0
-        ? (list.slice(0, limit).map(({ id, ...event }) => {
-          const slug = createSlug(event.name, id);
-          return (
-            <Link href={`${path}?slug=${slug}`} as={`${path}/${slug}`} key={id} passHref prefetch>
-              <EventCard
-                component="a"
-                className={classes.card}
-                data={event}
-              />
-            </Link>
-          );
-        }))
+        ? (list.slice(0, limit).map(({ id, ...event }) => (
+          <Link href={`${path}?id=${id}`} as={`${path}/${id}`} key={id} passHref prefetch>
+            <EventCard
+              component="a"
+              className={classes.card}
+              data={event}
+            />
+          </Link>
+        )))
         : <Loader />
       }
     </div>

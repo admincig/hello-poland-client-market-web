@@ -1,25 +1,44 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import { bindActionCreators } from 'redux';
+import { connect } from 'react-redux';
 import SightsView from 'views/Sights';
 import { actions as sightsActions } from '@hello-poland/commons/redux/sights';
-import getIdFromSlug from 'utils/getIdFromSlug';
 
-SightsView.getInitialProps = ({ store, query }) => {
-  const id = getIdFromSlug(query.slug);
+class Sights extends React.Component {
+  static getInitialProps = ({ store, query }) => {
+    const id = query.id ? +query.id : null;
 
-  if (id) {
-    store.dispatch(sightsActions.fetchItem({ id }));
-  } else {
-    const { q } = query;
-
-    if (q) {
-      store.dispatch(sightsActions.fetchSearchResults({ data: { searchQuery: q } }));
-    } else {
-      store.dispatch(sightsActions.fetchList());
+    if (id) {
+      store.dispatch(sightsActions.fetchItem(id));
     }
+
+    return {
+      id,
+    };
+  };
+
+  componentWillUnmount() {
+    const { clearItem } = this.props;
+    clearItem();
   }
 
-  return {
-    id,
-  };
+  render() {
+    return <SightsView />;
+  }
+}
+
+Sights.propTypes = {
+  clearItem: PropTypes.func.isRequired,
 };
 
-export default SightsView;
+const mapDispatchToProps = dispatch => ({
+  ...bindActionCreators({
+    clearItem: sightsActions.clearItem,
+  }, dispatch),
+});
+
+export default connect(
+  null,
+  mapDispatchToProps,
+)(Sights);

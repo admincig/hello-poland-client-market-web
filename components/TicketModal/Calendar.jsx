@@ -1,5 +1,5 @@
 import React from 'react';
-import PickerCalendar from 'material-ui-pickers/DatePicker/components/Calendar';
+import PickerCalendar from 'material-ui-pickers/DatePicker/Calendar';
 import KeyboardArrowLeft from '@material-ui/icons/KeyboardArrowLeft';
 import KeyboardArrowRight from '@material-ui/icons/KeyboardArrowRight';
 import DateFnsUtils from '@hello-poland/commons/utils/MuiPickersDateFnsUtils';
