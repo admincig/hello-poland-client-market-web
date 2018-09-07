@@ -59,11 +59,12 @@ class SearchableList extends Component {
   };
 
   render() {
-    const { classes, data, searchUrl } = this.props;
+    const { classes, data, searchUrl, title } = this.props;
     const { searchQuery, isLoading } = this.state;
 
     return (
       <div className={classes.root}>
+        {title && <Typography variant="headline" color="primary" gutterBottom>{title}</Typography>}
         <Search
           value={searchQuery}
           onChange={this.handleSearchInputChange}
@@ -97,10 +98,11 @@ SearchableList.propTypes = {
   data: PropTypes.arrayOf(PropTypes.object).isRequired,
   router: PropTypes.shape({}).isRequired,
   searchUrl: PropTypes.string.isRequired,
+  title: PropTypes.string,
 };
 
 SearchableList.defaultProps = {
-
+  title: '',
 };
 
 export default compose(
