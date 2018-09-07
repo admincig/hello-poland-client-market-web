@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Grid from '@material-ui/core/Grid';
@@ -32,36 +32,37 @@ const styles = {
   },
 };
 
-const Gallery = ({ classes, data }) => {
-  const { name, images = [] } = data;
-
-  const mainImage = images[0] || data.mainImage;
-
-  return (
-    <div>
-      <div className={classes.imageContainer}>
-        <ResponsiveImage
-          className={classes.image}
-          src={mainImage}
-          alt={name}
-          title={name}
-        />
-        <div className={classes.ad} />
+class Gallery extends Component {
+  render() {
+    const { classes, data } = this.props;
+    const { name, images = [] } = data;
+    const mainImage = images[0] || data.mainImage;
+    return (
+      <div>
+        <div className={classes.imageContainer}>
+          <ResponsiveImage
+            className={classes.image}
+            src={mainImage}
+            alt={name}
+            title={name}
+          />
+          <div className={classes.ad} />
+        </div>
+        {images.length > 0
+          && (
+            <Grid container spacing={8}>
+              {images.map(image => (
+                <Grid item key={image.qvg}>
+                  <div className={classes.item} style={{ backgroundImage: `url(${image.qvg})` }} />
+                </Grid>
+              ))}
+            </Grid>
+          )
+        }
       </div>
-      {images.length > 0
-        && (
-          <Grid container spacing={8}>
-            {images.map(image => (
-              <Grid item key={image.qvg}>
-                <div className={classes.item} style={{ backgroundImage: `url(${image.qvg})` }} />
-              </Grid>
-            ))}
-          </Grid>
-        )
-      }
-    </div>
-  );
-};
+    );
+  }
+}
 
 Gallery.propTypes = {
   classes: PropTypes.shape({}).isRequired,
