@@ -65,6 +65,7 @@ class ResponsiveImageWithLoader extends Component {
       <div className={classNames(classes.root, className)} {...props}>
         <ResponsiveImage
           onLoad={this.hideLoader}
+          onError={this.hideLoader}
           src={src}
           alt={alt}
           title={title}
