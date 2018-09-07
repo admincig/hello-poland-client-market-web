@@ -1,45 +1,17 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import { bindActionCreators } from 'redux';
-import { connect } from 'react-redux';
 import SightEventsView from 'views/SightEvents';
 import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
+import getIdFromSlug from 'utils/getIdFromSlug';
 
-class SightEvents extends React.Component {
-  static getInitialProps = ({ store, query }) => {
-    const id = query.id ? +query.id : null;
+SightEventsView.getInitialProps = ({ store, query }) => {
+  const id = getIdFromSlug(query.slug);
 
-    if (id) {
-      store.dispatch(sightEventsActions.fetchItem(id));
-    }
+  if (id) {
+    store.dispatch(sightEventsActions.fetchItem({ id }));
+  }
 
-    return {
-      id,
-    };
+  return {
+    id,
   };
-
-  componentWillUnmount() {
-    const { clearItem } = this.props;
-    clearItem();
-  }
-
-  render() {
-    return <SightEventsView />;
-  }
-}
-
-SightEvents.propTypes = {
-  clearItem: PropTypes.func.isRequired,
 };
 
-
-const mapDispatchToProps = dispatch => ({
-  ...bindActionCreators({
-    clearItem: sightEventsActions.clearItem,
-  }, dispatch),
-});
-
-export default connect(
-  null,
-  mapDispatchToProps,
-)(SightEvents);
+export default SightEventsView;

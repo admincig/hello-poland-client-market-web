@@ -5,14 +5,18 @@
 module.exports = [
   {
     page: '/sights',
-    path: '/sights/:id',
+    path: '/sights/:slug',
   },
   {
     page: '/sight-events',
-    path: '/sight-events/:id',
+    path: '/sight-events/:slug',
   },
   {
     page: '/tickets',
     path: '/tickets/:id',
+  },
+  {
+    page: '/order/status',
+    path: '/order/status/:sessionId',
   },
 ];
