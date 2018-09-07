@@ -100,7 +100,7 @@ Gallery.propTypes = {
     images: PropTypes.arrayOf(PropTypes.shape({
       qvg: PropTypes.string.isRequired,
     })),
-    mainImage: PropTypes.object.isRequired,
+    mainImage: PropTypes.object,
     name: PropTypes.string.isRequired,
   }).isRequired,
 };
