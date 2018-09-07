@@ -45,9 +45,9 @@ class SearchableList extends Component {
   };
 
   handleSearchSubmit = () => {
-    const { router } = this.props;
+    const { router, searchUrl } = this.props;
     const { searchQuery } = this.state;
-    const href = searchQuery ? `/sights?q=${searchQuery}` : '/sights';
+    const href = searchQuery ? `${searchUrl}?q=${searchQuery}` : searchUrl;
     this.setState({ isLoading: true });
     router.replace(href);
   };
@@ -59,7 +59,7 @@ class SearchableList extends Component {
   };
 
   render() {
-    const { classes, data } = this.props;
+    const { classes, data, searchUrl } = this.props;
     const { searchQuery, isLoading } = this.state;
 
     return (
@@ -74,7 +74,7 @@ class SearchableList extends Component {
           const slug = createSlug(item.name, item.id);
 
           return (
-            <Link href={`/sights?slug=${slug}`} as={`/sights/${slug}`} passHref key={item.id}>
+            <Link href={`${searchUrl}?slug=${slug}`} as={`${searchUrl}/${slug}`} passHref key={item.id}>
               <SightsListItem data={item} component="a" />
             </Link>
           );
@@ -96,6 +96,7 @@ SearchableList.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   data: PropTypes.arrayOf(PropTypes.object).isRequired,
   router: PropTypes.shape({}).isRequired,
+  searchUrl: PropTypes.string.isRequired,
 };
 
 SearchableList.defaultProps = {
