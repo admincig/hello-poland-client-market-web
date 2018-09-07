@@ -4,9 +4,11 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
 import Layout from 'components/Layout';
 import { actions as ticketsActions, selectors as ticketsSelectors } from '@hello-poland/commons/redux/tickets';
 import { withRouter } from 'next/router';
+import Link from 'next/link';
 import Loader from 'components/Loader';
 import withAuth from 'services/auth/withAuth';
 import TicketsList from './components/TicketsList';
@@ -66,7 +68,14 @@ class Tickets extends Component {
           : ticketsList.length > 0 && <TicketsList data={ticketsList} />
         }
         {showEmptyMessage
-          ? <Typography variant="subheading">Brak kupionych biletów</Typography>
+          ? (
+            <React.Fragment>
+              <Typography variant="subheading" gutterBottom>Brak kupionych biletów</Typography>
+              <Link href="/sight-events" prefetch passHref>
+                <Button color="primary" variant="contained">Kup bilet</Button>
+              </Link>
+            </React.Fragment>
+          )
           : showLoader && <Loader />
         }
       </Layout>
