@@ -62,7 +62,7 @@ function SearchableListItem({
             </Typography>
           )
         }
-        <Typography>{lead}</Typography>
+        {lead && <Typography>{lead}</Typography>}
       </CardContent>
     </Card>
   );
@@ -73,7 +73,7 @@ SearchableListItem.propTypes = {
   className: PropTypes.string,
   data: PropTypes.shape({
     id: PropTypes.number.isRequired,
-    lead: PropTypes.string.isRequired,
+    lead: PropTypes.string,
     mainImage: PropTypes.shape({}),
     name: PropTypes.string.isRequired,
     score: PropTypes.number,
