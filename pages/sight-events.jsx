@@ -7,6 +7,14 @@ SightEventsView.getInitialProps = ({ store, query }) => {
 
   if (id) {
     store.dispatch(sightEventsActions.fetchItem({ id }));
+  } else {
+    const { q } = query;
+
+    if (q) {
+      store.dispatch(sightEventsActions.fetchSearchResults({ data: { searchQuery: q } }));
+    } else {
+      store.dispatch(sightEventsActions.fetchList());
+    }
   }
 
   return {
