@@ -97,7 +97,10 @@ class SearchableList extends Component {
 
 SearchableList.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  data: PropTypes.arrayOf(PropTypes.object).isRequired,
+  data: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+  })).isRequired,
   router: PropTypes.shape({}).isRequired,
   searchUrl: PropTypes.string.isRequired,
   title: PropTypes.string,

@@ -69,9 +69,15 @@ SearchableListItem.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.shape({
-    id: PropTypes.number.isRequired,
     lead: PropTypes.string,
-    mainImage: PropTypes.shape({}),
+    location: PropTypes.shape({
+      street: PropTypes.string,
+      zipCode: PropTypes.string,
+      city: PropTypes.string,
+    }).isRequired,
+    mainImage: PropTypes.shape({
+      vga: PropTypes.string,
+    }),
     name: PropTypes.string.isRequired,
     score: PropTypes.number,
   }).isRequired,
