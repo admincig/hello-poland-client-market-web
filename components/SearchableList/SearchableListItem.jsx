@@ -7,6 +7,7 @@ import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import StarScore from 'components/StarScore/index';
 import classNames from 'classnames';
+import formatAddress from 'utils/formatAddress';
 
 const styles = theme => ({
   root: {
@@ -44,6 +45,8 @@ function SearchableListItem({
     lead, location, mainImage, name, score,
   } = data;
 
+  const address = formatAddress(location);
+
   return (
     <Card className={classNames(classes.root, className)} {...props}>
       <CardMedia
@@ -55,13 +58,7 @@ function SearchableListItem({
           <Typography color="primary" variant="title">{name}</Typography>
           <StarScore value={score} />
         </div>
-        {location
-          && (
-            <Typography variant="caption" gutterBottom>
-              {`${location.street}, ${location.zipCode} ${location.city}`}
-            </Typography>
-          )
-        }
+        {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
         {lead && <Typography>{lead}</Typography>}
       </CardContent>
     </Card>
