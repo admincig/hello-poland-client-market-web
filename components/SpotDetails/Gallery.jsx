@@ -101,6 +101,7 @@ Gallery.propTypes = {
       qvg: PropTypes.string.isRequired,
     })),
     mainImage: PropTypes.object.isRequired,
+    name: PropTypes.string.isRequired,
   }).isRequired,
 };
 
