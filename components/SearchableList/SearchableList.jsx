@@ -18,9 +18,10 @@ class SearchableList extends Component {
   constructor(props) {
     super(props);
 
-    const { router } = this.props;
+    const { router, data } = this.props;
     this.state = {
       searchQuery: router.query.q || '',
+      isLoading: data.length === 0,
     };
   }
 
