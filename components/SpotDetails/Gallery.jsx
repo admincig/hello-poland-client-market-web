@@ -22,6 +22,12 @@ const styles = theme => ({
     marginLeft: 'auto',
     height: 400,
     [theme.breakpoints.down('sm')]: {
+      height: 200,
+      flex: '1 1 100%',
+      order: -1,
+      marginBottom: 8,
+    },
+    [theme.breakpoints.down('xs')]: {
       height: 100,
     },
   },
