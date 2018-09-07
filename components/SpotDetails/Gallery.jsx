@@ -33,7 +33,7 @@ const styles = {
 };
 
 const Gallery = ({ classes, data }) => {
-  const { name, images } = data;
+  const { name, images = [] } = data;
 
   const mainImage = images[0] || data.mainImage;
 
@@ -48,7 +48,7 @@ const Gallery = ({ classes, data }) => {
         />
         <div className={classes.ad} />
       </div>
-      {images.length
+      {images.length > 0
         && (
           <Grid container spacing={8}>
             {images.map(image => (
