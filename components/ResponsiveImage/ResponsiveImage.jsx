@@ -6,6 +6,7 @@ const ResponsiveImage = ({
   src, alt, title, width, ...props
 }) => {
   let imgSrc;
+
   if (width === 'sm') {
     imgSrc = src.vga;
   } else if (width === 'xs') {
@@ -13,9 +14,11 @@ const ResponsiveImage = ({
   } else {
     imgSrc = src.xga;
   }
+
   if (!imgSrc) {
     imgSrc = '/static/images/photo-placeholder.png';
   }
+
   return (
     <img src={imgSrc} alt={alt} title={title} {...props} />
   );
