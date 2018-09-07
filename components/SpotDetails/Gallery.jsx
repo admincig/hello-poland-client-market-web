@@ -2,10 +2,10 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Grid from '@material-ui/core/Grid';
-import ResponsiveImage from 'components/ResponsiveImage';
+import ResponsiveImageWithLoader from 'components/ResponsiveImageWithLoader/ResponsiveImageWithLoader';
 import GalleryThumbnail from './GalleryThumbnail';
 
-const styles = {
+const styles = theme => ({
   imageContainer: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -13,10 +13,7 @@ const styles = {
   },
   image: {
     flex: '0 0 100%',
-    width: '100%',
-    height: '100%',
     maxWidth: 850,
-    display: 'block',
     marginBottom: 8,
   },
   ad: {
@@ -24,8 +21,11 @@ const styles = {
     backgroundColor: '#d8d8d8',
     marginLeft: 'auto',
     height: 400,
+    [theme.breakpoints.down('sm')]: {
+      height: 100,
+    },
   },
-};
+});
 
 class Gallery extends Component {
   constructor(props) {
@@ -61,7 +61,7 @@ class Gallery extends Component {
     return (
       <div {...props}>
         <div className={classes.imageContainer}>
-          <ResponsiveImage
+          <ResponsiveImageWithLoader
             className={classes.image}
             src={selectedImage}
             alt={name}
