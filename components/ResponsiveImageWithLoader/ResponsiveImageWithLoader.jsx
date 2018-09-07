@@ -38,9 +38,15 @@ class ResponsiveImageWithLoader extends Component {
   componentDidUpdate(prevProps) {
     const { src } = this.props;
     if (src !== prevProps.src) {
-      this.setState({ isLoading: true });
+      this.showLoader();
     }
   }
+
+  showLoader = () => {
+    this.setState({
+      isLoading: true,
+    });
+  };
 
   hideLoader = () => {
     this.setState({
