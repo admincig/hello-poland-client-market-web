@@ -6,7 +6,7 @@ import Typography from '@material-ui/core/Typography';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
-import Loader from 'components/Loader/index';
+import Loader from 'components/Loader';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 

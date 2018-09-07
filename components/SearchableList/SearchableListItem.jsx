@@ -5,7 +5,7 @@ import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
-import StarScore from 'components/StarScore/index';
+import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 import formatAddress from 'utils/formatAddress';
 
