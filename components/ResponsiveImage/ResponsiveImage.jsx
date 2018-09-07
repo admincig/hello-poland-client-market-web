@@ -1,10 +1,10 @@
-import React, {Component} from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withWidth from '@material-ui/core/withWidth';
 
 class ResponsiveImage extends Component {
   render() {
-    let {
+    const {
       src, alt, title, width, ...props
     } = this.props;
     let imgSrc;
