@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Grid from '@material-ui/core/Grid';
 import ResponsiveImage from 'components/ResponsiveImage';
+import GalleryThumbnail from './GalleryThumbnail';
 
 const styles = {
   imageContainer: {
@@ -24,37 +25,60 @@ const styles = {
     marginLeft: 'auto',
     height: 400,
   },
-  item: {
-    backgroundSize: 'cover',
-    cursor: 'pointer',
-    height: 100,
-    width: 100,
-  },
 };
 
 class Gallery extends Component {
+  constructor(props) {
+    super(props);
+
+    const { data } = this.props;
+    const { mainImage } = data;
+
+    this.state = {
+      selectedImage: mainImage,
+    };
+  }
+
+  handleImageSelect = (image) => {
+    this.setState({
+      selectedImage: image,
+    });
+  };
+
   render() {
-    const { classes, data } = this.props;
-    const { name, images = [] } = data;
-    const mainImage = images[0] || data.mainImage;
+    const { classes, data, ...props } = this.props;
+    const { name, images = [], mainImage } = data;
+
+    const { selectedImage } = this.state;
+
+    const galleryImages = [
+      mainImage,
+      ...images,
+    ];
+
+    const showThumbnails = galleryImages.length > 1;
+
     return (
-      <div>
+      <div {...props}>
         <div className={classes.imageContainer}>
           <ResponsiveImage
             className={classes.image}
-            src={mainImage}
+            src={selectedImage}
             alt={name}
             title={name}
           />
           <div className={classes.ad} />
         </div>
-        {images.length > 0
+        {showThumbnails
           && (
             <Grid container spacing={8}>
-              {images.map(image => (
-                <Grid item key={image.qvg}>
-                  <div className={classes.item} style={{ backgroundImage: `url(${image.qvg})` }} />
-                </Grid>
+              {galleryImages.map(image => (
+                <GalleryThumbnail
+                  src={image}
+                  onClick={(this.handleImageSelect)}
+                  key={image.qvg}
+                  selected={image.qvg === selectedImage.qvg}
+                />
               ))}
             </Grid>
           )
