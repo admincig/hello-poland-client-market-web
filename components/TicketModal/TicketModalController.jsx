@@ -71,7 +71,15 @@ class TicketModalController extends Component {
     return {};
   };
 
-  getInitialPoolId = () => null;
+  getInitialPoolId = () => {
+    const { sightEvent: { ticketPoolDefinitions } } = this.props;
+
+    if (this.isPoolSingle(ticketPoolDefinitions)) {
+      return ticketPoolDefinitions[0].id;
+    }
+
+    return null;
+  };
 
   getTicketDefinitions = (poolId) => {
     const { sightEvent: { ticketPoolDefinitions } } = this.props;
