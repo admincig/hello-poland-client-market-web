@@ -132,6 +132,12 @@ class SearchableList extends Component {
               className={classes.select}
               value={city}
               label="Miasto"
+              SelectProps={{
+                displayEmpty: true,
+              }}
+              InputLabelProps={{
+                shrink: true,
+              }}
               onChange={this.handleCityChange}
             >
               <MenuItem value="">Wszystkie</MenuItem>
