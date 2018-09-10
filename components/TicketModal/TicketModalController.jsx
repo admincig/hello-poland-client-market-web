@@ -228,16 +228,22 @@ class TicketModalController extends Component {
     };
   };
 
-  nextStep = (step = 1) => {
+  nextStep = () => {
     this.setState(state => ({
-      activeStep: state.activeStep + step,
+      activeStep: state.activeStep + 1,
     }));
   };
 
-  prevStep = (step = 1) => {
+  prevStep = () => {
     this.setState(state => ({
-      activeStep: state.activeStep - step,
+      activeStep: state.activeStep - 1,
     }));
+  };
+
+  setStep = (step) => {
+    this.setState({
+      activeStep: step,
+    });
   };
 
   handleNextButtonClick = () => {
@@ -246,13 +252,15 @@ class TicketModalController extends Component {
 
     if (this.isPoolValid()) {
       if (activeStep <= steps - 1) {
-        let step;
-
-        if (activeStep === 1 && this.isPoolSingle()) {
-          step = 2;
+        if (activeStep === 1) {
+          if (this.isPoolSingle()) {
+            this.setStep(3);
+          } else {
+            this.setStep(2);
+          }
+        } else {
+          this.nextStep();
         }
-
-        this.nextStep(step);
       } else if (onSubmit && this.isDateValid(date)) {
         const cartItem = this.generateCartItem();
         onSubmit(cartItem);
@@ -264,13 +272,11 @@ class TicketModalController extends Component {
     const { activeStep } = this.state;
 
     if (activeStep > 1) {
-      let step;
-
       if (activeStep === 3 && this.isPoolSingle()) {
-        step = 2;
+        this.setStep(2);
+      } else {
+        this.prevStep();
       }
-
-      this.prevStep(step);
     }
   };
 
