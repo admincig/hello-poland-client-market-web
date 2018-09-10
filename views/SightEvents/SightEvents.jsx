@@ -64,10 +64,10 @@ class SightEvents extends Component {
                     open
                     onClose={this.closeTicketModal}
                     onSubmit={this.handleTicketSubmit}
-                    sightEventId={id}
+                    sightEvent={sightEvent}
                   />
                 )
-            }
+              }
             </React.Fragment>
           )
           : <Loader />

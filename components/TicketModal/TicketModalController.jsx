@@ -3,18 +3,10 @@ import PropTypes from 'prop-types';
 import format from 'date-fns/format';
 import _find from 'lodash/find';
 import _uniqBy from 'lodash/uniqBy';
-import { connect } from 'react-redux';
-import { selectors as sightEventsSelectors, actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 
 class TicketModalController extends Component {
   constructor(props) {
     super(props);
-
-    const { sightEventId, sightEvent, fetchSightEvent } = this.props;
-
-    if (sightEvent.id !== sightEventId) {
-      fetchSightEvent({ id: sightEventId });
-    }
 
     this.state = {
       activeStep: this.getInitialActiveStep(),
@@ -335,8 +327,6 @@ class TicketModalController extends Component {
 TicketModalController.propTypes = {
   cartItem: PropTypes.shape({}),
   children: PropTypes.func.isRequired,
-  fetchSightEvent: PropTypes.func.isRequired,
-  sightEventId: PropTypes.number.isRequired,
   sightEvent: PropTypes.shape({
     id: PropTypes.number.isRequired,
     agreements: PropTypes.arrayOf(
@@ -366,13 +356,4 @@ TicketModalController.defaultProps = {
 };
 
 
-const mapStateToProps = state => ({
-  sightEvent: sightEventsSelectors.getSightEvent(state),
-});
-
-const mapDispatchToProps = {
-  fetchSightEvent: sightEventsActions.fetchItem,
-};
-
-
-export default connect(mapStateToProps, mapDispatchToProps)(TicketModalController);
+export default TicketModalController;
