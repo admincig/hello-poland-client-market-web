@@ -52,12 +52,24 @@ class SightEvents extends Component {
   render() {
     const { id, sightEvent, sightEvents } = this.props;
     const { openTicketModal } = this.state;
-    const BuyButton = <Button onClick={this.openTicketModal} variant="contained" color="primary">Kup bilet</Button>;
 
     let viewComponent;
 
     if (id) {
       if (sightEvent && sightEvent.id === id) {
+        const { ticketPoolDefinitions } = sightEvent;
+        const isBuyButtonActive = ticketPoolDefinitions && ticketPoolDefinitions.length > 0;
+        const BuyButton = (
+          <Button
+            onClick={this.openTicketModal}
+            variant="contained"
+            color="primary"
+            disabled={!isBuyButtonActive}
+          >
+            {isBuyButtonActive ? 'Kup bilet' : 'Brak biletów'}
+          </Button>
+        );
+
         viewComponent = (
           <React.Fragment>
             <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" buyButton={BuyButton} />
