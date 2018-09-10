@@ -3,8 +3,8 @@ import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
 import Layout from 'components/Layout';
+import SearchableList from 'components/SearchableList';
 import Sight from './components/Sight';
-import SightsList from './components/SightsList';
 
 function Sights({
   id, sight, sights,
@@ -13,7 +13,7 @@ function Sights({
     <Layout>
       {id
         ? <Sight data={sight} currentId={id} />
-        : <SightsList data={sights} />
+        : <SearchableList data={sights} prefixUrl="/sights" title="Atrakcje" />
       }
     </Layout>
   );

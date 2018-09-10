@@ -7,20 +7,21 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
-import SightsListItem from './SightsListItem';
+import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
 const styles = {
 
 };
 
-class SightsList extends Component {
+class SearchableList extends Component {
   constructor(props) {
     super(props);
 
-    const { router } = this.props;
+    const { router, data } = this.props;
     this.state = {
       searchQuery: router.query.q || '',
+      isLoading: data.length === 0,
     };
   }
 
@@ -45,9 +46,9 @@ class SightsList extends Component {
   };
 
   handleSearchSubmit = () => {
-    const { router } = this.props;
+    const { router, prefixUrl } = this.props;
     const { searchQuery } = this.state;
-    const href = searchQuery ? `/sights?q=${searchQuery}` : '/sights';
+    const href = searchQuery ? `${prefixUrl}?q=${searchQuery}` : prefixUrl;
     this.setState({ isLoading: true });
     router.replace(href);
   };
@@ -59,11 +60,14 @@ class SightsList extends Component {
   };
 
   render() {
-    const { classes, data } = this.props;
+    const {
+      classes, data, prefixUrl, title,
+    } = this.props;
     const { searchQuery, isLoading } = this.state;
 
     return (
       <div className={classes.root}>
+        {title && <Typography variant="headline" color="primary" gutterBottom>{title}</Typography>}
         <Search
           value={searchQuery}
           onChange={this.handleSearchInputChange}
@@ -74,7 +78,7 @@ class SightsList extends Component {
           const slug = createSlug(item.name, item.id);
 
           return (
-            <Link href={`/sights?slug=${slug}`} as={`/sights/${slug}`} passHref key={item.id}>
+            <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
               <SightsListItem data={item} component="a" />
             </Link>
           );
@@ -92,17 +96,22 @@ class SightsList extends Component {
   }
 }
 
-SightsList.propTypes = {
+SearchableList.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  data: PropTypes.arrayOf(PropTypes.object).isRequired,
+  data: PropTypes.arrayOf(PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    name: PropTypes.string.isRequired,
+  })).isRequired,
   router: PropTypes.shape({}).isRequired,
+  prefixUrl: PropTypes.string.isRequired,
+  title: PropTypes.string,
 };
 
-SightsList.defaultProps = {
-
+SearchableList.defaultProps = {
+  title: '',
 };
 
 export default compose(
   withStyles(styles),
   withRouter,
-)(SightsList);
+)(SearchableList);

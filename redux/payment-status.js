@@ -11,11 +11,13 @@ const prefix = `${name}/`;
 const FETCH_PAYMENT_STATUS = `${prefix}FETCH_PAYMENT_STATUS`;
 const FETCH_PAYMENT_STATUS_SUCCESS = `${prefix}FETCH_PAYMENT_STATUS_SUCCESS`;
 const FETCH_PAYMENT_STATUS_CANCEL = `${prefix}FETCH_PAYMENT_STATUS_CANCEL`;
+const CLEAR_PAYMENT_STATUS = `${prefix}CLEAR_PAYMENT_STATUS`;
 
 export const types = {
   FETCH_PAYMENT_STATUS,
   FETCH_PAYMENT_STATUS_SUCCESS,
   FETCH_PAYMENT_STATUS_CANCEL,
+  CLEAR_PAYMENT_STATUS,
 };
 
 /*
@@ -26,6 +28,7 @@ const fetchPaymentStatus = ({
   sessionId, options,
 } = {}) => ({
   type: FETCH_PAYMENT_STATUS,
+  cancelType: [CLEAR_PAYMENT_STATUS],
   payload: {
     url: `/orders/status/${sessionId}`,
     method: 'get',
@@ -42,10 +45,15 @@ const fetchPaymentStatusCancel = () => ({
   type: FETCH_PAYMENT_STATUS_CANCEL,
 });
 
+const clearPaymentStatus = () => ({
+  type: CLEAR_PAYMENT_STATUS,
+});
+
 export const actions = {
   fetchPaymentStatus,
   fetchPaymentStatusSuccess,
   fetchPaymentStatusCancel,
+  clearPaymentStatus,
 };
 
 /*
@@ -98,6 +106,8 @@ const reducer = (state = initialState, action) => {
       return {
         status: action.data.order_status,
       };
+    case CLEAR_PAYMENT_STATUS:
+      return initialState;
     default:
       return state;
   }
