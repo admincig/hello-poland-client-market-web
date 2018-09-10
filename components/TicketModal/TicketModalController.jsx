@@ -176,7 +176,7 @@ class TicketModalController extends Component {
   };
 
   isNextButtonActive = () => {
-    const { activeStep } = this.state;
+    const { activeStep, poolId } = this.state;
     const { steps } = this.props;
     const hasAcceptedAgreements = this.hasAcceptedAgreements();
     const isPoolValid = this.isPoolValid();
@@ -184,6 +184,10 @@ class TicketModalController extends Component {
 
     const isMiddleStepValid = activeStep < steps;
     const isLastStepValid = activeStep === steps && totalTicketsQty > 0 && hasAcceptedAgreements;
+
+    if (activeStep === 2) {
+      return !!poolId;
+    }
 
     return isPoolValid && (isMiddleStepValid || isLastStepValid);
   };
