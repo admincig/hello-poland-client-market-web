@@ -3,10 +3,10 @@ import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
-import ResponsiveImage from 'components/ResponsiveImage';
 import Contacts from 'components/Contacts';
 import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
+import Gallery from './Gallery';
 
 const styles = ({
   header: {
@@ -23,28 +23,9 @@ const styles = ({
     flex: '0 0 auto',
     padding: [[8, 0]],
   },
-  imageContainer: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
-  },
-  image: {
-    flex: '0 0 100%',
-    width: '100%',
-    height: '100%',
-    maxWidth: 850,
-    display: 'block',
-    marginBottom: 8,
-  },
   sectionTitle: {
     paddingTop: 24,
     paddingBottom: 8,
-  },
-  ad: {
-    flex: '0 1 314px',
-    backgroundColor: '#d8d8d8',
-    marginLeft: 'auto',
-    height: 400,
   },
   contactContainer: {
     display: 'flex',
@@ -76,7 +57,7 @@ const SpotDetails = ({
   classes, data, descriptionTitle, buyButton, ...props
 }) => {
   const {
-    lead, description, name, location, mainImage, email, phone, score,
+    lead, description, name, location, email, phone, score,
   } = data;
   const openingHours = data.openingHours || openingHoursMock;
 
@@ -88,15 +69,7 @@ const SpotDetails = ({
         {buyButton && buyButton}
       </div>
       {lead && <Typography gutterBottom>{lead}</Typography>}
-      <div className={classes.imageContainer}>
-        <ResponsiveImage
-          className={classes.image}
-          src={mainImage}
-          alt={name}
-          title={name}
-        />
-        <div className={classes.ad} />
-      </div>
+      <Gallery data={data} />
       <SectionTitle>{descriptionTitle}</SectionTitle>
       <Typography>{description}</Typography>
       <div className={classes.contactContainer}>
