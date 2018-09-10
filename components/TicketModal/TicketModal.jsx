@@ -147,7 +147,12 @@ const TicketModal = ({
                     && (
                       <List>
                         {ticketPoolDefinitions.map(({ name, startDate, id }) => (
-                          <ListItem button key={id} onClick={() => handlePoolChange(id)} selected={poolId === id}>
+                          <ListItem
+                            key={id}
+                            button
+                            onClick={() => handlePoolChange(id)}
+                            selected={poolId === id}
+                          >
                             <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
                           </ListItem>
                         ))}
@@ -157,24 +162,27 @@ const TicketModal = ({
                   {activeStep === 3
                     && (
                       <div className={classes.entries}>
-                        {_find(ticketPoolDefinitions, { id: +poolId }).ticketDefinitions.map(entry => (
-                          <Counter
-                            value={entriesQty[entry.id]}
-                            onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
-                            key={entry.id}
-                            id={entry.id}
-                          >
-                            {({ value, increase, decrease }) => (
-                              <EntryPickerView
-                                value={value}
-                                entry={entry}
-                                className={classes.entryPicker}
-                                onAddButtonClick={increase}
-                                onRemoveButtonClick={decrease}
-                              />
-                            )}
-                          </Counter>
-                        ))}
+                        {_find(ticketPoolDefinitions, { id: +poolId })
+                          .ticketDefinitions.map(entry => (
+                            <Counter
+                              value={entriesQty[entry.id]}
+                              onChange={({ id, value }) => {
+                                handleEntryChange(id, { quantity: value });
+                              }}
+                              key={entry.id}
+                              id={entry.id}
+                            >
+                              {({ value, increase, decrease }) => (
+                                <EntryPickerView
+                                  value={value}
+                                  entry={entry}
+                                  className={classes.entryPicker}
+                                  onAddButtonClick={increase}
+                                  onRemoveButtonClick={decrease}
+                                />
+                              )}
+                            </Counter>
+                          ))}
                       </div>
                     )
                   }
@@ -207,7 +215,9 @@ const TicketModal = ({
                             // convert id to string
                             value={`${agreement.id}`}
                             checked={checkedAgreements[agreement.id]}
-                            onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
+                            onChange={({ target }) => {
+                              handleAgreementChange(target.value, target.checked);
+                            }}
                           />
                           <Typography
                             component="label"
