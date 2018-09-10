@@ -8,6 +8,9 @@ import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogActions from '@material-ui/core/DialogActions';
 import Checkbox from '@material-ui/core/Checkbox';
+import List from '@material-ui/core/List';
+import ListItem from '@material-ui/core/ListItem';
+import ListItemText from '@material-ui/core/ListItemText';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
@@ -16,6 +19,7 @@ import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import _find from 'lodash/find';
+import format from 'date-fns/format';
 // TODO: import from commons
 import TicketModalController from './TicketModalController';
 import EntryPickerView from './EntryPickerView';
@@ -100,7 +104,7 @@ const TicketModal = ({
       activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
       handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
       handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
-      sightEvent, isFetching,
+      sightEvent, isFetching, handlePoolChange,
     }) => {
       const entriesQty = getEntriesByPropName('quantity');
       const { ticketPoolDefinitions } = sightEvent;
@@ -141,7 +145,13 @@ const TicketModal = ({
                   }
                   {activeStep === 2
                     && (
-                      <div />
+                      <List>
+                        {ticketPoolDefinitions.map(({ name, startDate, id }) => (
+                          <ListItem button key={id} onClick={() => handlePoolChange(id)} selected={poolId === id}>
+                            <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
+                          </ListItem>
+                        ))}
+                      </List>
                     )
                   }
                   {activeStep === 3
