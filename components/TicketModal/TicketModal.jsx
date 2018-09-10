@@ -265,6 +265,13 @@ TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
+  sightEvent: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    location: PropTypes.shape({
+      city: PropTypes.string.isRequired,
+    }),
+    agreements: PropTypes.arrayOf(PropTypes.object),
+  }).isRequired,
 };
 
 TicketModal.defaultProps = {
