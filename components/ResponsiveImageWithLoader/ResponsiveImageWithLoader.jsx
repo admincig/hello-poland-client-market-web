@@ -12,6 +12,11 @@ const styles = {
   image: {
     width: '100%',
     display: 'block',
+    opacity: 1,
+    transition: '.2s opacity',
+    '&$overlayVisible': {
+      opacity: 0,
+    },
   },
   overlay: {
     width: '100%',
@@ -68,7 +73,7 @@ class ResponsiveImageWithLoader extends Component {
           src={src}
           alt={alt}
           title={title}
-          className={classes.image}
+          className={classNames(classes.image, { [classes.overlayVisible]: isLoading })}
         />
         <div className={classNames(classes.overlay, { [classes.overlayVisible]: isLoading })}>
           {isLoading && <Loader />}
