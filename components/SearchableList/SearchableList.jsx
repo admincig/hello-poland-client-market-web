@@ -7,11 +7,21 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
+import TextField from '@material-ui/core/TextField';
+import MenuItem from '@material-ui/core/MenuItem';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
 const styles = {
-
+  content: {
+    display: 'flex',
+  },
+  filters: {
+    flex: '0 0 200px',
+  },
+  list: {
+    flex: '1 1 100%',
+  },
 };
 
 class SearchableList extends Component {
@@ -22,6 +32,7 @@ class SearchableList extends Component {
     this.state = {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
+      city: router.query.city || '',
     };
   }
 
@@ -46,10 +57,25 @@ class SearchableList extends Component {
   };
 
   handleSearchSubmit = () => {
-    const { router, prefixUrl } = this.props;
-    const { searchQuery } = this.state;
-    const href = searchQuery ? `${prefixUrl}?q=${searchQuery}` : prefixUrl;
     this.setState({ isLoading: true });
+    this.routerReplace();
+  };
+
+  routerReplace = () => {
+    const { router, prefixUrl } = this.props;
+    const { searchQuery, city } = this.state;
+    const searchParams = new URLSearchParams();
+
+    if (searchQuery) {
+      searchParams.set('q', searchQuery);
+    }
+
+    if (city) {
+      searchParams.set('city', city);
+    }
+
+    const href = `${prefixUrl}?${searchParams.toString()}`;
+
     router.replace(href);
   };
 
@@ -59,11 +85,18 @@ class SearchableList extends Component {
     }, this.handleSearchSubmit);
   };
 
+  handleCityChange = (event) => {
+    this.setState({
+      city: event.target.value,
+      isLoading: true,
+    }, this.routerReplace);
+  };
+
   render() {
     const {
       classes, data, prefixUrl, title,
     } = this.props;
-    const { searchQuery, isLoading } = this.state;
+    const { searchQuery, isLoading, city } = this.state;
 
     return (
       <div className={classes.root}>
@@ -74,23 +107,42 @@ class SearchableList extends Component {
           onSubmit={this.handleSearchSubmit}
           onClear={this.handleClearButtonClick}
         />
-        {!isLoading && data.map((item) => {
-          const slug = createSlug(item.name, item.id);
+        <div className={classes.content}>
+          <div className={classes.filters}>
+            <Typography variant="subheading" color="primary" gutterBottom>Filtry</Typography>
+            <TextField
+              select
+              value={city}
+              label="Miasto"
+              onChange={this.handleCityChange}
+            >
+              <MenuItem value="">Wszystkie</MenuItem>
+              <MenuItem value="Wrocław">Wrocław</MenuItem>
+              <MenuItem value="Poznań">Poznań</MenuItem>
+              <MenuItem value="Warszawa">Warszawa</MenuItem>
+              <MenuItem value="Gdańsk">Gdańsk</MenuItem>
+            </TextField>
+          </div>
+          <div className={classes.list}>
+            {!isLoading && data.map((item) => {
+              const slug = createSlug(item.name, item.id);
 
-          return (
-            <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
-              <SightsListItem data={item} component="a" />
-            </Link>
-          );
-        })}
-        {data.length === 0
-          && (
-            <Typography>Brak wyników wyszukiwania</Typography>
-          )
-        }
-        {isLoading
-          && <Loader />
-        }
+              return (
+                <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
+                  <SightsListItem data={item} component="a" />
+                </Link>
+              );
+            })}
+            {data.length === 0
+              && (
+                <Typography>Brak wyników wyszukiwania</Typography>
+              )
+            }
+            {isLoading
+              && <Loader />
+            }
+          </div>
+        </div>
       </div>
     );
   }
