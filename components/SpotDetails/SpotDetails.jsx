@@ -119,6 +119,7 @@ SpotDetails.propTypes = {
 };
 
 SpotDetails.defaultProps = {
+  buyButton: null,
   descriptionTitle: 'Opis',
 };
 
