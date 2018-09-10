@@ -103,10 +103,15 @@ class SearchableList extends Component {
   };
 
   handleCityChange = (event) => {
+    const { city: prevCity } = this.state;
+    const city = event.target.value;
+    if (city === prevCity) {
+      return;
+    }
+
     this.setState({
-      city: event.target.value,
-      isLoading: true,
-    }, this.routerReplace);
+      city,
+    }, this.handleSearchSubmit);
   };
 
   render() {
