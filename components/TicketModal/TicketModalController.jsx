@@ -252,12 +252,8 @@ class TicketModalController extends Component {
 
     if (this.isPoolValid()) {
       if (activeStep <= steps - 1) {
-        if (activeStep === 1) {
-          if (this.isPoolSingle()) {
-            this.setStep(3);
-          } else {
-            this.setStep(2);
-          }
+        if (activeStep === 1 && this.isPoolSingle()) {
+          this.setStep(3);
         } else {
           this.nextStep();
         }
@@ -273,7 +269,7 @@ class TicketModalController extends Component {
 
     if (activeStep > 1) {
       if (activeStep === 3 && this.isPoolSingle()) {
-        this.setStep(2);
+        this.setStep(1);
       } else {
         this.prevStep();
       }
