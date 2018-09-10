@@ -108,6 +108,7 @@ const TicketModal = ({
     }) => {
       const entriesQty = getEntriesByPropName('quantity');
       const { ticketPoolDefinitions } = sightEvent;
+      const { city } = sightEvent.location || {};
 
       return (
         <Dialog
@@ -122,7 +123,7 @@ const TicketModal = ({
           </div>
           <Typography className={classes.flexText} color="textSecondary">
             <Place />
-            {`${sightEvent.name}, ${sightEvent.city}`}
+            {`${sightEvent.name}, ${city}`}
           </Typography>
           <Typography className={classes.flexText} color="textSecondary">
             <InsertInvitation />
