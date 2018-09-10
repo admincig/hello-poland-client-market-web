@@ -4,17 +4,14 @@ import getIdFromSlug from 'utils/getIdFromSlug';
 
 SightEventsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
+  const { q } = query;
 
   if (id) {
     store.dispatch(sightEventsActions.fetchItem({ id }));
+  } else if (q) {
+    store.dispatch(sightEventsActions.fetchSearchResults({ data: { searchQuery: q } }));
   } else {
-    const { q } = query;
-
-    if (q) {
-      store.dispatch(sightEventsActions.fetchSearchResults({ data: { searchQuery: q } }));
-    } else {
-      store.dispatch(sightEventsActions.fetchList());
-    }
+    store.dispatch(sightEventsActions.fetchList());
   }
 
   return {
