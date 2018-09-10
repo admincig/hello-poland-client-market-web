@@ -9,6 +9,7 @@ import Person from '@material-ui/icons/Person';
 import Place from '@material-ui/icons/Place';
 import LocalPlay from '@material-ui/icons/LocalPlay';
 import formatDate from 'utils/formatDate';
+import formatAddress from 'utils/formatAddress';
 import generateQRCodeDataURI from 'services/generateQRCodeDataURI';
 
 const styles = theme => ({
@@ -48,8 +49,7 @@ const TicketBarcode = ({
   classes, sight, buyer, date, number, name, ...props
 }) => {
   const QRCodeDataURI = generateQRCodeDataURI(number);
-
-  const { city, street, zipCode } = sight.location;
+  const address = formatAddress(sight.location);
 
   return (
     <Card {...props}>
@@ -66,7 +66,7 @@ const TicketBarcode = ({
           </div>
           <div className={classes.iconTypography}>
             <Place color="action" />
-            {`${street}, ${zipCode} ${city}`}
+            {address}
           </div>
           <div className={classes.iconTypography}>
             <LocalPlay color="action" />

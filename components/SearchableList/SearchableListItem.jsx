@@ -7,6 +7,7 @@ import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import StarScore from 'components/StarScore';
 import classNames from 'classnames';
+import formatAddress from 'utils/formatAddress';
 
 const styles = theme => ({
   root: {
@@ -21,8 +22,10 @@ const styles = theme => ({
   media: {
     height: 200,
     flex: '0 0 100%',
+    borderRadius: theme.shape.borderRadius,
     [theme.breakpoints.up('sm')]: {
       maxWidth: 200,
+      margin: 8,
     },
   },
   content: {
@@ -37,12 +40,14 @@ const styles = theme => ({
   },
 });
 
-function SightsListItem({
+function SearchableListItem({
   classes, className, data, ...props
 }) {
   const {
     lead, location, mainImage, name, score,
   } = data;
+
+  const address = formatAddress(location);
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
@@ -55,33 +60,33 @@ function SightsListItem({
           <Typography color="primary" variant="title">{name}</Typography>
           <StarScore value={score} />
         </div>
-        {location
-          && (
-            <Typography variant="caption" gutterBottom>
-              {`${location.street}, ${location.zipCode} ${location.city}`}
-            </Typography>
-          )
-        }
-        <Typography>{lead}</Typography>
+        {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
+        {lead && <Typography>{lead}</Typography>}
       </CardContent>
     </Card>
   );
 }
 
-SightsListItem.propTypes = {
+SearchableListItem.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    lead: PropTypes.string.isRequired,
-    mainImage: PropTypes.shape({}),
+    lead: PropTypes.string,
+    location: PropTypes.shape({
+      street: PropTypes.string,
+      zipCode: PropTypes.string,
+      city: PropTypes.string,
+    }).isRequired,
+    mainImage: PropTypes.shape({
+      vga: PropTypes.string,
+    }),
     name: PropTypes.string.isRequired,
     score: PropTypes.number,
   }).isRequired,
 };
 
-SightsListItem.defaultProps = {
+SearchableListItem.defaultProps = {
   className: '',
 };
 
-export default withStyles(styles)(SightsListItem);
+export default withStyles(styles)(SearchableListItem);
