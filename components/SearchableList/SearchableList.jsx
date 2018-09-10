@@ -34,6 +34,11 @@ const styles = theme => ({
   list: {
     flex: '1 1 100%',
   },
+  loader: {
+    position: 'relative',
+    textAlign: 'center',
+    marginTop: 24,
+  },
 });
 
 class SearchableList extends Component {
@@ -152,7 +157,7 @@ class SearchableList extends Component {
               )
             }
             {isLoading
-              && <Loader />
+              && <Loader className={classes.loader} />
             }
           </div>
         </div>
