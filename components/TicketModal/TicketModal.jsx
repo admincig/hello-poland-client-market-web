@@ -20,6 +20,7 @@ import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import _find from 'lodash/find';
 import format from 'date-fns/format';
+import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 // TODO: import from commons
 import TicketModalController from './TicketModalController';
 import EntryPickerView from './EntryPickerView';
@@ -136,12 +137,16 @@ const TicketModal = ({
                   <Calendar
                     date={date || new Date()}
                     onChange={handleDateChange}
+                    shouldDisableDate={dateToCheck => (
+                      !isInPoolScope(ticketPoolDefinitions, dateToCheck)
+                    )}
                   />
                 </div>
               )
             }
             {activeStep === 2
               && (
+                // TODO: fetch available pools from API
                 <List>
                   {ticketPoolDefinitions.map(({ name, startDate, id }) => (
                     <ListItem
