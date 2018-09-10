@@ -11,17 +11,17 @@ import TicketModal from 'components/TicketModal';
 import Router from 'next/router';
 
 // TODO: remove this mock when agreements will be available in API
-// const AGREEMENTS = [
-//   {
-//     id: 1,
-//     text: `Akceptuję regulamin 1. {link} Jest to bardzo długi regulamin,
-// bo ma więcej niż jedną linijkę tekstu.`,
-//     linkUrl: 'https://hello-poland.pl',
-//     linkText: 'Regulamin',
-//     required: true,
-//   },
-//   { id: 2, text: 'Akceptuję regulamin 2', required: false },
-// ];
+const AGREEMENTS = [
+  {
+    id: 1,
+    text: `Akceptuję regulamin 1. {link} Jest to bardzo długi regulamin,
+bo ma więcej niż jedną linijkę tekstu.`,
+    linkUrl: 'https://hello-poland.pl',
+    linkText: 'Regulamin',
+    required: true,
+  },
+  { id: 2, text: 'Akceptuję regulamin 2', required: false },
+];
 
 class SightEvents extends Component {
   state = {
@@ -64,7 +64,10 @@ class SightEvents extends Component {
                     open
                     onClose={this.closeTicketModal}
                     onSubmit={this.handleTicketSubmit}
-                    sightEvent={sightEvent}
+                    sightEvent={{
+                      ...sightEvent,
+                      agreements: sightEvent.agreements || AGREEMENTS,
+                    }}
                   />
                 )
               }
