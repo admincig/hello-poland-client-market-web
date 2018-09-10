@@ -51,15 +51,16 @@ class SightEvents extends Component {
   render() {
     const { id, sightEvent } = this.props;
     const { openTicketModal } = this.state;
+    const BuyButton = <Button onClick={this.openTicketModal} variant="contained" color="primary">Kup bilet</Button>;
 
     return (
       <Layout>
         {(sightEvent && sightEvent.id === id)
           ? (
             <React.Fragment>
-              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" buyButton={BuyButton} />
               <SectionTitle>Bilety</SectionTitle>
-              <Button onClick={this.openTicketModal} variant="contained" color="primary">Kup bilet</Button>
+              {BuyButton}
               {openTicketModal
                 && (
                   <TicketModal

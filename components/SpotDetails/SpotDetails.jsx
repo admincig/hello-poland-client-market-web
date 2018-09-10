@@ -16,6 +16,9 @@ const styles = ({
     padding: [[16, 0]],
     flexWrap: 'wrap',
   },
+  title: {
+    flex: '0 1 500px',
+  },
   score: {
     flex: '0 0 auto',
     padding: [[8, 0]],
@@ -70,7 +73,7 @@ const openingHoursMock = [
 ];
 
 const SpotDetails = ({
-  classes, data, descriptionTitle, ...props
+  classes, data, descriptionTitle, buyButton, ...props
 }) => {
   const {
     lead, description, name, location, mainImage, email, phone, score,
@@ -80,8 +83,9 @@ const SpotDetails = ({
   return (
     <div {...props}>
       <div className={classes.header}>
-        <Typography variant="headline" color="primary">{name}</Typography>
+        <Typography variant="headline" color="primary" className={classes.title}>{name}</Typography>
         <StarScore value={score} className={classes.score} />
+        {buyButton && buyButton}
       </div>
       {lead && <Typography gutterBottom>{lead}</Typography>}
       <div className={classes.imageContainer}>
@@ -111,6 +115,7 @@ SpotDetails.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   data: PropTypes.shape({}).isRequired,
   descriptionTitle: PropTypes.string,
+  buyButton: PropTypes.node,
 };
 
 SpotDetails.defaultProps = {
