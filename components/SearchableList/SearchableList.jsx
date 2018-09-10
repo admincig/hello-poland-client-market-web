@@ -22,9 +22,14 @@ const styles = theme => ({
   filters: {
     flex: '0 0 200px',
     paddingBottom: 16,
+    paddingRight: 8,
     [theme.breakpoints.down('sm')]: {
       flex: 'none',
     },
+  },
+  select: {
+    width: '100%',
+    maxWidth: 200,
   },
   list: {
     flex: '1 1 100%',
@@ -119,6 +124,7 @@ class SearchableList extends Component {
             <Typography variant="subheading" color="primary" gutterBottom>Filtry</Typography>
             <TextField
               select
+              className={classes.select}
               value={city}
               label="Miasto"
               onChange={this.handleCityChange}
