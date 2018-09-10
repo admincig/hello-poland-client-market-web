@@ -5,9 +5,8 @@ import classNames from 'classnames';
 
 const styles = {
   root: {
-    paddingTop: 72,
     width: '100%',
-    padding: [[0, 8]],
+    padding: [[72, 8, 8]],
     margin: '0 auto',
     maxWidth: 1200,
   },
