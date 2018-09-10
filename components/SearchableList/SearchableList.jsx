@@ -12,6 +12,15 @@ import MenuItem from '@material-ui/core/MenuItem';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
+const CITIES = [
+  { value: '', label: 'Wszystkie' },
+  { value: 'Warszawa', label: 'Warszawa' },
+  { value: 'Gdańsk', label: 'Gdańsk' },
+  { value: 'Wrocław', label: 'Wrocław' },
+  { value: 'Kraków', label: 'Kraków' },
+  { value: 'Poznań', label: 'Poznań' },
+];
+
 const styles = theme => ({
   content: {
     display: 'flex',
@@ -145,11 +154,9 @@ class SearchableList extends Component {
               }}
               onChange={this.handleCityChange}
             >
-              <MenuItem value="">Wszystkie</MenuItem>
-              <MenuItem value="Wrocław">Wrocław</MenuItem>
-              <MenuItem value="Poznań">Poznań</MenuItem>
-              <MenuItem value="Warszawa">Warszawa</MenuItem>
-              <MenuItem value="Gdańsk">Gdańsk</MenuItem>
+              {CITIES.map(({ value, label }) => (
+                <MenuItem value={value} key={value}>{label}</MenuItem>
+              ))}
             </TextField>
           </div>
           <div className={classes.list}>
