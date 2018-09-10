@@ -303,6 +303,12 @@ class TicketModalController extends Component {
     }));
   };
 
+  handlePoolChange = (poolId) => {
+    this.setState({
+      poolId,
+    });
+  };
+
   render() {
     const { children, ...props } = this.props;
 
@@ -317,6 +323,7 @@ class TicketModalController extends Component {
       handleAgreementChange: this.handleAgreementChange,
       handleEntryChange: this.handleEntryChange,
       handleDateChange: this.handleDateChange,
+      handlePoolChange: this.handlePoolChange,
       handlePrevButtonClick: this.handlePrevButtonClick,
       handleNextButtonClick: this.handleNextButtonClick,
       getEntriesByPropName: this.getEntriesByPropName,
