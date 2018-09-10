@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import format from 'date-fns/format';
 import _find from 'lodash/find';
 import _uniqBy from 'lodash/uniqBy';
+import getClosestEventDate from '@hello-poland/commons/utils/ticket-pool-parser/getClosestEventDate';
 
 class TicketModalController extends Component {
   constructor(props) {
@@ -40,15 +41,9 @@ class TicketModalController extends Component {
     const { sightEvent } = this.props;
     const { ticketPoolDefinitions } = sightEvent;
 
-    const isPoolValid = this.isPoolValid();
-    const isPoolSingle = this.isPoolSingle();
-    const isPoolCyclic = this.isPoolCyclic(ticketPoolDefinitions[0].id);
+    const closestEventData = new Date(getClosestEventDate(ticketPoolDefinitions));
 
-    if (isPoolValid && isPoolSingle && !isPoolCyclic) {
-      return new Date(ticketPoolDefinitions[0].startDate);
-    }
-
-    return new Date(ticketPoolDefinitions[0].startDate);
+    return closestEventData;
   };
 
   getInitialEntries = (cartItem) => {
