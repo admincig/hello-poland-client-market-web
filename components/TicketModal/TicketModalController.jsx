@@ -158,9 +158,9 @@ class TicketModalController extends Component {
 
   isPoolCyclic = (poolId) => {
     const { sightEvent: { ticketPoolDefinitions } } = this.props;
-    const poolDefinitions = _find(ticketPoolDefinitions, { id: +poolId });
+    const poolDefinition = _find(ticketPoolDefinitions, { id: +poolId });
 
-    return !!(poolDefinitions && poolDefinitions.frequencyData);
+    return !!(poolDefinition && poolDefinition.frequencyData);
   };
 
   isPoolSingle = () => {
