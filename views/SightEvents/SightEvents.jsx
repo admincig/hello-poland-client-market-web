@@ -8,6 +8,7 @@ import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
+import SectionTitle from 'components/SectionTitle';
 import Router from 'next/router';
 
 // TODO: remove this mock when agreements will be available in API
@@ -57,6 +58,7 @@ class SightEvents extends Component {
           ? (
             <React.Fragment>
               <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+              <SectionTitle>Bilety</SectionTitle>
               <Button onClick={this.openTicketModal} variant="contained" color="primary">Kup bilet</Button>
               {openTicketModal
                 && (
