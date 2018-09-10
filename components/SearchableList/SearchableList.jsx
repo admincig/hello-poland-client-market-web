@@ -12,17 +12,24 @@ import MenuItem from '@material-ui/core/MenuItem';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
-const styles = {
+const styles = theme => ({
   content: {
     display: 'flex',
+    [theme.breakpoints.down('sm')]: {
+      flexDirection: 'column',
+    },
   },
   filters: {
     flex: '0 0 200px',
+    paddingBottom: 16,
+    [theme.breakpoints.down('sm')]: {
+      flex: 'none',
+    },
   },
   list: {
     flex: '1 1 100%',
   },
-};
+});
 
 class SearchableList extends Component {
   constructor(props) {
