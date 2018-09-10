@@ -25,7 +25,7 @@ const MENU_ITEMS = [
     label: 'Atrakcje', href: '/sights', Icon: Place,
   },
   {
-    label: 'Wydarzenia', href: '/sight-events', Icon: CalendarToday, disabled: true,
+    label: 'Wydarzenia', href: '/sight-events', Icon: CalendarToday,
   },
   {
     label: 'Stwórz swój pakiet', href: '/pack', Icon: GroupAdd, disabled: true,

@@ -8,6 +8,7 @@ import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
+import SearchableList from 'components/SearchableList';
 import SectionTitle from 'components/SectionTitle';
 import Router from 'next/router';
 
@@ -49,35 +50,46 @@ class SightEvents extends Component {
   };
 
   render() {
-    const { id, sightEvent } = this.props;
+    const { id, sightEvent, sightEvents } = this.props;
     const { openTicketModal } = this.state;
     const BuyButton = <Button onClick={this.openTicketModal} variant="contained" color="primary">Kup bilet</Button>;
 
+    let viewComponent;
+
+    if (id) {
+      if (sightEvent && sightEvent.id === id) {
+        viewComponent = (
+          <React.Fragment>
+            <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" buyButton={BuyButton} />
+            <SectionTitle>Bilety</SectionTitle>
+            {BuyButton}
+            {openTicketModal
+              && (
+                <TicketModal
+                  open
+                  onClose={this.closeTicketModal}
+                  sightEvent={{
+                    ...sightEvent,
+                    agreements: sightEvent.agreements || AGREEMENTS,
+                  }}
+                  onSubmit={this.handleTicketSubmit}
+                />
+              )
+            }
+          </React.Fragment>
+        );
+      } else {
+        viewComponent = <Loader />;
+      }
+    } else {
+      viewComponent = (
+        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" />
+      );
+    }
+
     return (
       <Layout>
-        {(sightEvent && sightEvent.id === id)
-          ? (
-            <React.Fragment>
-              <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" buyButton={BuyButton} />
-              <SectionTitle>Bilety</SectionTitle>
-              {BuyButton}
-              {openTicketModal
-                && (
-                  <TicketModal
-                    open
-                    onClose={this.closeTicketModal}
-                    onSubmit={this.handleTicketSubmit}
-                    sightEvent={{
-                      ...sightEvent,
-                      agreements: sightEvent.agreements || AGREEMENTS,
-                    }}
-                  />
-                )
-              }
-            </React.Fragment>
-          )
-          : <Loader />
-        }
+        {viewComponent}
       </Layout>
     );
   }
@@ -87,6 +99,7 @@ SightEvents.propTypes = {
   addTicketToCart: PropTypes.func.isRequired,
   id: PropTypes.number,
   sightEvent: PropTypes.shape({}).isRequired,
+  sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 SightEvents.defaultProps = {
@@ -96,6 +109,7 @@ SightEvents.defaultProps = {
 
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
+  sightEvents: sightEventsSelectors.getSightEvents(state),
 });
 
 const mapDispatchToProps = {
