@@ -296,6 +296,8 @@ class TicketModalController extends Component {
   handlePoolChange = (poolId) => {
     this.setState({
       poolId,
+      // clear entries on pool change
+      entries: {},
     });
   };
 
