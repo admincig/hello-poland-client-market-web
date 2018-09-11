@@ -4,6 +4,7 @@ import { compose } from 'redux';
 import { connect } from 'react-redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
+import SuggestedEvents from 'components/SuggestedEvents';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
@@ -13,7 +14,6 @@ import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/s
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
 import CartTicket from './components/CartTicket';
-import SuggestedEvents from './components/SuggestedEvents';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
 
 const styles = {
