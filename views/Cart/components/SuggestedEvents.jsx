@@ -16,6 +16,10 @@ const styles = {
   root: {
 
   },
+  card: {
+    display: 'block',
+    textDecoration: 'none',
+  },
   cardMedia: {
     height: 200,
   },
@@ -47,21 +51,19 @@ class SuggestedEvents extends Component {
 
             return (
               <Grid item key={id} lg={4}>
-                <Card>
-                  <CardMedia
-                    className={classes.cardMedia}
-                    image={imageUrl}
-                  />
-                  <EventCardContent data={event} />
-                  <CardActions disableActionSpacing>
-                    <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
+                <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
+                  <Card component="a" className={classes.card}>
+                    <CardMedia
+                      className={classes.cardMedia}
+                      image={imageUrl}
+                    />
+                    <EventCardContent data={event} />
+                    <CardActions disableActionSpacing>
                       <Button color="primary">Dodaj do koszyka</Button>
-                    </Link>
-                    <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
-                      <Button component="a">Szczegóły</Button>
-                    </Link>
-                  </CardActions>
-                </Card>
+                      <Button>Szczegóły</Button>
+                    </CardActions>
+                  </Card>
+                </Link>
               </Grid>
             );
           })}
