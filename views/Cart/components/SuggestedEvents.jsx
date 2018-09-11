@@ -40,14 +40,14 @@ class SuggestedEvents extends Component {
         <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
         <Grid container spacing={16}>
           {events.map((event) => {
-            const { id } = event;
-
+            const { id, name, mainImage } = event;
+            const imageUrl = mainImage && mainImage.vga ? mainImage.vga : '/static/images/photo-placeholder.png';
             return (
               <Grid item key={event.id} lg={4}>
                 <Card>
                   <CardMedia
                     className={classes.cardMedia}
-                    image={event.mainImage.vga}
+                    image={imageUrl}
                   />
                   <EventCardContent data={event} />
                   <CardActions disableActionSpacing>
