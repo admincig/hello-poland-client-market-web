@@ -10,6 +10,7 @@ import Button from '@material-ui/core/Button';
 import EventCardContent from 'components/EventCard/EventCardContent';
 import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
+import createSlug from 'utils/createSlug';
 
 const styles = {
   root: {
@@ -42,8 +43,10 @@ class SuggestedEvents extends Component {
           {events.map((event) => {
             const { id, name, mainImage } = event;
             const imageUrl = mainImage && mainImage.vga ? mainImage.vga : '/static/images/photo-placeholder.png';
+            const slug = createSlug(name, id);
+
             return (
-              <Grid item key={event.id} lg={4}>
+              <Grid item key={id} lg={4}>
                 <Card>
                   <CardMedia
                     className={classes.cardMedia}
@@ -51,8 +54,10 @@ class SuggestedEvents extends Component {
                   />
                   <EventCardContent data={event} />
                   <CardActions disableActionSpacing>
-                    <Button color="primary" onClick={() => this.handleButButtonClick(event.id)}>Dodaj do koszyka</Button>
-                    <Link href={`/sight-events?id=${id}`} as={`/sight-events/${id}`} passHref prefetch>
+                    <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
+                      <Button color="primary">Dodaj do koszyka</Button>
+                    </Link>
+                    <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
                       <Button component="a">Szczegóły</Button>
                     </Link>
                   </CardActions>
