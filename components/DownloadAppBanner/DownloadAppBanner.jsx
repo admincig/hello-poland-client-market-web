@@ -6,6 +6,8 @@ import Button from '@material-ui/core/Button';
 import IconButton from '@material-ui/core/IconButton';
 import Close from '@material-ui/icons/Close';
 import consoleError from 'utils/consoleError';
+import isIOS from 'utils/isIOS';
+import isAndroid from 'utils/isAndroid';
 import config from 'config';
 
 const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config.public;
@@ -28,8 +30,15 @@ const styles = theme => ({
   },
 });
 
-const DownloadAppBanner = ({ classes, onClose }) => {
+const DownloadAppBanner = ({ classes, onClose, userAgent }) => {
   const storeUrl = mobileAppLinks && mobileAppLinks.appleStore;
+
+  const iOS = isIOS(userAgent);
+  const android = isAndroid(userAgent);
+
+  if (!iOS && !android) {
+    return null;
+  }
 
   return (
     <div className={classes.root}>
@@ -45,6 +54,7 @@ const DownloadAppBanner = ({ classes, onClose }) => {
 DownloadAppBanner.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   onClose: PropTypes.func.isRequired,
+  userAgent: PropTypes.string.isRequired,
 };
 
 DownloadAppBanner.defaultProps = {};
