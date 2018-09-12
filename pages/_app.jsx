@@ -4,6 +4,7 @@ import JssProvider from 'react-jss/lib/JssProvider';
 import { MuiThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import NProgressBar from '@material-ui/docs/NProgressBar';
+import DownloadAppBanner from 'components/DownloadAppBanner';
 import NProgress from 'nprogress';
 import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
@@ -24,6 +25,10 @@ Router.onRouteChangeError = () => {
 
 
 class MyApp extends App {
+  state = {
+    showDownloadAppBanner: true,
+  };
+
   constructor(props, context) {
     super(props, context);
     this.pageContext = this.props.pageContext || getPageContext();
@@ -39,8 +44,15 @@ class MyApp extends App {
     }
   }
 
+  handleDownloadAppClose = () => {
+    this.setState({
+      showDownloadAppBanner: false,
+    });
+  };
+
   render() {
     const { Component, pageProps, reduxStore } = this.props;
+    const { showDownloadAppBanner } = this.state;
 
     return (
       <Container>
@@ -63,6 +75,7 @@ class MyApp extends App {
               {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
               <Component pageContext={this.pageContext} {...pageProps} />
+              {showDownloadAppBanner && <DownloadAppBanner onClose={this.handleDownloadAppClose} />}
             </MuiThemeProvider>
           </JssProvider>
         </Provider>
