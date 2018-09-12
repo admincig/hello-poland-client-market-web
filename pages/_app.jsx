@@ -10,6 +10,7 @@ import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import { Provider } from 'react-redux';
+import isIOS from 'utils/isIOS';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -25,13 +26,28 @@ Router.onRouteChangeError = () => {
 
 
 class MyApp extends App {
-  state = {
-    showDownloadAppBanner: true,
+  static getInitialProps = (appContext) => {
+    const { req } = appContext.ctx;
+
+    const userAgent = req
+      ? req.headers['user-agent']
+      : navigator.userAgent;
+
+    return {
+      userAgent,
+    };
   };
 
   constructor(props, context) {
     super(props, context);
     this.pageContext = this.props.pageContext || getPageContext();
+    const { userAgent } = props;
+
+    const iOS = isIOS(userAgent);
+
+    this.state = {
+      showDownloadAppBanner: iOS && true,
+    };
   }
 
   pageContext = null;
