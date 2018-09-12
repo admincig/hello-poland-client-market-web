@@ -1,23 +1,46 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
+import IconButton from '@material-ui/core/IconButton';
+import Close from '@material-ui/icons/Close';
+import consoleError from 'utils/consoleError';
+import config from 'config';
 
-const styles = {
+const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config;
+
+const styles = theme => ({
   root: {
     position: 'fixed',
     bottom: 0,
     left: 0,
     right: 0,
-    height: 50,
-    backgroundColor: 'white',
+    height: 100,
+    backgroundColor: theme.palette.background.default,
+    padding: [[16, 8, 8]],
+    boxShadow: theme.shadows[15],
   },
-};
+  closeButton: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+  },
+});
 
-const DownloadAppBanner = ({ classes, onClose }) => (
-  <div className={classes.root} onClick={onClose}>
-    Download app
-  </div>
-);
+const DownloadAppBanner = ({ classes, onClose }) => {
+  const storeUrl = mobileAppLinks && mobileAppLinks.appleStore;
+
+  return (
+    <div className={classes.root}>
+      <Typography variant="subheading">Aplikacja Hello Poland</Typography>
+      <Button color="primary" href={storeUrl}>Pobierz</Button>
+      <IconButton className={classes.closeButton} onClick={onClose}>
+        <Close />
+      </IconButton>
+    </div>
+  );
+};
 
 DownloadAppBanner.propTypes = {
   classes: PropTypes.shape({}).isRequired,
