@@ -8,7 +8,7 @@ import Close from '@material-ui/icons/Close';
 import consoleError from 'utils/consoleError';
 import config from 'config';
 
-const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config;
+const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config.public;
 
 const styles = theme => ({
   root: {
