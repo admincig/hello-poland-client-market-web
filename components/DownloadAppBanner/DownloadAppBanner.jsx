@@ -31,14 +31,14 @@ const styles = theme => ({
 });
 
 const DownloadAppBanner = ({ classes, onClose, userAgent }) => {
-  const storeUrl = mobileAppLinks && mobileAppLinks.appleStore;
-
   const iOS = isIOS(userAgent);
   const android = isAndroid(userAgent);
 
   if (!iOS && !android) {
     return null;
   }
+
+  const storeUrl = (mobileAppLinks || {})[iOS ? 'appleStore' : 'googlePlay'];
 
   return (
     <div className={classes.root}>
