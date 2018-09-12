@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {Component} from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
@@ -30,30 +30,50 @@ const styles = theme => ({
   },
 });
 
-const DownloadAppBanner = ({ classes, onClose, userAgent }) => {
-  const iOS = isIOS(userAgent);
-  const android = isAndroid(userAgent);
+class DownloadAppBanner extends Component {
+  constructor(props) {
+    super(props);
 
-  if (!iOS && !android) {
-    return null;
+    const { userAgent } = this.props;
+
+    this.iOS = isIOS(userAgent);
+    this.android = isAndroid(userAgent);
+
+    this.state = {
+      open: this.iOS || this.android,
+    };
   }
 
-  const storeUrl = (mobileAppLinks || {})[iOS ? 'appleStore' : 'googlePlay'];
+  handleCloseButtonClick = () => {
+    this.setState({
+      open: false,
+    });
+  };
 
-  return (
-    <div className={classes.root}>
-      <Typography variant="subheading">Aplikacja Hello Poland</Typography>
-      <Button color="primary" href={storeUrl}>Pobierz</Button>
-      <IconButton className={classes.closeButton} onClick={onClose}>
-        <Close />
-      </IconButton>
-    </div>
-  );
-};
+  render() {
+    const { classes } = this.props;
+    const { open } = this.state;
+
+    if (!open) {
+      return null;
+    }
+
+    const storeUrl = (mobileAppLinks || {})[this.iOS ? 'appleStore' : 'googlePlay'];
+    return (
+      <div className={classes.root}>
+        <Typography variant="subheading">Aplikacja Hello Poland</Typography>
+        <Button color="primary" href={storeUrl}>Pobierz</Button>
+        <IconButton className={classes.closeButton} onClick={this.handleCloseButtonClick}>
+          <Close />
+        </IconButton>
+      </div>
+    );
+  }
+}
 
 DownloadAppBanner.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  onClose: PropTypes.func.isRequired,
+  // onClose: PropTypes.func.isRequired,
   userAgent: PropTypes.string.isRequired,
 };
 

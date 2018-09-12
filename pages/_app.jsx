@@ -27,10 +27,6 @@ Router.onRouteChangeError = () => {
 
 
 class MyApp extends App {
-  state = {
-    showDownloadAppBanner: true,
-  };
-
   static async getInitialProps({ Component, ctx }) {
     let pageProps = {};
 
@@ -58,17 +54,10 @@ class MyApp extends App {
     }
   }
 
-  handleDownloadAppClose = () => {
-    this.setState({
-      showDownloadAppBanner: false,
-    });
-  };
-
   render() {
-    const { Component, pageProps, reduxStore, userAgent } = this.props;
-    const { showDownloadAppBanner } = this.state;
-
-    console.log(userAgent);
+    const {
+      Component, pageProps, reduxStore, userAgent,
+    } = this.props;
 
     return (
       <Container>
@@ -91,7 +80,7 @@ class MyApp extends App {
               {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
               <Component pageContext={this.pageContext} {...pageProps} />
-              {showDownloadAppBanner && <DownloadAppBanner onClose={this.handleDownloadAppClose} userAgent={userAgent} />}
+              <DownloadAppBanner userAgent={userAgent} />
             </MuiThemeProvider>
           </JssProvider>
         </Provider>
