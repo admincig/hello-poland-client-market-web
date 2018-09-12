@@ -18,10 +18,23 @@ const styles = theme => ({
     bottom: 0,
     left: 0,
     right: 0,
-    height: 100,
     backgroundColor: theme.palette.background.default,
-    padding: [[16, 8, 8]],
+    padding: 8,
     boxShadow: theme.shadows[15],
+    display: 'flex',
+  },
+  content: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+  },
+  logo: {
+    backgroundImage: 'url(/static/images/logo.png)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    width: 72,
+    height: 72,
+    marginRight: 8,
   },
   closeButton: {
     position: 'absolute',
@@ -61,8 +74,12 @@ class DownloadAppBanner extends Component {
     const storeUrl = (mobileAppLinks || {})[this.iOS ? 'appleStore' : 'googlePlay'];
     return (
       <div className={classes.root}>
-        <Typography variant="subheading">Aplikacja Hello Poland</Typography>
-        <Button color="primary" href={storeUrl}>Pobierz</Button>
+        <div className={classes.logo} />
+        <div className={classes.content}>
+          <Typography variant="subheading">Aplikacja Hello Poland</Typography>
+          <Typography>Kupuj taniej, zwiedzaj łatwiej!</Typography>
+          <Button color="primary" href={storeUrl}>Zainstaluj</Button>
+        </div>
         <IconButton className={classes.closeButton} onClick={this.handleCloseButtonClick}>
           <Close />
         </IconButton>
