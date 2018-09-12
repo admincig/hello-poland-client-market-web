@@ -10,7 +10,6 @@ import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import { Provider } from 'react-redux';
-import isIOS from 'utils/isIOS';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -26,28 +25,30 @@ Router.onRouteChangeError = () => {
 
 
 class MyApp extends App {
-  static getInitialProps = (appContext) => {
-    const { req } = appContext.ctx;
+  state = {
+    showDownloadAppBanner: true,
+  };
 
-    const userAgent = req
-      ? req.headers['user-agent']
+  static async getInitialProps({ Component, ctx }) {
+    let pageProps = {};
+
+    if (Component.getInitialProps) {
+      pageProps = await Component.getInitialProps(ctx);
+    }
+
+    const userAgent = ctx.req
+      ? ctx.req.headers['user-agent']
       : navigator.userAgent;
 
     return {
+      pageProps,
       userAgent,
     };
-  };
+  }
 
   constructor(props, context) {
     super(props, context);
     this.pageContext = this.props.pageContext || getPageContext();
-    const { userAgent } = props;
-
-    const iOS = isIOS(userAgent);
-
-    this.state = {
-      showDownloadAppBanner: iOS && true,
-    };
   }
 
   pageContext = null;
@@ -67,8 +68,10 @@ class MyApp extends App {
   };
 
   render() {
-    const { Component, pageProps, reduxStore } = this.props;
+    const { Component, pageProps, reduxStore, userAgent } = this.props;
     const { showDownloadAppBanner } = this.state;
+
+    console.log(userAgent);
 
     return (
       <Container>
@@ -91,7 +94,7 @@ class MyApp extends App {
               {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
               <Component pageContext={this.pageContext} {...pageProps} />
-              {showDownloadAppBanner && <DownloadAppBanner onClose={this.handleDownloadAppClose} />}
+              {showDownloadAppBanner && <DownloadAppBanner onClose={this.handleDownloadAppClose} userAgent={userAgent} />}
             </MuiThemeProvider>
           </JssProvider>
         </Provider>
