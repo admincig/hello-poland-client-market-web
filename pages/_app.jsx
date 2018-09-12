@@ -1,5 +1,6 @@
 import React from 'react';
 import App, { Container } from 'next/app';
+import { compose } from 'redux';
 import JssProvider from 'react-jss/lib/JssProvider';
 import { MuiThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -9,6 +10,7 @@ import NProgress from 'nprogress';
 import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
+import withUserAgent from 'services/withUserAgent';
 import { Provider } from 'react-redux';
 
 Router.onRouteChangeStart = () => {
@@ -36,13 +38,8 @@ class MyApp extends App {
       pageProps = await Component.getInitialProps(ctx);
     }
 
-    const userAgent = ctx.req
-      ? ctx.req.headers['user-agent']
-      : navigator.userAgent;
-
     return {
       pageProps,
-      userAgent,
     };
   }
 
@@ -103,4 +100,7 @@ class MyApp extends App {
   }
 }
 
-export default withReduxStore(MyApp);
+export default compose(
+  withReduxStore,
+  withUserAgent,
+)(MyApp);
