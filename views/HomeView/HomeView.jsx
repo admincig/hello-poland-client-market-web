@@ -1,17 +1,19 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import EventList from 'components/EventList/EventList';
+import { translate } from 'react-i18next';
 
 
-function HomeView({ sights, sightEvents }) {
+function HomeView({ sights, sightEvents, t }) {
   return (
     <Layout>
-      <EventList list={sights} title="Atrakcje" path="/sights" />
-      <EventList list={sightEvents} title="Wydarzenia" path="/sight-events" />
+      <EventList list={sights} title={t('common:sights')} path="/sights" />
+      <EventList list={sightEvents} title={t('common:sightEvents')} path="/sight-events" />
     </Layout>
   );
 }
@@ -26,4 +28,7 @@ const mapStateToProps = state => ({
   sightEvents: sightEventsSelectors.getSightEvents(state),
 });
 
-export default connect(mapStateToProps)(HomeView);
+export default compose(
+  connect(mapStateToProps),
+  translate(),
+)(HomeView);

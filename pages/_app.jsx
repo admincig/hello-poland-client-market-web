@@ -9,6 +9,10 @@ import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import { Provider } from 'react-redux';
+import { translate } from 'react-i18next';
+import i18n from 'services/i18n';
+
+translate.setI18n(i18n);
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
