@@ -1,6 +1,10 @@
 {
   "common": {
+    "home": "Główna",
+    "inspirations": "Inspiracje",
+    "pack": "Stwórz swój pakiet",
     "sights": "Atrakcje",
-    "sightEvents": "Wydarzenia"
+    "sightEvents": "Wydarzenia",
+    "tickets": "Bilety"
   }
 }

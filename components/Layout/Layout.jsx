@@ -13,22 +13,22 @@ import MenuDrawer from './MenuDrawer';
 
 const MENU_ITEMS = [
   {
-    label: 'Główna', href: '/', Icon: Home,
+    label: 'common:home', href: '/', Icon: Home,
   },
   {
-    label: 'Inspiracje', href: '/inspirations', Icon: LocalPlay, disabled: true,
+    label: 'common:inspirations', href: '/inspirations', Icon: LocalPlay, disabled: true,
   },
   {
-    label: 'Bilety', href: '/tickets', Icon: LocalOffer,
+    label: 'common:tickets', href: '/tickets', Icon: LocalOffer,
   },
   {
-    label: 'Atrakcje', href: '/sights', Icon: Place,
+    label: 'common:sights', href: '/sights', Icon: Place,
   },
   {
-    label: 'Wydarzenia', href: '/sight-events', Icon: CalendarToday,
+    label: 'common:sightEvents', href: '/sight-events', Icon: CalendarToday,
   },
   {
-    label: 'Stwórz swój pakiet', href: '/pack', Icon: GroupAdd, disabled: true,
+    label: 'common:pack', href: '/pack', Icon: GroupAdd, disabled: true,
   },
 ];
 
