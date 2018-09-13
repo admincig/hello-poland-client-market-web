@@ -100,9 +100,9 @@ class Header extends Component {
           <TextField
             className={classes.languageSelect}
             select
-            value={i18next.language.split('-')[0]}
-            onChange={({ target: { value } }) => {
-              debugger;
+            // handle es-US-like languages better
+            value={(i18next.language || '').split('-')[0]}
+            onChange={() => {
               window.location.reload();
             }}
           >
