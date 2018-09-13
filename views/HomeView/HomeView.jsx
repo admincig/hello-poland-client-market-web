@@ -12,8 +12,8 @@ import { translate } from 'react-i18next';
 function HomeView({ sights, sightEvents, t }) {
   return (
     <Layout>
-      <EventList list={sights} title={t('common:sights')} path="/sights" />
-      <EventList list={sightEvents} title={t('common:sightEvents')} path="/sight-events" />
+      <EventList t={t} list={sights} title={t('common:sights')} path="/sights" />
+      <EventList t={t} list={sightEvents} title={t('common:sightEvents')} path="/sight-events" />
     </Layout>
   );
 }
