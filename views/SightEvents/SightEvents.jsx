@@ -80,7 +80,7 @@ class SightEvents extends Component {
       }
     } else {
       viewComponent = (
-        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" />
+        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="common:sightEvents" />
       );
     }
 

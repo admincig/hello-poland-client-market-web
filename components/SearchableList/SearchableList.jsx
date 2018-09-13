@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
+import { translate } from 'react-i18next';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
@@ -61,13 +62,13 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title,
+      classes, data, prefixUrl, title, t,
     } = this.props;
     const { searchQuery, isLoading } = this.state;
 
     return (
       <div className={classes.root}>
-        {title && <Typography variant="headline" color="primary" gutterBottom>{title}</Typography>}
+        {title && <Typography variant="headline" color="primary" gutterBottom>{t(title)}</Typography>}
         <Search
           value={searchQuery}
           onChange={this.handleSearchInputChange}
@@ -85,7 +86,7 @@ class SearchableList extends Component {
         })}
         {data.length === 0
           && (
-            <Typography>Brak wyników wyszukiwania</Typography>
+            <Typography>{t('common:noResults')}</Typography>
           )
         }
         {isLoading
@@ -114,4 +115,5 @@ SearchableList.defaultProps = {
 export default compose(
   withStyles(styles),
   withRouter,
+  translate(),
 )(SearchableList);
