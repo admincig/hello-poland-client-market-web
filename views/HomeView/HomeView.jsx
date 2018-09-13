@@ -21,6 +21,7 @@ function HomeView({ sights, sightEvents, t }) {
 HomeView.propTypes = {
   sights: PropTypes.arrayOf(PropTypes.object).isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 const mapStateToProps = state => ({
