@@ -10,9 +10,20 @@ export default ({ redirectURL } = { redirectURL: '/login' }) => (View) => {
       const { isAuthenticated } = this.props;
 
       if (!isAuthenticated) {
-        Router.push(redirectURL);
+        this.redirect();
       }
     }
+
+    componentDidUpdate() {
+      const { isAuthenticated } = this.props;
+      if (!isAuthenticated) {
+        this.redirect();
+      }
+    }
+
+    redirect = () => {
+      Router.push(redirectURL);
+    };
 
     render() {
       return <View {...this.props} />;
