@@ -53,7 +53,7 @@ class SightEvents extends Component {
       if (sightEvent && sightEvent.id === id) {
         viewComponent = (
           <React.Fragment>
-            <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" />
+            <SpotDetails data={sightEvent} descriptionTitle="common:sightEventDescription" />
             <Tickets
               ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
               onBuyButtonClick={this.handleBuyButtonClick}

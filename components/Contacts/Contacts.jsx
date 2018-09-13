@@ -1,13 +1,14 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Typography from '@material-ui/core/Typography';
+import { translate } from 'react-i18next';
 import SectionTitle from '../SectionTitle/SectionTitle';
 
 const Contacts = ({
-  location, phone, email, ...props
+  location, phone, email, t, tReady, ...props
 }) => (
   <div {...props}>
-    <SectionTitle>Informacje ogólne</SectionTitle>
+    <SectionTitle>{t('common:generalInformation')}</SectionTitle>
     <Typography>{location.street}</Typography>
     <Typography>
       {location.zipCode}
@@ -31,4 +32,4 @@ Contacts.defaultProps = {
   phone: '',
 };
 
-export default Contacts;
+export default translate()(Contacts);

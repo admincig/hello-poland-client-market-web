@@ -1,15 +1,28 @@
 {
   "common": {
+    "closed": "Nieczynne",
+    "days": {
+      "monday": "Poniedziałek",
+      "tuesday": "Wtorek",
+      "wednesday": "Środa",
+      "thursday": "Czwartek",
+      "friday": "Piątek",
+      "saturday": "Sobota",
+      "sunday": "Niedziela"
+    },
+    "generalInformation": "Informacje ogólne",
     "home": "Główna",
     "inspirations": "Inspiracje",
     "logIn": "Zaloguj",
     "logOut": "Wyloguj",
     "noResults": "Brak wyników wyszukiwania",
     "openMenu": "Otwórz menu",
+    "openingHours": "Godziny otwarcia",
     "pack": "Stwórz swój pakiet",
     "seeAll": "Zobacz wszystkie",
     "sights": "Atrakcje",
     "sightEvents": "Wydarzenia",
+    "sightEventDescription": "Opis wydarzenia",
     "search": "Szukaj",
     "settings": "Ustawienia",
     "tickets": "Bilety"

@@ -3,11 +3,14 @@ import PropTypes from 'prop-types';
 import SectionTitle from 'components/SectionTitle';
 import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
+import { translate } from 'react-i18next';
 import TicketCard from './TicketCard';
 
-const Tickets = ({ ticketPoolDefinitions, onBuyButtonClick, ...props }) => (
+const Tickets = ({
+  ticketPoolDefinitions, onBuyButtonClick, t, tReady, ...props
+}) => (
   <div {...props}>
-    <SectionTitle>Bilety</SectionTitle>
+    <SectionTitle>{t('common:tickets')}</SectionTitle>
     {ticketPoolDefinitions
       ? (
         <Grid container spacing={24}>
@@ -33,4 +36,4 @@ Tickets.defaultProps = {
   onBuyButtonClick: null,
 };
 
-export default Tickets;
+export default translate()(Tickets);
