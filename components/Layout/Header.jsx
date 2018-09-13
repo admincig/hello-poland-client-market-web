@@ -24,6 +24,7 @@ import Link from 'next/link';
 import Router from 'next/router';
 import classNames from 'classnames';
 import i18next from 'i18next';
+import { translate } from 'react-i18next';
 
 const styles = theme => ({
   root: {
@@ -78,7 +79,7 @@ class Header extends Component {
   render() {
     const {
       classes, className, documentTitle, isAuthenticated, logout,
-      loginButtonUrl, onMenuButtonClick, profile, ...props
+      loginButtonUrl, onMenuButtonClick, profile, t, tReady, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -89,7 +90,7 @@ class Header extends Component {
       <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <IconButton onClick={onMenuButtonClick} aria-label="Otwórz menu"><MenuIcon /></IconButton>
+            <IconButton onClick={onMenuButtonClick} aria-label={t('common:openMenu')}><MenuIcon /></IconButton>
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
@@ -152,17 +153,17 @@ class Header extends Component {
                     <li>
                       <Link href="/settings" passHref>
                         <MenuItem component="a" disabled>
-                          Ustawienia
+                          {t('common:settings')}
                         </MenuItem>
                       </Link>
                     </li>
-                    <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
+                    <MenuItem onClick={this.handleLogout}>{t('common:logOut')}</MenuItem>
                   </Menu>
                 </React.Fragment>
               )
               : (
                 <Link href={loginButtonUrl} passHref prefetch>
-                  <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+                  <Button color="primary" className={classes.loginButton}>{t('common:logIn')}</Button>
                 </Link>
               )
             }
@@ -205,4 +206,5 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Header);

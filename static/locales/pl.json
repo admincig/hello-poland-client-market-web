@@ -2,10 +2,14 @@
   "common": {
     "home": "Główna",
     "inspirations": "Inspiracje",
+    "logIn": "Zaloguj",
+    "logOut": "Wyloguj",
+    "openMenu": "Otwórz menu",
     "pack": "Stwórz swój pakiet",
     "seeAll": "Zobacz wszystkie",
     "sights": "Atrakcje",
     "sightEvents": "Wydarzenia",
+    "settings": "Ustawienia",
     "tickets": "Bilety"
   }
 }
