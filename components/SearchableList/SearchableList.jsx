@@ -105,6 +105,7 @@ SearchableList.propTypes = {
   })).isRequired,
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
+  t: PropTypes.func.isRequired,
   title: PropTypes.string,
 };
 
