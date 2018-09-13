@@ -1,5 +1,6 @@
 import React from 'react';
 import App, { Container } from 'next/app';
+import { compose } from 'redux';
 import JssProvider from 'react-jss/lib/JssProvider';
 import { MuiThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -8,11 +9,8 @@ import NProgress from 'nprogress';
 import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
+import withi18n from 'services/withi18n';
 import { Provider } from 'react-redux';
-import { translate } from 'react-i18next';
-import i18n from 'services/i18n';
-
-translate.setI18n(i18n);
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -28,6 +26,18 @@ Router.onRouteChangeError = () => {
 
 
 class MyApp extends App {
+  static async getInitialProps({ Component, ctx }) {
+    let pageProps = {};
+
+    if (Component.getInitialProps) {
+      pageProps = await Component.getInitialProps(ctx);
+    }
+
+    return {
+      pageProps,
+    };
+  }
+
   constructor(props, context) {
     super(props, context);
     this.pageContext = this.props.pageContext || getPageContext();
@@ -75,4 +85,7 @@ class MyApp extends App {
   }
 }
 
-export default withReduxStore(MyApp);
+export default compose(
+  withi18n,
+  withReduxStore,
+)(MyApp);

@@ -18,10 +18,12 @@ import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Avatar from '@material-ui/core/Avatar';
 import CircularProgress from '@material-ui/core/CircularProgress';
+import TextField from '@material-ui/core/TextField';
 import CartButton from 'components/CartButton';
 import Link from 'next/link';
 import Router from 'next/router';
 import classNames from 'classnames';
+import i18next from 'i18next';
 
 const styles = theme => ({
   root: {
@@ -39,6 +41,9 @@ const styles = theme => ({
     [theme.breakpoints.down('xs')]: {
       display: 'none',
     },
+  },
+  languageSelect: {
+    flex: '0 0 auto',
   },
   loginButton: {
     marginLeft: 'auto',
@@ -92,6 +97,19 @@ class Header extends Component {
               {documentTitle}
             </Typography>
           </Grid>
+          <TextField
+            className={classes.languageSelect}
+            select
+            value={i18next.language.split('-')[0]}
+            onChange={({ target: { value } }) => {
+              debugger;
+              window.location.reload();
+            }}
+          >
+            {Object.keys(i18next.services.resourceStore.data).map(lang => (
+              <MenuItem value={lang} key={lang}>{lang}</MenuItem>
+            ))}
+          </TextField>
           <NoSsr
             fallback={(
               <div>
