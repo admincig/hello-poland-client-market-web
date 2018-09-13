@@ -1,6 +1,8 @@
 import React from 'react';
 import i18next from 'i18next';
 import { translate } from 'react-i18next';
+import plLocale from 'static/locales/pl.json';
+import enLocale from 'static/locales/en.json';
 
 function parseLanguageHeader(header) {
   const langs = header.split(',');
@@ -25,24 +27,11 @@ export default (App) => {
 
       i18next.init({
         lng: language,
-        whitelist: ['pl', 'en'],
-        nonExplicitWhitelist: false,
-        load: 'languageOnly',
         fallbackLng: 'en',
         debug: true,
         resources: {
-          pl: {
-            common: {
-              sights: 'Atrakcje',
-              sightEvents: 'Wydarzenia',
-            },
-          },
-          en: {
-            common: {
-              sights: 'Sights',
-              sightEvents: 'Events',
-            },
-          },
+          pl: plLocale,
+          en: enLocale,
         },
       });
 
