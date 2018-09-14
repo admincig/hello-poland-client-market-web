@@ -235,7 +235,7 @@ const TicketModal = ({
           }
           <DialogActions disableActionSpacing>
             {activeStep === 2 && poolDefinition.isCyclic
-              && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+              && <Button color="primary" onClick={handlePrevButtonClick}>{t('common:back')}</Button>
             }
             <Button
               className={classes.nextButton}
@@ -246,8 +246,8 @@ const TicketModal = ({
               }
             >
               {activeStep === 1
-                ? 'Dalej'
-                : 'Dodaj do koszyka'
+                ? t('common:next')
+                : t('common:addToCart')
               }
             </Button>
           </DialogActions>
