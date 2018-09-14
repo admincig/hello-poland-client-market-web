@@ -5,11 +5,13 @@ import JssProvider from 'react-jss/lib/JssProvider';
 import { MuiThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import NProgressBar from '@material-ui/docs/NProgressBar';
+import DownloadAppBanner from 'components/DownloadAppBanner';
 import NProgress from 'nprogress';
 import Router from 'next/router';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import withi18n from 'services/withi18n';
+import withUserAgent from 'services/withUserAgent';
 import { Provider } from 'react-redux';
 
 Router.onRouteChangeStart = () => {
@@ -54,7 +56,9 @@ class MyApp extends App {
   }
 
   render() {
-    const { Component, pageProps, reduxStore } = this.props;
+    const {
+      Component, pageProps, reduxStore, userAgent,
+    } = this.props;
 
     return (
       <Container>
@@ -77,6 +81,7 @@ class MyApp extends App {
               {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
               <Component pageContext={this.pageContext} {...pageProps} />
+              <DownloadAppBanner userAgent={userAgent} />
             </MuiThemeProvider>
           </JssProvider>
         </Provider>
@@ -87,5 +92,6 @@ class MyApp extends App {
 
 export default compose(
   withi18n,
+  withUserAgent,
   withReduxStore,
 )(MyApp);
