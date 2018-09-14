@@ -39,7 +39,9 @@ class SuggestedEvents extends Component {
   };
 
   render() {
-    const { classes, events, t, tReady, ...props } = this.props;
+    const {
+      classes, events, t, tReady, ...props
+    } = this.props;
     const { selectedEventId } = this.state;
 
     return (
