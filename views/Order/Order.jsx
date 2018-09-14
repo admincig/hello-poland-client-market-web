@@ -14,6 +14,7 @@ import { actions as orderActions, selectors as orderSelectors } from '@hello-pol
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
 import config from 'config';
+import { translate } from 'react-i18next';
 import OrderForm from './components/OrderForm';
 
 const LOGIN_BUTTON_URL = '/login?returnUrl=/order';
@@ -95,20 +96,20 @@ class Order extends Component {
   };
 
   render() {
-    const { classes, isAuthenticated } = this.props;
+    const { classes, isAuthenticated, t } = this.props;
 
     return (
       <Layout HeaderProps={HeaderProps}>
-        <Typography variant="headline" color="primary">Zamówienie</Typography>
+        <Typography variant="headline" color="primary">{t('common:order')}</Typography>
         <NoSsr>
           {!isAuthenticated
             && (
               <div className={classes.loginEncouragement}>
                 <Typography gutterBottom>
-                  Nie trać czasu na wpisywanie danych - zaloguj się teraz!
+                  {t('order:loginEncouragement')}
                 </Typography>
                 <Link href={LOGIN_BUTTON_URL} passHref>
-                  <Button variant="contained" color="primary">Zaloguj</Button>
+                  <Button variant="contained" color="primary">{t('common:logIn')}</Button>
                 </Link>
               </div>
             )
@@ -133,6 +134,7 @@ Order.propTypes = {
     email: PropTypes.string,
   }).isRequired,
   sendOrder: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
   transaction: PropTypes.shape({}).isRequired,
 };
 
@@ -156,4 +158,5 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Order);

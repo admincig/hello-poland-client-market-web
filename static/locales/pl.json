@@ -3,7 +3,9 @@
     "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
     "cart": "Koszyk",
+    "city": "Miasto",
     "closed": "Nieczynne",
+    "country": "Kraj",
     "days": {
       "monday": "Poniedziałek",
       "tuesday": "Wtorek",
@@ -14,17 +16,23 @@
       "sunday": "Niedziela"
     },
     "details": "Szczegóły",
+    "email": "E-mail",
+    "firstName": "Imię",
     "generalInformation": "Informacje ogólne",
     "goToPayment": "Przejdź do płatności",
     "home": "Główna",
     "inspirations": "Inspiracje",
+    "lastName": "Nazwisko",
     "logIn": "Zaloguj",
     "logOut": "Wyloguj",
+    "next": "Dalej",
     "no": "Nie",
     "noResults": "Brak wyników wyszukiwania",
     "openMenu": "Otwórz menu",
     "openingHours": "Godziny otwarcia",
+    "order": "Zamówienie",
     "pack": "Stwórz swój pakiet",
+    "phoneNumber": "Numer telefonu",
     "regulations": "Regulamin",
     "seeAll": "Zobacz wszystkie",
     "sights": "Atrakcje",
@@ -44,5 +52,8 @@
   "login": {
     "encouragement": "Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!",
     "logInWith": "Zaloguj się przez {{service}}"
+  },
+  "order": {
+    "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!"
   }
 }
