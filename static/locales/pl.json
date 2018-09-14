@@ -1,5 +1,6 @@
 {
   "common": {
+    "cart": "Koszyk",
     "closed": "Nieczynne",
     "days": {
       "monday": "Poniedziałek",
@@ -11,10 +12,12 @@
       "sunday": "Niedziela"
     },
     "generalInformation": "Informacje ogólne",
+    "goToPayment": "Przejdź do płatności",
     "home": "Główna",
     "inspirations": "Inspiracje",
     "logIn": "Zaloguj",
     "logOut": "Wyloguj",
+    "no": "Nie",
     "noResults": "Brak wyników wyszukiwania",
     "openMenu": "Otwórz menu",
     "openingHours": "Godziny otwarcia",
@@ -25,6 +28,12 @@
     "sightEventDescription": "Opis wydarzenia",
     "search": "Szukaj",
     "settings": "Ustawienia",
-    "tickets": "Bilety"
+    "tickets": "Bilety",
+    "toPay": "Do zapłaty: {{price}}",
+    "yes": "Tak"
+  },
+  "cart": {
+    "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",
+    "cartIsEmpty": "$t(common:cart) jest pusty"
   }
 }

@@ -11,6 +11,7 @@ import CircularProgress from '@material-ui/core/CircularProgress';
 import { selectors as cartSelectors, actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
+import { translate } from 'react-i18next';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
 
@@ -56,14 +57,14 @@ class Cart extends Component {
 
   render() {
     const {
-      classes, tickets, totalPrice,
+      classes, tickets, totalPrice, t,
     } = this.props;
 
     const { openDeleteDialog } = this.state;
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('common:cart')}</Typography>
         <NoSsr
           fallback={(
             <div className={classes.cardsContainer}>
@@ -88,8 +89,8 @@ class Cart extends Component {
           }
           <Typography gutterBottom variant="title">
             {tickets.length > 0
-              ? `Do zapłaty: ${formatPrice(totalPrice)}`
-              : 'Koszyk jest pusty'
+              ? t('common:toPay', { price: formatPrice(totalPrice) })
+              : t('cart:cartIsEmpty')
             }
           </Typography>
           <Link href="/order" passHref prefetch>
@@ -99,7 +100,7 @@ class Cart extends Component {
               size="large"
               disabled={tickets.length === 0}
             >
-              Przejdź do płatności
+              {t('common:goToPayment')}
             </Button>
           </Link>
         </NoSsr>
@@ -137,4 +138,5 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Cart);

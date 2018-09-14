@@ -5,20 +5,23 @@ import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogActions from '@material-ui/core/DialogActions';
 import Button from '@material-ui/core/Button';
+import { translate } from 'react-i18next';
 
-const DeleteTicketDialog = ({ onAccept, onCancel, ...props }) => (
+const DeleteTicketDialog = ({
+  onAccept, onCancel, t, tReady, ...props
+}) => (
   <Dialog {...props}>
     <DialogContent>
       <DialogContentText id="alert-dialog-description">
-        Czy na pewno chcesz usunąć bilet z koszyka?
+        {t('cart:deleteCartItemConfirmation')}
       </DialogContentText>
     </DialogContent>
     <DialogActions>
       <Button color="primary" onClick={onCancel}>
-        Nie
+        {t('common:no')}
       </Button>
       <Button color="primary" autoFocus onClick={onAccept}>
-        Tak
+        {t('common:yes')}
       </Button>
     </DialogActions>
   </Dialog>
@@ -33,4 +36,4 @@ DeleteTicketDialog.defaultProps = {
 
 };
 
-export default DeleteTicketDialog;
+export default translate()(DeleteTicketDialog);
