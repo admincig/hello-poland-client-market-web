@@ -24,6 +24,7 @@
     "goToPayment": "Przejdź do płatności",
     "home": "Główna",
     "inspirations": "Inspiracje",
+    "install": "Zainstaluj",
     "lastName": "Nazwisko",
     "logIn": "Zaloguj",
     "logOut": "Wyloguj",
@@ -49,6 +50,10 @@
     "tickets": "Bilety",
     "toPay": "Do zapłaty: {{price}}",
     "yes": "Tak"
+  },
+  "appBanner": {
+    "title": "Aplikacja Hello Poland",
+    "description": "Kupuj taniej, zwiedzaj łatwiej!"
   },
   "cart": {
     "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",

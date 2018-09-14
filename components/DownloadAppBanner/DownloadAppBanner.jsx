@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
@@ -8,6 +9,7 @@ import Close from '@material-ui/icons/Close';
 import consoleError from 'utils/consoleError';
 import isIOS from 'utils/isIOS';
 import isAndroid from 'utils/isAndroid';
+import translate from 'react-i18next/dist/commonjs/translate';
 import config from 'config';
 
 const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config.public;
@@ -64,7 +66,7 @@ class DownloadAppBanner extends Component {
   };
 
   render() {
-    const { classes } = this.props;
+    const { classes, t } = this.props;
     const { open } = this.state;
 
     if (!open) {
@@ -76,9 +78,9 @@ class DownloadAppBanner extends Component {
       <div className={classes.root}>
         <div className={classes.logo} />
         <div className={classes.content}>
-          <Typography variant="subheading">Aplikacja Hello Poland</Typography>
-          <Typography>Kupuj taniej, zwiedzaj łatwiej!</Typography>
-          <Button color="primary" href={storeUrl}>Zainstaluj</Button>
+          <Typography variant="subheading">{t('appBanner:title')}</Typography>
+          <Typography>{t('appBanner:description')}</Typography>
+          <Button color="primary" href={storeUrl}>{t('common:install')}</Button>
         </div>
         <IconButton className={classes.closeButton} onClick={this.handleCloseButtonClick}>
           <Close />
@@ -96,4 +98,7 @@ DownloadAppBanner.propTypes = {
 
 DownloadAppBanner.defaultProps = {};
 
-export default withStyles(styles)(DownloadAppBanner);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(DownloadAppBanner);
