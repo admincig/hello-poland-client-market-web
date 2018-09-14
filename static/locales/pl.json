@@ -1,5 +1,6 @@
 {
   "common": {
+    "addToCart": "Dodaj do koszyka",
     "cart": "Koszyk",
     "closed": "Nieczynne",
     "days": {
@@ -11,6 +12,7 @@
       "saturday": "Sobota",
       "sunday": "Niedziela"
     },
+    "details": "Szczegóły",
     "generalInformation": "Informacje ogólne",
     "goToPayment": "Przejdź do płatności",
     "home": "Główna",
@@ -28,6 +30,7 @@
     "sightEventDescription": "Opis wydarzenia",
     "search": "Szukaj",
     "settings": "Ustawienia",
+    "suggestedEvents": "Proponowane wydarzenia",
     "tickets": "Bilety",
     "toPay": "Do zapłaty: {{price}}",
     "yes": "Tak"

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Grid from '@material-ui/core/Grid';
@@ -11,6 +12,7 @@ import EventCardContent from 'components/EventCard/EventCardContent';
 import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
 import createSlug from 'utils/createSlug';
+import { translate } from 'react-i18next';
 
 const styles = {
   root: {
@@ -37,12 +39,12 @@ class SuggestedEvents extends Component {
   };
 
   render() {
-    const { classes, events, ...props } = this.props;
+    const { classes, events, t, tReady, ...props } = this.props;
     const { selectedEventId } = this.state;
 
     return (
       <div {...props}>
-        <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
+        <Typography variant="title" color="primary" gutterBottom>{t('common:suggestedEvents')}</Typography>
         <Grid container spacing={16}>
           {events.map((event) => {
             const { id, name, mainImage } = event;
@@ -59,8 +61,8 @@ class SuggestedEvents extends Component {
                     />
                     <EventCardContent data={event} />
                     <CardActions disableActionSpacing>
-                      <Button color="primary">Dodaj do koszyka</Button>
-                      <Button>Szczegóły</Button>
+                      <Button color="primary">{t('common:addToCart')}</Button>
+                      <Button>{t('common:details')}</Button>
                     </CardActions>
                   </Card>
                 </Link>
@@ -89,4 +91,7 @@ SuggestedEvents.defaultProps = {
 
 };
 
-export default withStyles(styles)(SuggestedEvents);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(SuggestedEvents);
