@@ -13,22 +13,22 @@ import MenuDrawer from './MenuDrawer';
 
 const MENU_ITEMS = [
   {
-    label: 'common:home', href: '/', Icon: Home,
+    label: 'home', href: '/', Icon: Home,
   },
   {
-    label: 'common:inspirations', href: '/inspirations', Icon: LocalPlay, disabled: true,
+    label: 'inspirations', href: '/inspirations', Icon: LocalPlay, disabled: true,
   },
   {
-    label: 'common:tickets', href: '/tickets', Icon: LocalOffer,
+    label: 'tickets', href: '/tickets', Icon: LocalOffer,
   },
   {
-    label: 'common:sights', href: '/sights', Icon: Place,
+    label: 'sights', href: '/sights', Icon: Place,
   },
   {
-    label: 'common:sightEvents', href: '/sight-events', Icon: CalendarToday,
+    label: 'sightEvents', href: '/sight-events', Icon: CalendarToday,
   },
   {
-    label: 'common:pack', href: '/pack', Icon: GroupAdd, disabled: true,
+    label: 'pack', href: '/pack', Icon: GroupAdd, disabled: true,
   },
 ];
 

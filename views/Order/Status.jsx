@@ -47,7 +47,7 @@ class Status extends Component {
     const i18MessageKey = success ? 'success' : `errors.${orderError ? orderError.status : '500'}`;
     const message = t(`order:status.messages.${i18MessageKey}`, { returnObjects: true });
 
-    const imageTitle = success ? t('common:success') : t('common:error');
+    const imageTitle = success ? t('success') : t('error');
 
     return (
       <Layout>

@@ -30,25 +30,25 @@ const OrderForm = ({
       <Form autoComplete="off" noValidate>
         <Grid container spacing={16}>
           <GridItem
-            component={<Field name="firstName" label={t('common:firstName')} required component={TextField} {...commonProps} />}
+            component={<Field name="firstName" label={t('firstName')} required component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="lastName" label={t('common:lastName')} required component={TextField} {...commonProps} />}
+            component={<Field name="lastName" label={t('lastName')} required component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="email" label={t('common:email')} required type="email" component={TextField} {...commonProps} />}
+            component={<Field name="email" label={t('email')} required type="email" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="phone" label={t('common:phoneNumber')} type="tel" component={TextField} {...commonProps} />}
+            component={<Field name="phone" label={t('phoneNumber')} type="tel" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="country" label={t('common:country')} component={TextField} {...commonProps} />}
+            component={<Field name="country" label={t('country')} component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="city" label={t('common:city')} component={TextField} {...commonProps} />}
+            component={<Field name="city" label={t('city')} component={TextField} {...commonProps} />}
           />
         </Grid>
-        <Button variant="contained" color="primary" type="submit" disabled={isSubmitting}>{t('common:next')}</Button>
+        <Button variant="contained" color="primary" type="submit" disabled={isSubmitting}>{t('next')}</Button>
       </Form>
     )}
   </Formik>

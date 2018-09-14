@@ -13,8 +13,8 @@ const Sight = ({ data, currentId, t }) => {
   if (data && data.id === currentId) {
     return (
       <React.Fragment>
-        <SpotDetails data={data} descriptionTitle="common:sightDescription" />
-        <SectionTitle>{t('common:sightEvents')}</SectionTitle>
+        <SpotDetails data={data} descriptionTitle="sightDescription" />
+        <SectionTitle>{t('sightEvents')}</SectionTitle>
         <Grid
           container
           spacing={24}

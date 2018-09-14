@@ -53,7 +53,7 @@ class SightEvents extends Component {
       if (sightEvent && sightEvent.id === id) {
         viewComponent = (
           <React.Fragment>
-            <SpotDetails data={sightEvent} descriptionTitle="common:sightEventDescription" />
+            <SpotDetails data={sightEvent} descriptionTitle="sightEventDescription" />
             <Tickets
               ticketPoolDefinitions={sightEvent.ticketPoolDefinitions}
               onBuyButtonClick={this.handleBuyButtonClick}
@@ -80,7 +80,7 @@ class SightEvents extends Component {
       }
     } else {
       viewComponent = (
-        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="common:sightEvents" />
+        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="sightEvents" />
       );
     }
 

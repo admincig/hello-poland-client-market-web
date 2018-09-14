@@ -53,7 +53,7 @@ class Search extends React.Component {
             value={value}
             onChange={onChange}
             onKeyDown={this.handleInputKeyDown}
-            placeholder={`${t('common:search')}...`}
+            placeholder={`${t('search')}...`}
           />
           {value.length > 0
             && <IconButton onClick={onClear}><ClearIcon /></IconButton>
@@ -65,7 +65,7 @@ class Search extends React.Component {
           className={classes.submitButton}
           onClick={onSubmit}
         >
-          {t('common:search')}
+          {t('search')}
         </Button>
       </div>
     );

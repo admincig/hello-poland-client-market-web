@@ -8,13 +8,13 @@ import translate from 'react-i18next/dist/commonjs/translate';
 import SectionTitle from '../SectionTitle/SectionTitle';
 
 const DAYS = [
-  'common:days.monday',
-  'common:days.tuesday',
-  'common:days.wednesday',
-  'common:days.thursday',
-  'common:days.friday',
-  'common:days.saturday',
-  'common:days.sunday',
+  'days.monday',
+  'days.tuesday',
+  'days.wednesday',
+  'days.thursday',
+  'days.friday',
+  'days.saturday',
+  'days.sunday',
 ];
 
 const styles = {
@@ -37,7 +37,7 @@ const OpeningHours = ({
 
   return (
     <div {...props}>
-      <SectionTitle>{t('common:openingHours')}</SectionTitle>
+      <SectionTitle>{t('openingHours')}</SectionTitle>
       <div className={classes.content}>
         {DAYS.map((dayName, index) => {
           const day = _find(data, { day: index + 1 });
@@ -46,7 +46,7 @@ const OpeningHours = ({
               <Typography variant="body2">{t(dayName)}</Typography>
               {day
                 ? <Typography>{`${day.openTime} - ${day.closeTime}`}</Typography>
-                : <Typography color="error">{t('common:closed')}</Typography>
+                : <Typography color="error">{t('closed')}</Typography>
               }
             </div>
           );

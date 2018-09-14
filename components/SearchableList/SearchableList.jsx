@@ -86,7 +86,7 @@ class SearchableList extends Component {
         })}
         {data.length === 0
           && (
-            <Typography>{t('common:noResults')}</Typography>
+            <Typography>{t('noResults')}</Typography>
           )
         }
         {isLoading

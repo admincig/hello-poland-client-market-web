@@ -152,7 +152,7 @@ class Login extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>{t('common:logIn')}</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('logIn')}</Typography>
         <Typography variant="subheading" gutterBottom>
           {t('login:encouragement')}
         </Typography>
@@ -184,10 +184,10 @@ class Login extends Component {
               onChange={this.handleRegulationsCheckboxChange}
             />
             <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
-              {t('common:accept')}
+              {t('accept')}
               {' '}
               <ExternalLink href="https://hello-poland.com.pl/regulamin/">
-                {t('common:regulations')}
+                {t('regulations')}
               </ExternalLink>
               {' '}
               Hello Poland

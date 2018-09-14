@@ -95,7 +95,7 @@ class Header extends Component {
       <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <IconButton onClick={onMenuButtonClick} aria-label={t('common:openMenu')}><MenuIcon /></IconButton>
+            <IconButton onClick={onMenuButtonClick} aria-label={t('openMenu')}><MenuIcon /></IconButton>
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
@@ -157,17 +157,17 @@ class Header extends Component {
                     <li>
                       <Link href="/settings" passHref>
                         <MenuItem component="a" disabled>
-                          {t('common:settings')}
+                          {t('settings')}
                         </MenuItem>
                       </Link>
                     </li>
-                    <MenuItem onClick={this.handleLogout}>{t('common:logOut')}</MenuItem>
+                    <MenuItem onClick={this.handleLogout}>{t('logOut')}</MenuItem>
                   </Menu>
                 </React.Fragment>
               )
               : (
                 <Link href={loginButtonUrl} passHref prefetch>
-                  <Button color="primary" className={classes.loginButton}>{t('common:logIn')}</Button>
+                  <Button color="primary" className={classes.loginButton}>{t('logIn')}</Button>
                 </Link>
               )
             }

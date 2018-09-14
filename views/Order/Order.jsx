@@ -108,7 +108,7 @@ class Order extends Component {
 
     return (
       <Layout HeaderProps={HeaderProps}>
-        <Typography variant="headline" color="primary">{t('common:order')}</Typography>
+        <Typography variant="headline" color="primary">{t('order')}</Typography>
         <NoSsr>
           {!isAuthenticated
             && (
@@ -117,7 +117,7 @@ class Order extends Component {
                   {t('order:loginEncouragement')}
                 </Typography>
                 <Link href={LOGIN_BUTTON_URL} passHref>
-                  <Button variant="contained" color="primary">{t('common:logIn')}</Button>
+                  <Button variant="contained" color="primary">{t('logIn')}</Button>
                 </Link>
               </div>
             )

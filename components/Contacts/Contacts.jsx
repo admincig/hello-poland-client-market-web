@@ -8,7 +8,7 @@ const Contacts = ({
   location, phone, email, t, tReady, ...props
 }) => (
   <div {...props}>
-    <SectionTitle>{t('common:generalInformation')}</SectionTitle>
+    <SectionTitle>{t('generalInformation')}</SectionTitle>
     <Typography>{location.street}</Typography>
     <Typography>
       {location.zipCode}

@@ -82,7 +82,7 @@ class Cart extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>{t('common:cart')}</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('cart')}</Typography>
         <NoSsr
           fallback={(
             <div className={classes.cardsContainer}>
@@ -107,7 +107,7 @@ class Cart extends Component {
           }
           <Typography gutterBottom variant="title">
             {tickets.length > 0
-              ? t('common:toPay', { price: formatPrice(totalPrice) })
+              ? t('toPay', { price: formatPrice(totalPrice) })
               : t('cart:cartIsEmpty')
             }
           </Typography>
@@ -118,7 +118,7 @@ class Cart extends Component {
               size="large"
               disabled={tickets.length === 0}
             >
-              {t('common:goToPayment')}
+              {t('goToPayment')}
             </Button>
           </Link>
           <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />

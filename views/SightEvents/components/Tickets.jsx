@@ -10,7 +10,7 @@ const Tickets = ({
   ticketPoolDefinitions, onBuyButtonClick, t, tReady, ...props
 }) => (
   <div {...props}>
-    <SectionTitle>{t('common:tickets')}</SectionTitle>
+    <SectionTitle>{t('tickets')}</SectionTitle>
     {ticketPoolDefinitions
       ? (
         <Grid container spacing={24}>

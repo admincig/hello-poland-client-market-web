@@ -56,7 +56,7 @@ const EventList = ({
       <Typography color="primary" variant="title">{title}</Typography>
       <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
-          {t('common:seeAll')}
+          {t('seeAll')}
           <ArrowRightIcon color="primary" />
         </Button>
       </Link>

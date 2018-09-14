@@ -46,7 +46,7 @@ class SuggestedEvents extends Component {
 
     return (
       <div {...props}>
-        <Typography variant="title" color="primary" gutterBottom>{t('common:suggestedEvents')}</Typography>
+        <Typography variant="title" color="primary" gutterBottom>{t('suggestedEvents')}</Typography>
         <Grid container spacing={16}>
           {events.map((event) => {
             const { id, name, mainImage } = event;
@@ -63,8 +63,8 @@ class SuggestedEvents extends Component {
                     />
                     <EventCardContent data={event} />
                     <CardActions disableActionSpacing>
-                      <Button color="primary">{t('common:addToCart')}</Button>
-                      <Button>{t('common:details')}</Button>
+                      <Button color="primary">{t('addToCart')}</Button>
+                      <Button>{t('details')}</Button>
                     </CardActions>
                   </Card>
                 </Link>

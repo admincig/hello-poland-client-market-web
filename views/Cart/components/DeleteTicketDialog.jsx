@@ -18,10 +18,10 @@ const DeleteTicketDialog = ({
     </DialogContent>
     <DialogActions>
       <Button color="primary" onClick={onCancel}>
-        {t('common:no')}
+        {t('no')}
       </Button>
       <Button color="primary" autoFocus onClick={onAccept}>
-        {t('common:yes')}
+        {t('yes')}
       </Button>
     </DialogActions>
   </Dialog>

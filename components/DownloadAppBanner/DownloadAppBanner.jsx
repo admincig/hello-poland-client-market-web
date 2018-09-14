@@ -80,7 +80,7 @@ class DownloadAppBanner extends Component {
         <div className={classes.content}>
           <Typography variant="subheading">{t('appBanner:title')}</Typography>
           <Typography>{t('appBanner:description')}</Typography>
-          <Button color="primary" href={storeUrl}>{t('common:install')}</Button>
+          <Button color="primary" href={storeUrl}>{t('install')}</Button>
         </div>
         <IconButton className={classes.closeButton} onClick={this.handleCloseButtonClick}>
           <Close />
