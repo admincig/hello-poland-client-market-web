@@ -76,6 +76,11 @@ class Header extends Component {
     this.setState({ menuAnchorEl: null });
   };
 
+  handleLanguageChange = ({ target: { value } }) => {
+    document.cookie = `language=${value};path=/`;
+    window.location.reload();
+  };
+
   render() {
     const {
       classes, className, documentTitle, isAuthenticated, logout,
@@ -103,10 +108,8 @@ class Header extends Component {
             select
             // handle es-US-like languages better
             value={(i18next.language || '').split('-')[0]}
-            onChange={({ target: { value } }) => {
-              document.cookie = `language=${value};path=/`;
-              window.location.reload();
-            }}
+            InputProps={{ disableUnderline: true }}
+            onChange={this.handleLanguageChange}
           >
             {Object.keys(i18next.services.resourceStore.data).map(lang => (
               <MenuItem value={lang} key={lang}>{lang}</MenuItem>
