@@ -13,6 +13,7 @@ import config from 'config';
 import Router from 'next/router';
 import NProgress from 'nprogress';
 import loadScript from 'utils/loadScript';
+import { translate } from 'react-i18next';
 
 const styles = {
   loginButtons: {
@@ -146,14 +147,14 @@ class Login extends Component {
   };
 
   render() {
-    const { classes } = this.props;
+    const { classes, t } = this.props;
     const { disableLoginButtons, regulationsAccepted } = this.state;
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>Zaloguj</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('common:logIn')}</Typography>
         <Typography variant="subheading" gutterBottom>
-          Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!
+          {t('login:encouragement')}
         </Typography>
         <div className={classes.loginButtons}>
           <LoginSocialButton
@@ -163,7 +164,7 @@ class Login extends Component {
             onClick={this.handleFacebookLoginButtonClick}
             disabled={disableLoginButtons}
           >
-            Zaloguj się przez Facebook
+            {t('login:logInWith', { service: 'Facebook' })}
           </LoginSocialButton>
           <LoginSocialButton
             className={classes.loginButton}
@@ -172,7 +173,7 @@ class Login extends Component {
             onClick={this.handleGoogleLoginButtonClick}
             disabled={disableLoginButtons}
           >
-            Zaloguj się przez Google
+            {t('login:logInWith', { service: 'Google' })}
           </LoginSocialButton>
           <div className={classes.regulations}>
             <Checkbox
@@ -183,10 +184,10 @@ class Login extends Component {
               onChange={this.handleRegulationsCheckboxChange}
             />
             <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
-              Akceptuję
+              {t('common:accept')}
               {' '}
               <ExternalLink href="https://hello-poland.com.pl/regulamin/">
-                regulamin
+                {t('common:regulations')}
               </ExternalLink>
               {' '}
               Hello Poland
@@ -206,6 +207,7 @@ Login.propTypes = {
     email: PropTypes.string,
   }).isRequired,
   returnUrl: PropTypes.string,
+  t: PropTypes.func.isRequired,
 };
 
 Login.defaultProps = {
@@ -224,4 +226,5 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Login);

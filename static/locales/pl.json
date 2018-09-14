@@ -1,5 +1,6 @@
 {
   "common": {
+    "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
     "cart": "Koszyk",
     "closed": "Nieczynne",
@@ -24,6 +25,7 @@
     "openMenu": "Otwórz menu",
     "openingHours": "Godziny otwarcia",
     "pack": "Stwórz swój pakiet",
+    "regulations": "Regulamin",
     "seeAll": "Zobacz wszystkie",
     "sights": "Atrakcje",
     "sightEvents": "Wydarzenia",
@@ -38,5 +40,9 @@
   "cart": {
     "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",
     "cartIsEmpty": "$t(common:cart) jest pusty"
+  },
+  "login": {
+    "encouragement": "Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!",
+    "logInWith": "Zaloguj się przez {{service}}"
   }
 }
