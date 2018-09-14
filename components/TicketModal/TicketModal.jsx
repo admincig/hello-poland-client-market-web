@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
 import IconButton from '@material-ui/core/IconButton';
@@ -16,6 +17,7 @@ import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import TicketModalController from '@hello-poland/commons/TicketModalController';
+import { translate } from 'react-i18next';
 import EntryPickerView from './EntryPickerView';
 import Calendar from './Calendar';
 
@@ -82,8 +84,8 @@ const styles = {
 };
 
 const TITLES = {
-  1: 'Wybierz datę',
-  2: 'Wybierz bilety',
+  1: 'ticketModal:selectDate',
+  2: 'ticketModal:selectTickets',
 };
 
 // TODO: remove this mock when agreements will be available in API
@@ -109,7 +111,7 @@ function hasAcceptedAgreements(agreements, checkedAgreements) {
 }
 
 const TicketModal = ({
-  classes, poolDefinition, sightEvent, onSubmit, onClose, ...props
+  classes, poolDefinition, sightEvent, onSubmit, onClose, t, tReady, ...props
 }) => (
   <TicketModalController
     poolDefinition={poolDefinition}
@@ -129,7 +131,7 @@ const TicketModal = ({
           {...props}
         >
           <div className={classes.dialogTitle}>
-            <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
+            <Typography variant="title" color="primary">{t(TITLES[activeStep])}</Typography>
             <IconButton onClick={onClose}>
               <Close />
             </IconButton>
@@ -279,4 +281,7 @@ TicketModal.defaultProps = {
   onSubmit: null,
 };
 
-export default withStyles(styles)(TicketModal);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(TicketModal);

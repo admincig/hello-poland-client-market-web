@@ -13,6 +13,7 @@ import withReduxStore from 'services/redux/withReduxStore';
 import withi18n from 'services/withi18n';
 import withUserAgent from 'services/withUserAgent';
 import { Provider } from 'react-redux';
+import MuiPickersUtilsProvider from 'components/MuiPickersUtilsProvider';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -57,7 +58,7 @@ class MyApp extends App {
 
   render() {
     const {
-      Component, pageProps, reduxStore, userAgent,
+      Component, pageProps, reduxStore, userAgent, language,
     } = this.props;
 
     return (
@@ -74,14 +75,16 @@ class MyApp extends App {
               theme={this.pageContext.theme}
               sheetsManager={this.pageContext.sheetsManager}
             >
-              <NProgressBar />
-              {/* CssBaseline kickstart an elegant, consistent,
+              <MuiPickersUtilsProvider language={language}>
+                <NProgressBar />
+                {/* CssBaseline kickstart an elegant, consistent,
                   and simple baseline to build upon. */}
-              <CssBaseline />
-              {/* Pass pageContext to the _document through the renderPage enhancer
+                <CssBaseline />
+                {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
-              <Component pageContext={this.pageContext} {...pageProps} />
-              <DownloadAppBanner userAgent={userAgent} />
+                <Component pageContext={this.pageContext} {...pageProps} />
+                <DownloadAppBanner userAgent={userAgent} />
+              </MuiPickersUtilsProvider>
             </MuiThemeProvider>
           </JssProvider>
         </Provider>
