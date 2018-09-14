@@ -7,7 +7,7 @@ import StarScore from 'components/StarScore';
 import Contacts from 'components/Contacts';
 import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
 
 const styles = ({

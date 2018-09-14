@@ -13,7 +13,7 @@ import { selectors as cartSelectors, actions as cartActions } from '@hello-polan
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
 

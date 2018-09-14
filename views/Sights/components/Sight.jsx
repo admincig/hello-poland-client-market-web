@@ -7,7 +7,7 @@ import Loader from 'components/Loader';
 import Grid from '@material-ui/core/Grid';
 import Link from 'next/link';
 import createSlug from 'utils/createSlug';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const Sight = ({ data, currentId, t }) => {
   if (data && data.id === currentId) {

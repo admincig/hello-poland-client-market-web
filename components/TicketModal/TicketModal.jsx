@@ -17,7 +17,7 @@ import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import TicketModalController from '@hello-poland/commons/TicketModalController';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 import EntryPickerView from './EntryPickerView';
 import Calendar from './Calendar';
 

@@ -13,7 +13,7 @@ import config from 'config';
 import Router from 'next/router';
 import NProgress from 'nprogress';
 import loadScript from 'utils/loadScript';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   loginButtons: {

@@ -10,7 +10,7 @@ import { selectors as paymentStatusSelectors, actions as paymentStatusActions } 
 import { selectors as orderSelectors } from '@hello-poland/commons/redux/order';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   content: {

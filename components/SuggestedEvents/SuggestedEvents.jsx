@@ -12,7 +12,7 @@ import EventCardContent from 'components/EventCard/EventCardContent';
 import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
 import createSlug from 'utils/createSlug';
-import translate from 'react-i18next/dist/es/translate';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   root: {
