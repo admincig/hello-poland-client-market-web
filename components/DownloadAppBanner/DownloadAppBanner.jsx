@@ -92,7 +92,7 @@ class DownloadAppBanner extends Component {
 
 DownloadAppBanner.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  // onClose: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
   userAgent: PropTypes.string.isRequired,
 };
 
