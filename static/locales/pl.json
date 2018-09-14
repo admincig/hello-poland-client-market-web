@@ -2,6 +2,7 @@
   "common": {
     "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
+    "buyTicket": "Kup bilet",
     "cart": "Koszyk",
     "city": "Miasto",
     "closed": "Nieczynne",
@@ -29,6 +30,7 @@
     "next": "Dalej",
     "no": "Nie",
     "noResults": "Brak wyników wyszukiwania",
+    "noTickets": "Brak kupionych biletów",
     "openMenu": "Otwórz menu",
     "openingHours": "Godziny otwarcia",
     "order": "Zamówienie",

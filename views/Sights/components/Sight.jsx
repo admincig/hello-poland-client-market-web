@@ -46,6 +46,7 @@ Sight.propTypes = {
     sightEvents: PropTypes.array,
   }).isRequired,
   currentId: PropTypes.number.isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 Sight.defaultProps = {};

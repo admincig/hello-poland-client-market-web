@@ -13,6 +13,7 @@ import Link from 'next/link';
 import Loader from 'components/Loader';
 import SuggestedEvents from 'components/SuggestedEvents';
 import withAuth from 'services/auth/withAuth';
+import { translate } from 'react-i18next';
 import TicketsList from './components/TicketsList';
 import TicketItem from './components/TicketItem';
 
@@ -70,7 +71,7 @@ class Tickets extends Component {
 
   render() {
     const {
-      ticketsList, ticketItem, id, sightEvents, classes,
+      ticketsList, ticketItem, id, sightEvents, classes, t,
     } = this.props;
 
     const { listFetched } = this.state;
@@ -80,7 +81,7 @@ class Tickets extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>Bilety</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('common:tickets')}</Typography>
         {id
           ? ticketItem.entries && <TicketItem data={ticketItem} />
           : ticketsList.length > 0 && <TicketsList data={ticketsList} />
@@ -88,9 +89,9 @@ class Tickets extends Component {
         {showEmptyMessage
           ? (
             <React.Fragment>
-              <Typography variant="subheading" gutterBottom>Brak kupionych biletów</Typography>
+              <Typography variant="subheading" gutterBottom>{t('common:noTickets')}</Typography>
               <Link href="/sight-events" prefetch passHref>
-                <Button color="primary" variant="contained">Kup bilet</Button>
+                <Button color="primary" variant="contained">{t('common:buyTicket')}</Button>
               </Link>
               <SuggestedEvents events={sightEvents} className={classes.suggestedEvents} />
             </React.Fragment>
@@ -111,6 +112,7 @@ Tickets.propTypes = {
   id: PropTypes.string,
   router: PropTypes.shape({}).isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  t: PropTypes.func.isRequired,
   ticketItem: PropTypes.shape({}).isRequired,
   ticketsList: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
@@ -138,4 +140,5 @@ export default compose(
   connect(mapStateToProps, mapDispatchToProps),
   withRouter,
   withAuth({ redirectURL: '/login?returnUrl=/tickets ' }),
+  translate(),
 )(Tickets);
