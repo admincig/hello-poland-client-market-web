@@ -7,13 +7,14 @@ import Loader from 'components/Loader';
 import Grid from '@material-ui/core/Grid';
 import Link from 'next/link';
 import createSlug from 'utils/createSlug';
+import { translate } from 'react-i18next';
 
-const Sight = ({ data, currentId }) => {
+const Sight = ({ data, currentId, t }) => {
   if (data && data.id === currentId) {
     return (
       <React.Fragment>
-        <SpotDetails data={data} descriptionTitle="Opis atrakcji" />
-        <SectionTitle>Wydarzenia</SectionTitle>
+        <SpotDetails data={data} descriptionTitle="common:sightDescription" />
+        <SectionTitle>{t('common:sightEvents')}</SectionTitle>
         <Grid
           container
           spacing={24}
@@ -49,4 +50,4 @@ Sight.propTypes = {
 
 Sight.defaultProps = {};
 
-export default Sight;
+export default translate()(Sight);
