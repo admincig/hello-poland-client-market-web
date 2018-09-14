@@ -17,6 +17,7 @@
     },
     "details": "Szczegóły",
     "email": "E-mail",
+    "error": "Błąd",
     "firstName": "Imię",
     "generalInformation": "Informacje ogólne",
     "goToPayment": "Przejdź do płatności",
@@ -40,6 +41,7 @@
     "sightEventDescription": "Opis wydarzenia",
     "search": "Szukaj",
     "settings": "Ustawienia",
+    "success": "Sukces",
     "suggestedEvents": "Proponowane wydarzenia",
     "tickets": "Bilety",
     "toPay": "Do zapłaty: {{price}}",
@@ -54,6 +56,26 @@
     "logInWith": "Zaloguj się przez {{service}}"
   },
   "order": {
-    "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!"
+    "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
+    "status": {
+      "seeTickets": "Zobacz bilety",
+      "returnToCart": "Wróć do koszyka",
+      "messages": {
+        "errors": {
+          "409": [
+            "Niestety, w wybranym terminie nie ma już dostępnych biletów.",
+            "Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji."
+          ],
+          "500": [
+            "Wystąpił błąd podczas przetwarzania zamówienia.",
+            "Spróbuj ponownie za jakiś czas."
+          ]
+        },
+        "success": [
+          "Wszystko gotowe, baw się dobrze!",
+          "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
+        ]
+      }
+    }
   }
 }
