@@ -117,6 +117,7 @@ class Cart extends Component {
 Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   deleteSightEntries: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
   totalPrice: PropTypes.number.isRequired,
 };
