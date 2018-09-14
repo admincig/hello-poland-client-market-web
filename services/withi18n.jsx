@@ -3,6 +3,7 @@ import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
 import plLocale from 'static/locales/pl.json';
 import enLocale from 'static/locales/en.json';
+import Cookies from 'universal-cookie';
 
 function parseLanguageHeader(header) {
   const langs = header.split(',');
@@ -13,10 +14,22 @@ export default (App) => {
   class Withi18n extends React.Component {
     static getInitialProps = async (appContext) => {
       const { req } = appContext.ctx;
-      const languages = req ? parseLanguageHeader(req.headers['accept-language']) : navigator.languages;
+      const cookieString = req
+        ? req.headers.cookie
+        : document.cookie;
+
+      const cookies = new Cookies(cookieString);
+      let language = cookies.get('language');
+
+      if (!language) {
+        [language] = req
+          ? parseLanguageHeader(req.headers['accept-language'])
+          : navigator.languages;
+      }
+
       return {
         ...(App.getInitialProps ? await App.getInitialProps(appContext) : {}),
-        language: languages[0],
+        language,
       };
     };
 

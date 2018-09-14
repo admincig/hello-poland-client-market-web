@@ -103,7 +103,8 @@ class Header extends Component {
             select
             // handle es-US-like languages better
             value={(i18next.language || '').split('-')[0]}
-            onChange={() => {
+            onChange={({ target: { value } }) => {
+              document.cookie = `language=${value};path=/`;
               window.location.reload();
             }}
           >
