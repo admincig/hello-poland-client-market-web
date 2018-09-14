@@ -13,7 +13,7 @@ import Link from 'next/link';
 import Loader from 'components/Loader';
 import SuggestedEvents from 'components/SuggestedEvents';
 import withAuth from 'services/auth/withAuth';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 import TicketsList from './components/TicketsList';
 import TicketItem from './components/TicketItem';
 

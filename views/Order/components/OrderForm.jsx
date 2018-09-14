@@ -4,7 +4,7 @@ import { Formik, Form, Field } from 'formik';
 import Button from '@material-ui/core/Button';
 import Grid from '@material-ui/core/Grid';
 import { TextField } from 'formik-material-ui';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 
 
 const GridItem = ({ component }) => (

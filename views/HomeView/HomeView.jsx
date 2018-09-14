@@ -6,7 +6,7 @@ import Layout from 'components/Layout';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import EventList from 'components/EventList/EventList';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 
 
 function HomeView({ sights, sightEvents, t }) {

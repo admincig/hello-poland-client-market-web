@@ -4,7 +4,7 @@ import { compose } from 'redux';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import _find from 'lodash/find';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 import SectionTitle from '../SectionTitle/SectionTitle';
 
 const DAYS = [

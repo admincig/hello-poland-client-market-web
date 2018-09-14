@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 

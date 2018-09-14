@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import SectionTitle from 'components/SectionTitle';
 import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 import TicketCard from './TicketCard';
 
 const Tickets = ({

@@ -14,7 +14,7 @@ import { actions as orderActions, selectors as orderSelectors } from '@hello-pol
 import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
 import config from 'config';
-import { translate } from 'react-i18next';
+import translate from 'react-i18next/dist/es/translate';
 import yupObject from 'yup/lib/object';
 import yupString from 'yup/lib/string';
 import OrderForm from './components/OrderForm';
