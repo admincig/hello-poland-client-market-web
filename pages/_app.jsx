@@ -14,6 +14,7 @@ import withi18n from 'services/withi18n';
 import withUserAgent from 'services/withUserAgent';
 import { Provider } from 'react-redux';
 import MuiPickersUtilsProvider from 'components/MuiPickersUtilsProvider';
+import setYupLocale from 'services/setYupLocale';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -44,6 +45,7 @@ class MyApp extends App {
   constructor(props, context) {
     super(props, context);
     this.pageContext = this.props.pageContext || getPageContext();
+    setYupLocale(props.language);
   }
 
   pageContext = null;

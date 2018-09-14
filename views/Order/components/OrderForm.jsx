@@ -4,19 +4,8 @@ import { Formik, Form, Field } from 'formik';
 import Button from '@material-ui/core/Button';
 import Grid from '@material-ui/core/Grid';
 import { TextField } from 'formik-material-ui';
-import yupObject from 'yup/lib/object';
-import yupString from 'yup/lib/string';
-import setLocale from 'yup/lib/setLocale';
-import plLocale from 'utils/yup-locale-pl';
 import { translate } from 'react-i18next';
 
-setLocale(plLocale);
-
-const schema = yupObject().shape({
-  firstName: yupString().min(3).max(100).required(),
-  lastName: yupString().min(3).max(100).required(),
-  email: yupString().email().required(),
-});
 
 const GridItem = ({ component }) => (
   <Grid item md={6} sm={6} xs={12}>
@@ -33,12 +22,10 @@ const commonProps = {
   margin: 'normal',
 };
 
-const OrderForm = ({ onSubmit, initialValues, t }) => (
-  <Formik
-    initialValues={initialValues}
-    validationSchema={schema}
-    onSubmit={onSubmit}
-  >
+const OrderForm = ({
+  t, tReady, ...props
+}) => (
+  <Formik {...props}>
     {({ isSubmitting }) => (
       <Form autoComplete="off" noValidate>
         <Grid container spacing={16}>

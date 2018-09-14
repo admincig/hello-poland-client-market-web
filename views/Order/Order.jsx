@@ -15,6 +15,8 @@ import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
 import config from 'config';
 import { translate } from 'react-i18next';
+import yupObject from 'yup/lib/object';
+import yupString from 'yup/lib/string';
 import OrderForm from './components/OrderForm';
 
 const LOGIN_BUTTON_URL = '/login?returnUrl=/order';
@@ -46,6 +48,12 @@ class Order extends Component {
       country: 'Polska',
       city: '',
     };
+
+    this.validationSchema = yupObject().shape({
+      firstName: yupString().min(3).max(100).required(),
+      lastName: yupString().min(3).max(100).required(),
+      email: yupString().email().required(),
+    });
   }
 
   componentDidUpdate(prevProps) {
@@ -114,7 +122,11 @@ class Order extends Component {
               </div>
             )
           }
-          <OrderForm onSubmit={this.handleSubmit} initialValues={this.initialFormValues} />
+          <OrderForm
+            onSubmit={this.handleSubmit}
+            initialValues={this.initialFormValues}
+            validationSchema={this.validationSchema}
+          />
         </NoSsr>
       </Layout>
     );
