@@ -2,18 +2,20 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
+// TODO: move it to commons
+import { selectors as sightsFiltersSelectors } from 'redux/sights-filters';
 import Layout from 'components/Layout';
 import SearchableList from 'components/SearchableList';
 import Sight from './components/Sight';
 
 function Sights({
-  id, sight, sights,
+  id, sight, sights, filters,
 }) {
   return (
     <Layout>
       {id
         ? <Sight data={sight} currentId={id} />
-        : <SearchableList data={sights} prefixUrl="/sights" title="Atrakcje" />
+        : <SearchableList data={sights} prefixUrl="/sights" title="Atrakcje" filters={filters} />
       }
     </Layout>
   );
@@ -31,6 +33,7 @@ Sights.defaultProps = {
 
 
 const mapStateToProps = state => ({
+  filters: sightsFiltersSelectors.getSightsFilters(state),
   sight: sightsSelectors.getSight(state),
   sights: sightsSelectors.getSights(state),
 });
