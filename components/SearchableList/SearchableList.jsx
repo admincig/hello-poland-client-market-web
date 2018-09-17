@@ -120,7 +120,7 @@ class SearchableList extends Component {
     } = this.props;
     const { searchQuery, isLoading, city } = this.state;
 
-    const { cities = [] } = filters;
+    const { cities } = filters;
 
     return (
       <div className={classes.root}>
@@ -134,24 +134,28 @@ class SearchableList extends Component {
         <div className={classes.content}>
           <div className={classes.filters}>
             <Typography variant="subheading" color="primary" gutterBottom>Filtry</Typography>
-            <TextField
-              select
-              className={classes.select}
-              value={city}
-              label="Miasto"
-              SelectProps={{
-                displayEmpty: true,
-              }}
-              InputLabelProps={{
-                shrink: true,
-              }}
-              onChange={this.handleCityChange}
-            >
-              <MenuItem value="">Wszystkie</MenuItem>
-              {cities.map(cityName => (
-                <MenuItem value={cityName} key={cityName}>{cityName}</MenuItem>
-              ))}
-            </TextField>
+            {cities
+              && (
+                <TextField
+                  select
+                  className={classes.select}
+                  value={city}
+                  label="Miasto"
+                  SelectProps={{
+                    displayEmpty: true,
+                  }}
+                  InputLabelProps={{
+                    shrink: true,
+                  }}
+                  onChange={this.handleCityChange}
+                >
+                  <MenuItem value="">Wszystkie</MenuItem>
+                  {cities.map(cityName => (
+                    <MenuItem value={cityName} key={cityName}>{cityName}</MenuItem>
+                  ))}
+                </TextField>
+              )
+            }
           </div>
           <div className={classes.list}>
             {!isLoading && data.map((item) => {
