@@ -45,7 +45,9 @@ class SightEvents extends Component {
   };
 
   render() {
-    const { id, sightEvent, sightEvents, filters } = this.props;
+    const {
+      id, sightEvent, sightEvents, filters,
+    } = this.props;
     const { openTicketModal, selectedTicket } = this.state;
 
     let viewComponent;
@@ -96,12 +98,14 @@ class SightEvents extends Component {
 SightEvents.propTypes = {
   addTicketToCart: PropTypes.func.isRequired,
   id: PropTypes.number,
+  filters: PropTypes.shape({}),
   sightEvent: PropTypes.shape({}).isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 SightEvents.defaultProps = {
   id: null,
+  filters: {},
 };
 
 

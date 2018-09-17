@@ -23,12 +23,14 @@ function Sights({
 
 Sights.propTypes = {
   id: PropTypes.number,
+  filters: PropTypes.shape({}),
   sight: PropTypes.shape({}).isRequired,
   sights: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
 };
 
 Sights.defaultProps = {
   id: null,
+  filters: {},
 };
 
 
