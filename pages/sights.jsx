@@ -6,12 +6,13 @@ import getIdFromSlug from 'utils/getIdFromSlug';
 
 SightsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
-  const { q, city } = query;
 
   if (id) {
     store.dispatch(sightsActions.fetchItem({ id }));
   } else {
+    const { q, city } = query;
     const filters = sightsFiltersSelectors.getSightsFilters(store.getState());
+
     if (Object.keys(filters).length === 0) {
       store.dispatch(sightsFiltersActions.fetchSightsFilters());
     }

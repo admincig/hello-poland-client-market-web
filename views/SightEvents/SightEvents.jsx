@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import Layout from 'components/Layout';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
+import { selectors as sightEventsFiltersSelectors } from 'redux/sight-events-filters';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
@@ -44,7 +45,7 @@ class SightEvents extends Component {
   };
 
   render() {
-    const { id, sightEvent, sightEvents } = this.props;
+    const { id, sightEvent, sightEvents, filters } = this.props;
     const { openTicketModal, selectedTicket } = this.state;
 
     let viewComponent;
@@ -80,7 +81,7 @@ class SightEvents extends Component {
       }
     } else {
       viewComponent = (
-        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" />
+        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" filters={filters} />
       );
     }
 
@@ -107,6 +108,7 @@ SightEvents.defaultProps = {
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
   sightEvents: sightEventsSelectors.getSightEvents(state),
+  filters: sightEventsFiltersSelectors.getSightEventsFilters(state),
 });
 
 const mapDispatchToProps = {
