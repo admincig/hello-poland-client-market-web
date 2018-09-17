@@ -5,6 +5,7 @@ import Button from '@material-ui/core/Button';
 import Layout from 'components/Layout';
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
+import { selectors as sightEventsFiltersSelectors } from 'redux/sight-events-filters';
 import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
@@ -50,7 +51,9 @@ class SightEvents extends Component {
   };
 
   render() {
-    const { id, sightEvent, sightEvents } = this.props;
+    const {
+      id, sightEvent, sightEvents, filters,
+    } = this.props;
     const { openTicketModal } = this.state;
 
     let viewComponent;
@@ -95,7 +98,7 @@ class SightEvents extends Component {
       }
     } else {
       viewComponent = (
-        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" />
+        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" filters={filters} />
       );
     }
 
@@ -110,18 +113,21 @@ class SightEvents extends Component {
 SightEvents.propTypes = {
   addTicketToCart: PropTypes.func.isRequired,
   id: PropTypes.number,
+  filters: PropTypes.shape({}),
   sightEvent: PropTypes.shape({}).isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 SightEvents.defaultProps = {
   id: null,
+  filters: {},
 };
 
 
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
   sightEvents: sightEventsSelectors.getSightEvents(state),
+  filters: sightEventsFiltersSelectors.getFilters(state),
 });
 
 const mapDispatchToProps = {

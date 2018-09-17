@@ -5,6 +5,10 @@ import paymentStatus, { name as paymentStatusName } from 'redux/payment-status';
 import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
 import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
 import sights, { name as sightsName } from '@hello-poland/commons/redux/sights';
+// TODO: move it to commons
+import sightsFilters, { name as sightsFiltersName } from 'redux/sights-filters';
+// TODO: move it to commons
+import sightEventsFilters, { name as sightEventsFiltersName } from 'redux/sight-events-filters';
 import tickets, { name as ticketsName } from '@hello-poland/commons/redux/tickets';
 import view, { name as viewName } from 'redux/view';
 
@@ -19,6 +23,8 @@ export default combineReducers({
     item: {},
     list: [],
   }),
+  [sightsFiltersName]: sightsFilters,
+  [sightEventsFiltersName]: sightEventsFilters,
   [ticketsName]: tickets,
   [viewName]: view,
 });
