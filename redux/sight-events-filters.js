@@ -25,7 +25,7 @@ export const types = {
 const fetchFilters = options => ({
   type: FETCH_FILTERS,
   payload: {
-    url: '/sights-events/filters',
+    url: '/sight-events/filters',
     method: 'get',
     ...options,
   },
