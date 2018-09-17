@@ -35,7 +35,7 @@ Sights.defaultProps = {
 
 
 const mapStateToProps = state => ({
-  filters: sightsFiltersSelectors.getSightsFilters(state),
+  filters: sightsFiltersSelectors.getFilters(state),
   sight: sightsSelectors.getSight(state),
   sights: sightsSelectors.getSights(state),
 });
