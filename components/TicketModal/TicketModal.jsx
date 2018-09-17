@@ -18,6 +18,7 @@ import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
 import TicketModalController from '@hello-poland/commons/TicketModalController';
 import translate from 'react-i18next/dist/commonjs/translate';
+import i18next from 'i18next';
 import EntryPickerView from './EntryPickerView';
 import Calendar from './Calendar';
 
@@ -142,7 +143,7 @@ const TicketModal = ({
           </Typography>
           <Typography className={classes.flexText} color="textSecondary">
             <InsertInvitation />
-            {formatDate(date)}
+            {formatDate(date, i18next.language)}
           </Typography>
           <DialogContent className={classes.dialogContent}>
             {activeStep === 1
