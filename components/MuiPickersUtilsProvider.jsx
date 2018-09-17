@@ -5,6 +5,8 @@ import DateFnsUtils from '@hello-poland/commons/utils/MuiPickersDateFnsUtils';
 import plLocale from 'date-fns/locale/pl';
 import enLocale from 'date-fns/locale/en';
 
+// TODO: use next.js dynamic import in v7
+// see https://github.com/zeit/next.js/issues/4100
 const locales = {
   en: enLocale,
   pl: plLocale,
