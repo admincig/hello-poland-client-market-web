@@ -42,7 +42,6 @@ export default (App) => {
         lng: language,
         fallbackLng: 'en',
         defaultNS: 'common',
-        debug: true,
         resources: {
           pl: plLocale,
           en: enLocale,
