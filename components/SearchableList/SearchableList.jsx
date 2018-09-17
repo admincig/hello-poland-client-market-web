@@ -120,7 +120,7 @@ class SearchableList extends Component {
     } = this.props;
     const { searchQuery, isLoading, city } = this.state;
 
-    const { cities = [] } = filters || {};
+    const { cities = [] } = filters;
 
     return (
       <div className={classes.root}>
@@ -185,8 +185,8 @@ SearchableList.propTypes = {
     name: PropTypes.string.isRequired,
   })).isRequired,
   filters: PropTypes.shape({
-    cities: PropTypes.arrayOf(PropTypes.string).isRequired,
-  }).isRequired,
+    cities: PropTypes.arrayOf(PropTypes.string),
+  }),
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
   title: PropTypes.string,
@@ -194,6 +194,7 @@ SearchableList.propTypes = {
 
 SearchableList.defaultProps = {
   title: '',
+  filters: {},
 };
 
 export default compose(
