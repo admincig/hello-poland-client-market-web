@@ -6,6 +6,8 @@ import { logic as profileLogic } from '@hello-poland/commons/redux/profile';
 import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
 // TODO: move it to commons
 import { logic as sightsFiltersLogic } from 'redux/sights-filters';
+// TODO: move it to commons
+import { logic as sightEventsFiltersLogic } from 'redux/sight-events-filters';
 import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';
 import { logic as ticketsLogic } from '@hello-poland/commons/redux/tickets';
 import { logic as viewLogic } from 'redux/view';
@@ -18,6 +20,7 @@ export default reduxUtils.parseReduxLogic({
   sightEventsLogic,
   sightsLogic,
   sightsFiltersLogic,
+  sightEventsFiltersLogic,
   ticketsLogic,
   viewLogic,
 });
