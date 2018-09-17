@@ -8,42 +8,42 @@ const prefix = `${name}/`;
  * TYPES
  */
 
-const FETCH_SIGHT_EVENTS_FILTERS = `${prefix}FETCH_SIGHT_EVENTS_FILTERS`;
-const FETCH_SIGHT_EVENTS_FILTERS_SUCCESS = `${prefix}FETCH_SIGHT_EVENTS_FILTERS_SUCCESS`;
-const FETCH_SIGHT_EVENTS_FILTERS_CANCEL = `${prefix}FETCH_SIGHT_EVENTS_FILTERS_CANCEL`;
+const FETCH_FILTERS = `${prefix}FETCH_FILTERS`;
+const FETCH_FILTERS_SUCCESS = `${prefix}FETCH_FILTERS_SUCCESS`;
+const FETCH_FILTERS_CANCEL = `${prefix}FETCH_FILTERS_CANCEL`;
 
 export const types = {
-  FETCH_SIGHT_EVENTS_FILTERS,
-  FETCH_SIGHT_EVENTS_FILTERS_SUCCESS,
-  FETCH_SIGHT_EVENTS_FILTERS_CANCEL,
+  FETCH_FILTERS,
+  FETCH_FILTERS_SUCCESS,
+  FETCH_FILTERS_CANCEL,
 };
 
 /*
  * ACTIONS
  */
 
-const fetchSightEventsFilters = options => ({
-  type: FETCH_SIGHT_EVENTS_FILTERS,
+const fetchFilters = options => ({
+  type: FETCH_FILTERS,
   payload: {
-    url: '/sight-events/filters',
+    url: '/sights/filters',
     method: 'get',
     ...options,
   },
 });
 
-const fetchSightEventsFiltersSuccess = data => ({
-  type: FETCH_SIGHT_EVENTS_FILTERS_SUCCESS,
+const fetchFiltersSuccess = data => ({
+  type: FETCH_FILTERS_SUCCESS,
   data,
 });
 
-const fetchSightEventsFiltersCancel = () => ({
-  type: FETCH_SIGHT_EVENTS_FILTERS_CANCEL,
+const fetchFiltersCancel = () => ({
+  type: FETCH_FILTERS_CANCEL,
 });
 
 export const actions = {
-  fetchSightEventsFilters,
-  fetchSightEventsFiltersSuccess,
-  fetchSightEventsFiltersCancel,
+  fetchFilters,
+  fetchFiltersSuccess,
+  fetchFiltersCancel,
 };
 
 /*
@@ -51,29 +51,29 @@ export const actions = {
  */
 
 const getState = state => state[name];
-const getSightEventsFilters = state => getState(state);
+const getFilters = state => getState(state);
 
 export const selectors = {
   getState,
-  getSightEventsFilters,
+  getFilters,
 };
 
 /*
  * LOGIC
  */
 
-const fetchSightEventsFiltersLogic = createLogic({
-  type: FETCH_SIGHT_EVENTS_FILTERS,
-  cancelType: [FETCH_SIGHT_EVENTS_FILTERS_CANCEL],
+const fetchFiltersLogic = createLogic({
+  type: FETCH_FILTERS,
+  cancelType: [FETCH_FILTERS_CANCEL],
   latest: true,
   process({ action: { payload }, httpClient, cancelled$ }) {
     return httpClient.cancellable(payload, cancelled$)
-      .then(({ data }) => fetchSightEventsFiltersSuccess(data));
+      .then(({ data }) => fetchFiltersSuccess(data));
   },
 });
 
 export const logic = {
-  fetchSightEventsFiltersLogic,
+  fetchFiltersLogic,
 };
 
 /*
@@ -84,7 +84,7 @@ const initialState = {};
 
 const reducer = (state = initialState, action) => {
   switch (action.type) {
-    case FETCH_SIGHT_EVENTS_FILTERS_SUCCESS:
+    case FETCH_FILTERS_SUCCESS:
       return {
         ...action.data,
       };

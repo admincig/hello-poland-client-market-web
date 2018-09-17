@@ -112,7 +112,7 @@ SightEvents.defaultProps = {
 const mapStateToProps = state => ({
   sightEvent: sightEventsSelectors.getSightEvent(state),
   sightEvents: sightEventsSelectors.getSightEvents(state),
-  filters: sightEventsFiltersSelectors.getSightEventsFilters(state),
+  filters: sightEventsFiltersSelectors.getFilters(state),
 });
 
 const mapDispatchToProps = {

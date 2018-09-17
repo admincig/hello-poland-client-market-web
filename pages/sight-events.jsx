@@ -11,10 +11,10 @@ SightEventsView.getInitialProps = ({ store, query }) => {
     store.dispatch(sightEventsActions.fetchItem({ id }));
   } else {
     const { q, city } = query;
-    const filters = sightEventsFiltersSelectors.getSightEventsFilters(store.getState());
+    const filters = sightEventsFiltersSelectors.getFilters(store.getState());
 
     if (Object.keys(filters).length === 0) {
-      store.dispatch(sightEventsFiltersActions.fetchSightEventsFilters());
+      store.dispatch(sightEventsFiltersActions.fetchFilters());
     }
 
     if (q || city) {
