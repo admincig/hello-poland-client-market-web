@@ -12,15 +12,6 @@ import MenuItem from '@material-ui/core/MenuItem';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
-const CITIES = [
-  { value: '', label: 'Wszystkie' },
-  { value: 'Warszawa', label: 'Warszawa' },
-  { value: 'Gdańsk', label: 'Gdańsk' },
-  { value: 'Wrocław', label: 'Wrocław' },
-  { value: 'Kraków', label: 'Kraków' },
-  { value: 'Poznań', label: 'Poznań' },
-];
-
 const styles = theme => ({
   content: {
     display: 'flex',
@@ -125,9 +116,11 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title,
+      classes, data, prefixUrl, title, filters,
     } = this.props;
     const { searchQuery, isLoading, city } = this.state;
+
+    const { cities = [] } = filters || {};
 
     return (
       <div className={classes.root}>
@@ -154,8 +147,9 @@ class SearchableList extends Component {
               }}
               onChange={this.handleCityChange}
             >
-              {CITIES.map(({ value, label }) => (
-                <MenuItem value={value} key={value}>{label}</MenuItem>
+              <MenuItem value="">Wszystkie</MenuItem>
+              {cities.map(cityName => (
+                <MenuItem value={cityName} key={cityName}>{cityName}</MenuItem>
               ))}
             </TextField>
           </div>
@@ -190,6 +184,9 @@ SearchableList.propTypes = {
     id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
   })).isRequired,
+  filters: PropTypes.shape({
+    cities: PropTypes.arrayOf(PropTypes.string).isRequired,
+  }).isRequired,
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
   title: PropTypes.string,
