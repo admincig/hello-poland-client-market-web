@@ -26,5 +26,10 @@ module.exports = {
       sandboxUrl: 'https://sandbox.przelewy24.pl/trnDirect',
       productionUrl: 'https://secure.przelewy24.pl/trnDirect',
     },
+    mobileAppLinks: {
+      // TODO: update links after app is published to stores
+      appleStore: 'https://itunes.apple.com/mk/genre/ios',
+      googlePlay: 'https://play.google.com/store/apps',
+    },
   },
 };

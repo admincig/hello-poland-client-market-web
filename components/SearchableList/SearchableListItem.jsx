@@ -22,8 +22,10 @@ const styles = theme => ({
   media: {
     height: 200,
     flex: '0 0 100%',
+    borderRadius: theme.shape.borderRadius,
     [theme.breakpoints.up('sm')]: {
       maxWidth: 200,
+      margin: 8,
     },
   },
   content: {
