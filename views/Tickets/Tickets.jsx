@@ -89,7 +89,7 @@ class Tickets extends Component {
         {showEmptyMessage
           ? (
             <React.Fragment>
-              <Typography variant="subheading" gutterBottom>{t('noTickets')}</Typography>
+              <Typography variant="subheading" gutterBottom>{t('noTicketsBought')}</Typography>
               <Link href="/sight-events" prefetch passHref>
                 <Button color="primary" variant="contained">{t('buyTicket')}</Button>
               </Link>

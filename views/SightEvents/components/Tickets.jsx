@@ -21,7 +21,7 @@ const Tickets = ({
           ))}
         </Grid>
       )
-      : <Typography>Brak biletów</Typography>
+      : <Typography>{t('noTickets')}</Typography>
     }
   </div>
 );
