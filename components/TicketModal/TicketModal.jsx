@@ -187,12 +187,12 @@ const TicketModal = ({
                 {totalTicketsQty === 0
                   && (
                     <Typography color="error" className={classes.ticketsQtyError}>
-                      Należy wybrać bilet
+                      {t('ticketModal:noSelectedTicketError')}
                     </Typography>
                   )
                 }
                 <Typography variant="title" className={classes.totalPrice}>
-                  <span>Suma:</span>
+                  <span>{`${t('sum')}:`}</span>
                   <span>{formatPrice(totalPrice)}</span>
                 </Typography>
               </React.Fragment>

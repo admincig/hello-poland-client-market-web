@@ -48,6 +48,7 @@
     "search": "Szukaj",
     "settings": "Ustawienia",
     "success": "Sukces",
+    "sum": "Suma",
     "suggestedEvents": "Proponowane wydarzenia",
     "tickets": "Bilety",
     "toPay": "Do zapłaty: {{price}}",
@@ -89,6 +90,7 @@
     }
   },
   "ticketModal": {
+    "noSelectedTicketError": "Należy wybrać ticket",
     "selectDate": "Wybierz datę",
     "selectTickets": "Wybierz bilety"
   }
