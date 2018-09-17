@@ -15,13 +15,29 @@ const styles = {
   content: {
     display: 'block',
     margin: '16px auto',
-    maxWidth: 350,
+    maxWidth: 400,
     textAlign: 'center',
   },
   image: {
     height: 290,
   },
 };
+
+const ERROR_MESSAGES = {
+  409: [
+    'Niestety, w wybranym terminie nie ma już dostępnych biletów.',
+    'Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji.',
+  ],
+  500: [
+    'Wystąpił błąd podczas przetwarzania zamówienia.',
+    'Spróbuj ponownie za jakiś czas.',
+  ],
+};
+
+const SUCCESS_MESSAGE = [
+  'Wszystko gotowe, baw się dobrze!',
+  'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce "Bilety"',
+];
 
 class Status extends Component {
   componentDidMount() {
@@ -39,8 +55,9 @@ class Status extends Component {
 
   render() {
     const { classes, paymentStatus, orderError } = this.props;
-    const orderErrorMessage = orderError && orderError.data && orderError.data.message;
     const success = paymentStatus === 'CONFIRMED';
+
+    const message = success ? SUCCESS_MESSAGE : ERROR_MESSAGES[orderError ? orderError.status : '500'];
 
     return (
       <Layout>
@@ -51,18 +68,9 @@ class Status extends Component {
             alt={success ? 'Sukces' : 'Błąd'}
             src={success ? '/static/images/success.png' : '/static/images/out-of-tickets.png'}
           />
-          <Typography gutterBottom>
-            {success
-              ? 'Wszystko gotowe, baw się dobrze!'
-              : 'Wystąpił błąd podczas przetwarzania zamówienia.'
-            }
-          </Typography>
-          <Typography gutterBottom>
-            {success
-              ? 'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce "Moje Bilety"'
-              : (orderErrorMessage || 'Spróbuj ponownie za jakiś czas.')
-            }
-          </Typography>
+          {message.map(text => (
+            <Typography gutterBottom key={text}>{text}</Typography>
+          ))}
           <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
             <Button component="a" variant="contained" color="primary">
               {success
