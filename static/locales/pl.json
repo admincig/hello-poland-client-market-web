@@ -2,6 +2,7 @@
   "common": {
     "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
+    "all": "Wszystkie",
     "back": "Wróć",
     "buyTicket": "Kup bilet",
     "cart": "Koszyk",
@@ -20,6 +21,7 @@
     "details": "Szczegóły",
     "email": "E-mail",
     "error": "Błąd",
+    "filters": "Filtry",
     "firstName": "Imię",
     "generalInformation": "Informacje ogólne",
     "goToPayment": "Przejdź do płatności",

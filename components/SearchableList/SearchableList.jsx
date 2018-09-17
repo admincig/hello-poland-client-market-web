@@ -134,14 +134,14 @@ class SearchableList extends Component {
         />
         <div className={classes.content}>
           <div className={classes.filters}>
-            <Typography variant="subheading" color="primary" gutterBottom>Filtry</Typography>
+            <Typography variant="subheading" color="primary" gutterBottom>{t('filters')}</Typography>
             {cities
               && (
                 <TextField
                   select
                   className={classes.select}
                   value={city}
-                  label="Miasto"
+                  label={t('city')}
                   SelectProps={{
                     displayEmpty: true,
                   }}
@@ -150,7 +150,7 @@ class SearchableList extends Component {
                   }}
                   onChange={this.handleCityChange}
                 >
-                  <MenuItem value="">Wszystkie</MenuItem>
+                  <MenuItem value="">{t('all')}</MenuItem>
                   {cities.map(cityName => (
                     <MenuItem value={cityName} key={cityName}>{cityName}</MenuItem>
                   ))}
