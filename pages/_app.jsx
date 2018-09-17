@@ -46,6 +46,9 @@ class MyApp extends App {
     super(props, context);
     this.pageContext = this.props.pageContext || getPageContext();
     setYupLocale(props.language);
+
+    const { httpClient } = props.reduxStore.logicMiddleware;
+    httpClient.defaults.headers.common['Accept-Language'] = props.language;
   }
 
   pageContext = null;
