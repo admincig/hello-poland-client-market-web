@@ -117,8 +117,7 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title, filters,
-      classes, data, prefixUrl, title, t,
+      classes, data, prefixUrl, title, filters, t,
     } = this.props;
     const { searchQuery, isLoading, city } = this.state;
 
