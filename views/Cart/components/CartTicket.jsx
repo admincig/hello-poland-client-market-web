@@ -4,6 +4,7 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardHeader from '@material-ui/core/CardHeader';
+import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import IconButton from '@material-ui/core/IconButton';
 import DeleteOutline from '@material-ui/icons/DeleteOutline';
@@ -15,9 +16,18 @@ const styles = {
   root: {
     position: 'relative',
     textDecoration: 'none',
+    display: 'flex',
+    flexDirection: 'row',
   },
   header: {
     paddingRight: 48,
+  },
+  media: {
+    height: '100%',
+    width: 150,
+  },
+  content: {
+    flex: '1 1 auto',
   },
   entry: {
     display: 'flex',
@@ -38,35 +48,41 @@ const styles = {
 };
 
 const CartTicket = ({
-  classes, className, ticket, onDelete, ...props
+  classes, className, ticket, onDelete, image, ...props
 }) => {
   const { name, city, entries } = ticket;
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
-      <CardHeader
-        className={classes.header}
-        title={`${name}, ${city}`}
-        subheader={formatDate(entries[0].date)}
+      <CardMedia
+        image={image}
+        className={classes.media}
       />
-      <CardContent>
-        <div>
-          {entries.map(entry => (
-            <div key={entry.id} className={classes.entry}>
-              <Typography className={classes.entryName}>{entry.name}</Typography>
-              <Typography className={classes.entryQuantity}>
-                {`${formatPrice(entry.price)} x ${entry.quantity}`}
-              </Typography>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-      <IconButton
-        className={classes.deleteButton}
-        onClick={onDelete}
-      >
-        <DeleteOutline />
-      </IconButton>
+      <div className={classes.content}>
+        <CardHeader
+          className={classes.header}
+          title={`${name}, ${city}`}
+          subheader={formatDate(entries[0].date)}
+        />
+        <CardContent>
+          <div>
+            {entries.map(entry => (
+              <div key={entry.id} className={classes.entry}>
+                <Typography className={classes.entryName}>{entry.name}</Typography>
+                <Typography className={classes.entryQuantity}>
+                  {`${formatPrice(entry.price)} x ${entry.quantity}`}
+                </Typography>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+        <IconButton
+          className={classes.deleteButton}
+          onClick={onDelete}
+        >
+          <DeleteOutline />
+        </IconButton>
+      </div>
     </Card>
   );
 };
@@ -74,6 +90,7 @@ const CartTicket = ({
 CartTicket.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
+  image: PropTypes.string,
   onDelete: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     name: PropTypes.string.isRequired,
@@ -84,6 +101,7 @@ CartTicket.propTypes = {
 
 CartTicket.defaultProps = {
   className: '',
+  image: '/static/images/photo-placeholder.png',
 };
 
 export default withStyles(styles)(CartTicket);

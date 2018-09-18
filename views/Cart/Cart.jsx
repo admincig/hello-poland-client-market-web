@@ -102,6 +102,7 @@ class Cart extends Component {
                   const slug = createSlug(ticket.name, ticket.id);
 
                   const sightEvent = _find(sightEvents, { id: ticket.id });
+                  const image = sightEvent && sightEvent.mainImage && sightEvent.mainImage.qvg;
                   return (
                     <Link
                       key={key}
@@ -112,7 +113,7 @@ class Cart extends Component {
                       <CartTicket
                         ticket={ticket}
                         className={classes.card}
-                        mainImage={sightEvent.mainImage}
+                        image={image}
                         onDelete={(event) => {
                           event.stopPropagation();
                           this.openDeleteDialog(ticket);
