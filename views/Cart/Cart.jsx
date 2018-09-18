@@ -111,6 +111,7 @@ class Cart extends Component {
                         className={classes.card}
                         onDelete={(event) => {
                           event.stopPropagation();
+                          event.preventDefault();
                           this.openDeleteDialog(ticket);
                         }}
                         component="a"
