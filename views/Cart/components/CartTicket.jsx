@@ -14,6 +14,7 @@ import formatDate from 'utils/formatDate';
 const styles = {
   root: {
     position: 'relative',
+    textDecoration: 'none',
   },
   header: {
     paddingRight: 48,
