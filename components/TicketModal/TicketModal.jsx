@@ -177,7 +177,6 @@ const TicketModal = ({
                   ? <Loader />
                   : (
                     <div className={classes.entries}>
-                      {console.log('asdasd')}
                       {getTicketDefinitions(poolId).map(entry => (
                         <Counter
                           value={entriesQty[entry.id]}
