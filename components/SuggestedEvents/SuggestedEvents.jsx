@@ -30,9 +30,15 @@ class SuggestedEvents extends Component {
     selectedEventId: null,
   };
 
-  handleButButtonClick = (eventId) => {
+  handleBuyButtonClick = (eventId) => {
     this.setState({
       selectedEventId: eventId,
+    });
+  };
+
+  handleTicketModalClose = () => {
+    this.setState({
+      selectedEventId: null,
     });
   };
 
@@ -59,7 +65,15 @@ class SuggestedEvents extends Component {
                     />
                     <EventCardContent data={event} />
                     <CardActions disableActionSpacing>
-                      <Button color="primary">Dodaj do koszyka</Button>
+                      <Button
+                        color="primary"
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          this.handleBuyButtonClick(id);
+                        }}
+                      >
+                        Dodaj do koszyka
+                      </Button>
                       <Button>Szczegóły</Button>
                     </CardActions>
                   </Card>
@@ -72,6 +86,9 @@ class SuggestedEvents extends Component {
           && (
             <TicketModal
               open
+              onClose={this.handleTicketModalClose}
+              sightEventId={selectedEventId}
+              onSubmit={this.handleTicketModalClose}
             />
           )
         }
