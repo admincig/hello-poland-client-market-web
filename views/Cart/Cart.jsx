@@ -116,6 +116,7 @@ class Cart extends Component {
                         image={image}
                         onDelete={(event) => {
                           event.stopPropagation();
+                          event.preventDefault();
                           this.openDeleteDialog(ticket);
                         }}
                         component="a"
