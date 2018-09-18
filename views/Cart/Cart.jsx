@@ -14,6 +14,7 @@ import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/s
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
 import createSlug from 'utils/createSlug';
+import _find from 'lodash/find';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
 
@@ -74,7 +75,7 @@ class Cart extends Component {
 
   render() {
     const {
-      classes, tickets, totalPrice,
+      classes, tickets, totalPrice, sightEvents,
     } = this.props;
 
     const suggestedEvents = this.getSuggestedEvents();
@@ -99,6 +100,8 @@ class Cart extends Component {
                   // so we generate unique keys by joining name and date
                   const key = `${ticket.name}-${ticket.entries[0].date}`;
                   const slug = createSlug(ticket.name, ticket.id);
+
+                  const sightEvent = _find(sightEvents, { id: ticket.id });
                   return (
                     <Link
                       key={key}
@@ -109,6 +112,7 @@ class Cart extends Component {
                       <CartTicket
                         ticket={ticket}
                         className={classes.card}
+                        mainImage={sightEvent.mainImage}
                         onDelete={(event) => {
                           event.stopPropagation();
                           this.openDeleteDialog(ticket);
