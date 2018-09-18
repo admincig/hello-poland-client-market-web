@@ -15,10 +15,10 @@ import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import ExternalLink from 'components/ExternalLink';
+import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
-import _find from 'lodash/find';
 import format from 'date-fns/format';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 // TODO: import from commons
@@ -116,7 +116,7 @@ const TicketModal = ({
         activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
         handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
-        handlePoolChange, fetchAvailableTickets, getTicketDefinitions, sightEvent,
+        handlePoolChange, fetchAvailableTickets, getTicketDefinitions, sightEvent, isFetching,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
@@ -173,29 +173,33 @@ const TicketModal = ({
                 )
               }
               {activeStep === 3
-                && (
-                  <div className={classes.entries}>
-                    {getTicketDefinitions(poolId).map(entry => (
-                      <Counter
-                        value={entriesQty[entry.id]}
-                        onChange={({ id, value }) => {
-                          handleEntryChange(id, { quantity: value });
-                        }}
-                        key={entry.id}
-                        id={entry.id}
-                      >
-                        {({ value, increase, decrease }) => (
-                          <EntryPickerView
-                            value={value}
-                            entry={entry}
-                            className={classes.entryPicker}
-                            onAddButtonClick={increase}
-                            onRemoveButtonClick={decrease}
-                          />
-                        )}
-                      </Counter>
-                    ))}
-                  </div>
+                && (isFetching
+                  ? <Loader />
+                  : (
+                    <div className={classes.entries}>
+                      {console.log('asdasd')}
+                      {getTicketDefinitions(poolId).map(entry => (
+                        <Counter
+                          value={entriesQty[entry.id]}
+                          onChange={({ id, value }) => {
+                            handleEntryChange(id, { quantity: value });
+                          }}
+                          key={entry.id}
+                          id={entry.id}
+                        >
+                          {({ value, increase, decrease }) => (
+                            <EntryPickerView
+                              value={value}
+                              entry={entry}
+                              className={classes.entryPicker}
+                              onAddButtonClick={increase}
+                              onRemoveButtonClick={decrease}
+                            />
+                          )}
+                        </Counter>
+                      ))}
+                    </div>
+                  )
                 )
               }
             </DialogContent>
