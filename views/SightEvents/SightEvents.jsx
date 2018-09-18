@@ -83,10 +83,7 @@ class SightEvents extends Component {
                 <TicketModal
                   open
                   onClose={this.closeTicketModal}
-                  sightEvent={{
-                    ...sightEvent,
-                    agreements: sightEvent.agreements || AGREEMENTS,
-                  }}
+                  sightEventId={sightEvent.id}
                   onSubmit={this.handleTicketSubmit}
                 />
               )

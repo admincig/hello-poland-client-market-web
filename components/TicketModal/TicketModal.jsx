@@ -95,21 +95,28 @@ const TITLES = {
 };
 
 const TicketModal = ({
-  classes, onSubmit, onClose, sightEvent, ...props
+  classes, onSubmit, onClose, sightEventId, ...props
 }) => (
   <Dialog
     PaperProps={{ className: classes.paper }}
     {...props}
   >
     <TicketModalStoreConnector
+      open
       onSubmit={onSubmit}
-      sightEventId={sightEvent.id}
+      sightEventId={sightEventId}
+      fallback={({ type }) => (
+        <div>
+          loader
+          {type}
+        </div>
+      )}
     >
       {({
         activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
         handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
-        handlePoolChange,
+        handlePoolChange, fetchAvailableTickets, getTicketDefinitions, sightEvent,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
@@ -136,8 +143,11 @@ const TicketModal = ({
                 && (
                   <div className={classes.calendar}>
                     <Calendar
-                      date={date || new Date()}
-                      onChange={handleDateChange}
+                      date={new Date(date)}
+                      onChange={(selectedDate) => {
+                        handleDateChange(selectedDate);
+                        fetchAvailableTickets(selectedDate);
+                      }}
                       shouldDisableDate={dateToCheck => (
                         !isInPoolScope(ticketPoolDefinitions, dateToCheck)
                       )}
@@ -165,27 +175,26 @@ const TicketModal = ({
               {activeStep === 3
                 && (
                   <div className={classes.entries}>
-                    {_find(ticketPoolDefinitions, { id: +poolId })
-                      .ticketDefinitions.map(entry => (
-                        <Counter
-                          value={entriesQty[entry.id]}
-                          onChange={({ id, value }) => {
-                            handleEntryChange(id, { quantity: value });
-                          }}
-                          key={entry.id}
-                          id={entry.id}
-                        >
-                          {({ value, increase, decrease }) => (
-                            <EntryPickerView
-                              value={value}
-                              entry={entry}
-                              className={classes.entryPicker}
-                              onAddButtonClick={increase}
-                              onRemoveButtonClick={decrease}
-                            />
-                          )}
-                        </Counter>
-                      ))}
+                    {getTicketDefinitions(poolId).map(entry => (
+                      <Counter
+                        value={entriesQty[entry.id]}
+                        onChange={({ id, value }) => {
+                          handleEntryChange(id, { quantity: value });
+                        }}
+                        key={entry.id}
+                        id={entry.id}
+                      >
+                        {({ value, increase, decrease }) => (
+                          <EntryPickerView
+                            value={value}
+                            entry={entry}
+                            className={classes.entryPicker}
+                            onAddButtonClick={increase}
+                            onRemoveButtonClick={decrease}
+                          />
+                        )}
+                      </Counter>
+                    ))}
                   </div>
                 )
               }
@@ -272,13 +281,7 @@ TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
-  sightEvent: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    location: PropTypes.shape({
-      city: PropTypes.string.isRequired,
-    }),
-    agreements: PropTypes.arrayOf(PropTypes.object),
-  }).isRequired,
+  sightEventId: PropTypes.number.isRequired,
 };
 
 TicketModal.defaultProps = {
