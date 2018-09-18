@@ -15,6 +15,7 @@ import i18next from 'i18next';
 const styles = {
   root: {
     position: 'relative',
+    textDecoration: 'none',
   },
   header: {
     paddingRight: 48,

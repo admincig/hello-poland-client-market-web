@@ -13,6 +13,7 @@ import { selectors as cartSelectors, actions as cartActions } from '@hello-polan
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
+import createSlug from 'utils/createSlug';
 import translate from 'react-i18next/dist/commonjs/translate';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
@@ -27,6 +28,7 @@ const styles = {
   card: {
     width: '100%',
     marginBottom: 16,
+    cursor: 'pointer',
   },
   suggestedEvents: {
     marginTop: 48,
@@ -93,15 +95,31 @@ class Cart extends Component {
           {tickets.length > 0
             && (
               <div className={classes.cardsContainer}>
-                {tickets.map(ticket => (
-                  <CartTicket
-                    ticket={ticket}
-                    className={classes.card}
-                    // ticket.id isn't unique, so we generate unique keys by joining name and date
-                    key={`${ticket.name}-${ticket.entries[0].date}`}
-                    onDelete={() => this.openDeleteDialog(ticket)}
-                  />
-                ))}
+                {tickets.map((ticket) => {
+                  // ticket.id isn't unique,
+                  // so we generate unique keys by joining name and date
+                  const key = `${ticket.name}-${ticket.entries[0].date}`;
+                  const slug = createSlug(ticket.name, ticket.id);
+                  return (
+                    <Link
+                      key={key}
+                      href={`/sight-events?slug=${slug}`}
+                      as={`/sight-events/${slug}`}
+                      passHref
+                    >
+                      <CartTicket
+                        ticket={ticket}
+                        className={classes.card}
+                        onDelete={(event) => {
+                          event.stopPropagation();
+                          event.preventDefault();
+                          this.openDeleteDialog(ticket);
+                        }}
+                        component="a"
+                      />
+                    </Link>
+                  );
+                })}
               </div>
             )
           }
