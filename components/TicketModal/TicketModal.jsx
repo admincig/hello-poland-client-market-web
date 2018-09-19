@@ -8,9 +8,6 @@ import Dialog from '@material-ui/core/Dialog';
 import DialogContent from '@material-ui/core/DialogContent';
 import DialogActions from '@material-ui/core/DialogActions';
 import Checkbox from '@material-ui/core/Checkbox';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
@@ -19,11 +16,11 @@ import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import Counter from '@hello-poland/commons/Counter';
-import format from 'date-fns/format';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 // TODO: import from commons
 import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStateConnector';
 import EntryPickerView from './EntryPickerView';
+import PoolSelector from './PoolSelector';
 import Calendar from './Calendar';
 
 const styles = {
@@ -157,28 +154,11 @@ const TicketModal = ({
               }
               {activeStep === 2
                 && (
-                  (availableTickets.ticketPools && availableTickets.ticketPools.length > 0)
-                    ? (
-                      <List>
-                        {availableTickets.ticketPools.map(({ name, startDate, id, availableTicketsNumber }) => (
-                          <ListItem
-                            key={id}
-                            button
-                            onClick={() => handlePoolChange(id)}
-                            selected={poolId === id}
-                            disabled={availableTicketsNumber === 0}
-                          >
-                            <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
-                            <ListItemText secondary={availableTicketsNumber} />
-                          </ListItem>
-                        ))}
-                      </List>
-                    )
-                    : (
-                      <Typography>
-                        Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.
-                      </Typography>
-                    )
+                  <PoolSelector
+                    pools={availableTickets.ticketPools}
+                    value={poolId}
+                    onSelect={handlePoolChange}
+                  />
                 )
               }
               {activeStep === 3
