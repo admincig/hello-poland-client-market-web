@@ -440,6 +440,7 @@ class TicketModalController extends Component {
 
   render() {
     const { children, ...props } = this.props;
+    const { poolId } = this.props;
 
     return children({
       ...props,
@@ -454,7 +455,7 @@ class TicketModalController extends Component {
       handlePrevButtonClick: this.handlePrevButtonClick,
       handleNextButtonClick: this.handleNextButtonClick,
       getEntriesByPropName: this.getEntriesByPropName,
-      getTicketDefinitions: this.getTicketDefinitions,
+      ticketDefinitions: this.getTicketDefinitions(poolId),
       isNextButtonActive: this.isNextButtonActive(),
       isPrevButtonActive: this.isPrevButtonActive(),
     });
