@@ -149,12 +149,15 @@ const TicketModal = ({
                 )
               }
               {activeStep === 2
-                && (
-                  <PoolSelector
-                    pools={availableTickets.ticketPools}
-                    value={poolId}
-                    onSelect={handlePoolChange}
-                  />
+                && (isFetching
+                  ? <Loader />
+                  : (
+                    <PoolSelector
+                      pools={availableTickets.ticketPools}
+                      value={poolId}
+                      onSelect={handlePoolChange}
+                    />
+                  )
                 )
               }
               {activeStep === 3
