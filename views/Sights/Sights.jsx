@@ -15,7 +15,7 @@ function Sights({
     <Layout>
       {id
         ? <Sight data={sight} currentId={id} />
-        : <SearchableList data={sights} prefixUrl="/sights" title="Atrakcje" filters={filters} />
+        : <SearchableList data={sights} prefixUrl="/sights" title="sights" filters={filters} />
       }
     </Layout>
   );

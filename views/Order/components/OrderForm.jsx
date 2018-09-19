@@ -4,18 +4,8 @@ import { Formik, Form, Field } from 'formik';
 import Button from '@material-ui/core/Button';
 import Grid from '@material-ui/core/Grid';
 import { TextField } from 'formik-material-ui';
-import yupObject from 'yup/lib/object';
-import yupString from 'yup/lib/string';
-import setLocale from 'yup/lib/setLocale';
-import plLocale from 'utils/yup-locale-pl';
+import translate from 'react-i18next/dist/commonjs/translate';
 
-setLocale(plLocale);
-
-const schema = yupObject().shape({
-  firstName: yupString().min(3).max(100).required(),
-  lastName: yupString().min(3).max(100).required(),
-  email: yupString().email().required(),
-});
 
 const GridItem = ({ component }) => (
   <Grid item md={6} sm={6} xs={12}>
@@ -32,35 +22,33 @@ const commonProps = {
   margin: 'normal',
 };
 
-const OrderForm = ({ onSubmit, initialValues }) => (
-  <Formik
-    initialValues={initialValues}
-    validationSchema={schema}
-    onSubmit={onSubmit}
-  >
+const OrderForm = ({
+  t, tReady, ...props
+}) => (
+  <Formik {...props}>
     {({ isSubmitting }) => (
       <Form autoComplete="off" noValidate>
         <Grid container spacing={16}>
           <GridItem
-            component={<Field name="firstName" label="Imię" required component={TextField} {...commonProps} />}
+            component={<Field name="firstName" label={t('firstName')} required component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="lastName" label="Nazwisko" required component={TextField} {...commonProps} />}
+            component={<Field name="lastName" label={t('lastName')} required component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="email" label="Adres e-mail" required type="email" component={TextField} {...commonProps} />}
+            component={<Field name="email" label={t('email')} required type="email" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="phone" label="Numer telefonu" type="tel" component={TextField} {...commonProps} />}
+            component={<Field name="phone" label={t('phoneNumber')} type="tel" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="country" label="Kraj" component={TextField} {...commonProps} />}
+            component={<Field name="country" label={t('country')} component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="city" label="Miasto" component={TextField} {...commonProps} />}
+            component={<Field name="city" label={t('city')} component={TextField} {...commonProps} />}
           />
         </Grid>
-        <Button variant="contained" color="primary" type="submit" disabled={isSubmitting}>Dalej</Button>
+        <Button variant="contained" color="primary" type="submit" disabled={isSubmitting}>{t('next')}</Button>
       </Form>
     )}
   </Formik>
@@ -73,4 +61,4 @@ OrderForm.propTypes = {
 
 OrderForm.defaultProps = {};
 
-export default OrderForm;
+export default translate()(OrderForm);

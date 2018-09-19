@@ -49,14 +49,14 @@ const styles = theme => ({
 });
 
 const EventList = ({
-  classes, list, title, path, limit, ...other
+  classes, list, title, path, limit, t, ...other
 }) => (
   <div {...other}>
     <div className={classes.header}>
       <Typography color="primary" variant="title">{title}</Typography>
       <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
-          Zobacz wszystkie
+          {t('seeAll')}
           <ArrowRightIcon color="primary" />
         </Button>
       </Link>

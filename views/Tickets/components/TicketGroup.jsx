@@ -7,6 +7,7 @@ import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
 import formatDate from 'utils/formatDate';
 import classNames from 'classnames';
+import i18next from 'i18next';
 
 const styles = {
   root: {
@@ -36,7 +37,7 @@ const TicketGroup = ({
       <CardHeader
         className={classes.header}
         title={`${sight.name}, ${sight.location.city}`}
-        subheader={formatDate(date)}
+        subheader={formatDate(date, i18next.language)}
       />
       <CardContent>
         <div>

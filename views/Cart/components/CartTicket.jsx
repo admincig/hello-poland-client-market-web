@@ -11,6 +11,7 @@ import DeleteOutline from '@material-ui/icons/DeleteOutline';
 import classNames from 'classnames';
 import formatPrice from 'utils/formatPrice';
 import formatDate from 'utils/formatDate';
+import i18next from 'i18next';
 
 const styles = theme => ({
   root: {
@@ -72,7 +73,7 @@ const CartTicket = ({
         <CardHeader
           className={classes.header}
           title={`${name}, ${city}`}
-          subheader={formatDate(entries[0].date)}
+          subheader={formatDate(entries[0].date, i18next.language)}
         />
         <CardContent>
           <div>

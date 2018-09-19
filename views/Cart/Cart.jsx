@@ -14,6 +14,7 @@ import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/s
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
 import createSlug from 'utils/createSlug';
+import translate from 'react-i18next/dist/commonjs/translate';
 import _find from 'lodash/find';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
@@ -75,7 +76,7 @@ class Cart extends Component {
 
   render() {
     const {
-      classes, tickets, totalPrice, sightEvents,
+      classes, tickets, totalPrice, t, sightEvents,
     } = this.props;
 
     const suggestedEvents = this.getSuggestedEvents();
@@ -84,7 +85,7 @@ class Cart extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('cart')}</Typography>
         <NoSsr
           fallback={(
             <div className={classes.cardsContainer}>
@@ -129,8 +130,8 @@ class Cart extends Component {
           }
           <Typography gutterBottom variant="title">
             {tickets.length > 0
-              ? `Do zapłaty: ${formatPrice(totalPrice)}`
-              : 'Koszyk jest pusty'
+              ? t('toPay', { price: formatPrice(totalPrice) })
+              : t('cart:cartIsEmpty')
             }
           </Typography>
           <Link href="/order" passHref prefetch>
@@ -140,7 +141,7 @@ class Cart extends Component {
               size="large"
               disabled={tickets.length === 0}
             >
-              Przejdź do płatności
+              {t('goToPayment')}
             </Button>
           </Link>
           <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
@@ -159,6 +160,7 @@ Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   deleteSightEntries: PropTypes.func.isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
+  t: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
   totalPrice: PropTypes.number.isRequired,
 };
@@ -179,4 +181,5 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Cart);
