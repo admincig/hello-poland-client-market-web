@@ -5,14 +5,15 @@ import ListItem from '@material-ui/core/ListItem';
 import Typography from '@material-ui/core/Typography';
 import format from 'date-fns/format';
 import isWholeDay from '@hello-poland/commons/utils/ticket-pool-parser/isWholeDay';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const PoolSelector = ({
-  pools, value, onSelect,
+  pools, value, onSelect, t,
 }) => {
   if (!pools || !pools.length) {
     return (
       <Typography>
-        Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.
+        {t('ticketModal:noTicketsAvailableMessage')}
       </Typography>
     );
   }
@@ -37,10 +38,10 @@ const PoolSelector = ({
               {name}
             </Typography>
             <Typography variant="body1" color="textSecondary">
-              {`Godzina: ${isWholeDay(startDate, endDate) ? 'cały dzień' : format(startDate, 'HH:mm')}`}
+              {`${t('hour')}: ${isWholeDay(startDate, endDate) ? t('wholeDay') : format(startDate, 'HH:mm')}`}
             </Typography>
             <Typography variant="body1" color="textSecondary">
-              {`Dostępne bilety: ${availableTicketsNumber === -1 ? 'bez limitu' : availableTicketsNumber}`}
+              {`${t('availableTickets')}: ${availableTicketsNumber === -1 ? t('noLimit') : availableTicketsNumber}`}
             </Typography>
           </div>
         </ListItem>
@@ -57,6 +58,7 @@ PoolSelector.propTypes = {
     id: PropTypes.number.isRequired,
     availableTicketsNumber: PropTypes.number.isRequired,
   })),
+  t: PropTypes.func.isRequired,
   value: PropTypes.number,
 };
 
@@ -65,4 +67,4 @@ PoolSelector.defaultProps = {
   value: null,
 };
 
-export default PoolSelector;
+export default translate()(PoolSelector);
