@@ -261,9 +261,9 @@ class TicketModalController extends Component {
     const { activeStep, poolId } = this.state;
     const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
     const isPoolInstanceCyclic = this.isPoolCyclic(ticketPools, poolId);
-    const hasMultipleEvents = !isPoolDefinitionSingle || isPoolInstanceCyclic;
+    const hasMultiplePools = !isPoolDefinitionSingle || isPoolInstanceCyclic;
 
-    return activeStep !== 1 && hasMultipleEvents;
+    return activeStep !== 1 && hasMultiplePools;
   };
 
   fetchAvailableTickets = (date) => {
