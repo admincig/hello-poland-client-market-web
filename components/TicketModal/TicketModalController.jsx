@@ -40,6 +40,11 @@ class TicketModalController extends Component {
     this.setSinglePoolParams(availableTickets);
   }
 
+  componentWillUnmount() {
+    const { fetchAvailableTicketsCancel } = this.props;
+    fetchAvailableTicketsCancel();
+  }
+
   getInitialActiveStep = (cartItem) => {
     const { sightEvent } = this.props;
     const { ticketPoolDefinitions } = sightEvent;
@@ -453,6 +458,7 @@ TicketModalController.propTypes = {
   children: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   fetchAvailableTicketsByDate: PropTypes.func.isRequired,
+  fetchAvailableTicketsCancel: PropTypes.func.isRequired,
   sightEvent: PropTypes.shape({}).isRequired,
   steps: PropTypes.number,
 };

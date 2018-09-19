@@ -121,7 +121,8 @@ class TicketModalStateConnector extends React.Component {
 
   render() {
     const {
-      availableTickets, cartItem, children, fetchAvailableTickets, open, sightEvent,
+      availableTickets, cartItem, children, fetchAvailableTickets,
+      open, sightEvent, fetchAvailableTicketsCancel,
     } = this.props;
     const isFallbackRequired = this.isFallbackRequired();
 
@@ -137,6 +138,7 @@ class TicketModalStateConnector extends React.Component {
       <TicketModalController
         cartItem={cartItem}
         fetchAvailableTicketsByDate={fetchAvailableTickets}
+        fetchAvailableTicketsCancel={fetchAvailableTicketsCancel}
         onSubmit={this.handleSubmit}
         sightEvent={sightEvent}
         availableTickets={availableTickets}
@@ -155,6 +157,7 @@ TicketModalStateConnector.propTypes = {
   children: PropTypes.func.isRequired,
   fallback: PropTypes.func,
   fetchAvailableTickets: PropTypes.func.isRequired,
+  fetchAvailableTicketsCancel: PropTypes.func.isRequired,
   fetchSightEvent: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
   open: PropTypes.bool,
@@ -181,6 +184,7 @@ const mapStateToProps = (state, { cartItemId }) => ({
 const mapDispatchToProps = {
   addItemToCart: cartActions.cartItemAdd,
   fetchAvailableTickets: sightEventsActions.fetchAvailableTickets,
+  fetchAvailableTicketsCancel: sightEventsActions.fetchAvailableTicketsCancel,
   fetchSightEvent: sightEventsActions.fetchItem,
 };
 
