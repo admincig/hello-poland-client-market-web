@@ -106,8 +106,7 @@ const TicketModal = ({
         activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
         handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
-        handlePoolChange, fetchAvailableTickets, ticketDefinitions, sightEvent, isFetching,
-        availableTickets,
+        handlePoolChange, ticketDefinitions, sightEvent, isFetching, availableTickets,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
@@ -135,10 +134,7 @@ const TicketModal = ({
                   <div className={classes.calendar}>
                     <Calendar
                       date={new Date(date)}
-                      onChange={(selectedDate) => {
-                        handleDateChange(selectedDate);
-                        fetchAvailableTickets(selectedDate);
-                      }}
+                      onChange={handleDateChange}
                       shouldDisableDate={dateToCheck => (
                         !isInPoolScope(ticketPoolDefinitions, dateToCheck)
                       )}

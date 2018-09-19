@@ -396,6 +396,8 @@ class TicketModalController extends Component {
       poolId: null,
       entries: {},
     });
+
+    this.fetchAvailableTickets(date);
   };
 
   handleEntryChange = (id, values) => {
@@ -447,7 +449,6 @@ class TicketModalController extends Component {
       ...this.state,
       totalPrice: this.getTotalPrice(),
       totalTicketsQty: this.getTotalTicketsQty(),
-      fetchAvailableTickets: this.fetchAvailableTickets,
       handleAgreementChange: this.handleAgreementChange,
       handleEntryChange: this.handleEntryChange,
       handleDateChange: this.handleDateChange,
