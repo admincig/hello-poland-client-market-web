@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Grid from '@material-ui/core/Grid';
@@ -11,6 +12,7 @@ import EventCardContent from 'components/EventCard/EventCardContent';
 import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
 import createSlug from 'utils/createSlug';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   root: {
@@ -43,12 +45,14 @@ class SuggestedEvents extends Component {
   };
 
   render() {
-    const { classes, events, ...props } = this.props;
+    const {
+      classes, events, t, tReady, ...props
+    } = this.props;
     const { selectedEventId } = this.state;
 
     return (
       <div {...props}>
-        <Typography variant="title" color="primary" gutterBottom>Proponowane wydarzenia</Typography>
+        <Typography variant="title" color="primary" gutterBottom>{t('suggestedEvents')}</Typography>
         <Grid container spacing={16}>
           {events.map((event) => {
             const { id, name, mainImage } = event;
@@ -72,9 +76,9 @@ class SuggestedEvents extends Component {
                           this.handleBuyButtonClick(id);
                         }}
                       >
-                        Dodaj do koszyka
+                        {t('addToCart')}
                       </Button>
-                      <Button>Szczegóły</Button>
+                      <Button>{t('details')}</Button>
                     </CardActions>
                   </Card>
                 </Link>
@@ -106,4 +110,7 @@ SuggestedEvents.defaultProps = {
 
 };
 
-export default withStyles(styles)(SuggestedEvents);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(SuggestedEvents);

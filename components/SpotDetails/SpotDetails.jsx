@@ -1,11 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
 import Contacts from 'components/Contacts';
 import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
+import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
 
 const styles = ({
@@ -54,7 +56,7 @@ const openingHoursMock = [
 ];
 
 const SpotDetails = ({
-  classes, data, descriptionTitle, buyButton, ...props
+  classes, data, descriptionTitle, buyButton, t, tReady, ...props
 }) => {
   const {
     lead, description, name, location, email, phone, score,
@@ -70,7 +72,7 @@ const SpotDetails = ({
       </div>
       {lead && <Typography gutterBottom>{lead}</Typography>}
       <Gallery data={data} />
-      <SectionTitle>{descriptionTitle}</SectionTitle>
+      <SectionTitle>{t(descriptionTitle)}</SectionTitle>
       <Typography>{description}</Typography>
       <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
@@ -96,4 +98,7 @@ SpotDetails.defaultProps = {
   descriptionTitle: 'Opis',
 };
 
-export default withStyles(styles)(SpotDetails);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(SpotDetails);

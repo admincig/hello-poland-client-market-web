@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
 import IconButton from '@material-ui/core/IconButton';
@@ -15,6 +16,8 @@ import ExternalLink from 'components/ExternalLink';
 import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
+import translate from 'react-i18next/dist/commonjs/translate';
+import i18next from 'i18next';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 // TODO: import from commons
 import TicketModalStoreConnector from './TicketModalStateConnector';
@@ -82,13 +85,13 @@ const styles = {
 };
 
 const TITLES = {
-  1: 'Wybierz datę',
-  2: 'Wybierz czas',
-  3: 'Wybierz bilety',
+  1: 'ticketModal:selectDate',
+  2: 'ticketModal:selectTime',
+  3: 'ticketModal:selectTickets',
 };
 
 const TicketModal = ({
-  classes, onSubmit, onClose, sightEventId, ...props
+  classes, onSubmit, onClose, sightEventId, t, tReady, ...props
 }) => (
   <Dialog
     PaperProps={{ className: classes.paper }}
@@ -258,4 +261,7 @@ TicketModal.defaultProps = {
   onSubmit: null,
 };
 
-export default withStyles(styles)(TicketModal);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(TicketModal);

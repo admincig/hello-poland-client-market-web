@@ -62,7 +62,7 @@ class SightEvents extends Component {
 
         viewComponent = (
           <React.Fragment>
-            <SpotDetails data={sightEvent} descriptionTitle="Opis wydarzenia" buyButton={BuyButton} />
+            <SpotDetails data={sightEvent} descriptionTitle="sightEventDescription" buyButton={BuyButton} />
             <SectionTitle>Bilety</SectionTitle>
             {BuyButton}
             {openTicketModal
@@ -82,7 +82,7 @@ class SightEvents extends Component {
       }
     } else {
       viewComponent = (
-        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="Wydarzenia" filters={filters} />
+        <SearchableList data={sightEvents} prefixUrl="/sight-events" title="sightEvents" filters={filters} />
       );
     }
 

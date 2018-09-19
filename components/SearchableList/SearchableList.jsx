@@ -9,6 +9,7 @@ import createSlug from 'utils/createSlug';
 import Loader from 'components/Loader';
 import TextField from '@material-ui/core/TextField';
 import MenuItem from '@material-ui/core/MenuItem';
+import translate from 'react-i18next/dist/commonjs/translate';
 import SightsListItem from './SearchableListItem';
 import Search from './Search';
 
@@ -116,7 +117,7 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title, filters,
+      classes, data, prefixUrl, title, filters, t,
     } = this.props;
     const { searchQuery, isLoading, city } = this.state;
 
@@ -124,7 +125,7 @@ class SearchableList extends Component {
 
     return (
       <div className={classes.root}>
-        {title && <Typography variant="headline" color="primary" gutterBottom>{title}</Typography>}
+        {title && <Typography variant="headline" color="primary" gutterBottom>{t(title)}</Typography>}
         <Search
           value={searchQuery}
           onChange={this.handleSearchInputChange}
@@ -133,14 +134,14 @@ class SearchableList extends Component {
         />
         <div className={classes.content}>
           <div className={classes.filters}>
-            <Typography variant="subheading" color="primary" gutterBottom>Filtry</Typography>
+            <Typography variant="subheading" color="primary" gutterBottom>{t('filters')}</Typography>
             {cities
               && (
                 <TextField
                   select
                   className={classes.select}
                   value={city}
-                  label="Miasto"
+                  label={t('city')}
                   SelectProps={{
                     displayEmpty: true,
                   }}
@@ -149,7 +150,7 @@ class SearchableList extends Component {
                   }}
                   onChange={this.handleCityChange}
                 >
-                  <MenuItem value="">Wszystkie</MenuItem>
+                  <MenuItem value="">{t('all')}</MenuItem>
                   {cities.map(cityName => (
                     <MenuItem value={cityName} key={cityName}>{cityName}</MenuItem>
                   ))}
@@ -169,7 +170,7 @@ class SearchableList extends Component {
             })}
             {data.length === 0
               && (
-                <Typography>Brak wyników wyszukiwania</Typography>
+                <Typography>{t('noResults')}</Typography>
               )
             }
             {isLoading
@@ -193,6 +194,7 @@ SearchableList.propTypes = {
   }),
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
+  t: PropTypes.func.isRequired,
   title: PropTypes.string,
 };
 
@@ -204,4 +206,5 @@ SearchableList.defaultProps = {
 export default compose(
   withStyles(styles),
   withRouter,
+  translate(),
 )(SearchableList);
