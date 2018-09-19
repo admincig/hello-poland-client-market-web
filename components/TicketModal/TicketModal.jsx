@@ -105,7 +105,7 @@ const TicketModal = ({
       open
       onSubmit={onSubmit}
       sightEventId={sightEventId}
-      fallback={({ type }) => (
+      fallback={() => (
         <Loader />
       )}
     >
@@ -114,10 +114,13 @@ const TicketModal = ({
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
         handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
         handlePoolChange, fetchAvailableTickets, getTicketDefinitions, sightEvent, isFetching,
+        availableTickets, ...props
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
+
+        console.log(props);
 
         return (
           <React.Fragment>
@@ -154,19 +157,26 @@ const TicketModal = ({
               }
               {activeStep === 2
                 && (
-                  // TODO: fetch available pools from API
-                  <List>
-                    {ticketPoolDefinitions.map(({ name, startDate, id }) => (
-                      <ListItem
-                        key={id}
-                        button
-                        onClick={() => handlePoolChange(id)}
-                        selected={poolId === id}
-                      >
-                        <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
-                      </ListItem>
-                    ))}
-                  </List>
+                  (availableTickets.ticketPools && availableTickets.ticketPools.length > 0)
+                    ? (
+                      <List>
+                        {availableTickets.ticketPools.map(({ name, startDate, id }) => (
+                          <ListItem
+                            key={id}
+                            button
+                            onClick={() => handlePoolChange(id)}
+                            selected={poolId === id}
+                          >
+                            <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
+                          </ListItem>
+                        ))}
+                      </List>
+                    )
+                    : (
+                      <Typography>
+                        Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.
+                      </Typography>
+                    )
                 )
               }
               {activeStep === 3
