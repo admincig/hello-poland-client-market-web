@@ -7,10 +7,11 @@ import {
   actions as cartActions,
   selectors as cartSelectors,
 } from '@hello-poland/commons/redux/cart';
+// TODO: import from commons
 import {
   actions as sightEventsActions,
   selectors as sightEventsSelectors,
-} from '@hello-poland/commons/redux/sightEvents';
+} from 'redux/sightEvents';
 import FALLBACK_TYPES from '@hello-poland/commons/TicketModalController/fallbackTypes';
 import TicketModalController from './TicketModalController';
 
