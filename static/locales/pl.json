@@ -92,8 +92,9 @@
     }
   },
   "ticketModal": {
-    "noSelectedTicketError": "Należy wybrać ticket",
+    "noSelectedTicketError": "Należy wybrać bilet",
     "selectDate": "Wybierz datę",
-    "selectTickets": "Wybierz bilety"
+    "selectTickets": "Wybierz bilety",
+    "selectTime": "Wybierz czas"
   }
 }

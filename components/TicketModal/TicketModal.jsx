@@ -118,7 +118,7 @@ const TicketModal = ({
         return (
           <React.Fragment>
             <div className={classes.dialogTitle}>
-              <Typography variant="title" color="primary">{TITLES[activeStep]}</Typography>
+              <Typography variant="title" color="primary">{t(TITLES[activeStep])}</Typography>
               <IconButton onClick={onClose}>
                 <Close />
               </IconButton>
@@ -129,7 +129,7 @@ const TicketModal = ({
             </Typography>
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
-              {formatDate(date)}
+              {formatDate(date, i18next.language)}
             </Typography>
             <DialogContent className={classes.dialogContent}>
               {activeStep === 1
@@ -177,12 +177,12 @@ const TicketModal = ({
                   {totalTicketsQty === 0
                     && (
                       <Typography color="error" className={classes.ticketsQtyError}>
-                        Należy wybrać bilet
+                        {t('ticketModal:noSelectedTicketError')}
                       </Typography>
                     )
                   }
                   <Typography variant="title" className={classes.totalPrice}>
-                    <span>Suma:</span>
+                    <span>{`${t('sum')}:`}</span>
                     <span>{formatPrice(totalPrice)}</span>
                   </Typography>
                 </React.Fragment>
@@ -228,7 +228,7 @@ const TicketModal = ({
             }
             <DialogActions disableActionSpacing>
               {activeStep > 1 && isPrevButtonActive
-                && <Button color="primary" onClick={handlePrevButtonClick}>Wróć</Button>
+                && <Button color="primary" onClick={handlePrevButtonClick}>{t('back')}</Button>
               }
               <Button
                 className={classes.nextButton}
@@ -237,8 +237,8 @@ const TicketModal = ({
                 disabled={!isNextButtonActive}
               >
                 {activeStep <= 2
-                  ? 'Dalej'
-                  : 'Dodaj do koszyka'
+                  ? t('next')
+                  : t('addToCart')
                 }
                 {isFetching && <Loader size={20} />}
               </Button>
