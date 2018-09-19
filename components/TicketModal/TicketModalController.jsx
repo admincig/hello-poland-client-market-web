@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import PropTypes from 'prop-types';
 import format from 'date-fns/format';
+import isSameDay from 'date-fns/is_same_day';
 import _find from 'lodash/find';
 import _uniqBy from 'lodash/uniqBy';
 import getClosestEventDate from '@hello-poland/commons/utils/ticket-pool-parser/getClosestEventDate';
@@ -385,6 +386,11 @@ class TicketModalController extends Component {
   };
 
   handleDateChange = (date) => {
+    const { date: currentDate } = this.state;
+    if (isSameDay(date, currentDate)) {
+      return;
+    }
+
     this.setState({
       date,
       poolId: null,
