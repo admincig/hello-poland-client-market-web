@@ -15,12 +15,11 @@ import ExternalLink from 'components/ExternalLink';
 import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
-import Counter from '@hello-poland/commons/Counter';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 // TODO: import from commons
 import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStateConnector';
-import EntryPickerView from './EntryPickerView';
 import PoolSelector from './PoolSelector';
+import Entries from './Entries';
 import Calendar from './Calendar';
 
 const styles = {
@@ -59,9 +58,6 @@ const styles = {
   },
   entries: {
     padding: [[16, 16, 0]],
-  },
-  entryPicker: {
-    marginBottom: 16,
   },
   ticketsQtyError: {
     textAlign: 'right',
@@ -165,28 +161,12 @@ const TicketModal = ({
                 && (isFetching
                   ? <Loader />
                   : (
-                    <div className={classes.entries}>
-                      {getTicketDefinitions(poolId).map(entry => (
-                        <Counter
-                          value={entriesQty[entry.id]}
-                          onChange={({ id, value }) => {
-                            handleEntryChange(id, { quantity: value });
-                          }}
-                          key={entry.id}
-                          id={entry.id}
-                        >
-                          {({ value, increase, decrease }) => (
-                            <EntryPickerView
-                              value={value}
-                              entry={entry}
-                              className={classes.entryPicker}
-                              onAddButtonClick={increase}
-                              onRemoveButtonClick={decrease}
-                            />
-                          )}
-                        </Counter>
-                      ))}
-                    </div>
+                    <Entries
+                      className={classes.entries}
+                      entries={getTicketDefinitions(poolId)}
+                      entriesQty={entriesQty}
+                      onEntryChange={handleEntryChange}
+                    />
                   )
                 )
               }
