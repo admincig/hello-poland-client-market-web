@@ -1,20 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import withStyles from '@material-ui/core/styles/withStyles';
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
 import Typography from '@material-ui/core/Typography';
 import format from 'date-fns/format';
 
-const styles = {
-  root: {
-
-  },
-};
-
 const PoolSelector = ({
-  classes, pools, value, onSelect,
+  pools, value, onSelect,
 }) => {
   if (!pools || !pools.length) {
     return (
@@ -36,8 +28,20 @@ const PoolSelector = ({
           selected={value === id}
           disabled={availableTicketsNumber === 0}
         >
-          <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
-          <ListItemText secondary={`Dostępne bilety: ${availableTicketsNumber}`} />
+          <div>
+            <Typography
+              variant="subheading"
+              component="span"
+            >
+              {name}
+            </Typography>
+            <Typography variant="body1" color="textSecondary">
+              {`Godzina: ${format(startDate, 'HH:mm')}`}
+            </Typography>
+            <Typography variant="body1" color="textSecondary">
+              {`Dostępne bilety: ${availableTicketsNumber}`}
+            </Typography>
+          </div>
         </ListItem>
       ))}
     </List>
@@ -45,7 +49,6 @@ const PoolSelector = ({
 };
 
 PoolSelector.propTypes = {
-  classes: PropTypes.shape({}).isRequired,
   onSelect: PropTypes.func.isRequired,
   pools: PropTypes.arrayOf(PropTypes.shape({
     name: PropTypes.string.isRequired,
@@ -61,4 +64,4 @@ PoolSelector.defaultProps = {
   value: null,
 };
 
-export default withStyles(styles)(PoolSelector);
+export default PoolSelector;
