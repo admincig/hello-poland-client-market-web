@@ -160,14 +160,16 @@ const TicketModal = ({
                   (availableTickets.ticketPools && availableTickets.ticketPools.length > 0)
                     ? (
                       <List>
-                        {availableTickets.ticketPools.map(({ name, startDate, id }) => (
+                        {availableTickets.ticketPools.map(({ name, startDate, id, availableTicketsNumber }) => (
                           <ListItem
                             key={id}
                             button
                             onClick={() => handlePoolChange(id)}
                             selected={poolId === id}
+                            disabled={availableTicketsNumber === 0}
                           >
                             <ListItemText primary={name} secondary={format(startDate, 'HH:mm')} />
+                            <ListItemText secondary={availableTicketsNumber} />
                           </ListItem>
                         ))}
                       </List>
