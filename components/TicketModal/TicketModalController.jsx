@@ -226,15 +226,6 @@ class TicketModalController extends Component {
 
   isDateValid = date => date != null;
 
-  isModelValid = () => {
-    const { sightEvent } = this.props;
-
-    return !!(
-      sightEvent
-      && sightEvent
-    );
-  };
-
   isPoolCyclic = (ticketPools, poolId) => {
     const ticketPool = this.getTicketPoolById(ticketPools, poolId);
 
