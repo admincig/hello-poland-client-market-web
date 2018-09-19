@@ -440,7 +440,7 @@ class TicketModalController extends Component {
 
   render() {
     const { children, ...props } = this.props;
-    const { poolId } = this.props;
+    const { poolId } = this.state;
 
     return children({
       ...props,
