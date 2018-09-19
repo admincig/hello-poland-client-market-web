@@ -17,7 +17,7 @@ import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 // TODO: import from commons
-import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStateConnector';
+import TicketModalStoreConnector from './TicketModalStateConnector';
 import PoolSelector from './PoolSelector';
 import Entries from './Entries';
 import Calendar from './Calendar';
