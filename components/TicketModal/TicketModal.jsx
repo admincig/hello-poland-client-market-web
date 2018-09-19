@@ -237,6 +237,7 @@ const TicketModal = ({
                   ? 'Dalej'
                   : 'Dodaj do koszyka'
                 }
+                {isFetching && <Loader size={20} />}
               </Button>
             </DialogActions>
           </React.Fragment>
