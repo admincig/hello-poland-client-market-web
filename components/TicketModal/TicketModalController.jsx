@@ -385,7 +385,11 @@ class TicketModalController extends Component {
   };
 
   handleDateChange = (date) => {
-    this.setState({ date });
+    this.setState({
+      date,
+      poolId: null,
+      entries: {},
+    });
   };
 
   handleEntryChange = (id, values) => {
