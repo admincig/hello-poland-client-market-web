@@ -12,12 +12,14 @@ import classNames from 'classnames';
 import formatPrice from 'utils/formatPrice';
 import formatDate from 'utils/formatDate';
 
-const styles = {
+const styles = theme => ({
   root: {
     position: 'relative',
     textDecoration: 'none',
     display: 'flex',
-    flexDirection: 'row',
+    [theme.breakpoints.down('xs')]: {
+      flexDirection: 'column',
+    },
   },
   header: {
     paddingRight: 48,
@@ -25,6 +27,11 @@ const styles = {
   media: {
     height: '100%',
     width: 150,
+    flex: '0 0 auto',
+    [theme.breakpoints.down('xs')]: {
+      width: '100%',
+      height: 150,
+    },
   },
   content: {
     flex: '1 1 auto',
@@ -44,8 +51,11 @@ const styles = {
     position: 'absolute',
     top: 0,
     right: 0,
+    [theme.breakpoints.down('xs')]: {
+      top: 150,
+    },
   },
-};
+});
 
 const CartTicket = ({
   classes, className, ticket, onDelete, image, ...props
