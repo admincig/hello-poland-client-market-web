@@ -30,15 +30,6 @@ class TicketModalStateConnector extends React.Component {
     }
   }
 
-  componentDidUpdate(prevProps) {
-    const { sightEventId: prevSightEventId } = prevProps;
-    const { open, sightEventId, sightEvent } = this.props;
-
-    if (open && prevSightEventId !== sightEventId && sightEvent.id !== sightEventId) {
-      this.fetchSightEventById(sightEventId);
-    }
-  }
-
   hasError = () => {
     const { hasCatchError, hasRequestError } = this.state;
 
