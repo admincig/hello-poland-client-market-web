@@ -41,11 +41,6 @@ class TicketModalController extends Component {
   }
 
   getInitialActiveStep = (cartItem) => {
-    // TODO: handle this as it's stupid
-    if (!this.isPoolValid()) {
-      return 0;
-    }
-
     const { sightEvent } = this.props;
     const { ticketPoolDefinitions } = sightEvent;
     const { id: poolId } = ticketPoolDefinitions[0];
@@ -234,12 +229,6 @@ class TicketModalController extends Component {
 
   isPoolSingle = pool => pool && pool.length === 1;
 
-  isPoolValid = () => {
-    const { sightEvent: { ticketPoolDefinitions } } = this.props;
-
-    return Array.isArray(ticketPoolDefinitions) && ticketPoolDefinitions.length > 0;
-  };
-
   isNextButtonActive = () => {
     const { activeStep, poolId, isFetching } = this.state;
     const { steps } = this.props;
@@ -249,7 +238,6 @@ class TicketModalController extends Component {
     }
 
     const hasAcceptedAgreements = this.hasAcceptedAgreements();
-    const isPoolValid = this.isPoolValid();
     const totalTicketsQty = this.getTotalTicketsQty();
 
     const isMiddleStepValid = activeStep < steps;
@@ -259,7 +247,7 @@ class TicketModalController extends Component {
       return !!poolId;
     }
 
-    return isPoolValid && (isMiddleStepValid || isLastStepValid);
+    return isMiddleStepValid || isLastStepValid;
   };
 
   isPrevButtonActive = () => {
@@ -268,12 +256,11 @@ class TicketModalController extends Component {
       sightEvent: { ticketPoolDefinitions },
     } = this.props;
     const { activeStep, poolId } = this.state;
-    const isPoolValid = this.isPoolValid();
     const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
     const isPoolInstanceCyclic = this.isPoolCyclic(ticketPools, poolId);
     const hasMultipleEvents = !isPoolDefinitionSingle || isPoolInstanceCyclic;
 
-    return activeStep !== 1 && isPoolValid && hasMultipleEvents;
+    return activeStep !== 1 && hasMultipleEvents;
   };
 
   fetchAvailableTickets = (date) => {
@@ -349,20 +336,18 @@ class TicketModalController extends Component {
     const { activeStep, date } = this.state;
     const { steps, onSubmit } = this.props;
 
-    if (this.isPoolValid()) {
-      if (activeStep <= steps - 1) {
-        const { availableTickets } = this.props;
-        const isPoolDefinitionSingle = this.isPoolSingle(availableTickets.ticketPools);
+    if (activeStep <= steps - 1) {
+      const { availableTickets } = this.props;
+      const isPoolDefinitionSingle = this.isPoolSingle(availableTickets.ticketPools);
 
-        if (activeStep === 1 && isPoolDefinitionSingle) {
-          this.setStep(3);
-        } else {
-          this.nextStep();
-        }
-      } else if (onSubmit && this.isDateValid(date)) {
-        const cartItem = this.generateCartItem();
-        onSubmit(cartItem);
+      if (activeStep === 1 && isPoolDefinitionSingle) {
+        this.setStep(3);
+      } else {
+        this.nextStep();
       }
+    } else if (onSubmit && this.isDateValid(date)) {
+      const cartItem = this.generateCartItem();
+      onSubmit(cartItem);
     }
   };
 
