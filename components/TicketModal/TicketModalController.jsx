@@ -180,6 +180,11 @@ class TicketModalController extends Component {
 
     if (activeStep === 3 && isPoolDefinitionSingle && hasAvailableTickets) {
       const { id, startDate } = ticketPools[0];
+
+      if (poolId === id) {
+        return;
+      }
+
       const isPoolInstanceCyclic = this.isPoolCyclic(ticketPools, id);
 
       const nextState = {
@@ -190,9 +195,7 @@ class TicketModalController extends Component {
         nextState.date = getDateFromCalendar(date, startDate);
       }
 
-      if (poolId !== id) {
-        this.setState(nextState);
-      }
+      this.setState(nextState);
     }
   };
 
