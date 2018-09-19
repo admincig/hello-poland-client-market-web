@@ -355,8 +355,8 @@ class TicketModalController extends Component {
 
     if (this.isPoolValid()) {
       if (activeStep <= steps - 1) {
-        const { sightEvent: { ticketPoolDefinitions } } = this.props;
-        const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
+        const { availableTickets } = this.props;
+        const isPoolDefinitionSingle = this.isPoolSingle(availableTickets.ticketPools);
 
         if (activeStep === 1 && isPoolDefinitionSingle) {
           this.setStep(3);
@@ -374,8 +374,8 @@ class TicketModalController extends Component {
     const { activeStep } = this.state;
 
     if (activeStep > 1) {
-      const { sightEvent: { ticketPoolDefinitions } } = this.props;
-      const isPoolDefinitionSingle = this.isPoolSingle(ticketPoolDefinitions);
+      const { availableTickets } = this.props;
+      const isPoolDefinitionSingle = this.isPoolSingle(availableTickets.ticketPools);
 
       if (activeStep === 3 && isPoolDefinitionSingle) {
         this.setStep(1);
