@@ -115,13 +115,13 @@ class TicketModalStateConnector extends React.Component {
       availableTickets, cartItem, children, fetchAvailableTickets,
       open, sightEvent, fetchAvailableTicketsCancel,
     } = this.props;
-    const isFallbackRequired = this.isFallbackRequired();
+    const showFallback = this.isFallbackRequired();
 
     if (!open) {
       return null;
     }
 
-    if (isFallbackRequired) {
+    if (showFallback) {
       return this.handleFallback();
     }
 
