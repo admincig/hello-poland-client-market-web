@@ -11,8 +11,8 @@ import {
   actions as sightEventsActions,
   selectors as sightEventsSelectors,
 } from '@hello-poland/commons/redux/sightEvents';
-import TicketModalController from './TicketModalController';
 import FALLBACK_TYPES from '@hello-poland/commons/TicketModalController/fallbackTypes';
+import TicketModalController from './TicketModalController';
 
 
 class TicketModalStateConnector extends React.Component {
