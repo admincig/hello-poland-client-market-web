@@ -106,8 +106,7 @@ class Header extends Component {
           <TextField
             className={classes.languageSelect}
             select
-            // handle es-US-like languages better
-            value={(i18next.language || '').split('-')[0]}
+            value={i18next.languages[0]}
             InputProps={{ disableUnderline: true }}
             onChange={this.handleLanguageChange}
           >

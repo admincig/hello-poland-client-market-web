@@ -41,6 +41,8 @@ export default (App) => {
       i18next.init({
         lng: language,
         fallbackLng: 'en',
+        whitelist: ['pl', 'en'],
+        nonExplicitWhitelist: false,
         defaultNS: 'common',
         resources: {
           pl: plLocale,
