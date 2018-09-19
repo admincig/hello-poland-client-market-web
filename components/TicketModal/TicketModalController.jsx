@@ -414,6 +414,11 @@ class TicketModalController extends Component {
   };
 
   handlePoolChange = (poolId) => {
+    const { poolId: currentPoolId } = this.state;
+    if (poolId === currentPoolId) {
+      return;
+    }
+
     const { availableTickets: { ticketPools } } = this.props;
 
     const { startDate } = this.getTicketPoolById(ticketPools, poolId);
