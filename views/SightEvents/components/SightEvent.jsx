@@ -6,6 +6,7 @@ import SpotDetails from 'components/SpotDetails';
 import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
 import Router from 'next/router';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 class SightEvent extends Component {
   state = {
@@ -30,7 +31,7 @@ class SightEvent extends Component {
   };
 
   render() {
-    const { data, currentId } = this.props;
+    const { data, currentId, t } = this.props;
     const { openTicketModal } = this.state;
 
     if (data && data.id === currentId) {
@@ -43,14 +44,14 @@ class SightEvent extends Component {
           color="primary"
           disabled={!isBuyButtonActive}
         >
-          {isBuyButtonActive ? 'Kup bilet' : 'Brak biletów'}
+          {isBuyButtonActive ? t('buyTicket') : t('noTickets')}
         </Button>
       );
 
       return (
         <React.Fragment>
           <SpotDetails data={data} descriptionTitle="sightEventDescription" buyButton={BuyButton} />
-          <SectionTitle>Bilety</SectionTitle>
+          <SectionTitle>{t('tickets')}</SectionTitle>
           {BuyButton}
           {openTicketModal
             && (
@@ -75,10 +76,11 @@ SightEvent.propTypes = {
     id: PropTypes.number,
     ticketPoolDefinitions: PropTypes.arrayOf(PropTypes.object),
   }),
+  t: PropTypes.func.isRequired,
 };
 
 SightEvent.defaultProps = {
   data: {},
 };
 
-export default SightEvent;
+export default translate()(SightEvent);
