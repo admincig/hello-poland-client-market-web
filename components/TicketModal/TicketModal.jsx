@@ -107,13 +107,11 @@ const TicketModal = ({
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
         handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
         handlePoolChange, fetchAvailableTickets, getTicketDefinitions, sightEvent, isFetching,
-        availableTickets, ...props
+        availableTickets,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
-
-        console.log(props);
 
         return (
           <React.Fragment>
