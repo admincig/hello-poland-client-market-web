@@ -106,10 +106,7 @@ const TicketModal = ({
       onSubmit={onSubmit}
       sightEventId={sightEventId}
       fallback={({ type }) => (
-        <div>
-          loader
-          {type}
-        </div>
+        <Loader />
       )}
     >
       {({
