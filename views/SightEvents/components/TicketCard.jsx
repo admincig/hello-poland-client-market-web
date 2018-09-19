@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import CardContent from '@material-ui/core/CardContent';
 import Typography from '@material-ui/core/Typography';
@@ -11,6 +12,7 @@ import Card from '@material-ui/core/Card';
 import parseTicketPool from '@hello-poland/commons/utils/ticketPoolParser';
 import formatPrice from 'utils/formatPrice';
 import CartIcon from '@material-ui/icons/AddShoppingCart';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   cardContent: {
@@ -80,7 +82,7 @@ class TicketCard extends Component {
 
   render() {
     const {
-      classes, poolDefinition, onBuyButtonClick, ...props
+      classes, poolDefinition, onBuyButtonClick, t, tReady, ...props
     } = this.props;
     const { ticketDefinitions } = poolDefinition;
     const frequency = parseTicketPool(
@@ -106,7 +108,7 @@ class TicketCard extends Component {
         <CardActions>
           <Button color="primary" onClick={this.handleBuyButtonClick}>
             <CartIcon className={classes.cartIcon} />
-            Dodaj do koszyka
+            {t('addToCart')}
           </Button>
         </CardActions>
       </Card>
@@ -132,4 +134,7 @@ TicketCard.defaultProps = {
   onBuyButtonClick: null,
 };
 
-export default withStyles(styles)(TicketCard);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(TicketCard);

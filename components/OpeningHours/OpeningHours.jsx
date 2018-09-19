@@ -1,18 +1,20 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import _find from 'lodash/find';
+import translate from 'react-i18next/dist/commonjs/translate';
 import SectionTitle from '../SectionTitle/SectionTitle';
 
 const DAYS = [
-  'Poniedziałek',
-  'Wtorek',
-  'Środa',
-  'Czwartek',
-  'Piątek',
-  'Sobota',
-  'Niedziela',
+  'days.monday',
+  'days.tuesday',
+  'days.wednesday',
+  'days.thursday',
+  'days.friday',
+  'days.saturday',
+  'days.sunday',
 ];
 
 const styles = {
@@ -27,7 +29,7 @@ const styles = {
 };
 
 const OpeningHours = ({
-  classes, className, data, ...props
+  classes, className, data, t, tReady, ...props
 }) => {
   if (!data) {
     return null;
@@ -35,16 +37,16 @@ const OpeningHours = ({
 
   return (
     <div {...props}>
-      <SectionTitle>Godziny otwarcia</SectionTitle>
+      <SectionTitle>{t('openingHours')}</SectionTitle>
       <div className={classes.content}>
         {DAYS.map((dayName, index) => {
           const day = _find(data, { day: index + 1 });
           return (
             <div className={classes.row} key={dayName}>
-              <Typography variant="body2">{dayName}</Typography>
+              <Typography variant="body2">{t(dayName)}</Typography>
               {day
                 ? <Typography>{`${day.openTime} - ${day.closeTime}`}</Typography>
-                : <Typography color="error">Nieczynne</Typography>
+                : <Typography color="error">{t('closed')}</Typography>
               }
             </div>
           );
@@ -64,4 +66,7 @@ OpeningHours.defaultProps = {
   className: '',
 };
 
-export default withStyles(styles)(OpeningHours);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(OpeningHours);

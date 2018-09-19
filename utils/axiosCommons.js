@@ -240,6 +240,7 @@ function JWTInterceptor(axiosRequest) {
   return {
     ..._cloneDeep(sanitizeSchema(axiosRequest)),
     headers: {
+      ...axiosRequest.headers,
       authorization: `Bearer ${token}`,
     },
   };

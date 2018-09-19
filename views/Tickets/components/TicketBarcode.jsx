@@ -11,6 +11,7 @@ import LocalPlay from '@material-ui/icons/LocalPlay';
 import formatDate from 'utils/formatDate';
 import formatAddress from 'utils/formatAddress';
 import generateQRCodeDataURI from 'services/generateQRCodeDataURI';
+import i18next from 'i18next';
 
 const styles = theme => ({
   content: {
@@ -58,7 +59,7 @@ const TicketBarcode = ({
           <Typography variant="title" color="primary" gutterBottom>{sight.name}</Typography>
           <div className={classes.iconTypography}>
             <CalendarToday color="action" />
-            {formatDate(date)}
+            {formatDate(date, i18next.language)}
           </div>
           <div className={classes.iconTypography}>
             <Person color="action" />
