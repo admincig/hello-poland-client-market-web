@@ -40,7 +40,7 @@ const PoolSelector = ({
               {`Godzina: ${isWholeDay(startDate, endDate) ? 'cały dzień' : format(startDate, 'HH:mm')}`}
             </Typography>
             <Typography variant="body1" color="textSecondary">
-              {`Dostępne bilety: ${availableTicketsNumber}`}
+              {`Dostępne bilety: ${availableTicketsNumber === -1 ? 'bez limitu' : availableTicketsNumber}`}
             </Typography>
           </div>
         </ListItem>
