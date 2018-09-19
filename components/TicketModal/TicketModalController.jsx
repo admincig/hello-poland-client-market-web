@@ -250,8 +250,13 @@ class TicketModalController extends Component {
   };
 
   isNextButtonActive = () => {
-    const { activeStep, poolId } = this.state;
+    const { activeStep, poolId, isFetching } = this.state;
     const { steps } = this.props;
+
+    if (isFetching) {
+      return false;
+    }
+
     const hasAcceptedAgreements = this.hasAcceptedAgreements();
     const isPoolValid = this.isPoolValid();
     const totalTicketsQty = this.getTotalTicketsQty();
