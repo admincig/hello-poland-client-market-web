@@ -4,6 +4,7 @@ import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
 import Typography from '@material-ui/core/Typography';
 import format from 'date-fns/format';
+import isWholeDay from '@hello-poland/commons/utils/ticket-pool-parser/isWholeDay';
 
 const PoolSelector = ({
   pools, value, onSelect,
@@ -19,7 +20,7 @@ const PoolSelector = ({
   return (
     <List>
       {pools.map(({
-        name, startDate, id, availableTicketsNumber,
+        name, startDate, endDate, id, availableTicketsNumber,
       }) => (
         <ListItem
           key={id}
@@ -36,7 +37,7 @@ const PoolSelector = ({
               {name}
             </Typography>
             <Typography variant="body1" color="textSecondary">
-              {`Godzina: ${format(startDate, 'HH:mm')}`}
+              {`Godzina: ${isWholeDay(startDate, endDate) ? 'cały dzień' : format(startDate, 'HH:mm')}`}
             </Typography>
             <Typography variant="body1" color="textSecondary">
               {`Dostępne bilety: ${availableTicketsNumber}`}
