@@ -227,7 +227,7 @@ class TicketModalController extends Component {
     return !!(ticketPool && ticketPool.frequencyData);
   };
 
-  isPoolSingle = pool => pool && pool.length === 1;
+  isPoolSingle = ticketPools => ticketPools && ticketPools.length === 1;
 
   isNextButtonActive = () => {
     const { activeStep, poolId, isFetching } = this.state;
