@@ -53,11 +53,12 @@ PoolSelector.propTypes = {
     id: PropTypes.number.isRequired,
     availableTicketsNumber: PropTypes.number.isRequired,
   })),
-  value: PropTypes.number.isRequired,
+  value: PropTypes.number,
 };
 
 PoolSelector.defaultProps = {
   pools: [],
+  value: null,
 };
 
 export default withStyles(styles)(PoolSelector);
