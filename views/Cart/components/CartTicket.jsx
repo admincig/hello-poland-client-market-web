@@ -19,7 +19,7 @@ const styles = {
     textDecoration: 'none',
   },
   header: {
-    paddingRight: 48,
+    paddingRight: 96,
   },
   entry: {
     display: 'flex',
