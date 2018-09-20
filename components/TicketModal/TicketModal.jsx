@@ -19,8 +19,7 @@ import formatPrice from 'utils/formatPrice';
 import translate from 'react-i18next/dist/commonjs/translate';
 import i18next from 'i18next';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
-// TODO: import from commons
-import TicketModalStoreConnector from './TicketModalStateConnector';
+import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStateConnector';
 import PoolSelector from './PoolSelector';
 import Entries from './Entries';
 import Calendar from './Calendar';

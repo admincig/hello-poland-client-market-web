@@ -3,8 +3,7 @@ import cart, { name as cartName } from '@hello-poland/commons/redux/cart';
 import order, { name as orderName } from '@hello-poland/commons/redux/order';
 import paymentStatus, { name as paymentStatusName } from 'redux/payment-status';
 import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
-// TODO: import from commons
-import sightEvents, { name as sightEventsName } from 'redux/sightEvents';
+import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
 import sights, { name as sightsName } from '@hello-poland/commons/redux/sights';
 // TODO: move it to commons
 import sightsFilters, { name as sightsFiltersName } from 'redux/sights-filters';

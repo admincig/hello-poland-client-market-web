@@ -8,8 +8,7 @@ import { logic as sightsLogic } from '@hello-poland/commons/redux/sights';
 import { logic as sightsFiltersLogic } from 'redux/sights-filters';
 // TODO: move it to commons
 import { logic as sightEventsFiltersLogic } from 'redux/sight-events-filters';
-// TODO: import from commons
-import { logic as sightEventsLogic } from 'redux/sightEvents';
+import { logic as sightEventsLogic } from '@hello-poland/commons/redux/sightEvents';
 import { logic as ticketsLogic } from '@hello-poland/commons/redux/tickets';
 import { logic as viewLogic } from 'redux/view';
 
