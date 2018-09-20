@@ -88,12 +88,14 @@ const CartTicket = ({
             ))}
           </div>
         </CardContent>
-        <IconButton
-          className={classes.deleteButton}
-          onClick={onDelete}
-        >
-          <DeleteOutline />
-        </IconButton>
+        <div className={classes.actions}>
+          <IconButton disabled>
+            <Edit />
+          </IconButton>
+          <IconButton onClick={onDelete}>
+            <DeleteOutline />
+          </IconButton>
+        </div>
       </div>
     </Card>
   );
