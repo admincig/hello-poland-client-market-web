@@ -1,8 +1,8 @@
 {
-  "name": "Default application name",
-  "short_name": "WebApp",
-  "theme_color": "#2196f3",
-  "background_color": "#2196f3",
+  "name": "Hello Poland",
+  "short_name": "Hello Poland",
+  "theme_color": "#f92c4f",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "/static/images/icons-192.png",
