@@ -11,6 +11,7 @@ import Button from '@material-ui/core/Button';
 import EventCardContent from 'components/EventCard/EventCardContent';
 import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
+import Router from 'next/router';
 import createSlug from 'utils/createSlug';
 import translate from 'react-i18next/dist/commonjs/translate';
 
@@ -44,9 +45,18 @@ class SuggestedEvents extends Component {
     });
   };
 
+  handleTicketModalSubmit = () => {
+    this.handleTicketModalClose();
+
+    const { redirectToCart } = this.props;
+    if (redirectToCart) {
+      Router.push('/cart');
+    }
+  };
+
   render() {
     const {
-      classes, events, t, tReady, ...props
+      classes, events, t, tReady, redirectToCart, ...props
     } = this.props;
     const { selectedEventId } = this.state;
 
@@ -92,7 +102,7 @@ class SuggestedEvents extends Component {
               open
               onClose={this.handleTicketModalClose}
               sightEventId={selectedEventId}
-              onSubmit={this.handleTicketModalClose}
+              onSubmit={this.handleTicketModalSubmit}
             />
           )
         }
@@ -104,10 +114,12 @@ class SuggestedEvents extends Component {
 SuggestedEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   events: PropTypes.arrayOf(PropTypes.object).isRequired,
+  // if false, user won't be redirected to /cart page after adding tickets to cart
+  redirectToCart: PropTypes.bool,
 };
 
 SuggestedEvents.defaultProps = {
-
+  redirectToCart: true,
 };
 
 export default compose(

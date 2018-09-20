@@ -139,7 +139,11 @@ class Cart extends Component {
               {t('goToPayment')}
             </Button>
           </Link>
-          <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
+          <SuggestedEvents
+            events={suggestedEvents}
+            className={classes.suggestedEvents}
+            redirectToCart={false}
+          />
         </NoSsr>
         <DeleteTicketDialog
           open={openDeleteDialog}
