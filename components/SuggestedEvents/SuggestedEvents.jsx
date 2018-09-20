@@ -70,7 +70,7 @@ class SuggestedEvents extends Component {
             const slug = createSlug(name, id);
 
             return (
-              <Grid item key={id} lg={4}>
+              <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
                 <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
                   <Card component="a" className={classes.card}>
                     <CardMedia
