@@ -64,14 +64,13 @@ const CartTicket = ({
         </div>
       </CardContent>
       <div className={classes.actions}>
-        <IconButton>
+        <IconButton disabled>
           <Edit />
         </IconButton>
         <IconButton onClick={onDelete}>
           <DeleteOutline />
         </IconButton>
       </div>
-
     </Card>
   );
 };
