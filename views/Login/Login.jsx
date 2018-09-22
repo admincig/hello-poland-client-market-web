@@ -42,6 +42,7 @@ class Login extends Component {
     disableLoginButtons: false,
     regulationsAccepted: true,
     isGoogleLoading: true,
+    isFacebookLoading: true,
   };
 
   componentDidMount() {
@@ -49,9 +50,16 @@ class Login extends Component {
     if (isAuthenticated) {
       Router.push(returnUrl);
     } else {
-      loadScript('https://connect.facebook.net/en_US/sdk.js');
+      const { google, facebook } = config.public.auth || {};
 
-      const { google } = config.public.auth || {};
+      if (facebook && facebook.appId) {
+        loadScript('https://connect.facebook.net/en_US/sdk.js', {
+          onLoad: this.setState({ isFacebookLoading: false }),
+        });
+      } else {
+        console.error('facebookAppId is missing in config.public.auth');
+      }
+
       if (google && google.clientId) {
         loadScript('https://apis.google.com/js/platform.js', {
           onLoad: () => {
@@ -115,22 +123,18 @@ class Login extends Component {
 
     const { facebook } = config.public.auth || {};
 
-    if (facebook && facebook.appId) {
-      FB.init({
-        appId: facebook.appId,
-        cookie: false, // enable cookies to allow the server to access the session
-        xfbml: false, // parse social plugins on this page
-        version: 'v3.1', // graph api version
-      });
+    const res = FB.init({
+      appId: facebook.appId,
+      cookie: false, // enable cookies to allow the server to access the session
+      xfbml: false, // parse social plugins on this page
+      version: 'v3.1', // graph api version
+    });
 
-      FB.login(({ authResponse, status }) => {
-        if (status === 'connected') {
-          this.login(authResponse.accessToken);
-        }
-      }, { scope: facebook.scope });
-    } else {
-      console.error('facebookAppId is missing in config.public.auth');
-    }
+    FB.login(({ authResponse, status }) => {
+      if (status === 'connected') {
+        this.login(authResponse.accessToken);
+      }
+    }, { scope: facebook.scope });
   };
 
   handleRegulationsCheckboxChange = (event, checked) => {
@@ -154,7 +158,9 @@ class Login extends Component {
 
   render() {
     const { classes, t } = this.props;
-    const { disableLoginButtons, regulationsAccepted, isGoogleLoading } = this.state;
+    const {
+      disableLoginButtons, regulationsAccepted, isGoogleLoading, isFacebookLoading,
+    } = this.state;
 
     return (
       <Layout>
@@ -168,7 +174,7 @@ class Login extends Component {
             color="#4867aa"
             iconUrl="/static/images/icon-facebook-2x.png"
             onClick={this.handleFacebookLoginButtonClick}
-            disabled={disableLoginButtons}
+            disabled={disableLoginButtons || isFacebookLoading}
           >
             {t('login:logInWith', { service: 'Facebook' })}
           </LoginSocialButton>
