@@ -124,7 +124,7 @@ class Login extends Component {
 
     const { facebook } = config.public.auth || {};
 
-    const res = FB.init({
+    FB.init({
       appId: facebook.appId,
       cookie: false, // enable cookies to allow the server to access the session
       xfbml: false, // parse social plugins on this page
