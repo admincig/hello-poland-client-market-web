@@ -1,11 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Input from '@material-ui/core/Input';
 import Paper from '@material-ui/core/Paper';
 import Button from '@material-ui/core/Button';
 import IconButton from '@material-ui/core/IconButton';
 import ClearIcon from '@material-ui/icons/Clear';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   root: {
@@ -38,7 +40,7 @@ class Search extends React.Component {
 
   render() {
     const {
-      classes, value, onChange, onSubmit, onClear, ...props
+      classes, value, onChange, onSubmit, onClear, t, tReady, ...props
     } = this.props;
 
     return (
@@ -48,10 +50,10 @@ class Search extends React.Component {
             className={classes.input}
             disableUnderline
             fullWidth
-            placeholder="Szukaj..."
             value={value}
             onChange={onChange}
             onKeyDown={this.handleInputKeyDown}
+            placeholder={`${t('search')}...`}
           />
           {value.length > 0
             && <IconButton onClick={onClear}><ClearIcon /></IconButton>
@@ -63,7 +65,7 @@ class Search extends React.Component {
           className={classes.submitButton}
           onClick={onSubmit}
         >
-          Szukaj
+          {t('search')}
         </Button>
       </div>
     );
@@ -82,4 +84,7 @@ Search.defaultProps = {
 
 };
 
-export default withStyles(styles)(Search);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(Search);

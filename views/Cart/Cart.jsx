@@ -13,6 +13,9 @@ import { selectors as cartSelectors, actions as cartActions } from '@hello-polan
 import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 import Link from 'next/link';
 import formatPrice from 'utils/formatPrice';
+import createSlug from 'utils/createSlug';
+import translate from 'react-i18next/dist/commonjs/translate';
+import _find from 'lodash/find';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
 
@@ -26,6 +29,7 @@ const styles = {
   card: {
     width: '100%',
     marginBottom: 16,
+    cursor: 'pointer',
   },
   suggestedEvents: {
     marginTop: 48,
@@ -35,27 +39,27 @@ const styles = {
 class Cart extends Component {
   state = {
     openDeleteDialog: false,
-    ticketToDelete: null,
+    cartItemIdToDelete: null,
   };
 
   openDeleteDialog = (ticketToDelete) => {
     this.setState({
       openDeleteDialog: true,
-      ticketToDelete,
+      cartItemIdToDelete: ticketToDelete.cartItemId,
     });
   };
 
   closeDeleteDialog = () => {
     this.setState({
       openDeleteDialog: false,
-      ticketToDelete: null,
+      cartItemIdToDelete: null,
     });
   };
 
   handleDeleteAccept = () => {
-    const { ticketToDelete } = this.state;
-    const { deleteSightEntries } = this.props;
-    deleteSightEntries(ticketToDelete.id, ticketToDelete.entries);
+    const { cartItemIdToDelete } = this.state;
+    const { deleteCartItem } = this.props;
+    deleteCartItem(cartItemIdToDelete);
     this.closeDeleteDialog();
   };
 
@@ -72,7 +76,7 @@ class Cart extends Component {
 
   render() {
     const {
-      classes, tickets, totalPrice,
+      classes, tickets, totalPrice, t, sightEvents,
     } = this.props;
 
     const suggestedEvents = this.getSuggestedEvents();
@@ -81,7 +85,7 @@ class Cart extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>Koszyk</Typography>
+        <Typography variant="headline" color="primary" gutterBottom>{t('cart')}</Typography>
         <NoSsr
           fallback={(
             <div className={classes.cardsContainer}>
@@ -92,22 +96,42 @@ class Cart extends Component {
           {tickets.length > 0
             && (
               <div className={classes.cardsContainer}>
-                {tickets.map(ticket => (
-                  <CartTicket
-                    ticket={ticket}
-                    className={classes.card}
-                    // ticket.id isn't unique, so we generate unique keys by joining name and date
-                    key={`${ticket.name}-${ticket.entries[0].date}`}
-                    onDelete={() => this.openDeleteDialog(ticket)}
-                  />
-                ))}
+                {tickets.map((ticket) => {
+                  // ticket.id isn't unique,
+                  // so we generate unique keys by joining name and date
+                  const key = `${ticket.name}-${ticket.entries[0].date}`;
+                  const slug = createSlug(ticket.name, ticket.id);
+
+                  const sightEvent = _find(sightEvents, { id: ticket.id });
+                  const image = sightEvent && sightEvent.mainImage && sightEvent.mainImage.qvg;
+                  return (
+                    <Link
+                      key={key}
+                      href={`/sight-events?slug=${slug}`}
+                      as={`/sight-events/${slug}`}
+                      passHref
+                    >
+                      <CartTicket
+                        ticket={ticket}
+                        className={classes.card}
+                        image={image}
+                        onDelete={(event) => {
+                          event.stopPropagation();
+                          event.preventDefault();
+                          this.openDeleteDialog(ticket);
+                        }}
+                        component="a"
+                      />
+                    </Link>
+                  );
+                })}
               </div>
             )
           }
           <Typography gutterBottom variant="title">
             {tickets.length > 0
-              ? `Do zapłaty: ${formatPrice(totalPrice)}`
-              : 'Koszyk jest pusty'
+              ? t('toPay', { price: formatPrice(totalPrice) })
+              : t('cart:cartIsEmpty')
             }
           </Typography>
           <Link href="/order" passHref prefetch>
@@ -117,10 +141,14 @@ class Cart extends Component {
               size="large"
               disabled={tickets.length === 0}
             >
-              Przejdź do płatności
+              {t('goToPayment')}
             </Button>
           </Link>
-          <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
+          <SuggestedEvents
+            events={suggestedEvents}
+            className={classes.suggestedEvents}
+            redirectToCart={false}
+          />
         </NoSsr>
         <DeleteTicketDialog
           open={openDeleteDialog}
@@ -134,8 +162,9 @@ class Cart extends Component {
 
 Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  deleteSightEntries: PropTypes.func.isRequired,
+  deleteCartItem: PropTypes.func.isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
+  t: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
   totalPrice: PropTypes.number.isRequired,
 };
@@ -150,10 +179,11 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = {
-  deleteSightEntries: cartActions.deleteSightEntries,
+  deleteCartItem: cartActions.cartItemDelete,
 };
 
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Cart);

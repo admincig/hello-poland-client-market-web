@@ -1,11 +1,13 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import StarScore from 'components/StarScore';
 import Contacts from 'components/Contacts';
 import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
+import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
 
 const styles = ({
@@ -15,6 +17,9 @@ const styles = ({
     alignItems: 'center',
     padding: [[16, 0]],
     flexWrap: 'wrap',
+  },
+  title: {
+    flex: '0 1 500px',
   },
   score: {
     flex: '0 0 auto',
@@ -51,7 +56,7 @@ const openingHoursMock = [
 ];
 
 const SpotDetails = ({
-  classes, data, descriptionTitle, ...props
+  classes, data, descriptionTitle, buyButton, t, tReady, ...props
 }) => {
   const {
     lead, description, name, location, email, phone, score,
@@ -61,12 +66,13 @@ const SpotDetails = ({
   return (
     <div {...props}>
       <div className={classes.header}>
-        <Typography variant="headline" color="primary">{name}</Typography>
+        <Typography variant="headline" color="primary" className={classes.title}>{name}</Typography>
         <StarScore value={score} className={classes.score} />
+        {buyButton && buyButton}
       </div>
       {lead && <Typography gutterBottom>{lead}</Typography>}
       <Gallery data={data} />
-      <SectionTitle>{descriptionTitle}</SectionTitle>
+      <SectionTitle>{t(descriptionTitle)}</SectionTitle>
       <Typography>{description}</Typography>
       <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
@@ -84,10 +90,15 @@ SpotDetails.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   data: PropTypes.shape({}).isRequired,
   descriptionTitle: PropTypes.string,
+  buyButton: PropTypes.node,
 };
 
 SpotDetails.defaultProps = {
+  buyButton: null,
   descriptionTitle: 'Opis',
 };
 
-export default withStyles(styles)(SpotDetails);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(SpotDetails);

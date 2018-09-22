@@ -1,0 +1,105 @@
+{
+  "common": {
+    "accept": "Akceptuję",
+    "addToCart": "Dodaj do koszyka",
+    "availableTickets": "Dostępne bilety",
+    "all": "Wszystkie",
+    "back": "Wróć",
+    "buyTicket": "Kup bilet",
+    "cart": "Koszyk",
+    "city": "Miasto",
+    "closed": "Nieczynne",
+    "country": "Kraj",
+    "days": {
+      "monday": "Poniedziałek",
+      "tuesday": "Wtorek",
+      "wednesday": "Środa",
+      "thursday": "Czwartek",
+      "friday": "Piątek",
+      "saturday": "Sobota",
+      "sunday": "Niedziela"
+    },
+    "details": "Szczegóły",
+    "email": "E-mail",
+    "error": "Błąd",
+    "filters": "Filtry",
+    "firstName": "Imię",
+    "generalInformation": "Informacje ogólne",
+    "goToPayment": "Przejdź do płatności",
+    "home": "Główna",
+    "hour": "Godzina",
+    "inspirations": "Inspiracje",
+    "install": "Zainstaluj",
+    "lastName": "Nazwisko",
+    "logIn": "Zaloguj",
+    "logOut": "Wyloguj",
+    "next": "Dalej",
+    "no": "Nie",
+    "noLimit": "Bez limitu",
+    "noResults": "Brak wyników wyszukiwania",
+    "noTickets": "Brak biletów",
+    "noTicketsBought": "Brak kupionych biletów",
+    "openMenu": "Otwórz menu",
+    "openingHours": "Godziny otwarcia",
+    "order": "Zamówienie",
+    "pack": "Stwórz swój pakiet",
+    "phoneNumber": "Numer telefonu",
+    "regulations": "Regulamin",
+    "seeAll": "Zobacz wszystkie",
+    "sights": "Atrakcje",
+    "sightDescription": "Opis atrakcji",
+    "sightEvents": "Wydarzenia",
+    "sightEventDescription": "Opis wydarzenia",
+    "search": "Szukaj",
+    "settings": "Ustawienia",
+    "success": "Sukces",
+    "sum": "Suma",
+    "suggestedEvents": "Proponowane wydarzenia",
+    "tickets": "Bilety",
+    "toPay": "Do zapłaty: {{price}}",
+    "wholeDay": "Cały dzień",
+    "yes": "Tak"
+  },
+  "appBanner": {
+    "title": "Aplikacja Hello Poland",
+    "description": "Kupuj taniej, zwiedzaj łatwiej!"
+  },
+  "cart": {
+    "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",
+    "cartIsEmpty": "$t(common:cart) jest pusty"
+  },
+  "login": {
+    "encouragement": "Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!",
+    "logInWith": "Zaloguj się przez {{service}}"
+  },
+  "order": {
+    "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
+    "status": {
+      "seeTickets": "Zobacz bilety",
+      "returnToCart": "Wróć do koszyka",
+      "messages": {
+        "errors": {
+          "409": [
+            "Niestety, w wybranym terminie nie ma już dostępnych biletów.",
+            "Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji."
+          ],
+          "500": [
+            "Wystąpił błąd podczas przetwarzania zamówienia.",
+            "Spróbuj ponownie za jakiś czas."
+          ]
+        },
+        "success": [
+          "Wszystko gotowe, baw się dobrze!",
+          "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
+        ]
+      }
+    }
+  },
+  "ticketModal": {
+    "noSelectedTicketError": "Należy wybrać bilet",
+    "noTicketsAvailableMessage": "Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.",
+    "selectDate": "Wybierz datę",
+    "selectTickets": "Wybierz bilety",
+    "selectTime": "Wybierz czas"
+  }
+}

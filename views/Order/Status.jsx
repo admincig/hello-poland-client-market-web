@@ -7,9 +7,10 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Layout from 'components/Layout';
 import { selectors as paymentStatusSelectors, actions as paymentStatusActions } from 'redux/payment-status';
-import { selectors as orderSelectors } from '@hello-poland/commons/redux/order';
+import { selectors as orderSelectors, actions as orderActions } from '@hello-poland/commons/redux/order';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
   content: {
@@ -23,22 +24,6 @@ const styles = {
   },
 };
 
-const ERROR_MESSAGES = {
-  409: [
-    'Niestety, w wybranym terminie nie ma już dostępnych biletów.',
-    'Spróbuj wybrać inny termin lub jedną z wielu dostępnych atrakcji.',
-  ],
-  500: [
-    'Wystąpił błąd podczas przetwarzania zamówienia.',
-    'Spróbuj ponownie za jakiś czas.',
-  ],
-};
-
-const SUCCESS_MESSAGE = [
-  'Wszystko gotowe, baw się dobrze!',
-  'Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce "Bilety"',
-];
-
 class Status extends Component {
   componentDidMount() {
     const { paymentStatus, clearCart } = this.props;
@@ -49,33 +34,39 @@ class Status extends Component {
   }
 
   componentWillUnmount() {
-    const { clearPaymentStatus } = this.props;
+    const { clearPaymentStatus, clearOrder } = this.props;
     clearPaymentStatus();
+    clearOrder();
   }
 
   render() {
-    const { classes, paymentStatus, orderError } = this.props;
+    const {
+      classes, paymentStatus, orderError, t,
+    } = this.props;
     const success = paymentStatus === 'CONFIRMED';
 
-    const message = success ? SUCCESS_MESSAGE : ERROR_MESSAGES[orderError ? orderError.status : '500'];
+    const i18MessageKey = success ? 'success' : `errors.${orderError ? orderError.status : '500'}`;
+    const message = t(`order:status.messages.${i18MessageKey}`, { returnObjects: true });
+
+    const imageTitle = success ? t('success') : t('error');
 
     return (
       <Layout>
         <div className={classes.content}>
           <img
             className={classes.image}
-            title={success ? 'Sukces' : 'Błąd'}
-            alt={success ? 'Sukces' : 'Błąd'}
+            title={imageTitle}
+            alt={imageTitle}
             src={success ? '/static/images/success.png' : '/static/images/out-of-tickets.png'}
           />
-          {message.map(text => (
+          {(message.map ? message : [message]).map(text => (
             <Typography gutterBottom key={text}>{text}</Typography>
           ))}
           <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
             <Button component="a" variant="contained" color="primary">
               {success
-                ? 'Zobacz bilety'
-                : 'Wróć do koszyka'
+                ? t('order:status.seeTickets')
+                : t('order:status.returnToCart')
               }
             </Button>
           </Link>
@@ -88,9 +79,11 @@ class Status extends Component {
 Status.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   clearCart: PropTypes.func.isRequired,
+  clearOrder: PropTypes.func.isRequired,
   clearPaymentStatus: PropTypes.func.isRequired,
   orderError: PropTypes.shape({}),
   paymentStatus: PropTypes.string,
+  t: PropTypes.func.isRequired,
 };
 
 Status.defaultProps = {
@@ -107,9 +100,11 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = {
   clearCart: cartActions.clearSightEntries,
   clearPaymentStatus: paymentStatusActions.clearPaymentStatus,
+  clearOrder: orderActions.clearOrder,
 };
 
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Status);

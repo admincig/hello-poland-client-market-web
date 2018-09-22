@@ -18,10 +18,13 @@ import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Avatar from '@material-ui/core/Avatar';
 import CircularProgress from '@material-ui/core/CircularProgress';
+import TextField from '@material-ui/core/TextField';
 import CartButton from 'components/CartButton';
 import Link from 'next/link';
 import Router from 'next/router';
 import classNames from 'classnames';
+import i18next from 'i18next';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = theme => ({
   root: {
@@ -40,8 +43,12 @@ const styles = theme => ({
       display: 'none',
     },
   },
+  languageSelect: {
+    flex: '0 0 auto',
+  },
   loginButton: {
     marginLeft: 'auto',
+    flex: '0 0 auto',
   },
 });
 
@@ -70,10 +77,15 @@ class Header extends Component {
     this.setState({ menuAnchorEl: null });
   };
 
+  handleLanguageChange = ({ target: { value } }) => {
+    document.cookie = `language=${value};path=/`;
+    window.location.reload();
+  };
+
   render() {
     const {
       classes, className, documentTitle, isAuthenticated, logout,
-      loginButtonUrl, onMenuButtonClick, profile, ...props
+      loginButtonUrl, onMenuButtonClick, profile, t, tReady, ...props
     } = this.props;
     const { menuAnchorEl } = this.state;
 
@@ -84,7 +96,7 @@ class Header extends Component {
       <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <IconButton onClick={onMenuButtonClick} aria-label="Otwórz menu"><MenuIcon /></IconButton>
+            <IconButton onClick={onMenuButtonClick} aria-label={t('openMenu')}><MenuIcon /></IconButton>
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
@@ -92,6 +104,17 @@ class Header extends Component {
               {documentTitle}
             </Typography>
           </Grid>
+          <TextField
+            className={classes.languageSelect}
+            select
+            value={i18next.languages[0]}
+            InputProps={{ disableUnderline: true }}
+            onChange={this.handleLanguageChange}
+          >
+            {Object.keys(i18next.services.resourceStore.data).map(lang => (
+              <MenuItem value={lang} key={lang}>{lang}</MenuItem>
+            ))}
+          </TextField>
           <NoSsr
             fallback={(
               <div>
@@ -134,17 +157,17 @@ class Header extends Component {
                     <li>
                       <Link href="/settings" passHref>
                         <MenuItem component="a" disabled>
-                          Ustawienia
+                          {t('settings')}
                         </MenuItem>
                       </Link>
                     </li>
-                    <MenuItem onClick={this.handleLogout}>Wyloguj</MenuItem>
+                    <MenuItem onClick={this.handleLogout}>{t('logOut')}</MenuItem>
                   </Menu>
                 </React.Fragment>
               )
               : (
                 <Link href={loginButtonUrl} passHref prefetch>
-                  <Button color="primary" className={classes.loginButton}>Zaloguj</Button>
+                  <Button color="primary" className={classes.loginButton}>{t('logIn')}</Button>
                 </Link>
               )
             }
@@ -187,4 +210,5 @@ const mapDispatchToProps = {
 export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
+  translate(),
 )(Header);

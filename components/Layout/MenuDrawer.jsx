@@ -5,8 +5,11 @@ import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
 import ListItemText from '@material-ui/core/ListItemText';
 import Link from 'next/link';
+import translate from 'react-i18next/dist/commonjs/translate';
 
-const MenuDrawer = ({ menuItems, currentPath, ...props }) => {
+const MenuDrawer = ({
+  menuItems, currentPath, t, tReady, ...props
+}) => {
   const { onClose } = props;
   return (
     <Drawer variant="temporary" {...props}>
@@ -21,7 +24,7 @@ const MenuDrawer = ({ menuItems, currentPath, ...props }) => {
                   {Icon
                     && <Icon color="action" />
                   }
-                  <ListItemText primary={label} />
+                  <ListItemText primary={t(label)} />
                 </ListItem>
               </Link>
             </li>
@@ -45,4 +48,4 @@ MenuDrawer.defaultProps = {
 
 };
 
-export default MenuDrawer;
+export default translate()(MenuDrawer);

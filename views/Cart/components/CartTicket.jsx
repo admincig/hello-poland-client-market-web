@@ -4,19 +4,39 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardHeader from '@material-ui/core/CardHeader';
+import CardMedia from '@material-ui/core/CardMedia';
 import Typography from '@material-ui/core/Typography';
 import IconButton from '@material-ui/core/IconButton';
 import DeleteOutline from '@material-ui/icons/DeleteOutline';
+import Edit from '@material-ui/icons/Edit';
 import classNames from 'classnames';
 import formatPrice from 'utils/formatPrice';
 import formatDate from 'utils/formatDate';
+import i18next from 'i18next';
 
-const styles = {
+const styles = theme => ({
   root: {
     position: 'relative',
+    textDecoration: 'none',
+    display: 'flex',
+    [theme.breakpoints.down('xs')]: {
+      flexDirection: 'column',
+    },
   },
   header: {
-    paddingRight: 48,
+    paddingRight: 96,
+  },
+  media: {
+    height: '100%',
+    width: 150,
+    flex: '0 0 auto',
+    [theme.breakpoints.down('xs')]: {
+      width: '100%',
+      height: 150,
+    },
+  },
+  content: {
+    flex: '1 1 auto',
   },
   entry: {
     display: 'flex',
@@ -29,43 +49,54 @@ const styles = {
   entryQuantity: {
     flex: '0 0 auto',
   },
-  deleteButton: {
+  actions: {
     position: 'absolute',
     top: 0,
     right: 0,
+    [theme.breakpoints.down('xs')]: {
+      top: 150,
+    },
   },
-};
+});
 
 const CartTicket = ({
-  classes, className, ticket, onDelete, ...props
+  classes, className, ticket, onDelete, image, ...props
 }) => {
   const { name, city, entries } = ticket;
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
-      <CardHeader
-        className={classes.header}
-        title={`${name}, ${city}`}
-        subheader={formatDate(entries[0].date)}
+      <CardMedia
+        image={image}
+        className={classes.media}
       />
-      <CardContent>
-        <div>
-          {entries.map(entry => (
-            <div key={entry.id} className={classes.entry}>
-              <Typography className={classes.entryName}>{entry.name}</Typography>
-              <Typography className={classes.entryQuantity}>
-                {`${formatPrice(entry.price)} x ${entry.quantity}`}
-              </Typography>
-            </div>
-          ))}
+      <div className={classes.content}>
+        <CardHeader
+          className={classes.header}
+          title={`${name}, ${city}`}
+          subheader={formatDate(entries[0].date, i18next.language)}
+        />
+        <CardContent>
+          <div>
+            {entries.map(entry => (
+              <div key={entry.id} className={classes.entry}>
+                <Typography className={classes.entryName}>{entry.name}</Typography>
+                <Typography className={classes.entryQuantity}>
+                  {`${formatPrice(entry.price)} x ${entry.quantity}`}
+                </Typography>
+              </div>
+            ))}
+          </div>
+        </CardContent>
+        <div className={classes.actions}>
+          <IconButton disabled>
+            <Edit />
+          </IconButton>
+          <IconButton onClick={onDelete}>
+            <DeleteOutline />
+          </IconButton>
         </div>
-      </CardContent>
-      <IconButton
-        className={classes.deleteButton}
-        onClick={onDelete}
-      >
-        <DeleteOutline />
-      </IconButton>
+      </div>
     </Card>
   );
 };
@@ -73,6 +104,7 @@ const CartTicket = ({
 CartTicket.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
+  image: PropTypes.string,
   onDelete: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     name: PropTypes.string.isRequired,
@@ -83,6 +115,7 @@ CartTicket.propTypes = {
 
 CartTicket.defaultProps = {
   className: '',
+  image: '/static/images/photo-placeholder.png',
 };
 
 export default withStyles(styles)(CartTicket);
