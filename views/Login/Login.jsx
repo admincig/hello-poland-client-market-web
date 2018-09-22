@@ -41,6 +41,7 @@ class Login extends Component {
   state = {
     disableLoginButtons: false,
     regulationsAccepted: true,
+    isGoogleLoading: true,
   };
 
   componentDidMount() {
@@ -49,9 +50,25 @@ class Login extends Component {
       Router.push(returnUrl);
     } else {
       loadScript('https://connect.facebook.net/en_US/sdk.js');
-      loadScript('https://apis.google.com/js/platform.js', {
-        onLoad: () => window.gapi.load('auth2'),
-      });
+
+      const { google } = config.public.auth || {};
+      if (google && google.clientId) {
+        loadScript('https://apis.google.com/js/platform.js', {
+          onLoad: () => {
+            const { gapi } = window;
+            gapi.load('auth2', () => {
+              gapi.auth2.init({
+                client_id: google.clientId,
+                scope: google.scope,
+              });
+
+              this.setState({ isGoogleLoading: false });
+            });
+          },
+        });
+      } else {
+        console.error('googleClientId is missing in config.public.auth.google');
+      }
     }
   }
 
@@ -82,22 +99,11 @@ class Login extends Component {
     this.setState({ disableLoginButtons: true });
     NProgress.start();
 
-    const { google } = config.public.auth || {};
-
-    if (google && google.clientId) {
-      const auth2 = gapi.auth2.init({
-        client_id: google.clientId,
-        scope: google.scope,
-      });
-
-      auth2.signIn()
-        .then((user) => {
-          this.login(user.getAuthResponse().id_token);
-        })
-        .catch(this.handleLoginFailure);
-    } else {
-      console.error('googleClientId is missing in config.public.auth.google');
-    }
+    gapi.auth2.getAuthInstance().signIn()
+      .then((user) => {
+        this.login(user.getAuthResponse().id_token);
+      })
+      .catch(this.handleLoginFailure);
   };
 
   handleFacebookLoginButtonClick = () => {
@@ -148,7 +154,7 @@ class Login extends Component {
 
   render() {
     const { classes, t } = this.props;
-    const { disableLoginButtons, regulationsAccepted } = this.state;
+    const { disableLoginButtons, regulationsAccepted, isGoogleLoading } = this.state;
 
     return (
       <Layout>
@@ -171,7 +177,7 @@ class Login extends Component {
             iconUrl="/static/images/icon-google-2x.png"
             color="#ea4336"
             onClick={this.handleGoogleLoginButtonClick}
-            disabled={disableLoginButtons}
+            disabled={disableLoginButtons || isGoogleLoading}
           >
             {t('login:logInWith', { service: 'Google' })}
           </LoginSocialButton>
