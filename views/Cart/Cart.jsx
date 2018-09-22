@@ -39,27 +39,27 @@ const styles = {
 class Cart extends Component {
   state = {
     openDeleteDialog: false,
-    ticketToDelete: null,
+    cartItemIdToDelete: null,
   };
 
   openDeleteDialog = (ticketToDelete) => {
     this.setState({
       openDeleteDialog: true,
-      ticketToDelete,
+      cartItemIdToDelete: ticketToDelete.cartItemId,
     });
   };
 
   closeDeleteDialog = () => {
     this.setState({
       openDeleteDialog: false,
-      ticketToDelete: null,
+      cartItemIdToDelete: null,
     });
   };
 
   handleDeleteAccept = () => {
-    const { ticketToDelete } = this.state;
-    const { deleteSightEntries } = this.props;
-    deleteSightEntries(ticketToDelete.id, ticketToDelete.entries);
+    const { cartItemIdToDelete } = this.state;
+    const { deleteCartItem } = this.props;
+    deleteCartItem(cartItemIdToDelete);
     this.closeDeleteDialog();
   };
 
@@ -144,7 +144,11 @@ class Cart extends Component {
               {t('goToPayment')}
             </Button>
           </Link>
-          <SuggestedEvents events={suggestedEvents} className={classes.suggestedEvents} />
+          <SuggestedEvents
+            events={suggestedEvents}
+            className={classes.suggestedEvents}
+            redirectToCart={false}
+          />
         </NoSsr>
         <DeleteTicketDialog
           open={openDeleteDialog}
@@ -158,7 +162,7 @@ class Cart extends Component {
 
 Cart.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  deleteSightEntries: PropTypes.func.isRequired,
+  deleteCartItem: PropTypes.func.isRequired,
   sightEvents: PropTypes.arrayOf(PropTypes.object).isRequired,
   t: PropTypes.func.isRequired,
   tickets: PropTypes.arrayOf(PropTypes.object).isRequired,
@@ -175,7 +179,7 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = {
-  deleteSightEntries: cartActions.deleteSightEntries,
+  deleteCartItem: cartActions.cartItemDelete,
 };
 
 export default compose(

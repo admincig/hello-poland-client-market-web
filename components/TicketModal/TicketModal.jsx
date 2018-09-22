@@ -13,13 +13,15 @@ import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import Close from '@material-ui/icons/Close';
 import ExternalLink from 'components/ExternalLink';
+import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
-import Counter from '@hello-poland/commons/Counter';
-import TicketModalController from '@hello-poland/commons/TicketModalController';
 import translate from 'react-i18next/dist/commonjs/translate';
 import i18next from 'i18next';
-import EntryPickerView from './EntryPickerView';
+import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
+import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStoreConnector';
+import PoolSelector from './PoolSelector';
+import Entries from './Entries';
 import Calendar from './Calendar';
 
 const styles = {
@@ -59,9 +61,6 @@ const styles = {
   entries: {
     padding: [[16, 16, 0]],
   },
-  entryPicker: {
-    marginBottom: 16,
-  },
   ticketsQtyError: {
     textAlign: 'right',
     padding: [[8, 16, 0]],
@@ -86,196 +85,175 @@ const styles = {
 
 const TITLES = {
   1: 'ticketModal:selectDate',
-  2: 'ticketModal:selectTickets',
+  2: 'ticketModal:selectTime',
+  3: 'ticketModal:selectTickets',
 };
 
-// TODO: remove this mock when agreements will be available in API
-const AGREEMENTS = [
-  {
-    id: 1,
-    text: 'Akceptuję regulamin 1. {link} Jest to bardzo długi regulamin, bo ma więcej niż jedną linijkę tekstu.',
-    linkUrl: 'https://hello-poland.pl',
-    linkText: 'Regulamin',
-    required: true,
-  },
-  { id: 2, text: 'Akceptuję regulamin 2', required: false },
-];
-
-function hasAcceptedAgreements(agreements, checkedAgreements) {
-  return agreements.every(({ id, required }) => {
-    if (required) {
-      return checkedAgreements[id] === true;
-    }
-
-    return true;
-  });
-}
-
 const TicketModal = ({
-  classes, poolDefinition, sightEvent, onSubmit, onClose, t, tReady, ...props
+  classes, onSubmit, onClose, sightEventId, t, tReady, ...props
 }) => (
-  <TicketModalController
-    poolDefinition={poolDefinition}
-    sightEvent={sightEvent}
-    onSubmit={onSubmit}
+  <Dialog
+    PaperProps={{ className: classes.paper }}
+    {...props}
   >
-    {({
-      activeStep, date, totalPrice, totalTicketsQty, checkedAgreements,
-      handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
-      handleAgreementChange, getEntriesByPropName,
-    }) => {
-      const entriesQty = getEntriesByPropName('quantity');
+    <TicketModalStoreConnector
+      open
+      onSubmit={onSubmit}
+      sightEventId={sightEventId}
+      fallback={() => (
+        <Loader />
+      )}
+    >
+      {({
+        activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
+        handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
+        handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
+        handlePoolChange, ticketDefinitions, sightEvent, isFetching, availableTickets,
+      }) => {
+        const entriesQty = getEntriesByPropName('quantity');
+        const { ticketPoolDefinitions } = sightEvent;
+        const { city } = sightEvent.location || {};
 
-      return (
-        <Dialog
-          PaperProps={{ className: classes.paper }}
-          {...props}
-        >
-          <div className={classes.dialogTitle}>
-            <Typography variant="title" color="primary">{t(TITLES[activeStep])}</Typography>
-            <IconButton onClick={onClose}>
-              <Close />
-            </IconButton>
-          </div>
-          <Typography className={classes.flexText} color="textSecondary">
-            <Place />
-            {`${sightEvent.name}, ${sightEvent.city}`}
-          </Typography>
-          <Typography className={classes.flexText} color="textSecondary">
-            <InsertInvitation />
-            {formatDate(date, i18next.language)}
-          </Typography>
-          <DialogContent className={classes.dialogContent}>
-            {activeStep === 1
+        return (
+          <React.Fragment>
+            <div className={classes.dialogTitle}>
+              <Typography variant="title" color="primary">{t(TITLES[activeStep])}</Typography>
+              <IconButton onClick={onClose}>
+                <Close />
+              </IconButton>
+            </div>
+            <Typography className={classes.flexText} color="textSecondary">
+              <Place />
+              {`${sightEvent.name}, ${city}`}
+            </Typography>
+            <Typography className={classes.flexText} color="textSecondary">
+              <InsertInvitation />
+              {formatDate(date, i18next.language)}
+            </Typography>
+            <DialogContent className={classes.dialogContent}>
+              {activeStep === 1
+                && (
+                  <div className={classes.calendar}>
+                    <Calendar
+                      date={new Date(date)}
+                      onChange={handleDateChange}
+                      shouldDisableDate={dateToCheck => (
+                        !isInPoolScope(ticketPoolDefinitions, dateToCheck)
+                      )}
+                    />
+                  </div>
+                )
+              }
+              {activeStep === 2
+                && (isFetching
+                  ? <Loader />
+                  : (
+                    <PoolSelector
+                      pools={availableTickets.ticketPools}
+                      value={poolId}
+                      onSelect={handlePoolChange}
+                    />
+                  )
+                )
+              }
+              {activeStep === 3
+                && (isFetching
+                  ? <Loader />
+                  : (
+                    <Entries
+                      className={classes.entries}
+                      entries={ticketDefinitions}
+                      entriesQty={entriesQty}
+                      onEntryChange={handleEntryChange}
+                    />
+                  )
+                )
+              }
+            </DialogContent>
+            {activeStep === 3
               && (
-                <div className={classes.calendar}>
-                  <Calendar
-                    date={date}
-                    onChange={handleDateChange}
-                  />
-                </div>
+                <React.Fragment>
+                  {totalTicketsQty === 0
+                    && (
+                      <Typography color="error" className={classes.ticketsQtyError}>
+                        {t('ticketModal:noSelectedTicketError')}
+                      </Typography>
+                    )
+                  }
+                  <Typography variant="title" className={classes.totalPrice}>
+                    <span>{`${t('sum')}:`}</span>
+                    <span>{formatPrice(totalPrice)}</span>
+                  </Typography>
+                </React.Fragment>
               )
             }
-            {activeStep === 2
+            {activeStep === 3
               && (
-                <div className={classes.entries}>
-                  {poolDefinition.ticketDefinitions.map(entry => (
-                    <Counter
-                      value={entriesQty[entry.id]}
-                      onChange={({ id, value }) => handleEntryChange(id, { quantity: value })}
-                      key={entry.id}
-                      id={entry.id}
-                    >
-                      {({ value, increase, decrease }) => (
-                        <EntryPickerView
-                          value={value}
-                          entry={entry}
-                          className={classes.entryPicker}
-                          onAddButtonClick={increase}
-                          onRemoveButtonClick={decrease}
-                        />
-                      )}
-                    </Counter>
+                <div className={classes.agreements}>
+                  {sightEvent.agreements && sightEvent.agreements.map(agreement => (
+                    <div key={agreement.id} className={classes.agreement}>
+                      <Checkbox
+                        color="primary"
+                        id={`agreement-${agreement.id}`}
+                        // convert id to string
+                        value={`${agreement.id}`}
+                        checked={checkedAgreements[agreement.id]}
+                        onChange={({ target }) => {
+                          handleAgreementChange(target.value, target.checked);
+                        }}
+                      />
+                      <Typography
+                        component="label"
+                        htmlFor={`agreement-${agreement.id}`}
+                        className={classes.checkboxLabel}
+                      >
+                        {agreement.required ? '* ' : ''}
+                        {/* part before link */}
+                        {agreement.text.split('{link}')[0]}
+                        {agreement.linkUrl
+                          && (
+                            <ExternalLink href={agreement.linkUrl}>
+                              {agreement.linkText || agreement.linkUrl}
+                            </ExternalLink>
+                          )
+                        }
+                        {/* part after link */}
+                        {agreement.text.split('{link}')[1]}
+                      </Typography>
+                    </div>
                   ))}
                 </div>
               )
             }
-          </DialogContent>
-          {activeStep === 2
-            && (
-              <React.Fragment>
-                {totalTicketsQty === 0
-                  && (
-                    <Typography color="error" className={classes.ticketsQtyError}>
-                      {t('ticketModal:noSelectedTicketError')}
-                    </Typography>
-                  )
+            <DialogActions disableActionSpacing>
+              {activeStep > 1 && isPrevButtonActive
+                && <Button color="primary" onClick={handlePrevButtonClick}>{t('back')}</Button>
+              }
+              <Button
+                className={classes.nextButton}
+                color="primary"
+                onClick={handleNextButtonClick}
+                disabled={!isNextButtonActive}
+              >
+                {activeStep <= 2
+                  ? t('next')
+                  : t('addToCart')
                 }
-                <Typography variant="title" className={classes.totalPrice}>
-                  <span>{`${t('sum')}:`}</span>
-                  <span>{formatPrice(totalPrice)}</span>
-                </Typography>
-              </React.Fragment>
-            )
-          }
-          {activeStep === 2
-            && (
-              <div className={classes.agreements}>
-                {AGREEMENTS.map(agreement => (
-                  <div key={agreement.id} className={classes.agreement}>
-                    <Checkbox
-                      color="primary"
-                      id={`agreement-${agreement.id}`}
-                      // convert id to string
-                      value={`${agreement.id}`}
-                      checked={checkedAgreements[agreement.id]}
-                      onChange={({ target }) => handleAgreementChange(target.value, target.checked)}
-                    />
-                    <Typography
-                      component="label"
-                      htmlFor={`agreement-${agreement.id}`}
-                      className={classes.checkboxLabel}
-                    >
-                      {agreement.required ? '* ' : ''}
-                      {/* part before link */}
-                      {agreement.text.split('{link}')[0]}
-                      {agreement.linkUrl
-                        && (
-                          <ExternalLink href={agreement.linkUrl}>
-                            {agreement.linkText || agreement.linkUrl}
-                          </ExternalLink>
-                        )
-                      }
-                      {/* part after link */}
-                      {agreement.text.split('{link}')[1]}
-                    </Typography>
-                  </div>
-                ))}
-              </div>
-            )
-          }
-          <DialogActions disableActionSpacing>
-            {activeStep === 2 && poolDefinition.isCyclic
-              && <Button color="primary" onClick={handlePrevButtonClick}>{t('back')}</Button>
-            }
-            <Button
-              className={classes.nextButton}
-              color="primary"
-              onClick={handleNextButtonClick}
-              disabled={activeStep === 2
-                && (totalTicketsQty === 0 || !hasAcceptedAgreements(AGREEMENTS, checkedAgreements))
-              }
-            >
-              {activeStep === 1
-                ? t('next')
-                : t('addToCart')
-              }
-            </Button>
-          </DialogActions>
-        </Dialog>
-      );
-    }}
-  </TicketModalController>
+                {isFetching && <Loader size={20} />}
+              </Button>
+            </DialogActions>
+          </React.Fragment>
+        );
+      }}
+    </TicketModalStoreConnector>
+  </Dialog>
 );
 
 TicketModal.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  poolDefinition: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    ticketDefinitions: PropTypes.arrayOf((
-      PropTypes.shape({})
-    )).isRequired,
-    isCyclic: PropTypes.bool.isRequired,
-    startDate: PropTypes.string.isRequired,
-  }).isRequired,
-  sightEvent: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    city: PropTypes.string.isRequired,
-  }).isRequired,
   onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
+  sightEventId: PropTypes.number.isRequired,
 };
 
 TicketModal.defaultProps = {

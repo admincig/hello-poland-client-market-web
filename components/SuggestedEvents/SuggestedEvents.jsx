@@ -11,6 +11,7 @@ import Button from '@material-ui/core/Button';
 import EventCardContent from 'components/EventCard/EventCardContent';
 import TicketModal from 'components/TicketModal';
 import Link from 'next/link';
+import Router from 'next/router';
 import createSlug from 'utils/createSlug';
 import translate from 'react-i18next/dist/commonjs/translate';
 
@@ -32,15 +33,30 @@ class SuggestedEvents extends Component {
     selectedEventId: null,
   };
 
-  handleButButtonClick = (eventId) => {
+  handleBuyButtonClick = (eventId) => {
     this.setState({
       selectedEventId: eventId,
     });
   };
 
+  handleTicketModalClose = () => {
+    this.setState({
+      selectedEventId: null,
+    });
+  };
+
+  handleTicketModalSubmit = () => {
+    this.handleTicketModalClose();
+
+    const { redirectToCart } = this.props;
+    if (redirectToCart) {
+      Router.push('/cart');
+    }
+  };
+
   render() {
     const {
-      classes, events, t, tReady, ...props
+      classes, events, t, tReady, redirectToCart, ...props
     } = this.props;
     const { selectedEventId } = this.state;
 
@@ -54,7 +70,7 @@ class SuggestedEvents extends Component {
             const slug = createSlug(name, id);
 
             return (
-              <Grid item key={id} lg={4}>
+              <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
                 <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} passHref prefetch>
                   <Card component="a" className={classes.card}>
                     <CardMedia
@@ -63,7 +79,15 @@ class SuggestedEvents extends Component {
                     />
                     <EventCardContent data={event} />
                     <CardActions disableActionSpacing>
-                      <Button color="primary">{t('addToCart')}</Button>
+                      <Button
+                        color="primary"
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          this.handleBuyButtonClick(id);
+                        }}
+                      >
+                        {t('addToCart')}
+                      </Button>
                       <Button>{t('details')}</Button>
                     </CardActions>
                   </Card>
@@ -76,6 +100,9 @@ class SuggestedEvents extends Component {
           && (
             <TicketModal
               open
+              onClose={this.handleTicketModalClose}
+              sightEventId={selectedEventId}
+              onSubmit={this.handleTicketModalSubmit}
             />
           )
         }
@@ -87,10 +114,12 @@ class SuggestedEvents extends Component {
 SuggestedEvents.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   events: PropTypes.arrayOf(PropTypes.object).isRequired,
+  // if false, user won't be redirected to /cart page after adding tickets to cart
+  redirectToCart: PropTypes.bool,
 };
 
 SuggestedEvents.defaultProps = {
-
+  redirectToCart: true,
 };
 
 export default compose(

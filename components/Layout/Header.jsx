@@ -48,6 +48,7 @@ const styles = theme => ({
   },
   loginButton: {
     marginLeft: 'auto',
+    flex: '0 0 auto',
   },
 });
 

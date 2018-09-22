@@ -8,6 +8,7 @@ import Typography from '@material-ui/core/Typography';
 import Checkbox from '@material-ui/core/Checkbox';
 import LoginSocialButton from 'components/LoginSocialButton';
 import ExternalLink from 'components/ExternalLink';
+import Loader from 'components/Loader';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
 import Router from 'next/router';
@@ -41,6 +42,8 @@ class Login extends Component {
   state = {
     disableLoginButtons: false,
     regulationsAccepted: true,
+    isGoogleLoading: true,
+    isFacebookLoading: true,
   };
 
   componentDidMount() {
@@ -48,10 +51,33 @@ class Login extends Component {
     if (isAuthenticated) {
       Router.push(returnUrl);
     } else {
-      loadScript('https://connect.facebook.net/en_US/sdk.js');
-      loadScript('https://apis.google.com/js/platform.js', {
-        onLoad: () => window.gapi.load('auth2'),
-      });
+      const { google, facebook } = config.public.auth || {};
+
+      if (facebook && facebook.appId) {
+        loadScript('https://connect.facebook.net/en_US/sdk.js', {
+          onLoad: this.setState({ isFacebookLoading: false }),
+        });
+      } else {
+        console.error('facebookAppId is missing in config.public.auth');
+      }
+
+      if (google && google.clientId) {
+        loadScript('https://apis.google.com/js/platform.js', {
+          onLoad: () => {
+            const { gapi } = window;
+            gapi.load('auth2', () => {
+              gapi.auth2.init({
+                client_id: google.clientId,
+                scope: google.scope,
+              });
+
+              this.setState({ isGoogleLoading: false });
+            });
+          },
+        });
+      } else {
+        console.error('googleClientId is missing in config.public.auth.google');
+      }
     }
   }
 
@@ -82,22 +108,11 @@ class Login extends Component {
     this.setState({ disableLoginButtons: true });
     NProgress.start();
 
-    const { google } = config.public.auth || {};
-
-    if (google && google.clientId) {
-      const auth2 = gapi.auth2.init({
-        client_id: google.clientId,
-        scope: google.scope,
-      });
-
-      auth2.signIn()
-        .then((user) => {
-          this.login(user.getAuthResponse().id_token);
-        })
-        .catch(this.handleLoginFailure);
-    } else {
-      console.error('googleClientId is missing in config.public.auth.google');
-    }
+    gapi.auth2.getAuthInstance().signIn()
+      .then((user) => {
+        this.login(user.getAuthResponse().id_token);
+      })
+      .catch(this.handleLoginFailure);
   };
 
   handleFacebookLoginButtonClick = () => {
@@ -109,22 +124,18 @@ class Login extends Component {
 
     const { facebook } = config.public.auth || {};
 
-    if (facebook && facebook.appId) {
-      FB.init({
-        appId: facebook.appId,
-        cookie: false, // enable cookies to allow the server to access the session
-        xfbml: false, // parse social plugins on this page
-        version: 'v3.1', // graph api version
-      });
+    FB.init({
+      appId: facebook.appId,
+      cookie: false, // enable cookies to allow the server to access the session
+      xfbml: false, // parse social plugins on this page
+      version: 'v3.1', // graph api version
+    });
 
-      FB.login(({ authResponse, status }) => {
-        if (status === 'connected') {
-          this.login(authResponse.accessToken);
-        }
-      }, { scope: facebook.scope });
-    } else {
-      console.error('facebookAppId is missing in config.public.auth');
-    }
+    FB.login(({ authResponse, status }) => {
+      if (status === 'connected') {
+        this.login(authResponse.accessToken);
+      }
+    }, { scope: facebook.scope });
   };
 
   handleRegulationsCheckboxChange = (event, checked) => {
@@ -148,7 +159,9 @@ class Login extends Component {
 
   render() {
     const { classes, t } = this.props;
-    const { disableLoginButtons, regulationsAccepted } = this.state;
+    const {
+      disableLoginButtons, regulationsAccepted, isGoogleLoading, isFacebookLoading,
+    } = this.state;
 
     return (
       <Layout>
@@ -162,18 +175,20 @@ class Login extends Component {
             color="#4867aa"
             iconUrl="/static/images/icon-facebook-2x.png"
             onClick={this.handleFacebookLoginButtonClick}
-            disabled={disableLoginButtons}
+            disabled={disableLoginButtons || isFacebookLoading}
           >
             {t('login:logInWith', { service: 'Facebook' })}
+            {isFacebookLoading && <Loader size={32} />}
           </LoginSocialButton>
           <LoginSocialButton
             className={classes.loginButton}
             iconUrl="/static/images/icon-google-2x.png"
             color="#ea4336"
             onClick={this.handleGoogleLoginButtonClick}
-            disabled={disableLoginButtons}
+            disabled={disableLoginButtons || isGoogleLoading}
           >
             {t('login:logInWith', { service: 'Google' })}
+            {isGoogleLoading && <Loader size={32} />}
           </LoginSocialButton>
           <div className={classes.regulations}>
             <Checkbox

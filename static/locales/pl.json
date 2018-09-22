@@ -2,6 +2,7 @@
   "common": {
     "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
+    "availableTickets": "Dostępne bilety",
     "all": "Wszystkie",
     "back": "Wróć",
     "buyTicket": "Kup bilet",
@@ -26,6 +27,7 @@
     "generalInformation": "Informacje ogólne",
     "goToPayment": "Przejdź do płatności",
     "home": "Główna",
+    "hour": "Godzina",
     "inspirations": "Inspiracje",
     "install": "Zainstaluj",
     "lastName": "Nazwisko",
@@ -33,6 +35,7 @@
     "logOut": "Wyloguj",
     "next": "Dalej",
     "no": "Nie",
+    "noLimit": "Bez limitu",
     "noResults": "Brak wyników wyszukiwania",
     "noTickets": "Brak biletów",
     "noTicketsBought": "Brak kupionych biletów",
@@ -54,6 +57,7 @@
     "suggestedEvents": "Proponowane wydarzenia",
     "tickets": "Bilety",
     "toPay": "Do zapłaty: {{price}}",
+    "wholeDay": "Cały dzień",
     "yes": "Tak"
   },
   "appBanner": {
@@ -92,8 +96,10 @@
     }
   },
   "ticketModal": {
-    "noSelectedTicketError": "Należy wybrać ticket",
+    "noSelectedTicketError": "Należy wybrać bilet",
+    "noTicketsAvailableMessage": "Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.",
     "selectDate": "Wybierz datę",
-    "selectTickets": "Wybierz bilety"
+    "selectTickets": "Wybierz bilety",
+    "selectTime": "Wybierz czas"
   }
 }

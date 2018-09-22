@@ -1,6 +1,105 @@
 {
   "common": {
+    "accept": "Accept",
+    "addToCart": "Add to cart",
+    "availableTickets": "Available tickets",
+    "all": "All",
+    "back": "Back",
+    "buyTicket": "Buy ticket",
+    "cart": "Cart",
+    "city": "City",
+    "closed": "Closed",
+    "country": "Country",
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "details": "Details",
+    "email": "E-mail",
+    "error": "Error",
+    "filters": "Filters",
+    "firstName": "First name",
+    "generalInformation": "General information",
+    "goToPayment": "Go to payment",
+    "home": "Home",
+    "hour": "Hour",
+    "inspirations": "Inspirations",
+    "install": "Install",
+    "lastName": "Last name",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "next": "Next",
+    "no": "No",
+    "noLimit": "No limit",
+    "noResults": "No search results",
+    "noTickets": "No tickets",
+    "noTicketsBought": "No tickets bought",
+    "openMenu": "Open menu",
+    "openingHours": "Opening hours",
+    "order": "Order",
+    "pack": "Create your package",
+    "phoneNumber": "Phone number",
+    "regulations": "Regulations",
+    "seeAll": "See all",
     "sights": "Sights",
-    "sightEvents": "Events"
+    "sightDescription": "Sight description",
+    "sightEvents": "Events",
+    "sightEventDescription": "Event description",
+    "search": "Search",
+    "settings": "Settings",
+    "success": "Success",
+    "sum": "Total",
+    "suggestedEvents": "Suggested events",
+    "tickets": "Tickets",
+    "toPay": "Total amount: {{price}}",
+    "wholeDay": "Whole day",
+    "yes": "Yes"
+  },
+  "appBanner": {
+    "title": "Hello Poland app",
+    "description": "Buy cheaper, explore easier!"
+  },
+  "cart": {
+    "deleteCartItemConfirmation": "Are you sure you want to delete ticket from cart?",
+    "cartIsEmpty": "$t(common:cart) is empty"
+  },
+  "login": {
+    "encouragement": "Join Hello Poland users and buy tickets to any sights in Poland!",
+    "logInWith": "Log in with {{service}}"
+  },
+  "order": {
+    "loginEncouragement": "Don't waste your time typing information - log in now!",
+    "status": {
+      "seeTickets": "See tickets",
+      "returnToCart": "Return to cart",
+      "messages": {
+        "errors": {
+          "409": [
+            "Unfortunately, there's no tickets available for selected date.",
+            "Please try select other day or one of many other available sights."
+          ],
+          "500": [
+            "An error occurred during order processing.",
+            "Please try again later."
+          ]
+        },
+        "success": [
+          "All done, have fun!",
+          "Your transaction has been accepted. You can find your tickets in \"Tickets\" section."
+        ]
+      }
+    }
+  },
+  "ticketModal": {
+    "noSelectedTicketError": "At least one ticket should be selected",
+    "noTicketsAvailableMessage": "No tickets found for selected date. Select other day.",
+    "selectDate": "Select date",
+    "selectTickets": "Select tickets",
+    "selectTime": "Select time"
   }
 }
