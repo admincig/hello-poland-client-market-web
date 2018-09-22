@@ -7,7 +7,7 @@ import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Layout from 'components/Layout';
 import { selectors as paymentStatusSelectors, actions as paymentStatusActions } from 'redux/payment-status';
-import { selectors as orderSelectors } from '@hello-poland/commons/redux/order';
+import { selectors as orderSelectors, actions as orderActions } from '@hello-poland/commons/redux/order';
 import { actions as cartActions } from '@hello-poland/commons/redux/cart';
 import Link from 'next/link';
 import translate from 'react-i18next/dist/commonjs/translate';
@@ -34,8 +34,9 @@ class Status extends Component {
   }
 
   componentWillUnmount() {
-    const { clearPaymentStatus } = this.props;
+    const { clearPaymentStatus, clearOrder } = this.props;
     clearPaymentStatus();
+    clearOrder();
   }
 
   render() {
@@ -78,6 +79,7 @@ class Status extends Component {
 Status.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   clearCart: PropTypes.func.isRequired,
+  clearOrder: PropTypes.func.isRequired,
   clearPaymentStatus: PropTypes.func.isRequired,
   orderError: PropTypes.shape({}),
   paymentStatus: PropTypes.string,
@@ -98,6 +100,7 @@ const mapStateToProps = state => ({
 const mapDispatchToProps = {
   clearCart: cartActions.clearSightEntries,
   clearPaymentStatus: paymentStatusActions.clearPaymentStatus,
+  clearOrder: orderActions.clearOrder,
 };
 
 export default compose(
