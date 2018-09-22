@@ -8,6 +8,7 @@ import Typography from '@material-ui/core/Typography';
 import Checkbox from '@material-ui/core/Checkbox';
 import LoginSocialButton from 'components/LoginSocialButton';
 import ExternalLink from 'components/ExternalLink';
+import Loader from 'components/Loader';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
 import Router from 'next/router';
@@ -177,6 +178,7 @@ class Login extends Component {
             disabled={disableLoginButtons || isFacebookLoading}
           >
             {t('login:logInWith', { service: 'Facebook' })}
+            {isFacebookLoading && <Loader size={32} />}
           </LoginSocialButton>
           <LoginSocialButton
             className={classes.loginButton}
@@ -186,6 +188,7 @@ class Login extends Component {
             disabled={disableLoginButtons || isGoogleLoading}
           >
             {t('login:logInWith', { service: 'Google' })}
+            {isGoogleLoading && <Loader size={32} />}
           </LoginSocialButton>
           <div className={classes.regulations}>
             <Checkbox
