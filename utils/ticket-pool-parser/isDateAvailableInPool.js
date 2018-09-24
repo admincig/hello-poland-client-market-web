@@ -1,4 +1,5 @@
 import getDayOfYear from 'date-fns/get_day_of_year';
+import getDay from 'date-fns/get_day';
 import frequencyTypes from './frequencyTypes';
 import isAfter from './isAfter';
 import isBefore from './isBefore';
@@ -21,6 +22,13 @@ export default function isDateAvailableInPool(date, poolDefinition) {
       // number of day which we're currently checking
       const dayOfYear = getDayOfYear(date);
       return (dayOfYear - startDayOfYear) % frequency === 0;
+    }
+  } else if (frequencyType === frequencyTypes.WEEKLY) {
+    const allowedWeekDays = [getDay(startDate)];
+    if (allowedWeekDays.includes(getDay(date))) {
+      return true;
+    } else {
+      return false;
     }
   }
 
