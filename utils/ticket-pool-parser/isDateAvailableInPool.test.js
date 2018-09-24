@@ -17,6 +17,17 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 12), pool)).toEqual(false);
     });
 
+    it('should return false if date is after frequencyData.endDate', () => {
+      const pool = {
+        ...singlePoolDefinition,
+        frequencyData: {
+          endDate: new Date(2003, 2, 4),
+        },
+      };
+
+      expect(isDateAvailableInPool(new Date(2003, 8, 12), pool)).toEqual(false);
+    });
+
     it('should work for daily interval with frequency 1', () => {
       const pool = {
         ...singlePoolDefinition,
@@ -32,7 +43,6 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 15), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 8, 18), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2002, 8, 12), pool)).toEqual(true);
-      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
     });
 
     it('should work for daily interval with frequency 2', () => {
@@ -51,7 +61,6 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 18), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2002, 8, 12), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2002, 1, 12), pool)).toEqual(false);
-      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
     });
 
     it('should work for daily interval with frequency 13', () => {
@@ -69,7 +78,6 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 26), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 9, 9), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 9, 10), pool)).toEqual(false);
-      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
     });
 
     it('should work for weekly interval with frequency 1', () => {
@@ -87,7 +95,6 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 20), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 8, 22), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2001, 4, 16), pool)).toEqual(true);
-      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
     });
   });
 });
