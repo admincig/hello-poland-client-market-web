@@ -1,9 +1,9 @@
 import isDateAvailableInPool from './isDateAvailableInPool';
 
 const singlePoolDefinition = {
-  endDate: (new Date(2001, 8, 18)).toISOString(),
-  name: 'Example pool',
   startDate: (new Date(2001, 8, 13)).toISOString(),
+  name: 'Example pool',
+  endDate: (new Date(2001, 8, 18)).toISOString(),
 };
 
 describe('Ticket Pool Parser', () => {
@@ -43,6 +43,26 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 15), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 8, 18), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2002, 8, 12), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2002, 1, 12), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
+    });
+
+    it('should return dates with daily interval with frequency 13', () => {
+      const pool = {
+        ...singlePoolDefinition,
+        frequencyData: {
+          frequency: 13,
+          frequencyType: 'DAILY',
+          endDate: new Date(2002, 8, 12),
+        },
+      };
+
+      expect(isDateAvailableInPool(new Date(2001, 8, 12), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 8, 13), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 8, 14), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 8, 26), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 9, 9), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 9, 10), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
     });
   });
