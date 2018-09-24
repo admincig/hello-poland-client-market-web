@@ -182,6 +182,23 @@ describe('Ticket Pool Parser', () => {
     expect(isDateAvailableInPool(new Date(2002, 1, 30), pool)).toEqual(false);
   });
 
+  it('should work for monthly interval with frequency 2', () => {
+    const pool = {
+      ...singlePoolDefinition,
+      frequencyData: {
+        frequency: 2,
+        frequencyType: 'MONTHLY',
+      },
+    };
+
+    expect(isDateAvailableInPool(new Date(2001, 8, 13), pool)).toEqual(true);
+    expect(isDateAvailableInPool(new Date(2001, 9, 13), pool)).toEqual(false);
+    expect(isDateAvailableInPool(new Date(2001, 10, 13), pool)).toEqual(true);
+    expect(isDateAvailableInPool(new Date(2001, 11, 13), pool)).toEqual(false);
+    expect(isDateAvailableInPool(new Date(2002, 0, 13), pool)).toEqual(true);
+    expect(isDateAvailableInPool(new Date(2002, 1, 13), pool)).toEqual(false);
+  });
+
   it('should work for monthly interval with frequency 3 and monthsOfYear set', () => {
     const pool = {
       ...singlePoolDefinition,
