@@ -39,6 +39,7 @@ const styles = theme => ({
     position: 'relative',
     textAlign: 'center',
     marginTop: 24,
+    display: 'block',
   },
 });
 
