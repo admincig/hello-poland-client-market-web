@@ -160,4 +160,25 @@ describe('Ticket Pool Parser', () => {
     expect(isDateAvailableInPool(new Date(2001, 11, 13), pool)).toEqual(true);
     expect(isDateAvailableInPool(new Date(2004, 7, 13), pool)).toEqual(true);
   });
+
+  it('should work for monthly interval with frequency 1 and day nr 31', () => {
+    const pool = {
+      ...singlePoolDefinition,
+      startDate: new Date(2001, 7, 31),
+      frequencyData: {
+        frequency: 1,
+        frequencyType: 'MONTHLY',
+      },
+    };
+
+    expect(isDateAvailableInPool(new Date(2001, 7, 31), pool)).toEqual(true);
+    // 31 does not exist
+    expect(isDateAvailableInPool(new Date(2001, 8, 31), pool)).toEqual(false);
+    expect(isDateAvailableInPool(new Date(2001, 9, 31), pool)).toEqual(true);
+    // 31 does not exist
+    expect(isDateAvailableInPool(new Date(2001, 10, 31), pool)).toEqual(false);
+    expect(isDateAvailableInPool(new Date(2001, 11, 31), pool)).toEqual(true);
+    // 30 does not exist
+    expect(isDateAvailableInPool(new Date(2002, 1, 30), pool)).toEqual(false);
+  });
 });
