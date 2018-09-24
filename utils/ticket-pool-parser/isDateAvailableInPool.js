@@ -1,6 +1,7 @@
 import getDayOfYear from 'date-fns/get_day_of_year';
 import getDay from 'date-fns/get_day';
 import differenceInCalendarWeeks from 'date-fns/difference_in_calendar_weeks';
+import differenceInCalendarDays from 'date-fns/difference_in_calendar_days';
 import frequencyTypes from './frequencyTypes';
 import isAfter from './isAfter';
 import isBefore from './isBefore';
@@ -18,11 +19,11 @@ export default function isDateAvailableInPool(date, poolDefinition) {
     if (frequency === 1) {
       return true;
     } else {
-      // number of day when pool starts
-      const startDayOfYear = getDayOfYear(startDate);
-      // number of day which we're currently checking
-      const dayOfYear = getDayOfYear(date);
-      return (dayOfYear - startDayOfYear) % frequency === 0;
+      // // number of day when pool starts
+      // const startDayOfYear = getDayOfYear(startDate);
+      // // number of day which we're currently checking
+      // const dayOfYear = getDayOfYear(date);
+      return differenceInCalendarDays(startDate, date) % frequency === 0;
     }
   } else if (frequencyType === frequencyTypes.WEEKLY) {
     const { daysOfWeek } = frequencyData;
