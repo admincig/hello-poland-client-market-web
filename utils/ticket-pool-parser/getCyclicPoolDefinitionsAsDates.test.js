@@ -104,6 +104,25 @@ describe('Ticket Pool Parser', () => {
       expect(getCyclicPoolDefinitionsAsDates(data, { start, end })).toEqual(expectedValue);
     });
 
+    it('should return dates with monthly interval - real test case', () => {
+      const data = [
+        {
+          ...singlePoolDefinition,
+          frequencyData: {
+            frequency: 1,
+            frequencyType: 'MONTHLY',
+          },
+        },
+      ];
+      const expectedValue = [
+        format(new Date(2001, 11, 13), constants.DAY_FORMAT),
+      ];
+      const start = format(new Date(2001, 11, 1));
+      const end = format(new Date(2001, 11, 31));
+
+      expect(getCyclicPoolDefinitionsAsDates(data, { start, end })).toEqual(expectedValue);
+    });
+
     it('should return dates with weekly interval', () => {
       const data = [
         {
