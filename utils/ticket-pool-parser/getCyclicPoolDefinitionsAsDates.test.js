@@ -135,12 +135,13 @@ describe('Ticket Pool Parser', () => {
         },
       ];
       const expectedValue = [
+        format(new Date(2001, 9, 6), constants.DAY_FORMAT),
         format(new Date(2001, 9, 16), constants.DAY_FORMAT),
         format(new Date(2001, 9, 20), constants.DAY_FORMAT),
         format(new Date(2001, 9, 30), constants.DAY_FORMAT),
 
       ];
-      const start = format(new Date(2001, 9, 16));
+      const start = format(new Date(2001, 9, 3));
       const end = format(new Date(2001, 9, 31));
 
       expect(getCyclicPoolDefinitionsAsDates(data, { start, end })).toEqual(expectedValue);
