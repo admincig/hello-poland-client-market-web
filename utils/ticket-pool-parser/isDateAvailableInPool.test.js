@@ -65,5 +65,24 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 9, 10), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
     });
+
+    it('should return dates with weekly interval with frequency 1', () => {
+      const pool = {
+        ...singlePoolDefinition,
+        frequencyData: {
+          frequency: 1,
+          frequencyType: 'WEEKLY',
+          endDate: new Date(2002, 8, 12),
+        },
+      };
+
+      expect(isDateAvailableInPool(new Date(2001, 8, 12), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 8, 13), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 8, 19), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 8, 20), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 8, 22), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 4, 16), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
+    });
   });
 });
