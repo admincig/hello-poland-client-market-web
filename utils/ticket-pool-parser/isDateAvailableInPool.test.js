@@ -113,7 +113,7 @@ describe('Ticket Pool Parser', () => {
       const pool = {
         ...singlePoolDefinition,
         frequencyData: {
-          frequency: 1,
+          frequency: 2,
           frequencyType: 'WEEKLY',
         },
       };
