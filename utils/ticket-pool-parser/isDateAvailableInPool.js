@@ -24,8 +24,9 @@ export default function isDateAvailableInPool(date, poolDefinition) {
       return (dayOfYear - startDayOfYear) % frequency === 0;
     }
   } else if (frequencyType === frequencyTypes.WEEKLY) {
-    const allowedWeekDays = [getDay(startDate)];
-    if (allowedWeekDays.includes(getDay(date))) {
+    const { daysOfWeek } = frequencyData;
+    const allowedDaysOfWeek = daysOfWeek || [getDay(startDate)];
+    if (allowedDaysOfWeek.includes(getDay(date))) {
       return true;
     } else {
       return false;
