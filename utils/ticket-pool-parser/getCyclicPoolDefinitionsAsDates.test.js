@@ -92,11 +92,10 @@ describe('Ticket Pool Parser', () => {
         },
       ];
       const expectedValue = [
-        format(new Date(2001, 9, 16), constants.DAY_FORMAT),
-        format(new Date(2001, 11, 16), constants.DAY_FORMAT),
-        format(new Date(2002, 1, 16), constants.DAY_FORMAT),
-        format(new Date(2002, 3, 16), constants.DAY_FORMAT),
-
+        format(new Date(2001, 10, 13), constants.DAY_FORMAT),
+        format(new Date(2002, 0, 13), constants.DAY_FORMAT),
+        format(new Date(2002, 2, 13), constants.DAY_FORMAT),
+        format(new Date(2002, 4, 13), constants.DAY_FORMAT),
       ];
       const start = format(new Date(2001, 9, 16));
       const end = format(new Date(2002, 4, 20));
