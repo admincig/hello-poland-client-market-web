@@ -29,12 +29,6 @@ describe('Ticket Pool Parser', () => {
       expect(getCyclicPoolDefinitionsAsDates(data)).toEqual(expectedValue);
     });
 
-    it('should throw if interval end date is not defined', () => {
-      const data = [cyclicPoolDefinition];
-
-      expect(() => getCyclicPoolDefinitionsAsDates(data)).toThrow();
-    });
-
     it('should return dates starting from first event occurrence if start date is not defined', () => {
       const data = [
         {
