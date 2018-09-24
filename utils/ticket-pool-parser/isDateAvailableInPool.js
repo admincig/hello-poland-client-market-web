@@ -3,6 +3,7 @@ import getDate from 'date-fns/get_date';
 import getMonth from 'date-fns/get_month';
 import differenceInCalendarWeeks from 'date-fns/difference_in_calendar_weeks';
 import differenceInCalendarDays from 'date-fns/difference_in_calendar_days';
+import differenceInCalendarMonths from 'date-fns/difference_in_calendar_months';
 import frequencyTypes from './frequencyTypes';
 import isAfter from './isAfter';
 import isBefore from './isBefore';
@@ -34,10 +35,14 @@ export default function isDateAvailableInPool(date, poolDefinition) {
     const { monthsOfYear } = frequencyData;
     const allowedDaysOfMonth = [getDate(startDate)];
     if (allowedDaysOfMonth.includes(getDate(date))) {
-      if (monthsOfYear && monthsOfYear.length) {
-        return monthsOfYear.includes(getMonth(date) + 1);
+      if (differenceInCalendarMonths(startDate, date) % frequency === 0) {
+        if (monthsOfYear && monthsOfYear.length) {
+          return monthsOfYear.includes(getMonth(date) + 1);
+        } else {
+          return true;
+        }
       } else {
-        return true;
+        return false;
       }
     } else {
       return false;
