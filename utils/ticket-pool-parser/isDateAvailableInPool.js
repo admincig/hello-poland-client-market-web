@@ -1,5 +1,6 @@
 import getDay from 'date-fns/get_day';
 import getDate from 'date-fns/get_date';
+import getMonth from 'date-fns/get_month';
 import differenceInCalendarWeeks from 'date-fns/difference_in_calendar_weeks';
 import differenceInCalendarDays from 'date-fns/difference_in_calendar_days';
 import frequencyTypes from './frequencyTypes';
@@ -30,9 +31,14 @@ export default function isDateAvailableInPool(date, poolDefinition) {
       return false;
     }
   } else if (frequencyType === frequencyTypes.MONTHLY) {
+    const { monthsOfYear } = frequencyData;
     const allowedDaysOfMonth = [getDate(startDate)];
     if (allowedDaysOfMonth.includes(getDate(date))) {
-      return true;
+      if (monthsOfYear && monthsOfYear.length) {
+        return monthsOfYear.includes(getMonth(date) + 1);
+      } else {
+        return true;
+      }
     } else {
       return false;
     }
