@@ -57,7 +57,7 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 14), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2001, 8, 15), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 8, 18), pool)).toEqual(false);
-      expect(isDateAvailableInPool(new Date(2002, 8, 12), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2002, 8, 12), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2002, 1, 12), pool)).toEqual(false);
     });
 
