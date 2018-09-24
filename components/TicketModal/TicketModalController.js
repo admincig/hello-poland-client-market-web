@@ -4,9 +4,9 @@ import format from 'date-fns/format';
 import isSameDay from 'date-fns/is_same_day';
 import _find from 'lodash/find';
 import _uniqBy from 'lodash/uniqBy';
-import getClosestEventDate from '@hello-poland/commons/utils/ticket-pool-parser/getClosestEventDate';
-import constants from '@hello-poland/commons/utils/ticket-pool-parser/constants';
-import extendDateWithEventTime from '@hello-poland/commons/utils/ticket-pool-parser/extendDateWithEventTime';
+import getClosestEventDate from 'utils/ticket-pool-parser/getClosestEventDate';
+import constants from 'utils/ticket-pool-parser/constants';
+import extendDateWithEventTime from 'utils/ticket-pool-parser/extendDateWithEventTime';
 
 class TicketModalController extends Component {
   constructor(props) {
