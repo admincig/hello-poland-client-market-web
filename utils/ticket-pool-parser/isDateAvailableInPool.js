@@ -20,35 +20,32 @@ export default function isDateAvailableInPool(date, poolDefinition) {
   }
 
   if (frequencyType === frequencyTypes.DAILY) {
-    if (frequency === 1) {
-      return true;
-    } else {
-      return differenceInCalendarDays(startDate, date) % frequency === 0;
-    }
-  } else if (frequencyType === frequencyTypes.WEEKLY) {
+    return differenceInCalendarDays(startDate, date) % frequency === 0;
+  }
+
+  if (frequencyType === frequencyTypes.WEEKLY) {
     const { daysOfWeek } = frequencyData;
     const allowedDaysOfWeek = daysOfWeek || [getDay(startDate)];
     if (allowedDaysOfWeek.includes(getDay(date))) {
       return differenceInCalendarWeeks(startDate, date) % frequency === 0;
-    } else {
-      return false;
     }
-  } else if (frequencyType === frequencyTypes.MONTHLY) {
+
+    return false;
+  }
+
+  if (frequencyType === frequencyTypes.MONTHLY) {
     const { monthsOfYear } = frequencyData;
     const allowedDaysOfMonth = [getDate(startDate)];
     if (allowedDaysOfMonth.includes(getDate(date))) {
       if (differenceInCalendarMonths(startDate, date) % frequency === 0) {
         if (monthsOfYear && monthsOfYear.length) {
           return monthsOfYear.includes(getMonth(date) + 1);
-        } else {
-          return true;
         }
-      } else {
-        return false;
+        return true;
       }
-    } else {
       return false;
     }
+    return false;
   }
 
   return false;
