@@ -205,17 +205,17 @@ describe('Ticket Pool Parser', () => {
       frequencyData: {
         frequency: 3,
         frequencyType: 'MONTHLY',
-        monthsOfYear: [1, 7, 5, 3, 2],
+        monthsOfYear: [1, 6, 5, 3, 2],
       },
     };
 
     expect(isDateAvailableInPool(new Date(2001, 8, 13), pool)).toEqual(false);
     expect(isDateAvailableInPool(new Date(2001, 9, 13), pool)).toEqual(false);
-    expect(isDateAvailableInPool(new Date(2002, 0, 13), pool)).toEqual(true);
-    expect(isDateAvailableInPool(new Date(2002, 1, 13), pool)).toEqual(true);
+    expect(isDateAvailableInPool(new Date(2001, 11, 13), pool)).toEqual(false);
+    expect(isDateAvailableInPool(new Date(2002, 1, 13), pool)).toEqual(false);
     expect(isDateAvailableInPool(new Date(2002, 2, 13), pool)).toEqual(true);
-    expect(isDateAvailableInPool(new Date(2002, 4, 13), pool)).toEqual(true);
-    expect(isDateAvailableInPool(new Date(2002, 6, 13), pool)).toEqual(true);
+    expect(isDateAvailableInPool(new Date(2002, 4, 13), pool)).toEqual(false);
+    expect(isDateAvailableInPool(new Date(2002, 5, 13), pool)).toEqual(true);
     expect(isDateAvailableInPool(new Date(2002, 11, 13), pool)).toEqual(false);
     expect(isDateAvailableInPool(new Date(2015, 2, 13), pool)).toEqual(true);
   });
