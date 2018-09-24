@@ -1,0 +1,30 @@
+import isDateAvailableInPool from './isDateAvailableInPool';
+
+const singlePoolDefinition = {
+  endDate: (new Date(2001, 8, 18)).toISOString(),
+  name: 'Example pool',
+  startDate: (new Date(2001, 8, 13)).toISOString(),
+};
+
+describe('Ticket Pool Parser', () => {
+  describe('isDateAvailableInPool', () => {
+    it('should return dates with daily interval', () => {
+      const pool = {
+        ...singlePoolDefinition,
+        frequencyData: {
+          frequency: 1,
+          frequencyType: 'DAILY',
+          endDate: new Date(2002, 8, 12),
+        },
+      };
+
+      expect(isDateAvailableInPool(new Date(2001, 8, 12), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 8, 13), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 8, 14), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 8, 15), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2001, 8, 18), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2002, 8, 12), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2002, 8, 13), pool)).toEqual(false);
+    });
+  });
+});
