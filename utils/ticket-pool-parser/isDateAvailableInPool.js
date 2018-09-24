@@ -16,11 +16,11 @@ export default function isDateAvailableInPool(date, poolDefinition) {
     if (frequency === 1) {
       return true;
     } else {
-      // // number of day when pool starts
-      // const startDayOfYear = getDayOfYear(startDate);
-      // // number of day which we're currently checking
-      // const dayOfYear = getDayOfYear(date);
-      // return (dayOfYear - startDayOfYear) % frequency === 0;
+      // number of day when pool starts
+      const startDayOfYear = getDayOfYear(startDate);
+      // number of day which we're currently checking
+      const dayOfYear = getDayOfYear(date);
+      return (dayOfYear - startDayOfYear) % frequency === 0;
     }
   }
 }
