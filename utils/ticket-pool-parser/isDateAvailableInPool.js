@@ -4,14 +4,16 @@ import getMonth from 'date-fns/get_month';
 import differenceInCalendarWeeks from 'date-fns/difference_in_calendar_weeks';
 import differenceInCalendarDays from 'date-fns/difference_in_calendar_days';
 import differenceInCalendarMonths from 'date-fns/difference_in_calendar_months';
+import startOfDay from 'date-fns/start_of_day';
 import frequencyTypes from './frequencyTypes';
 import isAfter from './isAfter';
 import isBefore from './isBefore';
 
 
 export default function isDateAvailableInPool(date, poolDefinition) {
-  const { frequencyData, startDate } = poolDefinition;
+  const { frequencyData, startDate: poolStartDate } = poolDefinition;
   const { endDate, frequency, frequencyType } = frequencyData;
+  const startDate = startOfDay(poolStartDate);
 
   if (isBefore(date, startDate) || isAfter(date, endDate)) {
     return false;
