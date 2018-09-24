@@ -34,7 +34,6 @@ describe('Ticket Pool Parser', () => {
         frequencyData: {
           frequency: 1,
           frequencyType: 'DAILY',
-          endDate: new Date(2002, 8, 12),
         },
       };
 
@@ -51,7 +50,6 @@ describe('Ticket Pool Parser', () => {
         frequencyData: {
           frequency: 2,
           frequencyType: 'DAILY',
-          endDate: new Date(2002, 8, 12),
         },
       };
 
@@ -69,7 +67,6 @@ describe('Ticket Pool Parser', () => {
         frequencyData: {
           frequency: 13,
           frequencyType: 'DAILY',
-          endDate: new Date(2002, 8, 12),
         },
       };
 
@@ -86,7 +83,6 @@ describe('Ticket Pool Parser', () => {
         frequencyData: {
           frequency: 1,
           frequencyType: 'WEEKLY',
-          endDate: new Date(2002, 8, 12),
         },
       };
 
@@ -95,6 +91,22 @@ describe('Ticket Pool Parser', () => {
       expect(isDateAvailableInPool(new Date(2001, 8, 20), pool)).toEqual(true);
       expect(isDateAvailableInPool(new Date(2001, 8, 22), pool)).toEqual(false);
       expect(isDateAvailableInPool(new Date(2002, 4, 16), pool)).toEqual(true);
+    });
+
+    it('should work for weekly interval with frequency 1 and daysOfWeek set', () => {
+      const pool = {
+        ...singlePoolDefinition,
+        frequencyData: {
+          frequency: 1,
+          daysOfWeek: [3, 6],
+          frequencyType: 'WEEKLY',
+        },
+      };
+
+      expect(isDateAvailableInPool(new Date(2001, 8, 13), pool)).toEqual(false);
+      expect(isDateAvailableInPool(new Date(2001, 8, 15), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2004, 1, 11), pool)).toEqual(true);
+      expect(isDateAvailableInPool(new Date(2012, 0, 10), pool)).toEqual(false);
     });
   });
 });
