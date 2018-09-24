@@ -23,4 +23,6 @@ export default function isDateAvailableInPool(date, poolDefinition) {
       return (dayOfYear - startDayOfYear) % frequency === 0;
     }
   }
+
+  return false;
 }
