@@ -14,7 +14,10 @@ const Sight = ({ data, currentId, t }) => {
     return (
       <React.Fragment>
         <SpotDetails data={data} descriptionTitle="sightDescription" />
-        <SectionTitle>{t('sightEvents')}</SectionTitle>
+        <SectionTitle>
+          {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
+          <a name="events">{t('sightEvents')}</a>
+        </SectionTitle>
         <Grid
           container
           spacing={24}
