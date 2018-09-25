@@ -1,13 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
+import CardActions from '@material-ui/core/CardActions';
 import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
 import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 import formatAddress from 'utils/formatAddress';
+import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = theme => ({
   root: {
@@ -41,7 +45,7 @@ const styles = theme => ({
 });
 
 function SearchableListItem({
-  classes, className, data, ...props
+  classes, className, data, showBuyButton, t, tReady, ...props
 }) {
   const {
     lead, location, mainImage, name, score,
@@ -62,6 +66,7 @@ function SearchableListItem({
         </div>
         {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
         {lead && <Typography>{lead}</Typography>}
+        {showBuyButton && <Button variant="outlined" color="primary">{t('buyTicket')}</Button>}
       </CardContent>
     </Card>
   );
@@ -83,10 +88,15 @@ SearchableListItem.propTypes = {
     name: PropTypes.string.isRequired,
     score: PropTypes.number,
   }).isRequired,
+  showBuyButton: PropTypes.bool,
 };
 
 SearchableListItem.defaultProps = {
   className: '',
+  showBuyButton: false,
 };
 
-export default withStyles(styles)(SearchableListItem);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(SearchableListItem);
