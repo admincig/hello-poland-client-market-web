@@ -132,6 +132,11 @@ class SearchableList extends Component {
     });
   };
 
+  handleTicketModalSubmit = () => {
+    const { router } = this.props;
+    router.push('/cart');
+  };
+
   render() {
     const {
       classes, data, prefixUrl, title, filters, t, showBuyButtons,
@@ -202,7 +207,7 @@ class SearchableList extends Component {
             open
             onClose={this.handleTicketModalClose}
             sightEventId={selectedEventId}
-            // onSubmit={this.handleTicketSubmit}
+            onSubmit={this.handleTicketModalSubmit}
           />
         )}
       </div>
