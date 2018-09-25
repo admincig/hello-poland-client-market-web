@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardMedia from '@material-ui/core/CardMedia';
-import CardActions from '@material-ui/core/CardActions';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import StarScore from 'components/StarScore';
@@ -44,32 +43,40 @@ const styles = theme => ({
   },
 });
 
-function SearchableListItem({
-  classes, className, data, showBuyButton, t, tReady, ...props
-}) {
-  const {
-    lead, location, mainImage, name, score,
-  } = data;
+class SearchableListItem extends Component {
+  handleBuyButtonClick = (event) => {
+    const { onBuyButtonClick, data } = this.props;
+    if (onBuyButtonClick) {
+      onBuyButtonClick(event, data.id);
+    }
+  };
 
-  const address = formatAddress(location);
-
-  return (
-    <Card className={classNames(classes.root, className)} {...props}>
-      <CardMedia
-        image={mainImage ? mainImage.vga : '/static/images/photo-placeholder.png'}
-        className={classes.media}
-      />
-      <CardContent className={classes.content}>
-        <div className={classes.title}>
-          <Typography color="primary" variant="title">{name}</Typography>
-          <StarScore value={score} />
-        </div>
-        {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
-        {lead && <Typography>{lead}</Typography>}
-        {showBuyButton && <Button variant="outlined" color="primary">{t('buyTicket')}</Button>}
-      </CardContent>
-    </Card>
-  );
+  render() {
+    const {
+      classes, className, data, showBuyButton, t, tReady, ...props
+    } = this.props;
+    const {
+      lead, location, mainImage, name, score,
+    } = data;
+    const address = formatAddress(location);
+    return (
+      <Card className={classNames(classes.root, className)} {...props}>
+        <CardMedia
+          image={mainImage ? mainImage.vga : '/static/images/photo-placeholder.png'}
+          className={classes.media}
+        />
+        <CardContent className={classes.content}>
+          <div className={classes.title}>
+            <Typography color="primary" variant="title">{name}</Typography>
+            <StarScore value={score} />
+          </div>
+          {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
+          {lead && <Typography>{lead}</Typography>}
+          {showBuyButton && <Button variant="outlined" color="primary" onClick={this.handleBuyButtonClick}>{t('buyTicket')}</Button>}
+        </CardContent>
+      </Card>
+    );
+  }
 }
 
 SearchableListItem.propTypes = {
@@ -88,11 +95,13 @@ SearchableListItem.propTypes = {
     name: PropTypes.string.isRequired,
     score: PropTypes.number,
   }).isRequired,
+  onBuyButtonClick: PropTypes.func,
   showBuyButton: PropTypes.bool,
 };
 
 SearchableListItem.defaultProps = {
   className: '',
+  onBuyButtonClick: null,
   showBuyButton: false,
 };
 
