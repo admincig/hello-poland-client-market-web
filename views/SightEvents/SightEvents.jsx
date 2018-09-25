@@ -13,7 +13,7 @@ const SightEvents = ({
   <Layout>
     {id
       ? <SightEvent data={sightEvent} currentId={id} />
-      : <SearchableList data={sightEvents} prefixUrl="/sight-events" title="sightEvents" filters={filters} />
+      : <SearchableList data={sightEvents} prefixUrl="/sight-events" title="sightEvents" filters={filters} showBuyButtons />
     }
   </Layout>
 );

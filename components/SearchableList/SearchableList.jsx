@@ -10,7 +10,8 @@ import Loader from 'components/Loader';
 import TextField from '@material-ui/core/TextField';
 import MenuItem from '@material-ui/core/MenuItem';
 import translate from 'react-i18next/dist/commonjs/translate';
-import SightsListItem from './SearchableListItem';
+import TicketModal from 'components/TicketModal';
+import SearchableListItem from './SearchableListItem';
 import Search from './Search';
 
 const styles = theme => ({
@@ -118,7 +119,7 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title, filters, t,
+      classes, data, prefixUrl, title, filters, t, showBuyButtons,
     } = this.props;
     const { searchQuery, isLoading, city } = this.state;
 
@@ -165,7 +166,7 @@ class SearchableList extends Component {
 
               return (
                 <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
-                  <SightsListItem data={item} component="a" />
+                  <SearchableListItem data={item} component="a" showBuyButton={showBuyButtons} />
                 </Link>
               );
             })}
@@ -195,6 +196,7 @@ SearchableList.propTypes = {
   }),
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
+  showBuyButtons: PropTypes.bool,
   t: PropTypes.func.isRequired,
   title: PropTypes.string,
 };
@@ -202,6 +204,7 @@ SearchableList.propTypes = {
 SearchableList.defaultProps = {
   title: '',
   filters: {},
+  showBuyButtons: false,
 };
 
 export default compose(
