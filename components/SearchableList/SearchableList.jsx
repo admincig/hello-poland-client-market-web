@@ -53,6 +53,7 @@ class SearchableList extends Component {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
       city: router.query.city || '',
+      selectedEventId: null,
     };
   }
 
@@ -117,11 +118,27 @@ class SearchableList extends Component {
     }, this.handleSearchSubmit);
   };
 
+  handleBuyButtonClick = (event, eventId) => {
+    event.preventDefault();
+
+    this.setState({
+      selectedEventId: eventId,
+    });
+  };
+
+  handleTicketModalClose = () => {
+    this.setState({
+      selectedEventId: null,
+    });
+  };
+
   render() {
     const {
       classes, data, prefixUrl, title, filters, t, showBuyButtons,
     } = this.props;
-    const { searchQuery, isLoading, city } = this.state;
+    const {
+      searchQuery, isLoading, city, selectedEventId,
+    } = this.state;
 
     const { cities } = filters;
 
@@ -166,7 +183,7 @@ class SearchableList extends Component {
 
               return (
                 <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
-                  <SearchableListItem data={item} component="a" showBuyButton={showBuyButtons} />
+                  <SearchableListItem data={item} component="a" showBuyButton={showBuyButtons} onBuyButtonClick={this.handleBuyButtonClick} />
                 </Link>
               );
             })}
@@ -180,6 +197,14 @@ class SearchableList extends Component {
             }
           </div>
         </div>
+        {selectedEventId && (
+          <TicketModal
+            open
+            onClose={this.handleTicketModalClose}
+            sightEventId={selectedEventId}
+            // onSubmit={this.handleTicketSubmit}
+          />
+        )}
       </div>
     );
   }
