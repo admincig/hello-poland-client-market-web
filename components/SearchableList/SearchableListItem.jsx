@@ -53,7 +53,7 @@ class SearchableListItem extends Component {
 
   render() {
     const {
-      classes, className, data, showBuyButton, t, tReady, ...props
+      classes, className, data, onBuyButtonClick, showBuyButton, t, tReady, ...props
     } = this.props;
     const {
       lead, location, mainImage, name, score,
