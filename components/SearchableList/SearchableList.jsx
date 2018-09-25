@@ -188,7 +188,12 @@ class SearchableList extends Component {
 
               return (
                 <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
-                  <SearchableListItem data={item} component="a" showBuyButton={showBuyButtons} onBuyButtonClick={this.handleBuyButtonClick} />
+                  <SearchableListItem
+                    data={item}
+                    component="a"
+                    showBuyButton={showBuyButtons}
+                    onBuyButtonClick={this.handleBuyButtonClick}
+                  />
                 </Link>
               );
             })}
