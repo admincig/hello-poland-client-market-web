@@ -113,7 +113,7 @@ const TicketModal = ({
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
-        let location = sightEvent.name;
+        let location = sightEvent.name || '';
 
         if (city) {
           location = `${location}, ${city}`;
