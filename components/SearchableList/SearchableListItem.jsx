@@ -41,12 +41,11 @@ const styles = theme => ({
 });
 
 function SearchableListItem({
-  classes, className, data, ...props
+  classes, className, data, button, ...props
 }) {
   const {
     lead, location, mainImage, name, score,
   } = data;
-
   const address = formatAddress(location);
 
   return (
@@ -62,12 +61,14 @@ function SearchableListItem({
         </div>
         {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
         {lead && <Typography>{lead}</Typography>}
+        {button}
       </CardContent>
     </Card>
   );
 }
 
 SearchableListItem.propTypes = {
+  button: PropTypes.node,
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.shape({
@@ -86,6 +87,7 @@ SearchableListItem.propTypes = {
 };
 
 SearchableListItem.defaultProps = {
+  button: null,
   className: '',
 };
 

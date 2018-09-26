@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
@@ -10,7 +11,8 @@ import Loader from 'components/Loader';
 import TextField from '@material-ui/core/TextField';
 import MenuItem from '@material-ui/core/MenuItem';
 import translate from 'react-i18next/dist/commonjs/translate';
-import SightsListItem from './SearchableListItem';
+import TicketModal from 'components/TicketModal';
+import SearchableListItem from './SearchableListItem';
 import Search from './Search';
 
 const styles = theme => ({
@@ -35,6 +37,9 @@ const styles = theme => ({
   list: {
     flex: '1 1 100%',
   },
+  listItemButton: {
+    marginTop: 8,
+  },
   loader: {
     position: 'relative',
     textAlign: 'center',
@@ -52,6 +57,7 @@ class SearchableList extends Component {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
       city: router.query.city || '',
+      selectedEventId: null,
     };
   }
 
@@ -116,11 +122,38 @@ class SearchableList extends Component {
     }, this.handleSearchSubmit);
   };
 
+  handleBuyButtonClick = (event, eventId) => {
+    event.preventDefault();
+
+    this.setState({
+      selectedEventId: eventId,
+    });
+  };
+
+  handleTicketModalClose = () => {
+    this.setState({
+      selectedEventId: null,
+    });
+  };
+
+  handleTicketModalSubmit = () => {
+    const { router } = this.props;
+    router.push('/cart');
+  };
+
+  handleEventsButtonClick = (event, { href, as }) => {
+    const { router } = this.props;
+    event.preventDefault();
+    router.push(href, `${as}#events`);
+  };
+
   render() {
     const {
-      classes, data, prefixUrl, title, filters, t,
+      classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons,
     } = this.props;
-    const { searchQuery, isLoading, city } = this.state;
+    const {
+      searchQuery, isLoading, city, selectedEventId,
+    } = this.state;
 
     const { cities } = filters;
 
@@ -162,10 +195,44 @@ class SearchableList extends Component {
           <div className={classes.list}>
             {!isLoading && data.map((item) => {
               const slug = createSlug(item.name, item.id);
+              const href = `${prefixUrl}?slug=${slug}`;
+              const as = `${prefixUrl}/${slug}`;
+
+              let button = null;
+
+              if (showBuyButtons) {
+                button = (
+                  <Button
+                    className={classes.listItemButton}
+                    variant="outlined"
+                    color="primary"
+                    onClick={event => this.handleBuyButtonClick(event, item.id)}
+                  >
+                    {t('buyTicket')}
+                  </Button>
+                );
+              }
+
+              if (showEventsButtons) {
+                button = (
+                  <Button
+                    className={classes.listItemButton}
+                    variant="outlined"
+                    color="primary"
+                    onClick={event => this.handleEventsButtonClick(event, { href, as })}
+                  >
+                    {t('seeEvents')}
+                  </Button>
+                );
+              }
 
               return (
-                <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
-                  <SightsListItem data={item} component="a" />
+                <Link href={href} as={as} passHref key={item.id}>
+                  <SearchableListItem
+                    data={item}
+                    component="a"
+                    button={button}
+                  />
                 </Link>
               );
             })}
@@ -179,6 +246,14 @@ class SearchableList extends Component {
             }
           </div>
         </div>
+        {selectedEventId && (
+          <TicketModal
+            open
+            onClose={this.handleTicketModalClose}
+            sightEventId={selectedEventId}
+            onSubmit={this.handleTicketModalSubmit}
+          />
+        )}
       </div>
     );
   }
@@ -195,6 +270,8 @@ SearchableList.propTypes = {
   }),
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
+  showBuyButtons: PropTypes.bool,
+  showEventsButtons: PropTypes.bool,
   t: PropTypes.func.isRequired,
   title: PropTypes.string,
 };
@@ -202,6 +279,8 @@ SearchableList.propTypes = {
 SearchableList.defaultProps = {
   title: '',
   filters: {},
+  showBuyButtons: false,
+  showEventsButtons: false,
 };
 
 export default compose(
