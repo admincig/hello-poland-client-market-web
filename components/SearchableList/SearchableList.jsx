@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
+import Button from '@material-ui/core/Button';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 import createSlug from 'utils/createSlug';
@@ -35,6 +36,9 @@ const styles = theme => ({
   },
   list: {
     flex: '1 1 100%',
+  },
+  listItemButton: {
+    marginTop: 8,
   },
   loader: {
     position: 'relative',
@@ -137,9 +141,15 @@ class SearchableList extends Component {
     router.push('/cart');
   };
 
+  handleEventsButtonClick = (event, { href, as }) => {
+    const { router } = this.props;
+    event.preventDefault();
+    router.push(href, `${as}#events`);
+  };
+
   render() {
     const {
-      classes, data, prefixUrl, title, filters, t, showBuyButtons,
+      classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons,
     } = this.props;
     const {
       searchQuery, isLoading, city, selectedEventId,
@@ -185,14 +195,43 @@ class SearchableList extends Component {
           <div className={classes.list}>
             {!isLoading && data.map((item) => {
               const slug = createSlug(item.name, item.id);
+              const href = `${prefixUrl}?slug=${slug}`;
+              const as = `${prefixUrl}/${slug}`;
+
+              let button = null;
+
+              if (showBuyButtons) {
+                button = (
+                  <Button
+                    className={classes.listItemButton}
+                    variant="outlined"
+                    color="primary"
+                    onClick={event => this.handleBuyButtonClick(event, item.id)}
+                  >
+                    {t('buyTicket')}
+                  </Button>
+                );
+              }
+
+              if (showEventsButtons) {
+                button = (
+                  <Button
+                    className={classes.listItemButton}
+                    variant="outlined"
+                    color="primary"
+                    onClick={event => this.handleEventsButtonClick(event, { href, as })}
+                  >
+                    {t('seeEvents')}
+                  </Button>
+                );
+              }
 
               return (
-                <Link href={`${prefixUrl}?slug=${slug}`} as={`${prefixUrl}/${slug}`} passHref key={item.id}>
+                <Link href={href} as={as} passHref key={item.id}>
                   <SearchableListItem
                     data={item}
                     component="a"
-                    showBuyButton={showBuyButtons}
-                    onBuyButtonClick={this.handleBuyButtonClick}
+                    button={button}
                   />
                 </Link>
               );
@@ -232,6 +271,7 @@ SearchableList.propTypes = {
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
   showBuyButtons: PropTypes.bool,
+  showEventsButtons: PropTypes.bool,
   t: PropTypes.func.isRequired,
   title: PropTypes.string,
 };
@@ -240,6 +280,7 @@ SearchableList.defaultProps = {
   title: '',
   filters: {},
   showBuyButtons: false,
+  showEventsButtons: false,
 };
 
 export default compose(
