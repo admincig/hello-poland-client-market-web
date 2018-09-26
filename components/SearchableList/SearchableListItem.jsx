@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
@@ -9,7 +8,6 @@ import Typography from '@material-ui/core/Typography';
 import StarScore from 'components/StarScore';
 import classNames from 'classnames';
 import formatAddress from 'utils/formatAddress';
-import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = theme => ({
   root: {
@@ -93,7 +91,4 @@ SearchableListItem.defaultProps = {
   className: '',
 };
 
-export default compose(
-  withStyles(styles),
-  translate(),
-)(SearchableListItem);
+export default withStyles(styles)(SearchableListItem);
