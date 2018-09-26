@@ -44,16 +44,9 @@ const styles = theme => ({
 });
 
 class SearchableListItem extends Component {
-  handleBuyButtonClick = (event) => {
-    const { onBuyButtonClick, data } = this.props;
-    if (onBuyButtonClick) {
-      onBuyButtonClick(event, data.id);
-    }
-  };
-
   render() {
     const {
-      classes, className, data, onBuyButtonClick, showBuyButton, t, tReady, ...props
+      classes, className, data, button, t, tReady, ...props
     } = this.props;
     const {
       lead, location, mainImage, name, score,
@@ -72,7 +65,7 @@ class SearchableListItem extends Component {
           </div>
           {address && <Typography variant="caption" gutterBottom>{address}</Typography>}
           {lead && <Typography>{lead}</Typography>}
-          {showBuyButton && <Button variant="outlined" color="primary" onClick={this.handleBuyButtonClick}>{t('buyTicket')}</Button>}
+          {button}
         </CardContent>
       </Card>
     );
@@ -80,6 +73,7 @@ class SearchableListItem extends Component {
 }
 
 SearchableListItem.propTypes = {
+  button: PropTypes.node,
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.shape({
@@ -95,14 +89,11 @@ SearchableListItem.propTypes = {
     name: PropTypes.string.isRequired,
     score: PropTypes.number,
   }).isRequired,
-  onBuyButtonClick: PropTypes.func,
-  showBuyButton: PropTypes.bool,
 };
 
 SearchableListItem.defaultProps = {
+  button: null,
   className: '',
-  onBuyButtonClick: null,
-  showBuyButton: false,
 };
 
 export default compose(
