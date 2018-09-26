@@ -56,7 +56,7 @@ class Sight extends Component {
     if (data && data.id === currentId) {
       return (
         <React.Fragment>
-          <SpotDetails data={data} descriptionTitle="sightDescription"/>
+          <SpotDetails data={data} descriptionTitle="sightDescription" />
           <SectionTitle>
             {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
             <a name="events" id="events">{t('sightEvents')}</a>
@@ -83,7 +83,7 @@ class Sight extends Component {
         </React.Fragment>
       );
     }
-    return <Loader/>;
+    return <Loader />;
   }
 }
 
