@@ -113,6 +113,11 @@ const TicketModal = ({
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
+        let location = sightEvent.name || '';
+
+        if (city) {
+          location = `${location}, ${city}`;
+        }
 
         return (
           <React.Fragment>
@@ -124,7 +129,7 @@ const TicketModal = ({
             </div>
             <Typography className={classes.flexText} color="textSecondary">
               <Place />
-              {`${sightEvent.name}, ${city}`}
+              {location}
             </Typography>
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
