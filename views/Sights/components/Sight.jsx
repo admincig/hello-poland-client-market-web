@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import EventCard from 'components/EventCard';
 import SpotDetails from 'components/SpotDetails';
 import SectionTitle from 'components/SectionTitle';
@@ -8,8 +9,48 @@ import Grid from '@material-ui/core/Grid';
 import Link from 'next/link';
 import createSlug from 'utils/createSlug';
 import translate from 'react-i18next/dist/commonjs/translate';
+import { withRouter } from 'next/router';
 
 class Sight extends Component {
+  componentDidMount() {
+    const { data, currentId } = this.props;
+
+    if (data && data.id === currentId) {
+      this.scrollToHash();
+    }
+  }
+
+  componentDidUpdate(prevProps) {
+    const { data, currentId } = this.props;
+
+    const newDataLoaded = (
+      data !== prevProps.data
+      && prevProps.data.id !== currentId
+      && data
+      && data.id === currentId
+    );
+
+    if (newDataLoaded) {
+      this.scrollToHash();
+    }
+  }
+
+  scrollToHash() {
+    const { router } = this.props;
+    const [, hash] = router.asPath.split('#');
+
+    if (!hash) {
+      return;
+    }
+
+    const el = document.getElementById(hash);
+    if (el) {
+      // If we call scrollIntoView() in here without a setTimeout
+      // it won't scroll properly.
+      setTimeout(() => el.scrollIntoView(), 0);
+    }
+  }
+
   render() {
     const { data, currentId, t } = this.props;
     if (data && data.id === currentId) {
@@ -18,7 +59,7 @@ class Sight extends Component {
           <SpotDetails data={data} descriptionTitle="sightDescription"/>
           <SectionTitle>
             {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-            <a name="events">{t('sightEvents')}</a>
+            <a name="events" id="events">{t('sightEvents')}</a>
           </SectionTitle>
           <Grid
             container
@@ -51,9 +92,13 @@ Sight.propTypes = {
     sightEvents: PropTypes.array,
   }).isRequired,
   currentId: PropTypes.number.isRequired,
+  router: PropTypes.shape({}).isRequired,
   t: PropTypes.func.isRequired,
 };
 
 Sight.defaultProps = {};
 
-export default translate()(Sight);
+export default compose(
+  translate(),
+  withRouter,
+)(Sight);
