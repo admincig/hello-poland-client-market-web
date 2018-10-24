@@ -1,19 +1,12 @@
 import axios from 'axios';
-import { cancellableRequest, interceptors } from 'utils/axiosCommons';
+import cancellableRequest from '@fream/axios-commons/cancellableRequest';
+import errorInterceptor from '@fream/axios-commons/interceptors/errorInterceptor';
+import JWTHTTPUnauthorizedInterceptor from '@fream/axios-commons/interceptors/JWTHTTPUnauthorizedInterceptor';
+import JWTInterceptor from '@fream/axios-commons/interceptors/JWTInterceptor';
 import {
   actions as profileActions,
   selectors as profileSelectors,
 } from '@hello-poland/commons/redux/profile';
-
-const {
-  // errorLogInterceptor,
-  errorInterceptor,
-  JWTHTTPUnauthorizedInterceptor,
-  JWTInterceptor,
-  // responseLogInterceptor,
-  // requestLogInterceptor,
-} = interceptors;
-
 
 const requestInterceptors = [
   {
