@@ -19,4 +19,12 @@ module.exports = [
     page: '/order/status',
     path: '/order/status/:sessionId',
   },
+  {
+    page: '/staticPage',
+    path: '/privacy'
+  },
+  {
+    page: '/staticPage',
+    path: '/terms'
+  }
 ];

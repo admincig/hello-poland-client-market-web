@@ -57,6 +57,8 @@
     "sum": "Total",
     "suggestedEvents": "Suggested events",
     "tickets": "Tickets",
+    "terms": "Terms and Conditions",
+    "privacy": "Privacy Policy",
     "toPay": "Total amount: {{price}}",
     "wholeDay": "Whole day",
     "yes": "Yes"

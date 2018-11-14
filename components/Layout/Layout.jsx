@@ -8,6 +8,7 @@ import LocalPlay from '@material-ui/icons/LocalPlay';
 import GroupAdd from '@material-ui/icons/GroupAdd';
 import { withRouter } from 'next/router';
 import Content from './Content';
+import Footer from './Footer';
 import Header from './Header';
 import MenuDrawer from './MenuDrawer';
 
@@ -65,6 +66,7 @@ class Layout extends Component {
           />
           {children}
         </Content>
+        <Footer />
       </React.Fragment>
     );
   }
