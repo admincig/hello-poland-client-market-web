@@ -45,8 +45,8 @@ class StaticView extends Component {
   }
 
   componentWillUnmount = () => {
-    window.removeEventListener('resize', this.setWidth);
-    window.removeEventListener('scroll', this.handleScroll);
+    window.removeEventListener('resize');
+    window.removeEventListener('scroll');
   }
 
   goToPrevPage = () => this.setState(state => ({ pageNumber: state.pageNumber - 1 }));
