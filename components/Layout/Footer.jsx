@@ -25,6 +25,9 @@ const styles = theme => ({
     height: 18,
     color: theme.palette.primary.main,
   },
+  typography: {
+    fontSize: '0.6em'
+  },
   gridItem: {
     padding: '3px',
     display: 'flex',
@@ -41,7 +44,7 @@ class Footer extends Component {
       <Paper className={classes.root}>
         <Grid container spacing={0}>
           <Grid item xs={6} className={classes.gridItem}>
-            <Typography style={{ fontSize: '0.6em' }}>
+            <Typography className={classes.typography}>
               <ImportContacts className={classes.button} />
               Hello Poland Sp. z.o.o,
               ul. Św. Mikołaja 19,
@@ -50,7 +53,7 @@ class Footer extends Component {
             </Typography>
           </Grid>
           <Grid item xs={6} className={classes.gridItem} style={{justifyContent: 'flex-end'}}>
-            <Typography style={{ fontSize: '0.6em', lineHeight: '26px' }}>
+            <Typography className={classes.typography} style={{lineHeight: '26px' }}>
               <Link href="/about/terms">{t('common:terms')}</Link> <Link href="/about/privacy">{t('common:privacy')}</Link>
             </Typography>
           </Grid>
