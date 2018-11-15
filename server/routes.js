@@ -20,11 +20,11 @@ module.exports = [
     path: '/order/status/:sessionId',
   },
   {
-    page: '/staticPage',
-    path: '/privacy'
+    page: '/pdf-viewer',
+    path: '/about/privacy',
   },
   {
-    page: '/staticPage',
-    path: '/terms'
+    page: '/pdf-viewer',
+    path: '/about/terms',
   }
 ];

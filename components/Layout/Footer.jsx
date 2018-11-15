@@ -1,10 +1,13 @@
 import React, { Component } from 'react';
 import withStyles from '@material-ui/core/styles/withStyles';
-import AppBar from '@material-ui/core/AppBar';
-import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
+import Link from 'next/link';
+
+import ImportContacts from '@material-ui/icons/Business';
+
 import translate from 'react-i18next/dist/commonjs/translate';
-import Link from 'next/link'
+import Grid from '@material-ui/core/Grid';
+import Paper from '@material-ui/core/Paper';
 
 
 const styles = theme => ({
@@ -12,15 +15,22 @@ const styles = theme => ({
     top: 'auto',
     bottom: 0,
     zIndex: 1,
-    
+    width: '100%',
+    position: 'fixed',
+    padding: '0 15px 0 15px'
   },
-  toolbar: {
+  button: {
+    transform: 'translateY(4px)',
+    width: 18,
+    height: 18,
+    color: theme.palette.primary.main,
+  },
+  gridItem: {
+    padding: '3px',
     display: 'flex',
-    justifyContent: 'space-between',
-  },
-  a: {
-    color: theme.secondary,
-    textDecoration: 'none'
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    height: '100%',
   }
 })
 
@@ -28,18 +38,24 @@ class Footer extends Component {
   render() {
     const { classes, t } = this.props;
     return (
-      <AppBar color="secondary" className={classes.root}>
-        <Toolbar className={classes.toolbar}>
-          <Typography>
-            Hello Poland Sp. z.o.o | ul. Św. Mikołaja 19 | 50-128 Wrocław | biuro@hello-poland.com.pl
-          </Typography>
-          <div>
-          <Typography>
-          <a className={classes.a} href="/privacy">{t('common:privacy')}</a> | <a className={classes.a} href="/terms">{t('common:terms')}</a>
-          </Typography>
-          </div>
-        </Toolbar>
-      </AppBar>
+      <Paper className={classes.root}>
+        <Grid container spacing={0}>
+          <Grid item xs={6} className={classes.gridItem}>
+            <Typography style={{ fontSize: '0.6em' }}>
+              <ImportContacts className={classes.button} />
+              Hello Poland Sp. z.o.o,
+              ul. Św. Mikołaja 19,
+              50-128 Wrocław,
+              biuro@hello-poland.com.pl
+            </Typography>
+          </Grid>
+          <Grid item xs={6} className={classes.gridItem} style={{justifyContent: 'flex-end'}}>
+            <Typography style={{ fontSize: '0.6em', lineHeight: '26px' }}>
+              <Link href="/about/terms">{t('common:terms')}</Link> <Link href="/about/privacy">{t('common:privacy')}</Link>
+            </Typography>
+          </Grid>
+        </Grid>
+      </Paper>
     )
   }
 }
