@@ -19,10 +19,10 @@ const MENU_ITEMS = [
     label: 'inspirations', href: '/inspirations', Icon: LocalPlay, disabled: true,
   },
   {
-    label: 'tickets', href: '/tickets', Icon: LocalOffer,
+    label: 'sights', href: '/sights', Icon: Place,
   },
   {
-    label: 'sights', href: '/sights', Icon: Place,
+    label: 'tickets', href: '/tickets', Icon: LocalOffer,
   },
   {
     label: 'sightEvents', href: '/sight-events', Icon: CalendarToday,
