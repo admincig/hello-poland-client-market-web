@@ -1,7 +1,8 @@
 {
   "common": {
-    "accept": "Accept",
+    "accept": "I accept",
     "addToCart": "Add to cart",
+    "and": "and",
     "availableTickets": "Available tickets",
     "all": "All",
     "back": "Back",
@@ -44,7 +45,9 @@
     "order": "Order",
     "pack": "Create your package",
     "phoneNumber": "Phone number",
-    "regulations": "Regulations",
+    "platform": "of Hello! Poland platform",
+    "privacyPolicy": "Privacy policy",
+    "privacyPolicies": "Privacy policy",
     "seeAll": "See all",
     "seeEvents": "See events",
     "sights": "Sights",
@@ -56,6 +59,7 @@
     "success": "Success",
     "sum": "Total",
     "suggestedEvents": "Suggested events",
+    "termsOfUse": "Terms of Use",
     "tickets": "Tickets",
     "toPay": "Total amount: {{price}}",
     "wholeDay": "Whole day",

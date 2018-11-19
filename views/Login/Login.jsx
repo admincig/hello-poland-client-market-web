@@ -201,11 +201,17 @@ class Login extends Component {
             <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
               {t('accept')}
               {' '}
-              <ExternalLink href="https://hello-poland.com.pl/regulamin/">
-                {t('regulations')}
+              <ExternalLink href="https://hello-poland.com.pl/about/terms-of-use">
+                {t('termsOfUse')}
               </ExternalLink>
               {' '}
-              Hello Poland
+              {t('and')}
+              {' '}
+              <ExternalLink href="https://hello-poland.com.pl/about/privacy-policy">
+                {t('privacyPolicies')}
+              </ExternalLink>
+              {' '}
+              {t('platform')}
             </Typography>
           </div>
         </div>
