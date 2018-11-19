@@ -59,11 +59,12 @@ const OpeningHours = ({
 OpeningHours.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
-  data: PropTypes.arrayOf(PropTypes.object).isRequired,
+  data: PropTypes.arrayOf(PropTypes.object),
 };
 
 OpeningHours.defaultProps = {
   className: '',
+  data: null,
 };
 
 export default compose(
