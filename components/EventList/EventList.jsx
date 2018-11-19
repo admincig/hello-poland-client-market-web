@@ -9,10 +9,9 @@ import Loader from 'components/Loader';
 import createSlug from 'utils/createSlug';
 import EventCard from '../EventCard';
 
-const styles = theme => ({
+const styles = theme => {console.log(theme); return ({
   header: {
     display: 'flex',
-    justifyContent: 'space-between',
     alignItems: 'center',
     padding: [[8, 0]],
   },
@@ -46,7 +45,11 @@ const styles = theme => ({
       flex: '0 0 250px',
     },
   },
-});
+  verticalBar: {
+    color: theme.palette.grey[400],
+    paddingLeft: theme.spacing.unit * 2,
+  },
+});};
 
 const EventList = ({
   classes, list, title, path, limit, t, ...other
@@ -54,6 +57,7 @@ const EventList = ({
   <div {...other}>
     <div className={classes.header}>
       <Typography color="primary" variant="title">{title}</Typography>
+      <Typography variant="title" className={classes.verticalBar}>|</Typography>
       <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
           {t('seeAll')}
