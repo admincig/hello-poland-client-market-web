@@ -45,16 +45,6 @@ const styles = ({
   },
 });
 
-// TODO: remove this mock
-const openingHoursMock = [
-  { day: 1, openTime: '08:00', closeTime: '20:00' },
-  { day: 2, openTime: '08:00', closeTime: '20:00' },
-  { day: 3, openTime: '08:00', closeTime: '20:00' },
-  { day: 4, openTime: '08:00', closeTime: '20:00' },
-  { day: 5, openTime: '08:00', closeTime: '20:00' },
-  { day: 6, openTime: '12:00', closeTime: '17:00' },
-];
-
 const SpotDetails = ({
   classes, data, descriptionTitle, buyButton, t, tReady, ...props
 }) => {
