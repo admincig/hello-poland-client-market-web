@@ -59,9 +59,8 @@ const SpotDetails = ({
   classes, data, descriptionTitle, buyButton, t, tReady, ...props
 }) => {
   const {
-    lead, description, name, location, email, phone, score,
+    description, email, lead, location, name, openingHours, phone, score,
   } = data;
-  const openingHours = data.openingHours || openingHoursMock;
 
   return (
     <div {...props}>
