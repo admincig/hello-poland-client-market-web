@@ -9,7 +9,7 @@ import Loader from 'components/Loader';
 import createSlug from 'utils/createSlug';
 import EventCard from '../EventCard';
 
-const styles = theme => {console.log(theme); return ({
+const styles = theme => ({
   header: {
     display: 'flex',
     alignItems: 'center',
@@ -49,7 +49,7 @@ const styles = theme => {console.log(theme); return ({
     color: theme.palette.grey[400],
     paddingLeft: theme.spacing.unit * 2,
   },
-});};
+});
 
 const EventList = ({
   classes, list, title, path, limit, t, ...other
