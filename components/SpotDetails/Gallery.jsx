@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Grid from '@material-ui/core/Grid';
-import ResponsiveImageWithLoader from 'components/ResponsiveImageWithLoader/ResponsiveImageWithLoader';
+import ResponsiveImageWithLoader from 'components/ResponsiveImageWithLoader';
 import GalleryThumbnail from './GalleryThumbnail';
 
 const styles = theme => ({
