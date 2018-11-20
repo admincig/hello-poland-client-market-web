@@ -45,6 +45,9 @@ const styles = theme => ({
       flex: '0 0 250px',
     },
   },
+  title: {
+    cursor: 'pointer',
+  },
   verticalBar: {
     color: theme.palette.grey[400],
     paddingLeft: theme.spacing.unit * 2,
@@ -56,7 +59,9 @@ const EventList = ({
 }) => (
   <div {...other}>
     <div className={classes.header}>
-      <Typography color="primary" variant="title">{title}</Typography>
+      <Link href={path} passHref prefetch>
+        <Typography className={classes.title} color="primary" variant="title">{title}</Typography>
+      </Link>
       <Typography variant="title" className={classes.verticalBar}>|</Typography>
       <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
