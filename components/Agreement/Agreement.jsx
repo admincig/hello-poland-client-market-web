@@ -6,11 +6,11 @@ import Typography from '@material-ui/core/Typography/Typography';
 import translate from 'react-i18next/dist/commonjs/translate';
 import ExternalLink from '../ExternalLink/ExternalLink';
 
-const styles = theme => { console.log(theme); return ({
+const styles = theme => ({
   error: {
     color: theme.palette.error.main,
   },
-})};
+});
 
 const Agreement = ({
   classes, error, required, t,
