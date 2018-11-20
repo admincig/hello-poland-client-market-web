@@ -69,8 +69,7 @@ const styles = theme => ({
     color: theme.palette.primary.main,
   },
 });
-function Footer(props)
-{
+function Footer(props) {
   const { classes, t, footerLinks } = props;
   const address = 'Hello Poland Sp. z.o.o/ul. Św. Mikołaja 19/50-128 Wrocław/biuro@hello-poland.com.pl'.split('/');
   return (
