@@ -66,7 +66,7 @@
     "yes": "Yes"
   },
   "appBanner": {
-    "title": "Hello Poland app",
+    "title": "Hello! Poland app",
     "description": "Buy cheaper, explore easier!"
   },
   "cart": {
@@ -74,11 +74,13 @@
     "cartIsEmpty": "$t(common:cart) is empty"
   },
   "login": {
-    "encouragement": "Join Hello Poland users and buy tickets to any sights in Poland!",
+    "encouragement": "Join Hello! Poland users and buy tickets to any sights in Poland!",
     "logInWith": "Log in with {{service}}"
   },
   "order": {
+    "agreementValidation": "Required field",
     "loginEncouragement": "Don't waste your time typing information - log in now!",
+    "registrationEncouragement": "Buying ticket without registering you will receive them by e-mail - they won't be saved in the app!",
     "status": {
       "seeTickets": "See tickets",
       "returnToCart": "Return to cart",

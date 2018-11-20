@@ -66,7 +66,7 @@
     "yes": "Tak"
   },
   "appBanner": {
-    "title": "Aplikacja Hello Poland",
+    "title": "Aplikacja Hello! Poland",
     "description": "Kupuj taniej, zwiedzaj łatwiej!"
   },
   "cart": {
@@ -78,7 +78,9 @@
     "logInWith": "Zaloguj się przez {{service}}"
   },
   "order": {
+    "agreementValidation": "Pole jest wymagane",
     "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
+    "registrationEncouragement": "Kupując bilety jako niezalogowany użytkownik otrzymasz je e-mailem - nie zapiszą się w aplikacji!",
     "status": {
       "seeTickets": "Zobacz bilety",
       "returnToCart": "Wróć do koszyka",

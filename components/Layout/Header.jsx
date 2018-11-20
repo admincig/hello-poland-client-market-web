@@ -39,6 +39,7 @@ const styles = theme => ({
     height: 64,
   },
   title: {
+    cursor: 'pointer',
     [theme.breakpoints.down('xs')]: {
       display: 'none',
     },
@@ -100,9 +101,11 @@ class Header extends Component {
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
-            <Typography variant="title" color="primary" className={classes.title}>
-              {documentTitle}
-            </Typography>
+            <Link href="/" passHref prefetch>
+              <Typography variant="title" color="primary" className={classes.title}>
+                {documentTitle}
+              </Typography>
+            </Link>
           </Grid>
           <TextField
             className={classes.languageSelect}

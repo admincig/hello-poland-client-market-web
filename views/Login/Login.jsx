@@ -6,8 +6,8 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
 import Checkbox from '@material-ui/core/Checkbox';
+import Agreement from 'components/Agreement';
 import LoginSocialButton from 'components/LoginSocialButton';
-import ExternalLink from 'components/ExternalLink';
 import Loader from 'components/Loader';
 import { actions as profileActions, selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
 import config from 'config';
@@ -198,21 +198,7 @@ class Login extends Component {
               disabled={regulationsAccepted && disableLoginButtons}
               onChange={this.handleRegulationsCheckboxChange}
             />
-            <Typography component="label" htmlFor="regulations" className={classes.regulationsLabel}>
-              {t('accept')}
-              {' '}
-              <ExternalLink href="https://hello-poland.com.pl/about/terms-of-use">
-                {t('termsOfUse')}
-              </ExternalLink>
-              {' '}
-              {t('and')}
-              {' '}
-              <ExternalLink href="https://hello-poland.com.pl/about/privacy-policy">
-                {t('privacyPolicies')}
-              </ExternalLink>
-              {' '}
-              {t('platform')}
-            </Typography>
+            <Agreement required />
           </div>
         </div>
       </Layout>
