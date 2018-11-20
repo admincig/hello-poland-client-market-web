@@ -19,12 +19,4 @@ module.exports = [
     page: '/order/status',
     path: '/order/status/:sessionId',
   },
-  {
-    page: '/pdf-viewer',
-    path: '/about/privacy',
-  },
-  {
-    page: '/pdf-viewer',
-    path: '/about/terms',
-  }
 ];

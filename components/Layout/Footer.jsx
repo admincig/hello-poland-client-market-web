@@ -1,23 +1,66 @@
-import React, { Component } from 'react';
+import React from 'react';
+import PropTypes from 'prop-types';
+
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Link from 'next/link';
-
-import ImportContacts from '@material-ui/icons/Business';
-
 import translate from 'react-i18next/dist/commonjs/translate';
 import Grid from '@material-ui/core/Grid';
-import Paper from '@material-ui/core/Paper';
-
+import { SocialIcon } from 'react-social-icons';
 
 const styles = theme => ({
   root: {
-    top: 'auto',
-    bottom: 0,
     zIndex: 1,
     width: '100%',
-    position: 'fixed',
-    padding: '0 15px 0 15px'
+    padding: '0 15px 0 15px',
+    backgroundColor: '#4A596E',
+  },
+  addressContainer: {
+    padding: [[22, 15]],
+    display: 'flex',
+    justifyContent: 'center',
+  },
+  addressTypo: {
+    marginLeft: '10px',
+    fontSize: '9pt',
+    color: '#F2F5EA',
+  },
+  container: {
+    width: '100%',
+    maxWidth: '1200px',
+    margin: '0 auto',
+  },
+  linksContainer: {
+    listStyleType: 'none',
+    display: 'flex',
+    justifyContent: 'space-around',
+    padding: '5px',
+    [theme.breakpoints.up('sm')]: {
+      flexDirection: 'column',
+    },
+  },
+  link: {
+    textDecoration: 'none',
+    fontSize: '7pt',
+    cursor: 'pointer',
+    [theme.breakpoints.up('md')]: {
+      fontSize: '10pt',
+    },
+    '&hover': {
+      color: 'red',
+    },
+  },
+  logo: {
+    backgroundImage: 'url(/static/images/logo1024.png)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+    width: 72,
+    height: 72,
+  },
+  socialMedia: {
+    display: 'flex',
+    justifyContent: 'center',
+    paddingTop: '24px',
   },
   button: {
     transform: 'translateY(4px)',
@@ -25,42 +68,60 @@ const styles = theme => ({
     height: 18,
     color: theme.palette.primary.main,
   },
-  typography: {
-    fontSize: '0.6em'
-  },
-  gridItem: {
-    padding: '3px',
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    height: '100%',
-  }
-})
-
-class Footer extends Component {
-  render() {
-    const { classes, t } = this.props;
-    return (
-      <Paper className={classes.root}>
-        <Grid container spacing={0}>
-          <Grid item xs={6} className={classes.gridItem}>
-            <Typography className={classes.typography}>
-              <ImportContacts className={classes.button} />
-              Hello Poland Sp. z.o.o,
-              ul. Św. Mikołaja 19,
-              50-128 Wrocław,
-              biuro@hello-poland.com.pl
-            </Typography>
+});
+function Footer(props)
+{
+  const { classes, t, footerLinks } = props;
+  const address = 'Hello Poland Sp. z.o.o/ul. Św. Mikołaja 19/50-128 Wrocław/biuro@hello-poland.com.pl'.split('/');
+  return (
+    <div className={classes.root}>
+      <Grid container spacing={4} className={classes.container}>
+        <Grid container spacing={10} item sm={8} md={5}>
+          <Grid xs={12} sm>
+            <ul className={classes.linksContainer}>
+              {footerLinks.pages.map(({ label, href }) => (
+                <li className={classes.link} key={label}>
+                  <Link className={classes.link} href={href} passHref prefetch="true">
+                    <Typography className={classes.link} style={{ color: '#F2F5EA', textTransform: 'uppercase' }}>
+                      {t(label)}
+                    </Typography>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Grid>
-          <Grid item xs={6} className={classes.gridItem} style={{justifyContent: 'flex-end'}}>
-            <Typography className={classes.typography} style={{lineHeight: '26px' }}>
-              <Link href="/about/terms">{t('common:terms')}</Link> <Link href="/about/privacy">{t('common:privacy')}</Link>
-            </Typography>
+          <Grid xs={12} sm md>
+            <ul className={classes.linksContainer}>
+              {footerLinks.staticPages.map(({ label, href }) => (
+                <li key={label}>
+                  <Link className={classes.link} href={href} passHref prefetch="true">
+                    <Typography className={classes.link} style={{ color: '#D6DBD2' }}>
+                      {t(`common:${label}`)}
+                    </Typography>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </Grid>
         </Grid>
-      </Paper>
-    )
-  }
+        <Grid item xs sm={4} md className={classes.socialMedia}>
+          {footerLinks.socialMedia.map(link => <SocialIcon color="#d6dbd2" url={link} style={{ width: '40px', height: '40px' }} />)}
+        </Grid>
+        <Grid item xs={12} md className={classes.addressContainer}>
+          <div className={classes.logo} />
+          <div>
+            {address.map(item => <Typography align="right" className={classes.addressTypo}>{item}</Typography>)}
+          </div>
+        </Grid>
+      </Grid>
+    </div>
+  );
 }
+
+Footer.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
+  t: PropTypes.func.isRequired,
+  footerLinks: PropTypes.shape({}).isRequired,
+};
 
 export default withStyles(styles)(translate()(Footer));

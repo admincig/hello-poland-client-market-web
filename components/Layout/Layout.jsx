@@ -33,6 +33,36 @@ const MENU_ITEMS = [
   },
 ];
 
+const FOOTER_LINKS = {
+  pages: [
+    {
+      label: 'inspirations', href: '/inspirations',
+    },
+    {
+      label: 'tickets', href: '/tickets',
+    },
+    {
+      label: 'sights', href: '/sights',
+    },
+    {
+      label: 'sightEvents', href: '/sight-events',
+    },
+  ],
+  staticPages: [
+    {
+      label: 'terms', href: '/about/terms-of-use',
+    },
+    {
+      label: 'privacy', href: '/about/privacy-policy',
+    },
+  ],
+  socialMedia: [
+    'https://www.instagram.com/explore/locations/1024728317/hello-poland/',
+    'https://facebook.com/PoznajHelloPoland/',
+    'https://plus.google.com/102843423379011455647?_ga=1.68082585.947623473.1451393751',
+  ],
+};
+
 class Layout extends Component {
   state = {
     isMenuOpened: false,
@@ -66,7 +96,7 @@ class Layout extends Component {
           />
           {children}
         </Content>
-        <Footer />
+        <Footer footerLinks={FOOTER_LINKS}/>
       </React.Fragment>
     );
   }
