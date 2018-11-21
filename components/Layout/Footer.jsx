@@ -54,7 +54,7 @@ const styles = theme => ({
     height: '64px',
   },
   regulationLinks: {
-    marginTop: theme.spacing.unit * 1.2,
+    marginTop: theme.spacing.unit * 2,
     display: 'flex',
     margin: 'auto',
     justifyContent: 'space-evenly',
@@ -70,17 +70,22 @@ const Footer = ({
           <Typography component="h2" variant="subheading" color="primary">
             {t('common:navigation')}
           </Typography>
-          {footerLinks.map(({ label, href, disabled }) => (
-            <li key={label}>
-              <Link href={href} passHref prefetch={!disabled}>
-                <Typography>
-                  <a href={href} className={classNames(disabled ? [classes.link, classes.disabled] : classes.link)}>
+          {footerLinks.map(({ label, href, disabled }) => {
+            const to = disabled ? '' : href;
+            return (
+              <li key={label}>
+                <Link href={to} passHref prefetch={!disabled}>
+                  <Typography
+                    component="a"
+                    className={classNames(disabled ? [classes.link, classes.disabled]
+                      : classes.link)}
+                  >
                     {t(label)}
-                  </a>
-                </Typography>
-              </Link>
-            </li>
-          ))}
+                  </Typography>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </Grid>
       <Grid item xs={12} md={3}>
@@ -103,14 +108,20 @@ const Footer = ({
         </div>
         <div className={classes.regulationLinks}>
           {
-            regulationLinks.map(({ href, label, disabled }) => (
-              <Link key={label} href={href} passHref prefetch={!disabled}>
-                <Typography>
-                  <a href={href} className={classNames(disabled ? [classes.link, classes.disabled] : classes.link)}>
+            regulationLinks.map(({ label, href, disabled }) => {
+              const to = disabled ? '' : href;
+              return (
+                <Link href={to} passHref prefetch={!disabled}>
+                  <Typography
+                    component="a"
+                    className={classNames(disabled ? [classes.link, classes.disabled]
+                      : classes.link)}
+                  >
                     {t(`common:${label}`)}
-                  </a>
-                </Typography>
-              </Link>))
+                  </Typography>
+                </Link>
+              );
+            })
           }
         </div>
       </Grid>
