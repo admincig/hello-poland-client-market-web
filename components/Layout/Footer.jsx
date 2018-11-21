@@ -47,7 +47,7 @@ const styles = theme => ({
     color: 'white',
   },
   disabled: {
-    color: 'grey'
+    color: theme.palette.grey[400],
   },
   logo: {
     width: '64px',
