@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Home from '@material-ui/icons/HomeOutlined';
 import LocalOffer from '@material-ui/icons/LocalOfferOutlined';
 import Place from '@material-ui/icons/PlaceOutlined';
-import Sunny from '@material-ui/icons/WbSunnyOutlined';
+import LightBulb from '@material-ui/icons/WbIncandescentOutlined';
 import ConfirmationNumber from '@material-ui/icons/ConfirmationNumberOutlined';
 import GroupAdd from '@material-ui/icons/GroupAddOutlined';
 import { withRouter } from 'next/router';
@@ -11,12 +11,16 @@ import Content from './Content';
 import Header from './Header';
 import MenuDrawer from './MenuDrawer';
 
+const LightBulbRotated = ({ ...props }) => (
+  <LightBulb {...props} style={{ transform: 'rotate(180deg)' }} />
+);
+
 const MENU_ITEMS = [
   {
     label: 'home', href: '/', Icon: Home,
   },
   {
-    label: 'inspirations', href: '/inspirations', Icon: Sunny, disabled: true,
+    label: 'inspirations', href: '/inspirations', Icon: LightBulbRotated, disabled: true,
   },
   {
     label: 'sightEvents', href: '/sight-events', Icon: LocalOffer,
