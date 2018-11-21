@@ -7,6 +7,8 @@ import Link from 'next/link';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Grid from '@material-ui/core/Grid';
 
+import classNames from 'classnames';
+
 const styles = theme => ({
   root: {
     width: '100%',
@@ -18,7 +20,7 @@ const styles = theme => ({
     justifyContent: 'center',
     [theme.breakpoints.up('md')]: {
       margin: 0,
-      justifyContent: 'flex-end',
+      justifyContent: 'space-around',
     },
   },
   address: {
@@ -44,6 +46,9 @@ const styles = theme => ({
     cursor: 'pointer',
     color: 'white',
   },
+  disabled: {
+    color: 'grey'
+  },
   logo: {
     width: '64px',
     height: '64px',
@@ -68,8 +73,10 @@ const Footer = ({
           {footerLinks.map(({ label, href, disabled }) => (
             <li key={label}>
               <Link href={href} passHref prefetch={!disabled}>
-                <Typography className={classes.link}>
-                  {t(label)}
+                <Typography>
+                  <a href={href} className={classNames(disabled ? [classes.link, classes.disabled] : classes.link)}>
+                    {t(label)}
+                  </a>
                 </Typography>
               </Link>
             </li>
@@ -98,8 +105,10 @@ const Footer = ({
           {
             regulationLinks.map(({ href, label, disabled }) => (
               <Link key={label} href={href} passHref prefetch={!disabled}>
-                <Typography className={classes.link}>
-                  {t(`common:${label}`)}
+                <Typography>
+                  <a href={href} className={classNames(disabled ? [classes.link, classes.disabled] : classes.link)}>
+                    {t(`common:${label}`)}
+                  </a>
                 </Typography>
               </Link>))
           }
