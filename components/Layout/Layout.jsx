@@ -35,7 +35,7 @@ const MENU_ITEMS = [
 
 const REGULATIONS_LINKS = [
   {
-    label: 'terms', href: '/about/terms-of-use', disabled: true,
+    label: 'regulations', href: '/about/terms-of-use', disabled: true,
   },
   {
     label: 'privacy', href: '/about/privacy-policy', disabled: true,
