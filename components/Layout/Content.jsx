@@ -2,6 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import classNames from 'classnames';
+import ActionBar from './ActionBar';
+
 
 const styles = {
   root: {
@@ -16,6 +18,7 @@ const Content = ({
   classes, className, children, ...props
 }) => (
   <div className={classNames(classes.root, className)} {...props}>
+    <ActionBar />
     {children}
   </div>
 );
