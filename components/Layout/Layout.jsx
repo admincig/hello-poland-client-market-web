@@ -33,35 +33,15 @@ const MENU_ITEMS = [
   },
 ];
 
-const FOOTER_LINKS = {
-  pages: [
-    {
-      label: 'inspirations', href: '/inspirations',
-    },
-    {
-      label: 'tickets', href: '/tickets',
-    },
-    {
-      label: 'sights', href: '/sights',
-    },
-    {
-      label: 'sightEvents', href: '/sight-events',
-    },
-  ],
-  staticPages: [
-    {
-      label: 'terms', href: '/about/terms-of-use',
-    },
-    {
-      label: 'privacy', href: '/about/privacy-policy',
-    },
-  ],
-  socialMedia: [
-    'https://www.instagram.com/explore/locations/1024728317/hello-poland/',
-    'https://facebook.com/PoznajHelloPoland/',
-    'https://plus.google.com/102843423379011455647?_ga=1.68082585.947623473.1451393751',
-  ],
-};
+const REGULATIONS_LINKS = [
+  {
+    label: 'terms', href: '/about/terms-of-use', disabled: true,
+  },
+  {
+    label: 'privacy', href: '/about/privacy-policy', disabled: true,
+  },
+];
+
 
 class Layout extends Component {
   state = {
@@ -96,7 +76,7 @@ class Layout extends Component {
           />
           {children}
         </Content>
-        <Footer footerLinks={FOOTER_LINKS}/>
+        <Footer footerLinks={MENU_ITEMS} regulationLinks={REGULATIONS_LINKS} />
       </React.Fragment>
     );
   }
