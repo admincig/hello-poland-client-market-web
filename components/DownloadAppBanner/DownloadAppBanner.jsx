@@ -22,7 +22,6 @@ const styles = theme => ({
     right: 0,
     backgroundColor: theme.palette.background.default,
     padding: 8,
-    zIndex: 2,
     boxShadow: theme.shadows[15],
     display: 'flex',
   },
