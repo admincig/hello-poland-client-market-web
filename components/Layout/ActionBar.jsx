@@ -27,7 +27,7 @@ const styles = theme => ({
   },
   black: {
     color: 'black',
-  }
+  },
 });
 
 const ActionBar = ({
@@ -35,7 +35,7 @@ const ActionBar = ({
 }) => (
   <div {...props} className={classes.root}>
     <Button variant="contained" color="primary">
-      <Link href="/sight-events">          
+      <Link href="/sight-events">
         <a href="/sight-events" className={classNames(classes.link, classes.white)}>
           {t('common:sightEvents')}
         </a>
