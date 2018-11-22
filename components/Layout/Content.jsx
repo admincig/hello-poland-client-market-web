@@ -5,14 +5,14 @@ import classNames from 'classnames';
 import ActionBar from './ActionBar';
 
 
-const styles = {
+const styles = theme => ({
   root: {
     width: '100%',
-    padding: [[72, 8, 8]],
+    padding: [[theme.spacing.unit * 12.5, theme.spacing.unit, theme.spacing.unit]],
     margin: '0 auto',
     maxWidth: 1200,
   },
-};
+});
 
 const Content = ({
   classes, className, children, ...props

@@ -14,11 +14,14 @@ import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import MenuIcon from '@material-ui/icons/Menu';
+import Search from '@material-ui/icons/Search';
 import Button from '@material-ui/core/Button';
 import NoSsr from '@material-ui/core/NoSsr';
 import Avatar from '@material-ui/core/Avatar';
 import CircularProgress from '@material-ui/core/CircularProgress';
 import TextField from '@material-ui/core/TextField';
+import InputBase from '@material-ui/core/InputBase';
+import FormControl from '@material-ui/core/FormControl';
 import CartButton from 'components/CartButton';
 import Link from 'next/link';
 import Router from 'next/router';
@@ -28,15 +31,21 @@ import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = theme => ({
   root: {
+    padding: theme.spacing.unit * 1.7,
+    backgroundColor: '#4A596E',
     '@media print': {
       position: 'absolute',
     },
   },
   homeButton: {
-    backgroundImage: 'url(/static/images/logo.png)',
+    backgroundImage: 'url(/static/images/logo64.png)',
     backgroundSize: 'contain',
-    width: 64,
-    height: 64,
+    width: 32,
+    height: 32,
+    [theme.breakpoints.up('md')]: {
+      width: 64,
+      height: 64,
+    },
   },
   title: {
     [theme.breakpoints.down('xs')]: {
@@ -46,15 +55,48 @@ const styles = theme => ({
   languageSelect: {
     flex: '0 0 auto',
   },
+  languageColor: {
+    color: theme.palette.secondary.main,
+  },
   loginButton: {
     marginLeft: 'auto',
     flex: '0 0 auto',
+  },
+  toolbar: {
+    width: '100%',
+    maxWidth: 1350,
+    margin: '0 auto',
+    padding: 0,
+  },
+  searchBarWrapper: {
+    display: 'none',
+    padding: 0,
+    margin: 0,
+    borderRadius: 0,
+    width: 500,
+    marginRight: 60,
+    backgroundColor: theme.palette.secondary.main,
+    flexDirection: 'row',
+    [theme.breakpoints.up('md')]: {
+      display: 'flex',
+    },
+  },
+  searchBarInput: {
+    width: '100%',
+    paddingLeft: theme.spacing.unit,
+  },
+  searchBarIcon: {
+    backgroundColor: theme.palette.grey[300],
+    marginRight: 0,
+    borderRadius: 0,
+    padding: theme.spacing.unit / 2,
   },
 });
 
 class Header extends Component {
   state = {
     menuAnchorEl: null,
+    query: '',
   };
 
   handleLogout = () => {
@@ -82,12 +124,29 @@ class Header extends Component {
     window.location.reload();
   };
 
+  handleQueryInput = (e) => {
+    this.setState({ query: e.target.value });
+    if (e.keyCode === 13) {
+      this.handleQuerySubmit();
+    }
+  };
+
+  handleQuerySubmit = () => {
+    const searchParams = new URLSearchParams();
+    const { query } = this.state;
+    if (query) {
+      searchParams.set('q', query);
+      const href = `/sight-events/${searchParams.toString()}`;
+      Router.replace(href);
+    }
+  }
+
   render() {
     const {
       classes, className, documentTitle, isAuthenticated, logout,
       loginButtonUrl, onMenuButtonClick, profile, t, tReady, ...props
     } = this.props;
-    const { menuAnchorEl } = this.state;
+    const { menuAnchorEl, query } = this.state;
 
     const { email, name, picture } = profile || {};
     const isMenuOpen = Boolean(menuAnchorEl);
@@ -96,22 +155,35 @@ class Header extends Component {
       <AppBar color="secondary" className={classNames(classes.root, className)} {...props}>
         <Toolbar className={classes.toolbar}>
           <Grid container alignItems="center">
-            <IconButton onClick={onMenuButtonClick} aria-label={t('openMenu')}><MenuIcon /></IconButton>
+            <IconButton onClick={onMenuButtonClick} aria-label={t('openMenu')}><MenuIcon color="secondary" /></IconButton>
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
-            <Typography variant="title" color="primary" className={classes.title}>
+            <Typography variant="title" color="secondary" className={classes.title}>
               {documentTitle}
             </Typography>
           </Grid>
-          <TextField />
-
+          <FormControl className={classes.searchBarWrapper}>
+            <IconButton className={classes.searchBarIcon} onClick={this.handleQuerySubmit}>
+              <Search />
+            </IconButton>
+            <InputBase classes={{ root: classes.searchBarInput }} value={query} onChange={this.handleQueryInput} onKeyDown={this.handleQueryInput} />
+          </FormControl>
           <TextField
             className={classes.languageSelect}
             select
             value={i18next.languages[0]}
             InputProps={{ disableUnderline: true }}
             onChange={this.handleLanguageChange}
+            classes={{
+              root: classes.languageSelect,
+            }}
+            SelectProps={{
+              classes: {
+                root: classes.languageColor,
+                icon: classes.languageColor,
+              },
+            }}
           >
             {Object.keys(i18next.services.resourceStore.data).map(lang => (
               <MenuItem value={lang} key={lang}>{lang}</MenuItem>
@@ -125,7 +197,7 @@ class Header extends Component {
             )}
           >
             <Link href="/cart" passHref prefetch>
-              <CartButton />
+              <CartButton color="secondary" />
             </Link>
             {isAuthenticated
               ? (

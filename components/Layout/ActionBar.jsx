@@ -4,7 +4,7 @@ import { compose } from 'redux';
 import Button from '@material-ui/core/Button';
 import withStyles from '@material-ui/core/styles/withStyles';
 import translate from 'react-i18next/dist/commonjs/translate';
-import Router from 'next/router'
+import classNames from 'classnames';
 
 
 const links = [
@@ -23,14 +23,12 @@ const styles = theme => ({
     flexWrap: 'nowrap',
   },
   firstButton: {
-    marginRight: theme.spacing.unit,
     [theme.breakpoints.up('md')]: {
-      marginRight: theme.spacing.unit * 6,
+      marginRight: `${theme.spacing.unit * 6}px !important`,
     },
   },
   button: {
     marginRight: theme.spacing.unit,
-    backgroundColor: theme.palette.grey[300],
     whiteSpace: 'nowrap',
   },
 });
@@ -40,7 +38,14 @@ const ActionBar = ({
 }) => (
   <div {...props} className={classes.root}>
     {links.map(({ href, label }, i) => (
-      <Button onClick={() => Router.push('/sight-events?q=zoo+we+wroclawiu')} key={label} variant="contained" href={href} component="a" color={i === 0 ? 'primary' : 'default'} className={i === 0 ? classes.firstButton : classes.button}>
+      <Button
+        key={label}
+        variant="contained"
+        href={href}
+        component="a"
+        color={i === 0 ? 'primary' : 'default'} 
+        className={i === 0 ? classNames(classes.button, classes.firstButton) : classes.button}
+      >
         {t(`common:${label}`)}
       </Button>
     ))}
