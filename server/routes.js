@@ -20,7 +20,7 @@ module.exports = [
     path: '/order/status/:sessionId',
   },
   {
-    page: '/privacy-policy',
+    page: '/privacy',
     path: '/about/privacy-policy',
   },
 ];

@@ -15,8 +15,6 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import CloudDownload from '@material-ui/icons/CloudDownload';
 import SkipNext from '@material-ui/icons/SkipNext';
 import SkipPrevious from '@material-ui/icons/SkipPrevious';
-import FullScreen from '@material-ui/icons/FullScreen';
-import FullScreenExit from '@material-ui/icons/FullScreenExit';
 
 const styles = {
   toolbar__root: {
@@ -95,7 +93,7 @@ class PdfViewer extends Component {
             <SkipNext />
           </Button>
           <Button onClick={this.handleFullScreen}>
-            {this.isFullScreen ? <FullScreenExit /> : <FullScreen />}
+            heej
           </Button>
           <a href={`/static/${path}.pdf`} download={`${path}.pdf`}>
             <Button>
