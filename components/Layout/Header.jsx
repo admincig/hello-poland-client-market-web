@@ -104,6 +104,8 @@ class Header extends Component {
               {documentTitle}
             </Typography>
           </Grid>
+          <TextField />
+
           <TextField
             className={classes.languageSelect}
             select
