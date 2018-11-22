@@ -171,7 +171,8 @@ class Header extends Component {
               classes={{ root: classes.searchBarInput }}
               value={query}
               onChange={this.handleQueryInput}
-              onKeyDown={this.handleQueryInput} />
+              onKeyDown={this.handleQueryInput}
+            />
           </FormControl>
           <TextField
             className={classes.languageSelect}
