@@ -2,6 +2,7 @@
   "common": {
     "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
+    "and": "oraz",
     "availableTickets": "Dostępne bilety",
     "all": "Wszystkie",
     "back": "Wróć",
@@ -46,7 +47,9 @@
     "order": "Zamówienie",
     "pack": "Stwórz swój pakiet",
     "phoneNumber": "Numer telefonu",
-    "regulations": "Regulamin",
+    "platform": "platformy Hello! Poland",
+    "privacyPolicy": "Polityka prywatności",
+    "privacyPolicies": "Politykę prywatności",
     "seeAll": "Zobacz wszystkie",
     "seeEvents": "Zobacz oferty",
     "sights": "Atrakcje",
@@ -58,6 +61,7 @@
     "success": "Sukces",
     "sum": "Suma",
     "suggestedEvents": "Proponowane oferty",
+    "termsOfUse": "Regulamin",
     "tickets": "Moje bilety",
     "privacy": "Polityka prywatności",
     "toPay": "Do zapłaty: {{price}}",
@@ -65,7 +69,7 @@
     "yes": "Tak"
   },
   "appBanner": {
-    "title": "Aplikacja Hello Poland",
+    "title": "Aplikacja Hello! Poland",
     "description": "Kupuj taniej, zwiedzaj łatwiej!"
   },
   "cart": {
@@ -77,7 +81,9 @@
     "logInWith": "Zaloguj się przez {{service}}"
   },
   "order": {
+    "agreementValidation": "Pole jest wymagane",
     "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
+    "registrationEncouragement": "Kupując bilety jako niezalogowany użytkownik otrzymasz je e-mailem - nie zapiszą się w aplikacji!",
     "status": {
       "seeTickets": "Zobacz bilety",
       "returnToCart": "Wróć do koszyka",
