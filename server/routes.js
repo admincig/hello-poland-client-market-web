@@ -19,4 +19,8 @@ module.exports = [
     page: '/order/status',
     path: '/order/status/:sessionId',
   },
+  {
+    page: '/privacy-policy',
+    path: '/about/privacy-policy',
+  },
 ];
