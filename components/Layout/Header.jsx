@@ -167,7 +167,11 @@ class Header extends Component {
             <IconButton className={classes.searchBarIcon} onClick={this.handleQuerySubmit}>
               <Search />
             </IconButton>
-            <InputBase classes={{ root: classes.searchBarInput }} value={query} onChange={this.handleQueryInput} onKeyDown={this.handleQueryInput} />
+            <InputBase
+              classes={{ root: classes.searchBarInput }}
+              value={query}
+              onChange={this.handleQueryInput}
+              onKeyDown={this.handleQueryInput} />
           </FormControl>
           <TextField
             className={classes.languageSelect}

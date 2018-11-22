@@ -43,7 +43,7 @@ const ActionBar = ({
         variant="contained"
         href={href}
         component="a"
-        color={i === 0 ? 'primary' : 'default'} 
+        color={i === 0 ? 'primary' : 'default'}
         className={i === 0 ? classNames(classes.button, classes.firstButton) : classes.button}
       >
         {t(`common:${label}`)}
