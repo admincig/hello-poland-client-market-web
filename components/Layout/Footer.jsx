@@ -1,11 +1,12 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import classNames from 'classnames';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
 import Link from 'next/link';
 import translate from 'react-i18next/dist/commonjs/translate';
-import Grid from '@material-ui/core/Grid';
 
 const styles = theme => ({
   root: {
@@ -16,7 +17,7 @@ const styles = theme => ({
   container: {
     maxWidth: 1200,
     [theme.breakpoints.up('lg')]: {
-      margin: '0 auto',
+      margin: '0 auto', // TODO
     },
   },
   addressContainer: {
@@ -151,4 +152,7 @@ Footer.propTypes = {
   ).isRequired,
 };
 
-export default withStyles(styles)(translate()(Footer));
+export default compose(
+  withStyles(styles),
+  translate(),
+)(Footer);
