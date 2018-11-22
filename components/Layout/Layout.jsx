@@ -39,10 +39,10 @@ const MENU_ITEMS = [
 
 const REGULATIONS_LINKS = [
   {
-    label: 'regulations', href: '/about/terms-of-use', disabled: true,
+    label: 'termsOfUse', href: '/about/terms-of-use', disabled: true,
   },
   {
-    label: 'privacy', href: '/about/privacy-policy', disabled: true,
+    label: 'privacyPolicy', href: '/about/privacy-policy', disabled: true,
   },
 ];
 

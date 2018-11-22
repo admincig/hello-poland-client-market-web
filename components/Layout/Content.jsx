@@ -8,7 +8,6 @@ const styles = {
     width: '100%',
     padding: [[72, 8, 8]],
     margin: '0 auto',
-    minHeight: '100vh',
     maxWidth: 1200,
   },
 };
