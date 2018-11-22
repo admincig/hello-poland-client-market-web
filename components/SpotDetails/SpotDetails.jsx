@@ -9,6 +9,7 @@ import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
+import Map from './Map';
 
 const styles = ({
   header: {
@@ -34,7 +35,6 @@ const styles = ({
     flexWrap: 'wrap',
   },
   adsContainer: {
-    marginLeft: 'auto',
     paddingTop: 16,
   },
   adSmall: {
@@ -42,6 +42,11 @@ const styles = ({
     height: 72,
     width: 250,
     marginTop: 16,
+  },
+  mapContainer: {
+    marginTop: 32,
+    marginRight: 32,
+    marginLeft: 'auto',
   },
 });
 
@@ -65,6 +70,7 @@ const SpotDetails = ({
       <Typography>{description}</Typography>
       <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
+        <Map className={classes.mapContainer} location={location} />
         <div className={classes.adsContainer}>
           <div className={classes.adSmall} />
           <div className={classes.adSmall} />
