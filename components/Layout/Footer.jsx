@@ -20,7 +20,7 @@ const styles = theme => ({
     justifyContent: 'center',
     [theme.breakpoints.up('md')]: {
       margin: 0,
-      justifyContent: 'space-around',
+      justifyContent: 'space-between',
     },
   },
   address: {
@@ -57,7 +57,7 @@ const styles = theme => ({
     marginTop: theme.spacing.unit * 2,
     display: 'flex',
     margin: 'auto',
-    justifyContent: 'space-evenly',
+    justifyContent: 'space-between',
   },
 });
 const Footer = ({
@@ -71,7 +71,7 @@ const Footer = ({
             {t('common:navigation')}
           </Typography>
           {footerLinks.map(({ label, href, disabled }) => {
-            const to = disabled ? '' : href;
+            const to = disabled ? false : href;
             return (
               <li key={label}>
                 <Link href={to} passHref prefetch={!disabled}>
@@ -109,7 +109,7 @@ const Footer = ({
         <div className={classes.regulationLinks}>
           {
             regulationLinks.map(({ label, href, disabled }) => {
-              const to = disabled ? '' : href;
+              const to = disabled ? false : href;
               return (
                 <Link href={to} passHref prefetch={!disabled}>
                   <Typography
