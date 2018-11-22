@@ -1,5 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import Button from '@material-ui/core/Button';
 import withStyles from '@material-ui/core/styles/withStyles';
 import translate from 'react-i18next/dist/commonjs/translate';
@@ -48,4 +49,7 @@ ActionBar.propTypes = {
 };
 
 
-export default withStyles(styles)(translate()(ActionBar));
+export default compose(
+  withStyles(styles),
+  translate(),
+)(ActionBar);
