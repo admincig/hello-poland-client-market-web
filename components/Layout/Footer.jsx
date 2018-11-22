@@ -34,6 +34,21 @@ const styles = theme => ({
       justifyContent: 'flex-end',
     },
   },
+  infoHorizontal: {
+    display: 'inline-block',
+    [theme.breakpoints.up('sm')]: {
+      display: 'list-item',
+      textAlign: 'right',
+    },
+  },
+  infoListHorizontal: {
+    justifyContent: 'space-around',
+    [theme.breakpoints.up('sm')]: {
+      display: 'initial',
+      marginTop: theme.spacing.unit * 2,
+      padding: 0,
+    },
+  },
   linkTypography: {
     color: 'white',
     cursor: 'pointer',
@@ -44,25 +59,10 @@ const styles = theme => ({
     color: theme.palette.grey[400],
     pointerEvents: 'none',
   },
-  infoHorizontal: {
-    display: 'inline-block',
-    [theme.breakpoints.up('sm')]: {
-      display: 'list-item',
-      textAlign: 'right',
-    },
-  },
   linkList: {
     listStyleType: 'none',
     padding: [[0, theme.spacing.unit]],
     margin: [[theme.spacing.unit, 0]],
-  },
-  infoListHorizontal: {
-    justifyContent: 'space-around',
-    [theme.breakpoints.up('sm')]: {
-      display: 'initial',
-      marginTop: theme.spacing.unit * 2,
-      padding: 0,
-    },
   },
   regulationLinks: {
     marginTop: theme.spacing.unit * 2,
