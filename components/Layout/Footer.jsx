@@ -16,9 +16,6 @@ const styles = theme => ({
   },
   container: {
     maxWidth: 1200,
-    [theme.breakpoints.up('lg')]: {
-      margin: '0 auto', // TODO
-    },
   },
   addressContainer: {
     alignItems: 'center',
@@ -77,7 +74,7 @@ const styles = theme => ({
 const Footer = ({
   classes, t, footerLinks, tReady, regulationLinks, ...props
 }) => (
-  <div className={classes.root} {...props}>
+  <Grid container justify="center" className={classes.root} {...props}>
     <Grid container spacing={24} className={classes.container}>
       <Grid container direction="column" item sm={6} md={8}>
         <Typography variant="title" color="primary">
@@ -138,7 +135,7 @@ const Footer = ({
         </ul>
       </Grid>
     </Grid>
-  </div>
+  </Grid>
 );
 
 Footer.propTypes = {
