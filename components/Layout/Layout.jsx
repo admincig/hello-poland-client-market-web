@@ -106,11 +106,6 @@ Layout.defaultProps = {
   HeaderProps: {},
 };
 
-// export default compose(
-//   withRouter(),
-//   withStyles(styles),
-// )(Layout);
-
 export default compose(
   withRouter,
   withStyles(styles),
