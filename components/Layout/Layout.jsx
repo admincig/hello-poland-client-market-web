@@ -1,32 +1,36 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import Home from '@material-ui/icons/Home';
-import LocalOffer from '@material-ui/icons/LocalOffer';
-import Place from '@material-ui/icons/Place';
-import CalendarToday from '@material-ui/icons/CalendarToday';
-import LocalPlay from '@material-ui/icons/LocalPlay';
-import GroupAdd from '@material-ui/icons/GroupAdd';
+import Home from '@material-ui/icons/HomeOutlined';
+import LocalOffer from '@material-ui/icons/LocalOfferOutlined';
+import Place from '@material-ui/icons/PlaceOutlined';
+import LightBulb from '@material-ui/icons/WbIncandescentOutlined';
+import ConfirmationNumber from '@material-ui/icons/ConfirmationNumberOutlined';
+import GroupAdd from '@material-ui/icons/GroupAddOutlined';
 import { withRouter } from 'next/router';
 import Content from './Content';
 import Footer from './Footer';
 import Header from './Header';
 import MenuDrawer from './MenuDrawer';
 
+const LightBulbRotated = ({ ...props }) => (
+  <LightBulb {...props} style={{ transform: 'rotate(180deg)' }} />
+);
+
 const MENU_ITEMS = [
   {
     label: 'home', href: '/', Icon: Home,
   },
   {
-    label: 'inspirations', href: '/inspirations', Icon: LocalPlay, disabled: true,
+    label: 'inspirations', href: '/inspirations', Icon: LightBulbRotated, disabled: true,
   },
   {
-    label: 'tickets', href: '/tickets', Icon: LocalOffer,
+    label: 'sightEvents', href: '/sight-events', Icon: LocalOffer,
   },
   {
     label: 'sights', href: '/sights', Icon: Place,
   },
   {
-    label: 'sightEvents', href: '/sight-events', Icon: CalendarToday,
+    label: 'tickets', href: '/tickets', Icon: ConfirmationNumber,
   },
   {
     label: 'pack', href: '/pack', Icon: GroupAdd, disabled: true,

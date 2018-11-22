@@ -61,10 +61,7 @@ class Sight extends Component {
             {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
             <a name="events" id="events">{t('sightEvents')}</a>
           </SectionTitle>
-          <Grid
-            container
-            spacing={24}
-          >
+          <Grid container spacing={24}>
             {data.sightEvents && data.sightEvents.map((event) => {
               const slug = createSlug(event.name, event.id);
               return (
@@ -73,7 +70,7 @@ class Sight extends Component {
                     <EventCard
                       component="a"
                       data={event}
-                      showBuyButton
+                      showBuyButtonF
                     />
                   </Link>
                 </Grid>
