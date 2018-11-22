@@ -8,9 +8,9 @@ import classNames from 'classnames';
 
 
 const links = [
-  { href: '/sight-events', label: 'sightEvents' },
-  { href: '/sights', label: 'sights' },
   { href: '/sight-events', label: 'buyTicket' },
+  { href: '/sights', label: 'sights' },
+  { href: '/sight-events', label: 'sightEvents' },
   { href: '/sight-events', label: 'recommended' },
 ];
 
