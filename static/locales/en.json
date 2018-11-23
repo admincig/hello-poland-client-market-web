@@ -1,7 +1,8 @@
 {
   "common": {
-    "accept": "Accept",
+    "accept": "I accept",
     "addToCart": "Add to cart",
+    "and": "and",
     "availableTickets": "Available tickets",
     "all": "All",
     "back": "Back",
@@ -34,6 +35,7 @@
     "logIn": "Log in",
     "logOut": "Log out",
     "mapPreview": "Show on map",
+    "navigation": "Navigation",
     "next": "Next",
     "no": "No",
     "noLimit": "No limit",
@@ -45,25 +47,28 @@
     "order": "Order",
     "pack": "Create your package",
     "phoneNumber": "Phone number",
-    "regulations": "Regulations",
+    "platform": "of Hello! Poland platform",
+    "privacyPolicy": "Privacy policy",
+    "privacyPolicies": "Privacy policy",
     "seeAll": "See all",
-    "seeEvents": "See events",
+    "seeEvents": "See offers",
     "sights": "Sights",
     "sightDescription": "Sight description",
-    "sightEvents": "Events",
-    "sightEventDescription": "Event description",
+    "sightEvents": "Offers",
+    "sightEventDescription": "Offer description",
     "search": "Search",
     "settings": "Settings",
     "success": "Success",
     "sum": "Total",
-    "suggestedEvents": "Suggested events",
-    "tickets": "Tickets",
+    "suggestedEvents": "Suggested offers",
+    "termsOfUse": "Terms of Use",
+    "tickets": "My tickets",
     "toPay": "Total amount: {{price}}",
     "wholeDay": "Whole day",
     "yes": "Yes"
   },
   "appBanner": {
-    "title": "Hello Poland app",
+    "title": "Hello! Poland app",
     "description": "Buy cheaper, explore easier!"
   },
   "cart": {
@@ -71,11 +76,13 @@
     "cartIsEmpty": "$t(common:cart) is empty"
   },
   "login": {
-    "encouragement": "Join Hello Poland users and buy tickets to any sights in Poland!",
+    "encouragement": "Join Hello! Poland users and buy tickets to any sights in Poland!",
     "logInWith": "Log in with {{service}}"
   },
   "order": {
+    "agreementValidation": "Required field",
     "loginEncouragement": "Don't waste your time typing information - log in now!",
+    "registrationEncouragement": "Buying ticket without registering you will receive them by e-mail - they won't be saved in the app!",
     "status": {
       "seeTickets": "See tickets",
       "returnToCart": "Return to cart",

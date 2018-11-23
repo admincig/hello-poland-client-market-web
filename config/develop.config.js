@@ -7,8 +7,8 @@ module.exports = {
   },
   // Will be available on both server and client
   public: {
-    name: 'Hello Poland',
-    title: 'Hello Poland – Kupuj taniej, zwiedzaj łatwiej!',
+    name: 'Hello! Poland',
+    title: 'Hello! Poland – Kupuj taniej, zwiedzaj łatwiej!',
     axios: {
       baseURL: 'http://localhost:3000/api',
     },
@@ -29,7 +29,7 @@ module.exports = {
     mobileAppLinks: {
       // TODO: update links after app is published to stores
       appleStore: 'https://itunes.apple.com/mk/genre/ios',
-      googlePlay: 'https://play.google.com/store/apps',
+      googlePlay: 'https://play.google.com/store/apps/details?id=pl.hellopoland.marketapp',
     },
   },
 };
