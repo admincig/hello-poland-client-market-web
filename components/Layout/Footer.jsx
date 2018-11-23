@@ -15,7 +15,7 @@ const styles = theme => ({
     width: '100%',
   },
   container: {
-    maxWidth: 1200,
+    maxWidth: 1280,
   },
   addressContainer: {
     alignItems: 'center',

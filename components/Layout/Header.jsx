@@ -60,7 +60,7 @@ const styles = theme => ({
   },
   toolbar: {
     width: '100%',
-    maxWidth: 1350,
+    maxWidth: 1280,
     margin: '0 auto',
     padding: 0,
   },
@@ -122,6 +122,7 @@ class Header extends Component {
 
   handleQueryInput = (e) => {
     this.setState({ query: e.target.value });
+
     if (e.keyCode === 13) {
       this.handleQuerySubmit();
     }
@@ -130,6 +131,7 @@ class Header extends Component {
   handleQuerySubmit = () => {
     const searchParams = new URLSearchParams();
     const { query } = this.state;
+
     if (query) {
       searchParams.set('q', query);
       const href = `/sight-events/${searchParams.toString()}`;
