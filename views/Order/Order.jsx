@@ -15,6 +15,7 @@ import { selectors as cartSelectors } from '@hello-poland/commons/redux/cart';
 import parseP24Transaction from 'services/parseP24Transaction';
 import config from 'config';
 import translate from 'react-i18next/dist/commonjs/translate';
+import yupBoolean from 'yup/lib/boolean';
 import yupObject from 'yup/lib/object';
 import yupString from 'yup/lib/string';
 import OrderForm from './components/OrderForm';
@@ -39,8 +40,9 @@ class Order extends Component {
   constructor(props) {
     super(props);
 
-    const { profile } = this.props;
+    const { profile, t } = this.props;
     this.initialFormValues = {
+      agreed: false,
       firstName: profile.firstName || '',
       lastName: profile.lastName || '',
       phone: '',
@@ -50,6 +52,7 @@ class Order extends Component {
     };
 
     this.validationSchema = yupObject().shape({
+      agreed: yupBoolean().oneOf([true], t('order:agreementValidation')).required(),
       firstName: yupString().min(3).max(100).required(),
       lastName: yupString().min(3).max(100).required(),
       email: yupString().email().required(),
@@ -119,6 +122,15 @@ class Order extends Component {
                 <Link href={LOGIN_BUTTON_URL} passHref>
                   <Button variant="contained" color="primary">{t('logIn')}</Button>
                 </Link>
+              </div>
+            )
+          }
+          {!isAuthenticated
+            && (
+              <div className={classes.loginEncouragement}>
+                <Typography gutterBottom>
+                  {t('order:registrationEncouragement')}
+                </Typography>
               </div>
             )
           }

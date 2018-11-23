@@ -1,11 +1,17 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { compose } from 'redux';
 import { Formik, Form, Field } from 'formik';
+import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
+import Checkbox from '@material-ui/core/Checkbox';
+import FormControl from '@material-ui/core/FormControl';
+import FormControlLabel from '@material-ui/core/FormControlLabel';
+import FormHelperText from '@material-ui/core/FormHelperText';
 import Grid from '@material-ui/core/Grid';
 import { TextField } from 'formik-material-ui';
 import translate from 'react-i18next/dist/commonjs/translate';
-
+import Agreement from 'components/Agreement';
 
 const GridItem = ({ component }) => (
   <Grid item md={6} sm={6} xs={12}>
@@ -17,13 +23,35 @@ GridItem.propTypes = {
   component: PropTypes.node.isRequired,
 };
 
+// TODO: remove this function and change Switch implementation after it's fixed.
+// TODO: see https://github.com/stackworx/formik-material-ui/pull/42
+const fieldToCheckbox = ({
+  field,
+  form: { isSubmitting },
+  disabled = false,
+  ...props
+}) => ({
+  disabled: isSubmitting || disabled,
+  ...props,
+  ...field,
+  value: field.name,
+  checked: field.value,
+});
+
+
 const commonProps = {
   fullWidth: true,
   margin: 'normal',
 };
 
+const styles = theme => ({
+  submit: {
+    marginTop: theme.spacing.unit * 2,
+  },
+});
+
 const OrderForm = ({
-  t, tReady, ...props
+  classes, t, tReady, ...props
 }) => (
   <Formik {...props}>
     {({ isSubmitting }) => (
@@ -47,18 +75,46 @@ const OrderForm = ({
           <GridItem
             component={<Field name="city" label={t('city')} component={TextField} {...commonProps} />}
           />
+          <GridItem
+            component={(
+              <Field
+                name="agreed"
+                render={(checkboxProps) => {
+                  const { form: { errors } } = checkboxProps;
+                  const { agreed: agreedError } = errors || {};
+                  const error = !!(agreedError && agreedError.length);
+
+                  return (
+                    <FormControl required error={error}>
+                      <FormControlLabel
+                        control={<Checkbox color="primary" {...fieldToCheckbox(checkboxProps)} />}
+                        label={<Agreement required error={error} />}
+                      />
+                      <FormHelperText margin="dense">{agreedError}</FormHelperText>
+                    </FormControl>
+                  );
+                }}
+              />
+            )}
+          />
         </Grid>
-        <Button variant="contained" color="primary" type="submit" disabled={isSubmitting}>{t('next')}</Button>
+        <Button variant="contained" color="primary" type="submit" disabled={isSubmitting} className={classes.submit}>
+          {t('next')}
+        </Button>
       </Form>
     )}
   </Formik>
 );
 
 OrderForm.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
   onSubmit: PropTypes.func.isRequired,
   initialValues: PropTypes.shape({}).isRequired,
 };
 
 OrderForm.defaultProps = {};
 
-export default translate()(OrderForm);
+export default compose(
+  withStyles(styles),
+  translate(),
+)(OrderForm);

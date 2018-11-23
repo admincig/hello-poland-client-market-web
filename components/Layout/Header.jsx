@@ -12,7 +12,7 @@ import MenuItem from '@material-ui/core/MenuItem';
 import Menu from '@material-ui/core/Menu';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
-import AccountCircle from '@material-ui/icons/AccountCircle';
+import AccountCircle from '@material-ui/icons/AccountCircleOutlined';
 import MenuIcon from '@material-ui/icons/Menu';
 import Search from '@material-ui/icons/Search';
 import Button from '@material-ui/core/Button';
@@ -48,6 +48,7 @@ const styles = theme => ({
     },
   },
   title: {
+    cursor: 'pointer',
     [theme.breakpoints.down('xs')]: {
       display: 'none',
     },
@@ -159,9 +160,11 @@ class Header extends Component {
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
-            <Typography variant="title" color="secondary" className={classes.title}>
-              {documentTitle}
-            </Typography>
+            <Link href="/" passHref prefetch>
+              <Typography variant="title" color="secondary" className={classes.title}>
+                {documentTitle}
+              </Typography>
+            </Link>
           </Grid>
           <FormControl className={classes.searchBarWrapper}>
             <IconButton className={classes.searchBarIcon} onClick={this.handleQuerySubmit}>
