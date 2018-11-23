@@ -7,8 +7,8 @@ module.exports = {
   },
   // Will be available on both server and client
   public: {
-    name: 'Hello Poland',
-    title: 'Hello Poland – Kupuj taniej, zwiedzaj łatwiej!',
+    name: 'Hello! Poland',
+    title: 'Hello! Poland – Kupuj taniej, zwiedzaj łatwiej!',
     axios: {
       baseURL: 'http://localhost:3000/api',
     },

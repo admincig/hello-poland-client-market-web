@@ -38,10 +38,8 @@ const styles = theme => ({
 const EventCard = ({
   classes, className, data, showBuyButton, t, tReady, ...other
 }) => {
-  const { name } = data;
+  const { name, score } = data;
   const image = data.mainImage ? data.mainImage.vga : '/static/images/photo-placeholder.png';
-  const score = data.score || 0;
-
 
   return (
     <Card className={classNames(classes.root, className)} {...other}>

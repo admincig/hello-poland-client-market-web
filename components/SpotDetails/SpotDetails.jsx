@@ -9,6 +9,7 @@ import SectionTitle from 'components/SectionTitle';
 import OpeningHours from 'components/OpeningHours';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
+import Map from './Map';
 
 const styles = ({
   header: {
@@ -34,7 +35,6 @@ const styles = ({
     flexWrap: 'wrap',
   },
   adsContainer: {
-    marginLeft: 'auto',
     paddingTop: 16,
   },
   adSmall: {
@@ -43,25 +43,19 @@ const styles = ({
     width: 250,
     marginTop: 16,
   },
+  mapContainer: {
+    marginTop: 32,
+    marginRight: 32,
+    marginLeft: 'auto',
+  },
 });
-
-// TODO: remove this mock
-const openingHoursMock = [
-  { day: 1, openTime: '08:00', closeTime: '20:00' },
-  { day: 2, openTime: '08:00', closeTime: '20:00' },
-  { day: 3, openTime: '08:00', closeTime: '20:00' },
-  { day: 4, openTime: '08:00', closeTime: '20:00' },
-  { day: 5, openTime: '08:00', closeTime: '20:00' },
-  { day: 6, openTime: '12:00', closeTime: '17:00' },
-];
 
 const SpotDetails = ({
   classes, data, descriptionTitle, buyButton, t, tReady, ...props
 }) => {
   const {
-    lead, description, name, location, email, phone, score,
+    description, email, lead, location, name, openingHours, phone, score,
   } = data;
-  const openingHours = data.openingHours || openingHoursMock;
 
   return (
     <div {...props}>
@@ -76,6 +70,7 @@ const SpotDetails = ({
       <Typography>{description}</Typography>
       <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
+        <Map className={classes.mapContainer} location={location} />
         <div className={classes.adsContainer}>
           <div className={classes.adSmall} />
           <div className={classes.adSmall} />

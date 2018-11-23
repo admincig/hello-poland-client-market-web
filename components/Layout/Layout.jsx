@@ -1,36 +1,59 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import Home from '@material-ui/icons/Home';
-import LocalOffer from '@material-ui/icons/LocalOffer';
-import Place from '@material-ui/icons/Place';
-import CalendarToday from '@material-ui/icons/CalendarToday';
-import LocalPlay from '@material-ui/icons/LocalPlay';
-import GroupAdd from '@material-ui/icons/GroupAdd';
+import { compose } from 'redux';
+import withStyles from '@material-ui/core/styles/withStyles';
+import Grid from '@material-ui/core/Grid';
+import Home from '@material-ui/icons/HomeOutlined';
+import LocalOffer from '@material-ui/icons/LocalOfferOutlined';
+import Place from '@material-ui/icons/PlaceOutlined';
+import WbIncandescent from '@material-ui/icons/WbIncandescentOutlined';
+import ConfirmationNumber from '@material-ui/icons/ConfirmationNumberOutlined';
+import GroupAdd from '@material-ui/icons/GroupAddOutlined';
 import { withRouter } from 'next/router';
 import Content from './Content';
+import Footer from './Footer';
 import Header from './Header';
 import MenuDrawer from './MenuDrawer';
+
+const WbIncandescentFlipped = ({ ...props }) => (
+  <WbIncandescent {...props} style={{ transform: 'rotate(180deg)' }} />
+);
 
 const MENU_ITEMS = [
   {
     label: 'home', href: '/', Icon: Home,
   },
   {
-    label: 'inspirations', href: '/inspirations', Icon: LocalPlay, disabled: true,
+    label: 'inspirations', href: '/inspirations', Icon: WbIncandescentFlipped, disabled: true,
   },
   {
-    label: 'tickets', href: '/tickets', Icon: LocalOffer,
+    label: 'sightEvents', href: '/sight-events', Icon: LocalOffer,
   },
   {
     label: 'sights', href: '/sights', Icon: Place,
   },
   {
-    label: 'sightEvents', href: '/sight-events', Icon: CalendarToday,
+    label: 'tickets', href: '/tickets', Icon: ConfirmationNumber,
   },
   {
     label: 'pack', href: '/pack', Icon: GroupAdd, disabled: true,
   },
 ];
+
+const REGULATIONS_LINKS = [
+  {
+    label: 'termsOfUse', href: '/about/terms-of-use', disabled: true,
+  },
+  {
+    label: 'privacyPolicy', href: '/about/privacy-policy', disabled: true,
+  },
+];
+
+const styles = () => ({
+  root: {
+    minHeight: '100vh',
+  },
+});
 
 class Layout extends Component {
   state = {
@@ -50,11 +73,13 @@ class Layout extends Component {
   };
 
   render() {
-    const { HeaderProps, children, router } = this.props;
+    const {
+      classes, children, HeaderProps, router,
+    } = this.props;
     const { isMenuOpened } = this.state;
 
     return (
-      <React.Fragment>
+      <Grid container direction="column" justify="space-between" className={classes.root}>
         <Header onMenuButtonClick={this.openMenu} {...HeaderProps} />
         <Content>
           <MenuDrawer
@@ -65,13 +90,15 @@ class Layout extends Component {
           />
           {children}
         </Content>
-      </React.Fragment>
+        <Footer footerLinks={MENU_ITEMS} regulationLinks={REGULATIONS_LINKS} />
+      </Grid>
     );
   }
 }
 
 Layout.propTypes = {
   children: PropTypes.node.isRequired,
+  classes: PropTypes.shape({}).isRequired,
   HeaderProps: PropTypes.shape({}),
 };
 
@@ -79,4 +106,7 @@ Layout.defaultProps = {
   HeaderProps: {},
 };
 
-export default withRouter(Layout);
+export default compose(
+  withRouter,
+  withStyles(styles),
+)(Layout);
