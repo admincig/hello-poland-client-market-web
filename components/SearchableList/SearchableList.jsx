@@ -90,7 +90,7 @@ class SearchableList extends Component {
     const { router, prefixUrl } = this.props;
     const { searchQuery, city } = this.state;
     const query = {};
-    if (searchQuery) {
+    if (searchQuery && searchQuery.length > 0) {
       query.q = searchQuery;
     }
 

@@ -135,7 +135,7 @@ class Header extends Component {
   handleQuerySubmit = () => {
     const { query } = this.state;
     const { router } = this.props;
-    if (query) {
+    if (query && query.length > 0) {
       router.push({
         pathname: '/sight-events',
         query: { q: query },
