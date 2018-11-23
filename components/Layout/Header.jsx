@@ -206,7 +206,7 @@ class Header extends Component {
             )}
           >
             <Link href="/cart" passHref prefetch>
-              <CartButton color="secondary" />
+              <CartButton />
             </Link>
             {isAuthenticated
               ? (

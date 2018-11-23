@@ -4,8 +4,6 @@ import { compose } from 'redux';
 import Button from '@material-ui/core/Button';
 import withStyles from '@material-ui/core/styles/withStyles';
 import translate from 'react-i18next/dist/commonjs/translate';
-import classNames from 'classnames';
-
 
 const links = [
   { href: '/sight-events', label: 'buyTicket' },
@@ -16,20 +14,21 @@ const links = [
 
 const styles = theme => ({
   root: {
-    display: 'flex',
+    display: 'none',
     padding: [[theme.spacing.unit, 0]],
     flexDirection: 'flex-start',
     overflowY: 'hidden',
     flexWrap: 'nowrap',
+    width: 480,
+    [theme.breakpoints.up('md')]: {
+      display: 'flex',
+    },
   },
   firstButton: {
-    [theme.breakpoints.up('md')]: {
-      marginRight: `${theme.spacing.unit * 6}px !important`,
-    },
+    marginRight: theme.spacing.unit * 6,
   },
   button: {
     marginRight: theme.spacing.unit,
-    whiteSpace: 'nowrap',
   },
 });
 
@@ -44,7 +43,7 @@ const ActionBar = ({
         href={href}
         component="a"
         color={index === 0 ? 'primary' : 'default'}
-        className={classNames(classes.button, index === 0 && classes.firstButton)}
+        className={index === 0 ? classes.firstButton : classes.button}
       >
         {t(`common:${label}`)}
       </Button>

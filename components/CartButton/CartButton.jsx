@@ -6,10 +6,10 @@ import Badge from '@material-ui/core/Badge';
 import ShoppingCart from '@material-ui/icons/ShoppingCartOutlined';
 import IconButton from '@material-ui/core/IconButton';
 
-const CartButton = ({ ticketsQuantity, color, ...props }) => (
+const CartButton = ({ ticketsQuantity, ...props }) => (
   <IconButton component="a" disabled={ticketsQuantity === 0} {...props}>
     <Badge badgeContent={ticketsQuantity} color="primary">
-      <ShoppingCart color={color} />
+      <ShoppingCart color="secondary" />
     </Badge>
   </IconButton>
 );
