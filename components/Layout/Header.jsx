@@ -31,7 +31,6 @@ import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = theme => ({
   root: {
-    padding: theme.spacing.unit * 1.7,
     backgroundColor: '#4A596E',
     '@media print': {
       position: 'absolute',
@@ -40,12 +39,8 @@ const styles = theme => ({
   homeButton: {
     backgroundImage: 'url(/static/images/logo64.png)',
     backgroundSize: 'contain',
-    width: 32,
-    height: 32,
-    [theme.breakpoints.up('md')]: {
-      width: 64,
-      height: 64,
-    },
+    width: 48,
+    height: 48,
   },
   title: {
     cursor: 'pointer',
@@ -78,7 +73,7 @@ const styles = theme => ({
     marginRight: 60,
     backgroundColor: theme.palette.secondary.main,
     flexDirection: 'row',
-    [theme.breakpoints.up('md')]: {
+    [theme.breakpoints.up('sm')]: {
       display: 'flex',
     },
   },
@@ -140,7 +135,7 @@ class Header extends Component {
       const href = `/sight-events/${searchParams.toString()}`;
       Router.replace(href);
     }
-  }
+  };
 
   render() {
     const {
