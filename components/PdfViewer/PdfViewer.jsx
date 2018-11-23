@@ -15,8 +15,15 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import CloudDownload from '@material-ui/icons/CloudDownload';
 import SkipNext from '@material-ui/icons/SkipNext';
 import SkipPrevious from '@material-ui/icons/SkipPrevious';
+import Fullscreen from '@material-ui/icons/Fullscreen';
+import FullscreenExit from '@material-ui/icons/FullscreenExit';
+
 
 const styles = {
+  root: {
+    maxHeight: '100vh',
+    margin: '0 auto'
+  },
   toolbar__root: {
     position: 'fixed',
     top: '100px',
@@ -27,45 +34,50 @@ const styles = {
   },
   toolbar__grey: {
     backgroundColor: grey[100],
-  }
-}
+  },
+  '@global': {
+    '.annotationLayer': {
+      display: 'none',
+    },
+  },
+};
 
 class PdfViewer extends Component {
-  state = { numPages: null, pageNumber: 1, scroll: 0, width: 0, path: '', };
+  state = {
+    numPages: null,
+    pageNumber: 1,
+    scroll: 0,
+    width: 0,
+    path: '',
+    isFullscreen: false,
+  };
 
   onDocumentLoadSuccess = ({ numPages }) => {
     this.setState({ numPages });
   }
 
   componentDidMount = () => {
-    window.addEventListener('resize', this.setWidth);
+    window.addEventListener('resize', this.handleResize);
     window.addEventListener('scroll', this.handleScroll);
-    this.setState(state => ({ path: window.location.pathname.substring(1) }));
     this.handleResize();
   }
 
   componentWillUnmount = () => {
-    window.removeEventListener('resize');
-    window.removeEventListener('scroll');
+    window.removeEventListener('resize', this.handleResize);
+    window.removeEventListener('scroll', this.handleScroll);
   }
 
   goToPrevPage = () => this.setState(state => ({ pageNumber: state.pageNumber - 1 }));
 
   goToNextPage = () => this.setState(state => ({ pageNumber: state.pageNumber + 1 }));
 
-  isFullScreen = () => {
-    const { width } = this.state;
-    return width === window.innerWidth * 0.8;
-  }
-
   handleResize = () => {
+    const { isFullscreen } = this.state;
     const ratio = 4962 / 7014;
-    const newWidth = this.isFullScreen()
-      ? window.innerHeight * 0.8
-      : window.innerWidth * ratio * 0.8;
-    this.setState(() => ({
-      width: newWidth,
-    }));
+    const newWidth = isFullscreen
+      ? window.innerWidth * 0.9
+      : window.innerHeight * ratio * 0.85;
+    this.setState({ width: newWidth });
   }
 
   handleScroll = () => {
@@ -73,18 +85,32 @@ class PdfViewer extends Component {
   }
 
   handleFullScreen = () => {
-    this.state.width === window.innerWidth * 0.8 ?
-      this.handleResize() :
-      this.setState(state => ({ width: window.innerWidth * 0.8 }));
+    const { isFullscreen } = this.state;
+    const ratio = 4962 / 7014;
+    const newWidth = isFullscreen
+      ? window.innerHeight * ratio * 0.7
+      : window.innerWidth * 0.85;
+    this.setState({ width: newWidth > 1200 ? 1200 : newWidth, isFullscreen: !isFullscreen });
   }
 
   render() {
-    const { pageNumber, numPages, width, scroll, path } = this.state;
-    const { classes, t } = this.props;
+    const {
+      pageNumber,
+      numPages,
+      width,
+      scroll,
+      path,
+      isFullscreen,
+    } = this.state;
+    const { classes } = this.props;
     return (
       <Layout>
-        <Toolbar className={scroll > 120 ? classNames(classes.toolbar__root, classes.toolbar__grey) : classes.toolbar__root}>
-          <Typography>{t(`common:${path}`)}</Typography>
+        <div >
+        <Toolbar
+          className={scroll > 120
+            ? classNames(classes.toolbar__root, classes.toolbar__grey)
+            : classes.toolbar__root}
+        >
           <Button disabled={pageNumber - 1 <= 0} onClick={this.goToPrevPage}>
             <SkipPrevious />
           </Button>
@@ -93,7 +119,10 @@ class PdfViewer extends Component {
             <SkipNext />
           </Button>
           <Button onClick={this.handleFullScreen}>
-            heej
+            { isFullscreen
+              ? <FullscreenExit />
+              : <Fullscreen />
+            }
           </Button>
           <a href={`/static/${path}.pdf`} download={`${path}.pdf`}>
             <Button>
@@ -101,14 +130,16 @@ class PdfViewer extends Component {
             </Button>
           </a>
         </Toolbar>
-        <div style={{ margin: '0 auto', width: `${width}px` }}>
+        <div className={classes.root} style={{width}}>
           <Document
-            file={`/static/${path}.pdf`}
+            file={`/static/document.pdf`}
             onLoadSuccess={this.onDocumentLoadSuccess}
           >
             <Page pageNumber={pageNumber} width={width} />
           </Document>
         </div>
+        </div>
+
       </Layout>
     );
   }
