@@ -17,6 +17,12 @@ const styles = theme => ({
   container: {
     maxWidth: 1280,
   },
+  copyright: {
+    textAlign: 'center',
+    [theme.breakpoints.up('sm')]: {
+      textAlign: 'right',
+    },
+  },
   addressContainer: {
     alignItems: 'center',
     margin: [[theme.spacing.unit * 2, 0, 0]],
@@ -133,6 +139,10 @@ const Footer = ({
             ))
           }
         </ul>
+        <p className={classNames(classes.addressTypography, classes.copyright)}>
+          &copy;
+          {` ${(new Date()).getFullYear()} ${t('copyright')}`}
+        </p>
       </Grid>
     </Grid>
   </Grid>
