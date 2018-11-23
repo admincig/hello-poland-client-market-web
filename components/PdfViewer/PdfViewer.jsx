@@ -143,4 +143,4 @@ PdfViewer.propTypes = {
   file: PropTypes.string.isRequired,
 };
 
-export default withStyles(styles)(PdfViewer));
+export default withStyles(styles)(PdfViewer);
