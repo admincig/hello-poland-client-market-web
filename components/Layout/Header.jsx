@@ -116,8 +116,9 @@ class Header extends Component {
   };
 
   handleMenuOpen = (event) => {
+    const { router } = this.props;
     this.setState({ menuAnchorEl: event.currentTarget });
-    Router.prefetch('/tickets');
+    router.prefetch('/tickets');
   };
 
   handleMenuClose = () => {
