@@ -5,7 +5,7 @@ import Typography from '@material-ui/core/Typography';
 import translate from 'react-i18next/dist/commonjs/translate';
 import dynamic from 'next/dynamic';
 
-const PdfViewer = dynamic(import('../../components/PdfViewer'), { ssr: false })
+const PdfViewer = dynamic(import('../../components/PdfViewer'), { ssr: false });
 
 const PrivacyPolicy = ({ t }) => (
   <Layout>
