@@ -96,14 +96,13 @@ class Header extends Component {
     const { router } = props;
     this.state = {
       menuAnchorEl: null,
-      query: router.query.slug ? router.query.slug.substr(2) : '',
-    } 
+      query: router.query.q || '',
+    };
   }
 
   handleLogout = () => {
     const { logout, router } = this.props;
     const { menuAnchorEl } = this.state;
-
     if (menuAnchorEl) {
       this.handleMenuClose();
     }
@@ -128,8 +127,7 @@ class Header extends Component {
 
   handleQueryInput = (e) => {
     this.setState({ query: e.target.value });
-
-    if (e.keyCode === 13) {
+    if (e.keyCode && e.keyCode === 13) {
       this.handleQuerySubmit();
     }
   };
@@ -137,7 +135,6 @@ class Header extends Component {
   handleQuerySubmit = () => {
     const { query } = this.state;
     const { router } = this.props;
-
     if (query) {
       router.push({
         pathname: '/sight-events',

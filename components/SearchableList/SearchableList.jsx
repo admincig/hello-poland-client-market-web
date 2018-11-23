@@ -54,7 +54,7 @@ class SearchableList extends Component {
 
     const { router, data } = this.props;
     this.state = {
-      searchQuery: router.query.slug ? router.query.slug.substr(2) : '',
+      searchQuery: router.query.q || '',
       isLoading: data.length === 0,
       city: router.query.city || '',
       selectedEventId: null,
@@ -89,7 +89,7 @@ class SearchableList extends Component {
   routerReplace = () => {
     const { router, prefixUrl } = this.props;
     const { searchQuery, city } = this.state;
-    const query = {}
+    const query = {};
     if (searchQuery) {
       query.q = searchQuery;
     }
@@ -148,14 +148,13 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons,
+      classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons, router
     } = this.props;
     const {
       searchQuery, isLoading, city, selectedEventId,
     } = this.state;
 
     const { cities } = filters;
-
     return (
       <div className={classes.root}>
         {title && <Typography variant="headline" color="primary" gutterBottom>{t(title)}</Typography>}
