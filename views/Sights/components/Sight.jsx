@@ -70,7 +70,7 @@ class Sight extends Component {
                     <EventCard
                       component="a"
                       data={event}
-                      showBuyButtonF
+                      showBuyButton
                     />
                   </Link>
                 </Grid>
