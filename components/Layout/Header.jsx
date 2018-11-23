@@ -24,7 +24,7 @@ import InputBase from '@material-ui/core/InputBase';
 import FormControl from '@material-ui/core/FormControl';
 import CartButton from 'components/CartButton';
 import Link from 'next/link';
-import { withRouter } from 'next/router';
+import Router from 'next/router';
 import classNames from 'classnames';
 import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
@@ -45,6 +45,7 @@ const styles = theme => ({
   },
   title: {
     cursor: 'pointer',
+    marginLeft: 10,
     [theme.breakpoints.down('xs')]: {
       display: 'none',
     },
@@ -91,29 +92,25 @@ const styles = theme => ({
 });
 
 class Header extends Component {
-  constructor(props) {
-    super(props);
-    const { router } = props;
-    this.state = {
-      menuAnchorEl: null,
-      query: router.query.q || '',
-    };
-  }
+  state = {
+    menuAnchorEl: null,
+    query: '',
+  };
 
   handleLogout = () => {
-    const { logout, router } = this.props;
+    const { logout } = this.props;
     const { menuAnchorEl } = this.state;
+
     if (menuAnchorEl) {
       this.handleMenuClose();
     }
 
-    logout({ onSuccess: () => router.push('/') });
+    logout({ onSuccess: () => Router.push('/') });
   };
 
   handleMenuOpen = (event) => {
-    const { router } = this.props;
     this.setState({ menuAnchorEl: event.currentTarget });
-    router.prefetch('/tickets');
+    Router.prefetch('/tickets');
   };
 
   handleMenuClose = () => {
@@ -134,9 +131,9 @@ class Header extends Component {
 
   handleQuerySubmit = () => {
     const { query } = this.state;
-    const { router } = this.props;
-    if (query && query.length > 0) {
-      router.push({
+
+    if (query.length) {
+      Router.push({
         pathname: '/sight-events',
         query: { q: query },
       });
@@ -279,7 +276,6 @@ Header.defaultProps = {
   loginButtonUrl: '/login',
 };
 
-
 const mapStateToProps = state => ({
   documentTitle: viewSelectors.getDocumentTitle(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
@@ -291,7 +287,6 @@ const mapDispatchToProps = {
 };
 
 export default compose(
-  withRouter,
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
   translate(),
