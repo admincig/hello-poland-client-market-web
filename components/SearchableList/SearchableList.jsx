@@ -54,7 +54,7 @@ class SearchableList extends Component {
 
     const { router, data } = this.props;
     this.state = {
-      searchQuery: router.query.q || '',
+      searchQuery: router.query.slug ? router.query.slug.substr(2) : '',
       isLoading: data.length === 0,
       city: router.query.city || '',
       selectedEventId: null,
@@ -89,19 +89,18 @@ class SearchableList extends Component {
   routerReplace = () => {
     const { router, prefixUrl } = this.props;
     const { searchQuery, city } = this.state;
-    const searchParams = new URLSearchParams();
-
+    const query = {}
     if (searchQuery) {
-      searchParams.set('q', searchQuery);
+      query.q = searchQuery;
     }
 
     if (city) {
-      searchParams.set('city', city);
+      query.city = city;
     }
-
-    const href = `${prefixUrl}?${searchParams.toString()}`;
-
-    router.replace(href);
+    router.push({
+      pathname: prefixUrl,
+      query,
+    });
   };
 
   handleClearButtonClick = () => {

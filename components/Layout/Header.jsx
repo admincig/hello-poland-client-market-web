@@ -24,10 +24,11 @@ import InputBase from '@material-ui/core/InputBase';
 import FormControl from '@material-ui/core/FormControl';
 import CartButton from 'components/CartButton';
 import Link from 'next/link';
-import Router from 'next/router';
+import { withRouter } from 'next/router';
 import classNames from 'classnames';
 import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
+
 
 const styles = theme => ({
   root: {
@@ -94,20 +95,24 @@ const styles = theme => ({
 });
 
 class Header extends Component {
-  state = {
-    menuAnchorEl: null,
-    query: '',
-  };
+  constructor(props) {
+    super(props);
+    const { router } = props;
+    this.state = {
+      menuAnchorEl: null,
+      query: router.query.slug ? router.query.slug.substr(2) : '',
+    } 
+  }
 
   handleLogout = () => {
-    const { logout } = this.props;
+    const { logout, router } = this.props;
     const { menuAnchorEl } = this.state;
 
     if (menuAnchorEl) {
       this.handleMenuClose();
     }
 
-    logout({ onSuccess: () => Router.push('/') });
+    logout({ onSuccess: () => router.push('/') });
   };
 
   handleMenuOpen = (event) => {
@@ -132,12 +137,13 @@ class Header extends Component {
   };
 
   handleQuerySubmit = () => {
-    const searchParams = new URLSearchParams();
     const { query } = this.state;
+    const { router } = this.props;
     if (query) {
-      searchParams.set('q', query);
-      const href = `/sight-events/${searchParams.toString()}`;
-      Router.replace(href);
+      router.push({
+        pathname: '/sight-events',
+        query: { q: query },
+      });
     }
   }
 
@@ -287,6 +293,7 @@ const mapDispatchToProps = {
 };
 
 export default compose(
+  withRouter,
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
   translate(),
