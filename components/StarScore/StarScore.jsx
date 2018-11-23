@@ -7,8 +7,13 @@ import StarBorder from '@material-ui/icons/StarBorder';
 const SCORES = [1, 2, 3, 4, 5];
 
 const StarScore = ({ value, ...other }) => {
+  if (!value) {
+    return null;
+  }
+
   const integerStars = parseInt(value, 10);
   const modulo = value % 1;
+
   return (
     <div {...other}>
       {SCORES.map((score) => {
@@ -33,7 +38,7 @@ StarScore.propTypes = {
 };
 
 StarScore.defaultProps = {
-  value: 0,
+  value: null,
 };
 
 export default StarScore;

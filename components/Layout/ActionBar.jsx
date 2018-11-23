@@ -37,14 +37,14 @@ const ActionBar = ({
   classes, t, tReady, ...props
 }) => (
   <div {...props} className={classes.root}>
-    {links.map(({ href, label }, i) => (
+    {links.map(({ href, label }, index) => (
       <Button
         key={label}
         variant="contained"
         href={href}
         component="a"
-        color={i === 0 ? 'primary' : 'default'}
-        className={i === 0 ? classNames(classes.button, classes.firstButton) : classes.button}
+        color={index === 0 ? 'primary' : 'default'}
+        className={classNames(classes.button, index === 0 && classes.firstButton)}
       >
         {t(`common:${label}`)}
       </Button>

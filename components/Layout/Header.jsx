@@ -12,7 +12,7 @@ import MenuItem from '@material-ui/core/MenuItem';
 import Menu from '@material-ui/core/Menu';
 import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
-import AccountCircle from '@material-ui/icons/AccountCircle';
+import AccountCircle from '@material-ui/icons/AccountCircleOutlined';
 import MenuIcon from '@material-ui/icons/Menu';
 import Search from '@material-ui/icons/Search';
 import Button from '@material-ui/core/Button';
@@ -32,7 +32,6 @@ import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = theme => ({
   root: {
-    padding: theme.spacing.unit * 1.7,
     backgroundColor: '#4A596E',
     '@media print': {
       position: 'absolute',
@@ -41,14 +40,11 @@ const styles = theme => ({
   homeButton: {
     backgroundImage: 'url(/static/images/logo64.png)',
     backgroundSize: 'contain',
-    width: 32,
-    height: 32,
-    [theme.breakpoints.up('md')]: {
-      width: 64,
-      height: 64,
-    },
+    width: 48,
+    height: 48,
   },
   title: {
+    cursor: 'pointer',
     [theme.breakpoints.down('xs')]: {
       display: 'none',
     },
@@ -65,7 +61,7 @@ const styles = theme => ({
   },
   toolbar: {
     width: '100%',
-    maxWidth: 1350,
+    maxWidth: 1280,
     margin: '0 auto',
     padding: 0,
   },
@@ -78,7 +74,7 @@ const styles = theme => ({
     marginRight: 60,
     backgroundColor: theme.palette.secondary.main,
     flexDirection: 'row',
-    [theme.breakpoints.up('md')]: {
+    [theme.breakpoints.up('sm')]: {
       display: 'flex',
     },
   },
@@ -132,6 +128,7 @@ class Header extends Component {
 
   handleQueryInput = (e) => {
     this.setState({ query: e.target.value });
+
     if (e.keyCode === 13) {
       this.handleQuerySubmit();
     }
@@ -140,13 +137,14 @@ class Header extends Component {
   handleQuerySubmit = () => {
     const { query } = this.state;
     const { router } = this.props;
+
     if (query) {
       router.push({
         pathname: '/sight-events',
         query: { q: query },
       });
     }
-  }
+  };
 
   render() {
     const {
@@ -166,9 +164,11 @@ class Header extends Component {
             <Link href="/" passHref prefetch>
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
-            <Typography variant="title" color="secondary" className={classes.title}>
-              {documentTitle}
-            </Typography>
+            <Link href="/" passHref prefetch>
+              <Typography variant="title" color="secondary" className={classes.title}>
+                {documentTitle}
+              </Typography>
+            </Link>
           </Grid>
           <FormControl className={classes.searchBarWrapper}>
             <IconButton className={classes.searchBarIcon} onClick={this.handleQuerySubmit}>
