@@ -1,10 +1,24 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import Layout from 'components/Layout';
 import PdfViewer from 'components/PdfViewer';
+import Typography from '@material-ui/core/Typography';
+import translate from 'react-i18next/dist/commonjs/translate';
 
-const PrivacyPolicy = () => (
+
+const PrivacyPolicy = ({ t, tReady, ...props }) => (
   <Layout>
-    <PdfViewer></PdfViewer>
+    <div {...props}>
+      <Typography component="h4" variant="display1" color="primary">
+        {t('common:privacyPolicy')}
+      </Typography>
+      <PdfViewer file="/static/privacy.pdf" label={t('common:privacyPolicy')} />
+    </div>
   </Layout>
 );
-export default PrivacyPolicy;
+
+PrivacyPolicy.propTypes = {
+  t: PropTypes.func.isRequired,
+};
+
+export default translate()(PrivacyPolicy);

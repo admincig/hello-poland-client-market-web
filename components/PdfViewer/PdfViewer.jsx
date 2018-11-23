@@ -1,16 +1,11 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
-import translate from 'react-i18next/dist/commonjs/translate';
-import Layout from 'components/Layout';
-
 import { Document, Page } from 'react-pdf';
 import classNames from 'classnames';
 
-import grey from '@material-ui/core/colors/grey';
 import Button from '@material-ui/core/Button';
 import Chip from '@material-ui/core/Chip';
 import Toolbar from '@material-ui/core/Toolbar';
-import Typography from '@material-ui/core/Typography';
 import withStyles from '@material-ui/core/styles/withStyles';
 import CloudDownload from '@material-ui/icons/CloudDownload';
 import SkipNext from '@material-ui/icons/SkipNext';
@@ -19,28 +14,28 @@ import Fullscreen from '@material-ui/icons/Fullscreen';
 import FullscreenExit from '@material-ui/icons/FullscreenExit';
 
 
-const styles = {
+const styles = theme => ({
   root: {
-    maxHeight: '100vh',
-    margin: '0 auto'
+    minHeight: '100vh',
+    margin: '0 auto',
   },
   toolbar__root: {
     position: 'fixed',
-    top: '100px',
+    top: '140px',
     left: '10%',
     zIndex: 100,
     borderRadius: '25px',
     transition: 'all 0.2s ease-in',
   },
   toolbar__grey: {
-    backgroundColor: grey[100],
+    backgroundColor: theme.palette.grey[100],
   },
   '@global': {
     '.annotationLayer': {
       display: 'none',
     },
   },
-};
+});
 
 class PdfViewer extends Component {
   state = {
@@ -76,8 +71,8 @@ class PdfViewer extends Component {
     const ratio = 4962 / 7014;
     const newWidth = isFullscreen
       ? window.innerWidth * 0.9
-      : window.innerHeight * ratio * 0.85;
-    this.setState({ width: newWidth });
+      : window.innerHeight * ratio * 0.8;
+    this.setState({ width: newWidth > 1200 ? 1100 : newWidth });
   }
 
   handleScroll = () => {
@@ -88,9 +83,9 @@ class PdfViewer extends Component {
     const { isFullscreen } = this.state;
     const ratio = 4962 / 7014;
     const newWidth = isFullscreen
-      ? window.innerHeight * ratio * 0.7
-      : window.innerWidth * 0.85;
-    this.setState({ width: newWidth > 1200 ? 1200 : newWidth, isFullscreen: !isFullscreen });
+      ? window.innerHeight * ratio * 0.8
+      : window.innerWidth * 0.9;
+    this.setState({ width: newWidth > 1200 ? 1100 : newWidth, isFullscreen: !isFullscreen });
   }
 
   render() {
@@ -99,17 +94,18 @@ class PdfViewer extends Component {
       numPages,
       width,
       scroll,
-      path,
       isFullscreen,
     } = this.state;
-    const { classes } = this.props;
+    const { classes, file, label } = this.props;
+    const fileName = label.toLowerCase().replace(' ', '_');
     return (
-      <Layout>
-        <div >
+      <div>
         <Toolbar
-          className={scroll > 120
-            ? classNames(classes.toolbar__root, classes.toolbar__grey)
-            : classes.toolbar__root}
+          className={
+            scroll > 100 && isFullscreen
+              ? classNames(classes.toolbar__root, classes.toolbar__grey)
+              : classes.toolbar__root
+          }
         >
           <Button disabled={pageNumber - 1 <= 0} onClick={this.goToPrevPage}>
             <SkipPrevious />
@@ -124,29 +120,27 @@ class PdfViewer extends Component {
               : <Fullscreen />
             }
           </Button>
-          <a href={`/static/${path}.pdf`} download={`${path}.pdf`}>
+          <a href={file} download={`${fileName}.pdf`}>
             <Button>
               <CloudDownload />
             </Button>
           </a>
         </Toolbar>
-        <div className={classes.root} style={{width}}>
-          <Document
-            file={`/static/document.pdf`}
-            onLoadSuccess={this.onDocumentLoadSuccess}
-          >
+        <div className={classes.root} style={{ width }}>
+          <Document file={file} onLoadSuccess={this.onDocumentLoadSuccess}>
             <Page pageNumber={pageNumber} width={width} />
           </Document>
         </div>
-        </div>
+      </div>
 
-      </Layout>
     );
   }
 }
 
 PdfViewer.propTypes = {
   classes: PropTypes.shape({}).isRequired,
+  label: PropTypes.string.isRequired,
+  file: PropTypes.string.isRequired,
 };
 
-export default withStyles(styles)(translate()(PdfViewer));
+export default withStyles(styles)(PdfViewer));
