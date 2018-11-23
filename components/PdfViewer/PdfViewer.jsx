@@ -43,7 +43,6 @@ class PdfViewer extends Component {
     pageNumber: 1,
     scroll: 0,
     width: 0,
-    path: '',
     isFullscreen: false,
   };
 
