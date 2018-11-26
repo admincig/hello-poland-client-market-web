@@ -62,7 +62,7 @@ class SearchableList extends Component {
   }
 
   componentDidUpdate(prevProps) {
-    const { data, router }  = this.props;
+    const { data } = this.props;
 
     this.handleSearchQueryChange(prevProps.router);
 
