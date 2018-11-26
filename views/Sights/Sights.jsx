@@ -8,15 +8,18 @@ import Layout from 'components/Layout';
 import SearchableList from 'components/SearchableList';
 import Sight from './components/Sight';
 
-const Sights = ({
+function Sights({
   id, sight, sights, filters,
-}) => (
-  <Layout>
-    {id
-      ? <Sight data={sight} currentId={id} />
-      : <SearchableList data={sights} prefixUrl="/sights" title="sights" filters={filters} showEventsButtons /> }
-  </Layout>
-);
+}) {
+  return (
+    <Layout>
+      {id
+        ? <Sight data={sight} currentId={id} />
+        : <SearchableList data={sights} prefixUrl="/sights" title="sights" filters={filters} showEventsButtons />
+      }
+    </Layout>
+  );
+}
 
 Sights.propTypes = {
   id: PropTypes.number,
