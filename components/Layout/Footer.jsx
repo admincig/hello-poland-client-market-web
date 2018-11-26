@@ -15,7 +15,13 @@ const styles = theme => ({
     width: '100%',
   },
   container: {
-    maxWidth: 1200,
+    maxWidth: 1280,
+  },
+  copyright: {
+    textAlign: 'center',
+    [theme.breakpoints.up('sm')]: {
+      textAlign: 'right',
+    },
   },
   addressContainer: {
     alignItems: 'center',
@@ -97,7 +103,7 @@ const Footer = ({
       </Grid>
       <Grid container direction="column" item sm={6} md={4}>
         <div className={classNames(classes.addressContainer, classes.infoContainer)}>
-          <img src="/static/images/logo64.png" alt="Logo Hello! Poland" height={64} width={64} />
+          <img src="/static/images/logo-128.png" alt="Logo Hello! Poland" height={64} width={64} />
           <div>
             <Typography align="right" className={classes.addressTypography}>
               Hello Poland Sp. z.o.o
@@ -133,6 +139,10 @@ const Footer = ({
             ))
           }
         </ul>
+        <Typography className={classNames(classes.addressTypography, classes.copyright)}>
+          &copy;
+          {` ${(new Date()).getFullYear()} ${t('copyright')}`}
+        </Typography>
       </Grid>
     </Grid>
   </Grid>

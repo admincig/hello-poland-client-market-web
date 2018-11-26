@@ -64,6 +64,8 @@ class SearchableList extends Component {
   componentDidUpdate(prevProps) {
     const { data } = this.props;
 
+    this.handleSearchQueryChange(prevProps.router);
+
     if (data !== prevProps.data) {
       this.hideLoader();
     }
@@ -89,19 +91,19 @@ class SearchableList extends Component {
   routerReplace = () => {
     const { router, prefixUrl } = this.props;
     const { searchQuery, city } = this.state;
-    const searchParams = new URLSearchParams();
+    const query = {};
 
-    if (searchQuery) {
-      searchParams.set('q', searchQuery);
+    if (searchQuery && searchQuery.length > 0) {
+      query.q = searchQuery;
     }
 
     if (city) {
-      searchParams.set('city', city);
+      query.city = city;
     }
-
-    const href = `${prefixUrl}?${searchParams.toString()}`;
-
-    router.replace(href);
+    router.push({
+      pathname: prefixUrl,
+      query,
+    });
   };
 
   handleClearButtonClick = () => {
@@ -147,6 +149,15 @@ class SearchableList extends Component {
     router.push(href, `${as}#events`);
   };
 
+  handleSearchQueryChange = (prevRouter) => {
+    const { router: { query } } = this.props;
+    const { query: prevQuery } = prevRouter;
+
+    if (query.q && query.q.length && query.q !== prevQuery.q) {
+      this.setState({ searchQuery: query.q });
+    }
+  };
+
   render() {
     const {
       classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons,
@@ -156,7 +167,6 @@ class SearchableList extends Component {
     } = this.state;
 
     const { cities } = filters;
-
     return (
       <div className={classes.root}>
         {title && <Typography variant="headline" color="primary" gutterBottom>{t(title)}</Typography>}

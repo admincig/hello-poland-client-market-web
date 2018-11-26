@@ -29,7 +29,7 @@ module.exports = {
     mobileAppLinks: {
       // TODO: update links after app is published to stores
       appleStore: 'https://itunes.apple.com/mk/genre/ios',
-      googlePlay: 'https://play.google.com/store/apps',
+      googlePlay: 'https://play.google.com/store/apps/details?id=pl.hellopoland.marketapp',
     },
   },
 };
