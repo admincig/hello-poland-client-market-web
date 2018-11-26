@@ -21,6 +21,7 @@
       "sunday": "Sunday"
     },
     "details": "Details",
+    "download": "Download",
     "email": "E-mail",
     "error": "Error",
     "filters": "Filters",
@@ -44,6 +45,7 @@
     "noTicketsBought": "No tickets bought",
     "openMenu": "Open menu",
     "openingHours": "Opening hours",
+    "openPdf": "Otwórz PDF",
     "order": "Order",
     "pack": "Create your package",
     "phoneNumber": "Phone number",
