@@ -30,13 +30,17 @@ class PdfViewer extends Component {
 
   handleResize = () => {
     const ratio = 1 / 1.41;
-    const newHeight = window.innerWidth > 1200 ? window.innerHeight * 0.8 : window.innerWidth / ratio * 0.9;
-    const newWidth = window.innerWidth > 1200 ? newHeight * ratio * 0.75 : window.innerWidth * 0.9;
+    const newHeight = window.innerWidth > 1200
+      ? window.innerHeight * 0.8
+      : window.innerWidth / ratio * 0.9;
+    const newWidth = window.innerWidth > 1200
+      ? newHeight * ratio * 0.75
+      : window.innerWidth * 0.9;
     this.setState({ width: newWidth, height: newHeight });
   }
 
   render() {
-    const { classes, file, t, } = this.props;
+    const { classes, file, t } = this.props;
     const { width, height } = this.state;
     return (
       <div className={classes.root}>
