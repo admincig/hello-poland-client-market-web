@@ -45,7 +45,7 @@ const REGULATIONS_LINKS = [
     label: 'termsOfUse', href: '/about/terms-of-use', disabled: true,
   },
   {
-    label: 'privacyPolicy', href: '/about/privacy-policy', disabled: true,
+    label: 'privacyPolicy', href: '/about/privacy-policy',
   },
 ];
 
