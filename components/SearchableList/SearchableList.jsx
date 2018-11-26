@@ -153,7 +153,7 @@ class SearchableList extends Component {
     const { router: { query } } = this.props;
     const { query: prevQuery } = prevRouter;
 
-    if (query.q !== prevQuery.q && query.q.length) {
+    if (query.q && query.q.length && query.q !== prevQuery.q) {
       this.setState({ searchQuery: query.q });
     }
   };
