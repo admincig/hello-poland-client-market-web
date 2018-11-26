@@ -7,7 +7,7 @@ import IconButton from '@material-ui/core/IconButton';
 import Close from '@material-ui/icons/Close';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Link from 'next/link';
-
+import Cookies from 'universal-cookie';
 
 
 const styles = theme => ({
@@ -32,19 +32,33 @@ const styles = theme => ({
     top: 0,
     right: 0,
   },
+  link: {
+    display: 'inline',
+    cursor: 'pointer',
+  },
 });
 
+const cookies = new Cookies();
+
 class CookiesConsent extends Component {
-  state = { open: true } ;
+  constructor(props) {
+    super(props);
+    this.state = { open: true };
+  }
+
+  componentWillMount = () => {
+    this.setState({ open: cookies.get('cookie-consent') ? !cookies.get('cookie-consent') : true });
+  }
 
   handleCloseButtonClick = () => {
+    cookies.set('cookie-consent', true);
     this.setState({
       open: false,
     });
   };
 
   render() {
-    const { classes, t} = this.props;
+    const { classes, t } = this.props;
     const { open } = this.state;
     if (!open) {
       return null;
@@ -56,7 +70,12 @@ class CookiesConsent extends Component {
           <Typography variant="subheading">{t('cookiesConsent:title')}</Typography>
           <Typography>
             { t('cookiesConsent:description') }
-            <Link href="/about/privacy-policy" passHref prefetch>{t('common:privacyPol')}</Link>
+            <Link href="/about/privacy-policy" as="/about/privacy-policy" passHref prefetch>
+              <Typography className={classes.link} component="a">
+                {t('common:privacyPol')}
+                .
+              </Typography>
+            </Link>
           </Typography>
         </div>
         <IconButton className={classes.closeButton} onClick={this.handleCloseButtonClick}>
