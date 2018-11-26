@@ -62,13 +62,9 @@ class SearchableList extends Component {
   }
 
   componentDidUpdate(prevProps) {
-    const { data, router: { query } } = this.props;
-    const { searchQuery } = this.state;
-    const { q } = query;
+    const { data, router }  = this.props;
 
-    if (q !== searchQuery) {
-      this.handleSearchQueryChange(q);
-    }
+    this.handleSearchQueryChange(prevProps.router);
 
     if (data !== prevProps.data) {
       this.hideLoader();
@@ -96,6 +92,7 @@ class SearchableList extends Component {
     const { router, prefixUrl } = this.props;
     const { searchQuery, city } = this.state;
     const query = {};
+
     if (searchQuery && searchQuery.length > 0) {
       query.q = searchQuery;
     }
@@ -152,7 +149,14 @@ class SearchableList extends Component {
     router.push(href, `${as}#events`);
   };
 
-  handleSearchQueryChange = searchQuery => this.setState({ searchQuery });
+  handleSearchQueryChange = (prevRouter) => {
+    const { router: { query } } = this.props;
+    const { query: prevQuery } = prevRouter;
+
+    if (query.q !== prevQuery.q && query.q.length) {
+      this.setState({ searchQuery: query.q });
+    }
+  };
 
   render() {
     const {
