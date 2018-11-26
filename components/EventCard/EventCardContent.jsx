@@ -59,7 +59,7 @@ const EventCardContent = ({ classes, data, ...props }) => {
           {city}
         </Typography>
         <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
-          {`od ${formatPrice(minPrice)}`}
+          {minPrice ? `od ${formatPrice(minPrice)}` : ''}
         </Typography>
       </div>
     </CardContent>
