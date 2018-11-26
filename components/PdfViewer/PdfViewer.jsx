@@ -31,7 +31,7 @@ class PdfViewer extends Component {
   handleResize = () => {
     const ratio = 1 / 1.41;
     const newHeight = window.innerWidth > 1200
-      ? window.innerHeight * 0.8
+      ? window.innerHeight * 1.3
       : window.innerWidth / ratio * 0.9;
     const newWidth = window.innerWidth > 1200
       ? newHeight * ratio * 0.75
