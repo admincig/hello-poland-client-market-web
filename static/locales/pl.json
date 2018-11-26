@@ -51,6 +51,7 @@
     "platform": "platformy Hello! Poland",
     "privacyPolicy": "Polityka prywatności",
     "privacyPolicies": "Politykę prywatności",
+    "privacyPol": "Polityką prywatności",
     "recommended": "Polecane",
     "seeAll": "Zobacz wszystkie",
     "seeEvents": "Zobacz oferty",
@@ -72,6 +73,10 @@
   "appBanner": {
     "title": "Aplikacja Hello! Poland",
     "description": "Kupuj taniej, zwiedzaj łatwiej!"
+  },
+  "cookiesConsent": {
+    "title": "Polityka Cookies",
+    "description": "Na stronach platformy Hello! Poland wykorzystywane są pliki cookies (tzw. ciasteczka) i inne technologie, m.in. w celach statystycznych i reklamowych, które mogą być łączone z Twoimi danymi osobowymi. Korzystając z naszych stron bez zmiany ustawień przeglądarki będą one zapisane w pamięci urządzenia. Aby dowiedzieć się więcej zapoznaj się z "
   },
   "cart": {
     "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",

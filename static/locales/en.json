@@ -51,6 +51,7 @@
     "platform": "of Hello! Poland platform",
     "privacyPolicy": "Privacy policy",
     "privacyPolicies": "Privacy policy",
+    "privacyPol": "Privacy policy",
     "recommended": "Recommended",
     "seeAll": "See all",
     "seeEvents": "See offers",
@@ -72,6 +73,10 @@
   "appBanner": {
     "title": "Hello! Poland app",
     "description": "Buy cheaper, explore easier!"
+  },
+  "cookiesConsent": {
+    "title": "Cookies policy",
+    "description": "Hello! Poland's websites are using cookie files and other similiar technologies for i.a statistics and advertisment. They might be linked with Yours personal data. Using our services without disabling cookies in the browser leads to saving them in Your device's internal memory. If you want to learn more read our "
   },
   "cart": {
     "deleteCartItemConfirmation": "Are you sure you want to delete ticket from cart?",

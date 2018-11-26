@@ -5,6 +5,7 @@ import JssProvider from 'react-jss/lib/JssProvider';
 import { MuiThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import NProgressBar from '@material-ui/docs/NProgressBar';
+import CookiesConsent from 'components/CookiesConsent';
 import DownloadAppBanner from 'components/DownloadAppBanner';
 import NProgress from 'nprogress';
 import Router from 'next/router';
@@ -88,6 +89,7 @@ class MyApp extends App {
                 {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
                 <Component pageContext={this.pageContext} {...pageProps} />
+                <CookiesConsent userAgent={userAgent} />
                 <DownloadAppBanner userAgent={userAgent} />
               </MuiPickersUtilsProvider>
             </MuiThemeProvider>
