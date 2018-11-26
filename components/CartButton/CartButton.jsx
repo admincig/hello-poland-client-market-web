@@ -9,7 +9,7 @@ import IconButton from '@material-ui/core/IconButton';
 const CartButton = ({ ticketsQuantity, ...props }) => (
   <IconButton component="a" disabled={ticketsQuantity === 0} {...props}>
     <Badge badgeContent={ticketsQuantity} color="primary">
-      <ShoppingCart />
+      <ShoppingCart color="secondary" />
     </Badge>
   </IconButton>
 );

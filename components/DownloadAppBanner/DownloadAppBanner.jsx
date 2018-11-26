@@ -16,14 +16,15 @@ const { mobileAppLinks = consoleError('no mobileAppLinks property in app config'
 
 const styles = theme => ({
   root: {
+    backgroundColor: theme.palette.background.default,
+    boxShadow: theme.shadows[15],
+    display: 'flex',
+    justifyContent: 'center',
+    padding: 8,
     position: 'fixed',
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: theme.palette.background.default,
-    padding: 8,
-    boxShadow: theme.shadows[15],
-    display: 'flex',
   },
   content: {
     display: 'flex',
@@ -31,7 +32,7 @@ const styles = theme => ({
     justifyContent: 'center',
   },
   logo: {
-    backgroundImage: 'url(/static/images/logo.png)',
+    backgroundImage: 'url(/static/images/logo-128.png)',
     backgroundPosition: 'center',
     backgroundSize: 'cover',
     width: 72,
