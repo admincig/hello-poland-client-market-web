@@ -103,7 +103,7 @@ const Footer = ({
       </Grid>
       <Grid container direction="column" item sm={6} md={4}>
         <div className={classNames(classes.addressContainer, classes.infoContainer)}>
-          <img src="/static/images/logo64.png" alt="Logo Hello! Poland" height={64} width={64} />
+          <img src="/static/images/logo-128.png" alt="Logo Hello! Poland" height={64} width={64} />
           <div>
             <Typography align="right" className={classes.addressTypography}>
               Hello Poland Sp. z.o.o

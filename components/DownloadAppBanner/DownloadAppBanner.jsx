@@ -32,11 +32,11 @@ const styles = theme => ({
     justifyContent: 'center',
   },
   logo: {
-    backgroundImage: 'url(/static/images/logo64.png)',
+    backgroundImage: 'url(/static/images/logo-128.png)',
     backgroundPosition: 'center',
     backgroundSize: 'cover',
-    width: 64,
-    height: 64,
+    width: 72,
+    height: 72,
     marginRight: 8,
   },
   closeButton: {

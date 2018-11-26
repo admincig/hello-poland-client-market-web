@@ -38,7 +38,7 @@ const styles = theme => ({
     },
   },
   homeButton: {
-    backgroundImage: 'url(/static/images/logo64.png)',
+    backgroundImage: 'url(/static/images/logo-128.png)',
     backgroundSize: 'contain',
     width: 48,
     height: 48,
