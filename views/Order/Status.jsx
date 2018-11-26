@@ -98,7 +98,7 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = {
-  clearCart: cartActions.clearSightEntries,
+  clearCart: cartActions.clear,
   clearPaymentStatus: paymentStatusActions.clearPaymentStatus,
   clearOrder: orderActions.clearOrder,
 };

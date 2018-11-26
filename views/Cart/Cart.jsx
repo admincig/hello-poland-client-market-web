@@ -45,7 +45,7 @@ class Cart extends Component {
   openDeleteDialog = (ticketToDelete) => {
     this.setState({
       openDeleteDialog: true,
-      cartItemIdToDelete: ticketToDelete.cartItemId,
+      cartItemIdToDelete: ticketToDelete.itemId,
     });
   };
 
@@ -59,7 +59,9 @@ class Cart extends Component {
   handleDeleteAccept = () => {
     const { cartItemIdToDelete } = this.state;
     const { deleteCartItem } = this.props;
+
     deleteCartItem(cartItemIdToDelete);
+
     this.closeDeleteDialog();
   };
 
@@ -67,11 +69,9 @@ class Cart extends Component {
     const { sightEvents, tickets } = this.props;
     const eventsIdsInCart = tickets.map(({ id }) => id);
 
-    const suggestedEvents = sightEvents.filter(
+    return sightEvents.filter(
       event => !eventsIdsInCart.some(id => event.id === id),
     );
-
-    return suggestedEvents;
   };
 
   render() {
@@ -173,13 +173,13 @@ Cart.defaultProps = {};
 
 
 const mapStateToProps = state => ({
-  tickets: cartSelectors.getSightEntriesAsTickets(state),
+  tickets: cartSelectors.getItems(state),
   totalPrice: cartSelectors.getTotalPrice(state),
   sightEvents: sightEventsSelectors.getSightEvents(state),
 });
 
 const mapDispatchToProps = {
-  deleteCartItem: cartActions.cartItemDelete,
+  deleteCartItem: cartActions.removeItem,
 };
 
 export default compose(

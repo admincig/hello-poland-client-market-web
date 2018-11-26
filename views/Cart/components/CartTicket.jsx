@@ -62,7 +62,8 @@ const styles = theme => ({
 const CartTicket = ({
   classes, className, ticket, onDelete, image, ...props
 }) => {
-  const { name, city, entries } = ticket;
+  const { name, location, entries } = ticket;
+  const { city } = location;
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
@@ -108,7 +109,7 @@ CartTicket.propTypes = {
   onDelete: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     name: PropTypes.string.isRequired,
-    city: PropTypes.string.isRequired,
+    location: PropTypes.shape({}).isRequired,
     entries: PropTypes.arrayOf(PropTypes.object).isRequired,
   }).isRequired,
 };

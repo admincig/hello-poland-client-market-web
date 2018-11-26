@@ -168,7 +168,7 @@ Order.defaultProps = {
 
 
 const mapStateToProps = state => ({
-  entries: cartSelectors.getTicketEntries(state),
+  entries: cartSelectors.getEntries(state),
   isAuthenticated: profileSelectors.isAuthenticated(state),
   orderError: orderSelectors.getError(state),
   profile: profileSelectors.getProfile(state),
