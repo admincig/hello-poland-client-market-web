@@ -139,10 +139,10 @@ const Footer = ({
             ))
           }
         </ul>
-        <p className={classNames(classes.addressTypography, classes.copyright)}>
+        <Typography className={classNames(classes.addressTypography, classes.copyright)}>
           &copy;
           {` ${(new Date()).getFullYear()} ${t('copyright')}`}
-        </p>
+        </Typography>
       </Grid>
     </Grid>
   </Grid>
