@@ -72,7 +72,7 @@ class CookiesConsent extends Component {
             { t('cookiesConsent:description') }
             <Link href="/about/privacy-policy" as="/about/privacy-policy" passHref prefetch>
               <Typography className={classes.link} component="a">
-                {t('common:privacyPol')}
+                {t('common:privacyPolicies')}
                 .
               </Typography>
             </Link>

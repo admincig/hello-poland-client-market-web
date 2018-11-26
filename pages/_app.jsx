@@ -89,7 +89,7 @@ class MyApp extends App {
                 {/* Pass pageContext to the _document through the renderPage enhancer
                   to render collected styles on server side. */}
                 <Component pageContext={this.pageContext} {...pageProps} />
-                <CookiesConsent userAgent={userAgent} />
+                <CookiesConsent />
                 <DownloadAppBanner userAgent={userAgent} />
               </MuiPickersUtilsProvider>
             </MuiThemeProvider>
