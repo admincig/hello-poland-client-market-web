@@ -60,9 +60,10 @@ const styles = theme => ({
 });
 
 const CartTicket = ({
-  classes, className, ticket, onDelete, image, ...props
+  classes, className, ticket, onDelete, onEdit, image, ...props
 }) => {
-  const { name, city, entries } = ticket;
+  const { name, location, entries } = ticket;
+  const { city } = location;
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
@@ -89,7 +90,7 @@ const CartTicket = ({
           </div>
         </CardContent>
         <div className={classes.actions}>
-          <IconButton disabled>
+          <IconButton onClick={onEdit}>
             <Edit />
           </IconButton>
           <IconButton onClick={onDelete}>
@@ -106,9 +107,10 @@ CartTicket.propTypes = {
   className: PropTypes.string,
   image: PropTypes.string,
   onDelete: PropTypes.func.isRequired,
+  onEdit: PropTypes.func.isRequired,
   ticket: PropTypes.shape({
     name: PropTypes.string.isRequired,
-    city: PropTypes.string.isRequired,
+    location: PropTypes.shape({}).isRequired,
     entries: PropTypes.arrayOf(PropTypes.object).isRequired,
   }).isRequired,
 };

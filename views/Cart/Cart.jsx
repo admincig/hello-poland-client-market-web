@@ -18,6 +18,7 @@ import translate from 'react-i18next/dist/commonjs/translate';
 import _find from 'lodash/find';
 import CartTicket from './components/CartTicket';
 import DeleteTicketDialog from './components/DeleteTicketDialog';
+import TicketModal from '../../components/TicketModal/TicketModal';
 
 const styles = {
   cardsContainer: {
@@ -38,14 +39,16 @@ const styles = {
 
 class Cart extends Component {
   state = {
+    cartItemId: null,
     openDeleteDialog: false,
     cartItemIdToDelete: null,
+    selectedEventId: null,
   };
 
   openDeleteDialog = (ticketToDelete) => {
     this.setState({
       openDeleteDialog: true,
-      cartItemIdToDelete: ticketToDelete.cartItemId,
+      cartItemIdToDelete: ticketToDelete.itemId,
     });
   };
 
@@ -59,19 +62,37 @@ class Cart extends Component {
   handleDeleteAccept = () => {
     const { cartItemIdToDelete } = this.state;
     const { deleteCartItem } = this.props;
+
     deleteCartItem(cartItemIdToDelete);
+
     this.closeDeleteDialog();
+  };
+
+  handleTicketModalOpen = (eventId, cartItemId) => {
+    this.setState({
+      cartItemId,
+      selectedEventId: eventId,
+    });
+  };
+
+  handleTicketModalClose = () => {
+    this.setState({
+      cartItemId: null,
+      selectedEventId: null,
+    });
+  };
+
+  handleTicketModalSubmit = () => {
+    this.handleTicketModalClose();
   };
 
   getSuggestedEvents = () => {
     const { sightEvents, tickets } = this.props;
     const eventsIdsInCart = tickets.map(({ id }) => id);
 
-    const suggestedEvents = sightEvents.filter(
+    return sightEvents.filter(
       event => !eventsIdsInCart.some(id => event.id === id),
     );
-
-    return suggestedEvents;
   };
 
   render() {
@@ -81,7 +102,7 @@ class Cart extends Component {
 
     const suggestedEvents = this.getSuggestedEvents();
 
-    const { openDeleteDialog } = this.state;
+    const { cartItemId, openDeleteDialog, selectedEventId } = this.state;
 
     return (
       <Layout>
@@ -120,6 +141,11 @@ class Cart extends Component {
                           event.preventDefault();
                           this.openDeleteDialog(ticket);
                         }}
+                        onEdit={(event) => {
+                          event.stopPropagation();
+                          event.preventDefault();
+                          this.handleTicketModalOpen(ticket.id, ticket.itemId);
+                        }}
                         component="a"
                       />
                     </Link>
@@ -155,6 +181,17 @@ class Cart extends Component {
           onAccept={this.handleDeleteAccept}
           onCancel={this.closeDeleteDialog}
         />
+        {selectedEventId && cartItemId
+        && (
+          <TicketModal
+            cartItemId={cartItemId}
+            open
+            onClose={this.handleTicketModalClose}
+            sightEventId={selectedEventId}
+            onSubmit={this.handleTicketModalSubmit}
+          />
+        )
+        }
       </Layout>
     );
   }
@@ -173,13 +210,13 @@ Cart.defaultProps = {};
 
 
 const mapStateToProps = state => ({
-  tickets: cartSelectors.getSightEntriesAsTickets(state),
+  tickets: cartSelectors.getItems(state),
   totalPrice: cartSelectors.getTotalPrice(state),
   sightEvents: sightEventsSelectors.getSightEvents(state),
 });
 
 const mapDispatchToProps = {
-  deleteCartItem: cartActions.cartItemDelete,
+  deleteCartItem: cartActions.removeItem,
 };
 
 export default compose(
