@@ -90,13 +90,14 @@ const TITLES = {
 };
 
 const TicketModal = ({
-  classes, onSubmit, onClose, sightEventId, t, tReady, ...props
+  cartItemId, classes, onSubmit, onClose, sightEventId, t, tReady, ...props
 }) => (
   <Dialog
     PaperProps={{ className: classes.paper }}
     {...props}
   >
     <TicketModalStoreConnector
+      cartItemId={cartItemId}
       open
       onSubmit={onSubmit}
       sightEventId={sightEventId}
@@ -255,6 +256,7 @@ const TicketModal = ({
 );
 
 TicketModal.propTypes = {
+  cartItemId: PropTypes.number,
   classes: PropTypes.shape({}).isRequired,
   onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
@@ -262,6 +264,7 @@ TicketModal.propTypes = {
 };
 
 TicketModal.defaultProps = {
+  cartItemId: null,
   onSubmit: null,
 };
 

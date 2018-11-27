@@ -23,7 +23,7 @@ CartButton.defaultProps = {
 };
 
 const mapStateToProps = state => ({
-  ticketsQuantity: cartSelectors.getTicketsQuantity(state),
+  ticketsQuantity: cartSelectors.getTotalItems(state),
 });
 
 export default connect(mapStateToProps, {})(CartButton);

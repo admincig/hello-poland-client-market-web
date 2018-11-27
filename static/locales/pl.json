@@ -45,6 +45,7 @@
     "noTicketsBought": "Brak kupionych biletów",
     "openMenu": "Otwórz menu",
     "openingHours": "Godziny otwarcia",
+    "openPdf": "Otwórz PDF",
     "order": "Zamówienie",
     "pack": "Stwórz swój pakiet",
     "phoneNumber": "Numer telefonu",
@@ -72,6 +73,10 @@
   "appBanner": {
     "title": "Aplikacja Hello! Poland",
     "description": "Kupuj taniej, zwiedzaj łatwiej!"
+  },
+  "cookiesConsent": {
+    "title": "Polityka Cookies",
+    "description": "Na stronach platformy Hello! Poland wykorzystywane są pliki cookies (tzw. ciasteczka) i inne technologie, m.in. w celach statystycznych i reklamowych, które mogą być łączone z Twoimi danymi osobowymi. Korzystając z naszych stron bez zmiany ustawień przeglądarki będą one zapisane w pamięci urządzenia. Aby dowiedzieć się więcej przeczytaj "
   },
   "cart": {
     "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",
