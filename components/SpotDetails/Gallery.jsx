@@ -12,23 +12,20 @@ const styles = theme => ({
     justifyContent: 'center',
   },
   image: {
-    flex: '0 0 100%',
-    maxWidth: 850,
-    marginBottom: 8,
+    flex: '1 1 100%',
+    [theme.breakpoints.up('md')]: {
+      flexBasis: '320px',
+    },
   },
   ad: {
-    flex: '0 1 314px',
-    backgroundColor: '#d8d8d8',
-    marginLeft: 'auto',
+    backgroundImage: 'url(/static/images/hello-poland.gif)',
+    flex: '0 0 314px',
     height: 400,
-    [theme.breakpoints.down('sm')]: {
-      height: 200,
-      flex: '1 1 100%',
-      order: -1,
-      marginBottom: 8,
-    },
-    [theme.breakpoints.down('xs')]: {
-      height: 100,
+    order: -1,
+    marginBottom: 8,
+    [theme.breakpoints.up('md')]: {
+      marginLeft: theme.spacing.unit * 2,
+      order: 'initial',
     },
   },
 });

@@ -34,15 +34,6 @@ const styles = ({
     display: 'flex',
     flexWrap: 'wrap',
   },
-  adsContainer: {
-    paddingTop: 16,
-  },
-  adSmall: {
-    backgroundColor: '#d8d8d8',
-    height: 72,
-    width: 250,
-    marginTop: 16,
-  },
   mapContainer: {
     marginTop: 32,
     marginRight: 32,
@@ -71,10 +62,6 @@ const SpotDetails = ({
       <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
         <Map className={classes.mapContainer} location={location} />
-        <div className={classes.adsContainer}>
-          <div className={classes.adSmall} />
-          <div className={classes.adSmall} />
-        </div>
       </div>
       <OpeningHours data={openingHours} />
     </div>
