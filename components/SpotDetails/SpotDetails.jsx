@@ -11,7 +11,7 @@ import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
 import Map from './Map';
 
-const styles = ({
+const styles = theme => ({
   header: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -35,9 +35,10 @@ const styles = ({
     flexWrap: 'wrap',
   },
   mapContainer: {
-    marginTop: 32,
-    marginRight: 32,
-    marginLeft: 'auto',
+    margin: [[32, 'auto', 0, 'auto']],
+    [theme.breakpoints.up('sm')]: {
+      marginRight: 0,
+    },
   },
 });
 

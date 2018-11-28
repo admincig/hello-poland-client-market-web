@@ -13,12 +13,12 @@ const styles = theme => ({
     justifyContent: 'center',
   },
   image: {
+    flex: '1 1 100%',
     [theme.breakpoints.up('md')]: {
-      flex: '1 1',
+      flex: '1',
     },
   },
   ad: {
-    objectFit: 'contain',
     order: -1,
     marginBottom: 8,
     [theme.breakpoints.up('md')]: {
@@ -68,7 +68,7 @@ class Gallery extends Component {
             alt={name}
             title={name}
           />
-          <img src="/static/images/hello-poland.gif" className={classes.ad} alt="Recommended atractions banner" />
+          <img src="/static/images/hello-poland.gif" className={classes.ad} alt="" />
         </div>
         {showThumbnails
           && (
