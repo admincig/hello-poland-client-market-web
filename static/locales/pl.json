@@ -1,5 +1,6 @@
 {
   "common": {
+    "about": "Informacje",
     "accept": "Akceptuję",
     "addToCart": "Dodaj do koszyka",
     "and": "oraz",
@@ -10,6 +11,7 @@
     "cart": "Koszyk",
     "city": "Miasto",
     "closed": "Nieczynne",
+    "contact": "Kontakt",
     "country": "Kraj",
     "copyright": "Wszelkie prawa zastrzeżone",
     "days": {

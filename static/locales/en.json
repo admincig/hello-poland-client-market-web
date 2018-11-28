@@ -1,5 +1,6 @@
 {
   "common": {
+    "about": "About",
     "accept": "I accept",
     "addToCart": "Add to cart",
     "and": "and",
@@ -10,6 +11,7 @@
     "cart": "Cart",
     "city": "City",
     "closed": "Closed",
+    "contact": "Kontakt",
     "country": "Country",
     "copyright": "All rights reserved",
     "days": {
