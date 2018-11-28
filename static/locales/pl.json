@@ -71,6 +71,8 @@
     "yes": "Tak"
   },
   "appBanner": {
+    "appStoreDownload": "Pobierz z App Store",
+    "googlePlayDownload": "pobierz z Google Play",
     "title": "Aplikacja Hello! Poland",
     "description": "Kupuj taniej, zwiedzaj łatwiej!"
   },

@@ -71,6 +71,8 @@
     "yes": "Yes"
   },
   "appBanner": {
+    "appStoreDownload": "Download on the App Store",
+    "googlePlayDownload": "Get it on Google Play",
     "title": "Hello! Poland app",
     "description": "Buy cheaper, explore easier!"
   },
