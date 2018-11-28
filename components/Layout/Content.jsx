@@ -8,7 +8,7 @@ import ActionBar from './ActionBar';
 const styles = theme => ({
   root: {
     width: '100%',
-    padding: [[theme.spacing.unit * 9, theme.spacing.unit, theme.spacing.unit]],
+    padding: [[theme.spacing.unit * 9, theme.spacing.unit, theme.spacing.unit * 2]],
     margin: '0 auto',
     maxWidth: 1200,
   },

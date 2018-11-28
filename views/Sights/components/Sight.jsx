@@ -57,26 +57,33 @@ class Sight extends Component {
       return (
         <React.Fragment>
           <SpotDetails data={data} descriptionTitle="sightDescription" />
-          <SectionTitle>
-            {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
-            <a name="events" id="events">{t('sightEvents')}</a>
-          </SectionTitle>
-          <Grid container spacing={24}>
-            {data.sightEvents && data.sightEvents.map((event) => {
-              const slug = createSlug(event.name, event.id);
-              return (
-                <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
-                  <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} key={event.id} passHref prefetch>
-                    <EventCard
-                      component="a"
-                      data={event}
-                      showBuyButton
-                    />
-                  </Link>
+          { data.sightEvents && data.sightEvents.length > 0
+            ? (
+              <Grid container spacing={24}>
+                <Grid item xs={12}>
+                  <SectionTitle>
+                    {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
+                    <a name="events" id="events">{t('sightEvents')}</a>
+                  </SectionTitle>
                 </Grid>
-              );
-            })}
-          </Grid>
+                {data.sightEvents.map((event) => {
+                  const slug = createSlug(event.name, event.id);
+                  return (
+                    <Grid item lg={4} md={4} sm={4} xs={12} key={event.id}>
+                      <Link href={`/sight-events?slug=${slug}`} as={`/sight-events/${slug}`} key={event.id} passHref prefetch>
+                        <EventCard
+                          component="a"
+                          data={event}
+                          showBuyButton
+                        />
+                      </Link>
+                    </Grid>
+                  );
+                })}
+              </Grid>
+            )
+            : null
+          }
         </React.Fragment>
       );
     }
