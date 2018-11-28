@@ -33,28 +33,23 @@ const About = ({ classes, t }) => (
       </Grid>
       <Grid item xs={12}>
         <Typography variant="headline" className={classes.headline}>
-          Funkcjonalności platformy Hello! Poland zostały zaprojektowane tak, aby móc realizować przeróżne potrzeby korzystając wyłącznie z jednej aplikacji.
+          {t('about:headline')}
         </Typography>
       </Grid>
       <Grid item xs={12} sm={6}>
-        <Typography className={classes.description}>
-          To wszystko proponujemy dla wygody naszych Użytkowników, oszczędności ich czasu i optymalizacji kosztów.
-        </Typography>
-        <Typography className={classes.description}>
-          Wiemy, że będąc w obcym miejscu, nikt nie jest bardziej pomocny niż lokalny przewodnik. Nasza platforma jest takim właśnie przewodnikiem, który pomoże w każdej czynności związanej z pobytem – służy informacją, pomoże kupić bilet, zaprowadzi pod wybrany adres. A do tego zrobi to w wybranym języku, natychmiastowo i w przyjazny sposób.
-        </Typography>
+        {[0, 1].map(index => (
+          <Typography className={classes.description}>
+            {t(`about:paragraphs.${index}`)}
+          </Typography>
+        ))}
       </Grid>
       <Grid item xs={12} sm={6}>
         <ul className={classes.featureList}>
-          <li className={classes.featureListItem}><Typography>Rezerwacja i sprzedaż biletów online</Typography></li>
-          <li className={classes.featureListItem}><Typography>Rezerwacja i sprzedaż noclegów</Typography></li>
-          <li className={classes.featureListItem}><Typography>Rezerwacja stolika w restauracji i zamówienie dania z wyprzedzeniem</Typography></li>
-          <li className={classes.featureListItem}><Typography>Interaktywna informacja turystyczna</Typography></li>
-          <li className={classes.featureListItem}><Typography>Rezerwacja i zarządzanie wynajmem samochodów elektrycznych</Typography></li>
-          <li className={classes.featureListItem}><Typography>Tworzenie indywidualnych spacerowników</Typography></li>
-          <li className={classes.featureListItem}><Typography>Przewodnik do pobrania offline</Typography></li>
-          <li className={classes.featureListItem}><Typography>System ratingowy</Typography></li>
-          <li className={classes.featureListItem}><Typography>Kalendarium</Typography></li>
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(index => (
+            <li className={classes.featureListItem}>
+              <Typography>{t(`about:listItems.${index}`)}</Typography>
+            </li>
+          ))}
         </ul>
       </Grid>
       <Grid item xs={12}>

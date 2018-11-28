@@ -72,6 +72,24 @@
     "wholeDay": "Cały dzień",
     "yes": "Tak"
   },
+  "about": {
+    "headline": "Funkcjonalności platformy Hello! Poland zostały zaprojektowane tak, aby móc realizować przeróżne potrzeby korzystając wyłącznie z jednej aplikacji.",
+    "paragraphs": [
+      "To wszystko proponujemy dla wygody naszych Użytkowników, oszczędności ich czasu i optymalizacji kosztów.",
+      "Wiemy, że będąc w obcym miejscu, nikt nie jest bardziej pomocny niż lokalny przewodnik. Nasza platforma jest takim właśnie przewodnikiem, który pomoże w każdej czynności związanej z pobytem – służy informacją, pomoże kupić bilet, zaprowadzi pod wybrany adres. A do tego zrobi to w wybranym języku, natychmiastowo i w przyjazny sposób."
+    ],
+    "listItems": [
+      "Rezerwacja i sprzedaż biletów online",
+      "Rezerwacja i sprzedaż noclegów",
+      "Rezerwacja stolika w restauracji i zamówienie dania z wyprzedzeniem",
+      "Interaktywna informacja turystyczna",
+      "Rezerwacja i zarządzanie wynajmem samochodów elektrycznych",
+      "Tworzenie indywidualnych spacerowników",
+      "Przewodnik do pobrania offline",
+      "System ratingowy",
+      "Kalendarium"
+    ]
+  },
   "appBanner": {
     "title": "Aplikacja Hello! Poland",
     "description": "Kupuj taniej, zwiedzaj łatwiej!"
