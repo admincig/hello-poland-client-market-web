@@ -9,18 +9,16 @@ const styles = theme => ({
   imageContainer: {
     display: 'flex',
     flexWrap: 'wrap',
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
   image: {
-    flex: '1 1 100%',
     [theme.breakpoints.up('md')]: {
-      flexBasis: '320px',
+      flex: '1 1',
     },
   },
   ad: {
-    backgroundImage: 'url(/static/images/hello-poland.gif)',
-    flex: '0 0 314px',
-    height: 400,
+    objectFit: 'contain',
     order: -1,
     marginBottom: 8,
     [theme.breakpoints.up('md')]: {
@@ -70,7 +68,7 @@ class Gallery extends Component {
             alt={name}
             title={name}
           />
-          <div className={classes.ad} />
+          <img src="/static/images/hello-poland.gif" className={classes.ad} alt="Recommended atractions banner" />
         </div>
         {showThumbnails
           && (
