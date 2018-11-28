@@ -70,6 +70,15 @@
     "wholeDay": "Whole day",
     "yes": "Yes"
   },
+  "aboutPrivacy": {
+    "listItems": [
+      "Właścicielem Serwisu www.hello-poland.pl jest Hello Poland Sp. z o.o. z siedzibą przy ul. Św. Mikołaja 19, 50-128 Wrocław, zarejestrowana przez Sąd Rejonowy dla Wrocławia – Fabrycznej we Wrocławiu, VI Wydział Gospodarczy KRS pod numerem 0000686920, posiadająca NIP: 8971842378.",
+      "Serwis www.hello-poland.com.pl korzysta z plików cookies. Pliki cookies (tzw. ciasteczka) to dane informatyczne, w szczególności pliki tekstowe, wysyłane przez serwis internetowy i zapisywane na urządzeniu końcowym Użytkownika Serwisu. Pliki cookies umożliwiają m.in. zidentyfikować rodzaj urządzenia Użytkownika Serwisu i dostosowywać wyświetlenie witryny do indywidualnych preferencji. Zawierają one najczęściej nazwę strony internetowej, czas przechowywania na urządzeniu końcowym oraz własny identyfikator.",
+      "Serwis używa wyłącznie plików cookies sesyjnych. Pliki cookies sesyjne mają charakter tymczasowy, istnieją tylko do momentu zamknięcia strony internetowej lub sesji przeglądarki. Służą one zapewnieniu prawidłowego funkcjonowania witryny tj.: – dostosowaniu zawartości stron internetowych Serwisu do preferencji Użytkownika Serwisu oraz optymalizacji korzystania ze stron internetowych; w szczególności pliki te pozwalają rozpoznać urządzenie Użytkownika Serwisu i odpowiednio wyświetlić stronę internetową, dostosowaną do jego indywidualnych potrzeb; – tworzeniu statystyk, które pomagają zrozumieć, w jaki sposób Użytkownicy Serwisu korzystają ze strony internetowej, co umożliwia ulepszanie jej struktury i zawartości.",
+      "Każdy Użytkownik Serwisu może samodzielnie określić warunki zarządzania plikami cookies. W większości przypadków przeglądarki internetowe domyślnie dopuszczają przechowywanie plików cookies w urządzeniu końcowym. Jeżeli Użytkownik Serwisu nie wyraża na to zgody, powinien w tym celu skorzystać z opcji wyłączenia pobierania i przechowywania plików typu cookies w przeglądarce internetowej. Niedokonanie przedmiotowych zmian w ustawieniach przeglądarki internetowej jest jednoznaczne z wyrażeniem zgody na korzystanie przez Serwis z plików cookies.",
+      "Ograniczenie lub całkowite zablokowanie plików cookies może wiązać się z utrudnieniami lub brakiem działania niektórych funkcji Serwisu."
+    ]
+  },
   "appBanner": {
     "title": "Hello! Poland app",
     "description": "Buy cheaper, explore easier!"
