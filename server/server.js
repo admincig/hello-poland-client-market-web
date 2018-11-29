@@ -29,10 +29,17 @@ app
 
     // Serve root static files
     const rootStaticFiles = [
-      { location: '/static/favicon.ico', path: '/favicon.ico' },
+      {
+        options: {
+          root: `${__dirname}/../static`,
+        },
+        path: '/favicon.ico',
+      },
     ];
 
-    rootStaticFiles.forEach(({ location, path }) => server.use(path, express.static(location)));
+    rootStaticFiles.forEach(({ options, path }) => server.use(path, (req, res) => {
+      res.status(200).sendFile(path, options);
+    }));
 
     // Page routing
     routes.forEach(({ page, path }) => {
