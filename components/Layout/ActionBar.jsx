@@ -55,6 +55,7 @@ const ActionBar = ({ classes, t, lng }) => {
   const androidURL = (mobileAppLinks || {}).googlePlay;
   const iosURL = (mobileAppLinks || {}).appleStore;
 
+  console.log(lng);
   return (
     <Grid container alignItems="center" justify="space-between">
       <Grid item className={classes.listContainer}>
@@ -81,7 +82,11 @@ const ActionBar = ({ classes, t, lng }) => {
       {(androidURL || iosURL)
         && (
           <Grid container alignItems="center" item className={classes.appButtonsConatainer}>
-            {androidURL && <GooglePlay url={androidURL} t={t} lng={lng} />}
+            {androidURL
+              && (
+                <GooglePlay url={androidURL} t={t} lng={lng.substring(0, 2).toLowerCase()} />
+              )
+            }
             {iosURL && <AppStore url={iosURL} t={t} />}
           </Grid>
         )
