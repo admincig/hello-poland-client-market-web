@@ -69,19 +69,19 @@ class DownloadAppBanner extends Component {
   render() {
     const { classes, t } = this.props;
     const { open } = this.state;
+    const storeURL = (mobileAppLinks || {})[this.iOS ? 'appleStore' : 'googlePlay'];
 
-    if (!open) {
+    if (!open || !storeURL) {
       return null;
     }
 
-    const storeUrl = (mobileAppLinks || {})[this.iOS ? 'appleStore' : 'googlePlay'];
     return (
       <div className={classes.root}>
         <div className={classes.logo} />
         <div className={classes.content}>
           <Typography variant="subheading">{t('appBanner:title')}</Typography>
           <Typography>{t('appBanner:description')}</Typography>
-          <Button color="primary" href={storeUrl}>{t('install')}</Button>
+          <Button color="primary" href={storeURL}>{t('install')}</Button>
         </div>
         <IconButton className={classes.closeButton} onClick={this.handleCloseButtonClick}>
           <Close />

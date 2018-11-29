@@ -11,7 +11,7 @@ import translate from 'react-i18next/dist/commonjs/translate';
 import Gallery from './Gallery';
 import Map from './Map';
 
-const styles = ({
+const styles = theme => ({
   header: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -34,19 +34,11 @@ const styles = ({
     display: 'flex',
     flexWrap: 'wrap',
   },
-  adsContainer: {
-    paddingTop: 16,
-  },
-  adSmall: {
-    backgroundColor: '#d8d8d8',
-    height: 72,
-    width: 250,
-    marginTop: 16,
-  },
   mapContainer: {
-    marginTop: 32,
-    marginRight: 32,
-    marginLeft: 'auto',
+    margin: [[32, 'auto', 0, 'auto']],
+    [theme.breakpoints.up('sm')]: {
+      marginRight: 0,
+    },
   },
 });
 
@@ -71,10 +63,6 @@ const SpotDetails = ({
       <div className={classes.contactContainer}>
         <Contacts location={location} email={email} phone={phone} />
         <Map className={classes.mapContainer} location={location} />
-        <div className={classes.adsContainer}>
-          <div className={classes.adSmall} />
-          <div className={classes.adSmall} />
-        </div>
       </div>
       <OpeningHours data={openingHours} />
     </div>

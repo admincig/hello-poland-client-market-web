@@ -4,7 +4,13 @@ import { compose } from 'redux';
 import classNames from 'classnames';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Button from '@material-ui/core/Button';
+import Grid from '@material-ui/core/Grid';
 import translate from 'react-i18next/dist/commonjs/translate';
+import { AppStore, GooglePlay } from 'components/StoreBanner';
+import consoleError from 'utils/consoleError';
+import config from 'config';
+
+const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config.public;
 
 const links = [
   { href: '/sight-events', label: 'buyTicket' },
@@ -14,10 +20,20 @@ const links = [
 ];
 
 const styles = theme => ({
+  appButtonsConatainer: {
+    display: 'none',
+    [theme.breakpoints.up('md')]: {
+      display: 'flex',
+      width: 'auto',
+    },
+  },
   list: {
     listStyleType: 'none',
     margin: [[theme.spacing.unit * 2, 0]],
     padding: 0,
+  },
+  listContainer: {
+    flexGrow: 1,
   },
   listItem: {
     padding: [[theme.spacing.unit / 2, 0]],
@@ -35,28 +51,54 @@ const styles = theme => ({
   },
 });
 
-const ActionBar = ({ classes, t }) => (
-  <ul className={classes.list}>
-    {links.map(({ href, label }, index) => (
-      <li key={label} className={classNames(classes.listItem, index === 0 && classes.firstItem)}>
-        <Button
-          className={classNames(classes.button)}
-          color={index === 0 ? 'primary' : 'default'}
-          component="a"
-          fullWidth
-          href={href}
-          variant="contained"
-        >
-          {t(`common:${label}`)}
-        </Button>
-      </li>
-    ))}
-  </ul>
-);
+const ActionBar = ({ classes, t, lng }) => {
+  const androidURL = (mobileAppLinks || {}).googlePlay;
+  const iosURL = (mobileAppLinks || {}).appleStore;
+
+  console.log(lng);
+  return (
+    <Grid container alignItems="center" justify="space-between">
+      <Grid item className={classes.listContainer}>
+        <ul className={classes.list}>
+          {links.map(({ href, label }, index) => (
+            <li
+              className={classNames(classes.listItem, index === 0 && classes.firstItem)}
+              key={label}
+            >
+              <Button
+                className={classNames(classes.button)}
+                color={index === 0 ? 'primary' : 'default'}
+                component="a"
+                fullWidth
+                href={href}
+                variant="contained"
+              >
+                {t(`common:${label}`)}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </Grid>
+      {(androidURL || iosURL)
+        && (
+          <Grid container alignItems="center" item className={classes.appButtonsConatainer}>
+            {androidURL
+              && (
+                <GooglePlay url={androidURL} t={t} lng={lng.substring(0, 2).toLowerCase()} />
+              )
+            }
+            {iosURL && <AppStore url={iosURL} t={t} />}
+          </Grid>
+        )
+      }
+    </Grid>
+  );
+};
 
 ActionBar.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   t: PropTypes.func.isRequired,
+  lng: PropTypes.string.isRequired,
 };
 
 
