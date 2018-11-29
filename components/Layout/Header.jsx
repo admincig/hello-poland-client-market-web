@@ -28,8 +28,6 @@ import Router from 'next/router';
 import classNames from 'classnames';
 import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
-import ShoppingCart from '@material-ui/core/SvgIcon/SvgIcon';
-
 
 const styles = theme => ({
   root: {
