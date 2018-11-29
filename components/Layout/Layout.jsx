@@ -4,11 +4,12 @@ import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Grid from '@material-ui/core/Grid';
 import Home from '@material-ui/icons/HomeOutlined';
+import ConfirmationNumber from '@material-ui/icons/ConfirmationNumberOutlined';
+import GroupAdd from '@material-ui/icons/GroupAddOutlined';
+import Help from '@material-ui/icons/HelpOutline';
 import LocalOffer from '@material-ui/icons/LocalOfferOutlined';
 import Place from '@material-ui/icons/PlaceOutlined';
 import WbIncandescent from '@material-ui/icons/WbIncandescentOutlined';
-import ConfirmationNumber from '@material-ui/icons/ConfirmationNumberOutlined';
-import GroupAdd from '@material-ui/icons/GroupAddOutlined';
 import { withRouter } from 'next/router';
 import Content from './Content';
 import Footer from './Footer';
@@ -37,6 +38,9 @@ const MENU_ITEMS = [
   },
   {
     label: 'pack', href: '/pack', Icon: GroupAdd, disabled: true,
+  },
+  {
+    label: 'about', href: '/about', Icon: Help,
   },
 ];
 
