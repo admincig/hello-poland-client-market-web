@@ -25,8 +25,8 @@ const Terms = ({ t, classes }) => (
   <Layout>
     <Grid container spacing={16}>
       <Grid item xs={12}>
-        <Typography variant="headline" className={classes.headline}>
-          {t('aboutTerms:headline')}
+        <Typography variant="display1" color="primary">
+          {t('aboutTerms:title')}
         </Typography>
         <Typography>
           {t('aboutTerms:disclaimer')}
