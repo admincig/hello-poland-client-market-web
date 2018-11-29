@@ -47,6 +47,7 @@ function parseP24Transaction({
         [`p24_name_${itemIndex}`]: cartItem.name,
         [`p24_description_${itemIndex}`]: cartItem.description,
         [`p24_quantity_${itemIndex}`]: cartItem.quantity,
+        [`p24_price_${itemIndex}`]: cartItem.price,
         [`p24_target_amount_${itemIndex}`]: cartItem.targetAmount,
         [`p24_target_pos_id_${itemIndex}`]: cartItem.targetPosId,
       };
