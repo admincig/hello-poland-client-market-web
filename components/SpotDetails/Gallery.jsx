@@ -9,26 +9,21 @@ const styles = theme => ({
   imageContainer: {
     display: 'flex',
     flexWrap: 'wrap',
+    alignItems: 'flex-start',
     justifyContent: 'center',
   },
   image: {
-    flex: '0 0 100%',
-    maxWidth: 850,
-    marginBottom: 8,
+    flex: '1 1 100%',
+    [theme.breakpoints.up('md')]: {
+      flex: '1',
+    },
   },
   ad: {
-    flex: '0 1 314px',
-    backgroundColor: '#d8d8d8',
-    marginLeft: 'auto',
-    height: 400,
-    [theme.breakpoints.down('sm')]: {
-      height: 200,
-      flex: '1 1 100%',
-      order: -1,
-      marginBottom: 8,
-    },
-    [theme.breakpoints.down('xs')]: {
-      height: 100,
+    order: -1,
+    marginBottom: 8,
+    [theme.breakpoints.up('md')]: {
+      marginLeft: theme.spacing.unit * 2,
+      order: 'initial',
     },
   },
 });
@@ -73,7 +68,7 @@ class Gallery extends Component {
             alt={name}
             title={name}
           />
-          <div className={classes.ad} />
+          <img src="/static/images/hello-poland.gif" className={classes.ad} alt="" />
         </div>
         {showThumbnails
           && (
