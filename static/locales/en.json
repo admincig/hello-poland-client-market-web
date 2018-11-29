@@ -98,6 +98,15 @@
         ]
       },
       {
+        "paragraphTitle": "Wymogi techniczne",
+        "listItems": [
+          "Wyposażeniem niezbędnym do wykorzystania Biletu wysłanego w formie e-mail jest:",
+          "z oprogramowaniem obsługującym pliki w formacie PDF,",
+          "drukarka komputerowa z czarnym tuszem oraz biały papier,",
+          "Koszt połączenia z siecią Internet w celu pobrania biletu w formie e-mail ponosi Kupujący, zgodnie z taryfą swojego operatora."
+        ]
+      },
+      {
         "paragraphTitle": "Zasady zakupu Biletów",
         "listItems": [
           "Zasady zakupu biletu za pomocą Serwisu można dokonać najpóźniej na 3 godzin przed rozpoczęciem wybranego Wydarzenia. Serwis umożliwia Kupującemu weryfikację oraz korygowanie treści składanego zamówienia poprzez wyświetlanie formularza zamówienia i jego zawartości oraz udostępnianie funkcjonalności umożliwiającej dokonywanie zmian przed złożeniem zamówienia.",
@@ -109,6 +118,15 @@
           "W sytuacji braku uzyskania przez HELLO POLAND potwierdzenia dostępności środków niezbędnych do zapłaty Ceny Transakcji od Operatora Płatności w czasie określonym w pkt. 2 lub w przypadku uzyskania informacji o braku dostępności środków niezbędnych do dokonania transakcji, HELLO POLAND poinformuje Kupującego, że transakcja nie może być zrealizowana. Transakcja nie dojdzie do skutku również wtedy kiedy HELLO POLAND uzyska informację o braku środków i jednocześnie nie poinformuje o tym fakcie Kupującego.",
           "W trakcie jednego zakupu Kupujący upoważniony jest do zakupu maksymalnej dostępnej w puli ilości Biletów. Jeżeli Kupujący ma zamiar zakupić większą ilość Biletów zobowiązany jest uprzednio skontaktować się z HELLO POLAND.",
           "Kupujący może zażądać wystawienia faktury VAT w trakcie realizowania transakcji Zakupu."
+        ]
+      },
+      {
+        "paragraphTitle": "Cena",
+        "listItems": [
+          "Kupno Biletu za pośrednictwem Serwisu wiąże się z zapłatą Ceny",
+          "Ceny są kwotami brutto, zawierającymi podatek VAT obliczony według obowiązujących przepisów.",
+          "Całkowita Cena, jaką Kupujący jest zobowiązany zapłacić chociażby w przypadku zakupu dwóch Biletów bądź różnych usług HELLO POLAND nazywana jest Ceną Łączną.",
+          "HELLO POLAND zastrzega, że przy zakupie każdego biletu za pośrednictwem Serwisu każdorazowo doliczana jest Opłata Internetowa."
         ]
       },
       {
@@ -131,9 +149,9 @@
       {
         "paragraphTitle": "Zasady reklamacji",
         "listItems": [
-          "Reklamacje dotyczące usługi, w tym z tytułu nieprawidłowego działania i nieprawidłowości w otrzymanych dokumentach należy zgłaszać HELLO POLAND za pośrednictwem poczty elektronicznej na adres wskazany na stronie internetowej <a href='www.hello-poland.pl'>www.hello-poland.pl</a>",
-          { 
-            "content": "Zgłoszenie reklamacji powinno zawierać: ",
+          "Reklamacje dotyczące usługi, w tym z tytułu nieprawidłowego działania i nieprawidłowości w otrzymanych dokumentach należy zgłaszać HELLO POLAND za pośrednictwem poczty elektronicznej na adres wskazany na stronie internetowej www.hello-poland.pl",
+          "Zgłoszenie reklamacji powinno zawierać: ",
+          {
             "subListItems": [
               "dane Kupującego, zgodne z danymi podanymi przy dokonywaniu transakcji zakupu biletu w Serwisie,",
               "datę dokonania transakcji zakupu biletu oraz ewentualnie numer identyfikatora transakcji, której dotyczy reklamacja,",
@@ -154,14 +172,14 @@
           "Użytkownik ma prawo wnieść skargę dotyczącą przetwarzania jego danych osobowych do Prezesa Urzędu Ochrony Danych Osobowych.",
           "Hello Poland, co do zasady nie udostępnia osobom trzecim Twoich danych osobowych, za wyjątkiem sytuacji, w których posiada ku temu podstawę prawną, w tym na żądanie podmiotów uprawnionych, lub kiedy jest to niezbędne do wykonania usług oferowanych przez niego, np. przedsiębiorcom zapewniającym hosting serwisów.",
           "Hello Poland przechowuje dane osobowe Użytkowników jedynie przez czas, jaki jest niezbędny dla zrealizowania celów, dla których dane zostały zebrane oraz pod warunkiem zachowania aktualności jednej z opisanych powyżej podstaw prawnych, bądź, gdy pojawiła się nowa podstawa, np. przepis prawa lub konieczność realizacji roszczeń w postępowaniu sądowym.",
-          " W celu zasięgnięcia wszelkich informacji w zakresie danych osobowych każdy użytkownik może skontaktować się z przedstawicielem Hello Poland pod adresem: <a href='mailto:biuro@hello-poland.pl'>biuro@hello-poland.pl</a>"
+          " W celu zasięgnięcia wszelkich informacji w zakresie danych osobowych każdy użytkownik może skontaktować się z przedstawicielem Hello Poland pod adresem: biuro@hello-poland.pl"
         ]
       },
       {
         "paragraphTitle": "Wykorzystanie wizerunku",
         "listItems": [
+          "Podczas wycieczek organizowanych przez Hello Poland może być tworzony materiał fotograficzny i fotograficzno-filmowy, służący do celów marketingu usług i produktów własnych Hello Poland. W celu uniknięcia wszelkich wątpliwości oświadczamy, że dokonując zakupu biletu na wydarzenie organizowane przez Hello Poland Sp. z o.o., Kupujący wyraża zgodę na przetwarzanie jego wizerunku na zdjęciach wykonanych podczas wydarzeń Hello Poland oraz jego publikacji w następujących celach:",
           {
-            "content": "Podczas wycieczek organizowanych przez Hello Poland może być tworzony materiał fotograficzny i fotograficzno-filmowy, służący do celów marketingu usług i produktów własnych Hello Poland. W celu uniknięcia wszelkich wątpliwości oświadczamy, że dokonując zakupu biletu na wydarzenie organizowane przez Hello Poland Sp. z o.o., Kupujący wyraża zgodę na przetwarzanie jego wizerunku na zdjęciach wykonanych podczas wydarzeń Hello Poland oraz jego publikacji w następujących celach:",
             "subListItems": [
               "umieszczenie na stronie www Hello Poland,",
               "umieszczenie na portalach społecznościowych Hello Poland,",
