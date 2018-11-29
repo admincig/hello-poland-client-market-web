@@ -29,7 +29,6 @@ import classNames from 'classnames';
 import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
 
-
 const styles = theme => ({
   root: {
     backgroundColor: '#4A596E',
@@ -215,8 +214,8 @@ class Header extends Component {
                   >
                     {picture
                       ? <Avatar src={picture} />
-                      : <AccountCircle style={{ fontSize: 36 }} />
-                  }
+                      : <AccountCircle color="secondary" style={{ fontSize: 36 }} />
+                    }
                   </IconButton>
                   <Menu
                     id="menu-appbar"

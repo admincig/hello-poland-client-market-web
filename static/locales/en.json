@@ -1,5 +1,6 @@
 {
   "common": {
+    "about": "About",
     "accept": "I accept",
     "addToCart": "Add to cart",
     "and": "and",
@@ -10,6 +11,7 @@
     "cart": "Cart",
     "city": "City",
     "closed": "Closed",
+    "contact": "Contact",
     "country": "Country",
     "copyright": "All rights reserved",
     "days": {
@@ -70,7 +72,27 @@
     "wholeDay": "Whole day",
     "yes": "Yes"
   },
+  "about": {
+    "headline": "Funkcjonalności platformy Hello! Poland zostały zaprojektowane tak, aby móc realizować przeróżne potrzeby korzystając wyłącznie z jednej aplikacji.",
+    "paragraphs": [
+      "To wszystko proponujemy dla wygody naszych Użytkowników, oszczędności ich czasu i optymalizacji kosztów.",
+      "Wiemy, że będąc w obcym miejscu, nikt nie jest bardziej pomocny niż lokalny przewodnik. Nasza platforma jest takim właśnie przewodnikiem, który pomoże w każdej czynności związanej z pobytem – służy informacją, pomoże kupić bilet, zaprowadzi pod wybrany adres. A do tego zrobi to w wybranym języku, natychmiastowo i w przyjazny sposób."
+    ],
+    "listItems": [
+      "Rezerwacja i sprzedaż biletów online",
+      "Rezerwacja i sprzedaż noclegów",
+      "Rezerwacja stolika w restauracji i zamówienie dania z wyprzedzeniem",
+      "Interaktywna informacja turystyczna",
+      "Rezerwacja i zarządzanie wynajmem samochodów elektrycznych",
+      "Tworzenie indywidualnych spacerowników",
+      "Przewodnik do pobrania offline",
+      "System ratingowy",
+      "Kalendarium"
+    ]
+  },
   "appBanner": {
+    "appStoreDownload": "Download on the App Store",
+    "googlePlayDownload": "Get it on Google Play",
     "title": "Hello! Poland app",
     "description": "Buy cheaper, explore easier!"
   },

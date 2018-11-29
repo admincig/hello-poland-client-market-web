@@ -20,9 +20,9 @@ const styles = theme => ({
     width: 256,
   },
   label: {
-    backgroundColor: 'rgba(255,255,255,0.6)',
     display: 'block',
     fontSize: theme.spacing.unit * 2,
+    fontWeight: 'normal',
     padding: theme.spacing.unit,
     textAlign: 'center',
     width: '100%',
