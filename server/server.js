@@ -24,11 +24,24 @@ app
 
     // Proxy API requests to resolve problem with CORS
     if (dev) {
-      proxyMiddleware.forEach((middleware) => {
-        server.use(middleware);
-      });
+      proxyMiddleware.forEach(middleware => server.use(middleware));
     }
 
+    // Serve root static files
+    const rootStaticFiles = [
+      {
+        options: {
+          root: `${__dirname}/../static`,
+        },
+        path: '/favicon.ico',
+      },
+    ];
+
+    rootStaticFiles.forEach(({ options, path }) => server.use(path, (req, res) => {
+      res.status(200).sendFile(path, options);
+    }));
+
+    // Page routing
     routes.forEach(({ page, path }) => {
       server.get(path, (req, res) => {
         app.render(req, res, page, { ...req.query, ...req.params });
