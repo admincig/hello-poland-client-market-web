@@ -48,7 +48,9 @@ class Status extends Component {
 
     const i18MessageKey = success ? 'success' : `errors.${orderError ? orderError.status : '500'}`;
     const authSpecificMessages = isAuthenticated ? 'auth' : 'nonAuth';
-    const message = t(`order:status.messages.${i18MessageKey}:${authSpecificMessages}`, { returnObjects: true });
+    const message = success
+      ? t(`order:status.messages.${i18MessageKey}:${authSpecificMessages}`, { returnObjects: true })
+      : t(`order:status.messages.${i18MessageKey}`, { returnObjects: true });
 
     const imageTitle = success ? t('success') : t('error');
 
