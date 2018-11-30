@@ -92,7 +92,7 @@ const OrderForm = ({
                         label={<Agreement required error={error} />}
                       />
                       <FormHelperText margin="dense">{agreedError}</FormHelperText>
-                      <Typography variant="caption" margin="dense">{t('common:p24disclaimer')}</Typography>
+                      <Typography variant="caption" margin="dense">{t('order:p24disclaimer')}</Typography>
                     </FormControl>
                   );
                 }}
@@ -101,7 +101,7 @@ const OrderForm = ({
           />
         </Grid>
         <Button variant="contained" color="primary" type="submit" disabled={isSubmitting} className={classes.submit}>
-          {t('common:pay')}
+          {t('order:pay')}
         </Button>
       </Form>
     )}
