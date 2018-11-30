@@ -102,10 +102,16 @@ class Order extends Component {
       entries: entries.map(({ id, date, quantity }) => ({ id, date, quantity })),
       details: formData,
     };
-
-    sendOrder({ data });
+    console.log(sendOrder);
+    sendOrder({ data }).then(this.onSuccess, this.onFailure);
   };
+  onSuccess = () => {
+    console.log('fajnie');
+  }
 
+  onFailure = () => {
+    console.log('nie fajnie')
+  }
   render() {
     const { classes, isAuthenticated, t } = this.props;
 
