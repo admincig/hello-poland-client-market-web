@@ -70,10 +70,10 @@ const OrderForm = ({
             component={<Field name="phone" label={t('phoneNumber')} type="tel" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="country" label={t('country')} component={TextField} {...commonProps} />}
+            component={<Field name="country" label={t('country')} required component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="city" label={t('city')} component={TextField} {...commonProps} />}
+            component={<Field name="city" label={t('city')} required component={TextField} {...commonProps} />}
           />
           <GridItem
             component={(
