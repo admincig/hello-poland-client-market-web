@@ -49,8 +49,8 @@
     "openingHours": "Godziny otwarcia",
     "openPdf": "Otwórz PDF",
     "order": "Zamówienie",
-    "pack": "Stwórz swój pakiet",
     "phoneNumber": "Numer telefonu",
+    "pack": "Stwórz swój pakiet",
     "platform": "platformy Hello! Poland",
     "privacyPolicy": "Polityka prywatności",
     "privacyPolicies": "Politykę prywatności",
@@ -103,7 +103,7 @@
     "title": "Regulamin sprzedaży usług Hello Poland",
     "disclaimer": "Przed dokonaniem jakiegokolwiek zakupu należy zapoznać się z niniejszym Regulaminem. Regulamin dostępny jest na stronie internetowej www.hello-poland.com.pl. Zakup usługi oznacza akceptację postanowień niniejszego Regulaminu.",
     "paragraphs": [
-      { 
+      {
         "paragraphTitle": "Definicje",
         "listItems": [
           "Regulamin – niniejszy dokument stanowiący regulamin sprzedaży usług w tym biletów wstępu za pośrednictwem sieci internetowej, określający zasady i warunki świadczenia usług.",
@@ -250,6 +250,9 @@
     "agreementValidation": "Pole jest wymagane",
     "loginEncouragement": "Nie trać czasu na wpisywanie danych - zaloguj się teraz!",
     "registrationEncouragement": "Kupując bilety jako niezalogowany użytkownik otrzymasz je e-mailem - nie zapiszą się w aplikacji!",
+    "insertData": "Wprowadź dane",
+    "pay": "Zapłać",
+    "p24disclaimer": "Płatność jest obsługiwana przez serwis Przelewy24 i w celu jej realizacji zostaniesz przeniesiony na bezpieczne strony operatora",
     "status": {
       "seeTickets": "Zobacz bilety",
       "returnToCart": "Wróć do koszyka",
@@ -264,10 +267,17 @@
             "Spróbuj ponownie za jakiś czas."
           ]
         },
-        "success": [
-          "Wszystko gotowe, baw się dobrze!",
-          "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
-        ]
+        "success": {
+          "savedTickets":[
+            "Wszystko gotowe, baw się dobrze!",
+            "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
+          ],
+          "emailTickets": [
+            "Wszystko gotowe, baw się dobrze!",
+            "Bilety zostały wyslane na adres e-mail podany w zamowieniu.",
+            "By wygodnie przechowywac bilety w aplikacji zaloguj się na swoje konto."
+          ]
+        }
       }
     }
   },

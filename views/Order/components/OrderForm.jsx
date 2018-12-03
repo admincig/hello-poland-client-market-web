@@ -12,6 +12,7 @@ import Grid from '@material-ui/core/Grid';
 import { TextField } from 'formik-material-ui';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Agreement from 'components/Agreement';
+import Typography from '@material-ui/core/Typography';
 
 const GridItem = ({ component }) => (
   <Grid item md={6} sm={6} xs={12}>
@@ -70,10 +71,10 @@ const OrderForm = ({
             component={<Field name="phone" label={t('phoneNumber')} type="tel" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="country" label={t('country')} component={TextField} {...commonProps} />}
+            component={<Field name="country" label={t('country')} required component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="city" label={t('city')} component={TextField} {...commonProps} />}
+            component={<Field name="city" label={t('city')} required component={TextField} {...commonProps} />}
           />
           <GridItem
             component={(
@@ -91,6 +92,7 @@ const OrderForm = ({
                         label={<Agreement required error={error} />}
                       />
                       <FormHelperText margin="dense">{agreedError}</FormHelperText>
+                      <Typography variant="caption" margin="dense">{t('order:p24disclaimer')}</Typography>
                     </FormControl>
                   );
                 }}
@@ -99,7 +101,7 @@ const OrderForm = ({
           />
         </Grid>
         <Button variant="contained" color="primary" type="submit" disabled={isSubmitting} className={classes.submit}>
-          {t('next')}
+          {t('order:pay')}
         </Button>
       </Form>
     )}

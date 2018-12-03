@@ -4,11 +4,10 @@ import withStyles from '@material-ui/core/styles/withStyles';
 import classNames from 'classnames';
 import ActionBar from './ActionBar';
 
-
 const styles = theme => ({
   root: {
     width: '100%',
-    padding: [[theme.spacing.unit * 9, theme.spacing.unit, theme.spacing.unit * 2]],
+    padding: [[theme.spacing.unit * 9, theme.spacing.unit, theme.spacing.unit * 4]],
     margin: '0 auto',
     maxWidth: 1200,
   },
