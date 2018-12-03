@@ -53,6 +53,8 @@ class Order extends Component {
 
     this.validationSchema = yupObject().shape({
       agreed: yupBoolean().oneOf([true], t('order:agreementValidation')).required(),
+      city: yupString().min(3).max(100).required(),
+      country: yupString().min(3).max(100).required(),
       firstName: yupString().min(3).max(100).required(),
       lastName: yupString().min(3).max(100).required(),
       email: yupString().email().required(),
