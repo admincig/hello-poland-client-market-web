@@ -17,7 +17,7 @@ const styles = {
   content: {
     display: 'block',
     margin: '16px auto',
-    maxWidth: 400,
+    maxWidth: 500,
     textAlign: 'center',
   },
   image: {
@@ -47,10 +47,13 @@ class Status extends Component {
     const success = paymentStatus === 'CONFIRMED';
 
     const i18MessageKey = success ? 'success' : `errors.${orderError ? orderError.status : '500'}`;
-    const authSpecificMessages = isAuthenticated ? 'auth' : 'nonAuth';
-    const message = success
-      ? t(`order:status.messages.${i18MessageKey}:${authSpecificMessages}`, { returnObjects: true })
-      : t(`order:status.messages.${i18MessageKey}`, { returnObjects: true });
+    let i18nMessage = `order:status.messages.${i18MessageKey}`;
+
+    if (success) {
+      i18nMessage += isAuthenticated ? ':savedTickets' : ':emailTickets';
+    }
+
+    const message = t(i18nMessage, { returnObjects: true });
 
     const imageTitle = success ? t('success') : t('error');
 
