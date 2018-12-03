@@ -103,7 +103,7 @@
     "title": "Regulamin sprzedaży usług Hello Poland",
     "disclaimer": "Przed dokonaniem jakiegokolwiek zakupu należy zapoznać się z niniejszym Regulaminem. Regulamin dostępny jest na stronie internetowej www.hello-poland.com.pl. Zakup usługi oznacza akceptację postanowień niniejszego Regulaminu.",
     "paragraphs": [
-      { 
+      {
         "paragraphTitle": "Definicje",
         "listItems": [
           "Regulamin – niniejszy dokument stanowiący regulamin sprzedaży usług w tym biletów wstępu za pośrednictwem sieci internetowej, określający zasady i warunki świadczenia usług.",
@@ -267,10 +267,17 @@
             "Spróbuj ponownie za jakiś czas."
           ]
         },
-        "success": [
-          "Wszystko gotowe, baw się dobrze!",
-          "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
-        ]
+        "success": {
+          "savedTickets":[
+            "Wszystko gotowe, baw się dobrze!",
+            "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
+          ],
+          "emailTickets": [
+            "Wszystko gotowe, baw się dobrze!",
+            "Bilety zostały wyslane na adres e-mail podany w zamowieniu.",
+            "By wygodnie przechowywac bilety w aplikacji zaloguj się na swoje konto."
+          ]
+        }
       }
     }
   },
