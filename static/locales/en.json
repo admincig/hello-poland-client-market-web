@@ -250,6 +250,9 @@
     "agreementValidation": "Required field",
     "loginEncouragement": "Don't waste your time typing information - log in now!",
     "registrationEncouragement": "Buying ticket without registering you will receive them by e-mail - they won't be saved in the app!",
+    "insertData": "Insert data",
+    "pay": "Pay",
+    "p24disclaimer": "Payment is processed by Przelewy24 and You will be redirected to safe operator services",
     "status": {
       "seeTickets": "See tickets",
       "returnToCart": "Return to cart",

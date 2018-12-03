@@ -111,7 +111,7 @@ class Order extends Component {
 
     return (
       <Layout HeaderProps={HeaderProps}>
-        <Typography variant="headline" color="primary">{t('order')}</Typography>
+        <Typography variant="headline" color="primary">{t('order:insertData')}</Typography>
         <NoSsr>
           {!isAuthenticated
             && (
