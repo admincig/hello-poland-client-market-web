@@ -27,4 +27,8 @@ module.exports = [
     page: '/about/privacy-policy',
     path: '/about/privacy-policy',
   },
+  {
+    page: '/about/terms-of-use',
+    path: '/about/terms-of-use',
+  },
 ];
