@@ -55,7 +55,6 @@ const ActionBar = ({ classes, t, lng }) => {
   const androidURL = (mobileAppLinks || {}).googlePlay;
   const iosURL = (mobileAppLinks || {}).appleStore;
 
-  console.log(lng);
   return (
     <Grid container alignItems="center" justify="space-between">
       <Grid item className={classes.listContainer}>
