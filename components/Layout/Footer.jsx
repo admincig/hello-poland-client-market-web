@@ -11,138 +11,92 @@ import translate from 'react-i18next/dist/commonjs/translate';
 const styles = theme => ({
   root: {
     backgroundColor: '#4A596E', // TODO: move this value to theme
-    padding: theme.spacing.unit * 2,
+    padding: [[theme.spacing.unit * 4, 0, theme.spacing.unit * 4]],
     width: '100%',
+    [theme.breakpoints.up('md')]: {
+      display: 'flex',
+      justifyContent: 'center',
+    },
+  },
+  address: {
+    [theme.breakpoints.up('sm')]: {
+      justifyContent: 'flex-end',
+    },
   },
   container: {
     maxWidth: 1280,
   },
   copyright: {
-    textAlign: 'center',
     [theme.breakpoints.up('sm')]: {
-      textAlign: 'right',
+      alignItems: 'flex-start',
     },
   },
-  addressContainer: {
-    alignItems: 'center',
-    margin: [[theme.spacing.unit * 2, 0, 0]],
-    [theme.breakpoints.up('sm')]: {
-      margin: 0,
-    },
-  },
-  addressTypography: {
-    color: '#F2F5EA',
-  },
-  infoContainer: {
-    display: 'flex',
-    justifyContent: 'center',
-    [theme.breakpoints.up('sm')]: {
-      justifyContent: 'flex-end',
-    },
-  },
-  infoHorizontal: {
+  inline: {
     display: 'inline-block',
-    [theme.breakpoints.up('sm')]: {
-      display: 'list-item',
-      textAlign: 'right',
-    },
   },
-  infoListHorizontal: {
-    justifyContent: 'space-around',
-    [theme.breakpoints.up('sm')]: {
-      display: 'initial',
-      marginTop: theme.spacing.unit * 2,
-      padding: 0,
-    },
-  },
-  linkTypography: {
-    color: 'white',
+  link: {
     cursor: 'pointer',
-    padding: [[theme.spacing.unit / 2, 0]],
-    textDecoration: 'none',
   },
-  linkDisabled: {
+  logo: {
+    marginRight: 24,
+    textAlign: 'center',
+  },
+  separator: {
+    backgroundColor: theme.palette.grey[400],
+    display: 'none',
+    width: 2,
+    [theme.breakpoints.up('sm')]: {
+      display: 'block',
+    },
+  },
+  typography: {
     color: theme.palette.grey[400],
-    pointerEvents: 'none',
-  },
-  linkList: {
-    listStyleType: 'none',
-    padding: [[0, theme.spacing.unit]],
-    margin: [[theme.spacing.unit, 0]],
-  },
-  regulationLinks: {
-    marginTop: theme.spacing.unit * 2,
-    display: 'flex',
-    margin: 'auto',
-    justifyContent: 'space-between',
+    textDecoration: 'none',
   },
 });
 const Footer = ({
-  classes, t, footerLinks, tReady, regulationLinks, ...props
+  classes, t, tReady, regulationLinks, ...props
 }) => (
   <Grid container justify="center" className={classes.root} {...props}>
-    <Grid container spacing={24} className={classes.container}>
-      <Grid container direction="column" item sm={6} md={8}>
-        <Typography variant="title" color="primary">
-          {t('common:navigation')}
-        </Typography>
-        <ul className={classes.linkList}>
-          {footerLinks.map(({ disabled, href, label }) => (
-            <li key={label}>
-              <Link href={href} passHref prefetch={!disabled}>
-                <Typography
-                  component="a"
-                  className={classNames(classes.linkTypography, disabled && classes.linkDisabled)}
-                >
-                  {t(label)}
-                </Typography>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Grid>
-      <Grid container direction="column" item sm={6} md={4}>
-        <div className={classNames(classes.addressContainer, classes.infoContainer)}>
-          <img src="/static/images/logo-128.png" alt="Logo Hello! Poland" height={64} width={64} />
-          <div>
-            <Typography align="right" className={classes.addressTypography}>
-              Hello Poland Sp. z.o.o
-            </Typography>
-            <Typography align="right" className={classes.addressTypography}>
-              ul. Św. Mikołaja 19
-            </Typography>
-            <Typography align="right" className={classes.addressTypography}>
-              50-128 Wrocław
-            </Typography>
-            <Typography align="right" className={classes.addressTypography}>
-              biuro@hello-poland.com.pl
+    <Grid container justify="center" spacing={24} className={classes.container}>
+      <Grid container wrap="nowrap" justify="center" item xs={12} sm={5}>
+        <Grid container justify="center" item className={classes.address}>
+          <div className={classNames(classes.inline, classes.logo)}>
+            <img src="/static/images/logo-128.png" alt="Hello! Poland logo" height={38} width={38} />
+            <Typography className={classes.typography}>
+              {t('common:contact')}
             </Typography>
           </div>
-        </div>
-        <ul
-          className={
-            classNames(classes.infoContainer, classes.linkList, classes.infoListHorizontal)
-          }
-        >
-          {
-            regulationLinks.map(({ disabled, href, label }) => (
-              <li key={label} className={classes.infoHorizontal}>
-                <Link key={label} href={href} passHref prefetch={!disabled}>
-                  <Typography
-                    component="a"
-                    className={classNames(classes.linkTypography, disabled && classes.linkDisabled)}
-                  >
-                    {t(`common:${label}`)}
-                  </Typography>
-                </Link>
-              </li>
-            ))
-          }
-        </ul>
-        <Typography className={classNames(classes.addressTypography, classes.copyright)}>
-          &copy;
-          {` ${(new Date()).getFullYear()} ${t('copyright')}`}
-        </Typography>
+          <div className={classes.inline}>
+            <Typography className={classes.typography}>
+              Hello Poland Sp. z o.o
+            </Typography>
+            <Typography className={classes.typography}>
+              ul. Św. Mikołaja 19
+            </Typography>
+            <Typography className={classes.typography}>
+              50-128 Wrocław
+            </Typography>
+          </div>
+        </Grid>
+      </Grid>
+      <Grid container justify="center" item sm={1}>
+        <div className={classes.separator} />
+      </Grid>
+      <Grid container direction="column" alignItems="center" item xs={12} sm={5} className={classes.copyright}>
+        {
+          regulationLinks.map(({ disabled, href, label }) => (
+            <Link key={label} href={href} passHref prefetch={!disabled}>
+              <Typography
+                component="a"
+                className={classes.typography}
+              >
+                {t(`common:${label}`)}
+              </Typography>
+            </Link>
+          ))
+        }
+        <Typography className={classes.typography}>Copyright Hello Poland</Typography>
       </Grid>
     </Grid>
   </Grid>
@@ -151,9 +105,6 @@ const Footer = ({
 Footer.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   t: PropTypes.func.isRequired,
-  footerLinks: PropTypes.arrayOf(
-    PropTypes.shape({}),
-  ).isRequired,
   regulationLinks: PropTypes.arrayOf(
     PropTypes.shape({}),
   ).isRequired,

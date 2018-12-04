@@ -94,7 +94,7 @@ class Layout extends Component {
           />
           {children}
         </Content>
-        <Footer footerLinks={MENU_ITEMS} regulationLinks={REGULATIONS_LINKS} />
+        <Footer regulationLinks={REGULATIONS_LINKS} />
       </Grid>
     );
   }

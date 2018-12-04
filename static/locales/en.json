@@ -103,7 +103,7 @@
     "title": "Regulamin sprzedaży usług Hello Poland",
     "disclaimer": "Przed dokonaniem jakiegokolwiek zakupu należy zapoznać się z niniejszym Regulaminem. Regulamin dostępny jest na stronie internetowej www.hello-poland.com.pl. Zakup usługi oznacza akceptację postanowień niniejszego Regulaminu.",
     "paragraphs": [
-      { 
+      {
         "paragraphTitle": "Definicje",
         "listItems": [
           "Regulamin – niniejszy dokument stanowiący regulamin sprzedaży usług w tym biletów wstępu za pośrednictwem sieci internetowej, określający zasady i warunki świadczenia usług.",
@@ -250,6 +250,9 @@
     "agreementValidation": "Required field",
     "loginEncouragement": "Don't waste your time typing information - log in now!",
     "registrationEncouragement": "Buying ticket without registering you will receive them by e-mail - they won't be saved in the app!",
+    "insertData": "Insert data",
+    "pay": "Pay",
+    "p24disclaimer": "Payment is processed by Przelewy24 and You will be redirected to safe operator services",
     "status": {
       "seeTickets": "See tickets",
       "returnToCart": "Return to cart",
@@ -264,10 +267,17 @@
             "Please try again later."
           ]
         },
-        "success": [
-          "All done, have fun!",
-          "Your transaction has been accepted. You can find your tickets in \"Tickets\" section."
-        ]
+        "success": {
+          "savedTickets":[
+            "All done, have fun!",
+            "Your transaction has been accepted. You can find your tickets in \"Tickets\" section."
+          ],
+          "emailTickets": [
+            "All done, have fun!",
+            "You're tickets have been sent to the e-mail address specified in the order.",
+            "Sign in to store your future tickets in the app."
+          ]
+        }
       }
     }
   },
