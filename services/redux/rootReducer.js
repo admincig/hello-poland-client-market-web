@@ -5,6 +5,7 @@ import paymentStatus, { name as paymentStatusName } from 'redux/payment-status';
 import profile, { name as profileName } from '@hello-poland/commons/redux/profile';
 import sightEvents, { name as sightEventsName } from '@hello-poland/commons/redux/sightEvents';
 import sights, { name as sightsName } from '@hello-poland/commons/redux/sights';
+import news, { name as newsName } from '@hello-poland/commons/redux/news';
 // TODO: move it to commons
 import sightsFilters, { name as sightsFiltersName } from 'redux/sights-filters';
 // TODO: move it to commons
@@ -14,6 +15,7 @@ import view, { name as viewName } from 'redux/view';
 
 export default combineReducers({
   [cartName]: cart(),
+  [newsName]: news(),
   [orderName]: order(),
   [paymentStatusName]: paymentStatus,
   [profileName]: profile(),

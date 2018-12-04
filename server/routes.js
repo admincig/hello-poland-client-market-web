@@ -31,4 +31,12 @@ module.exports = [
     page: '/about/terms-of-use',
     path: '/about/terms-of-use',
   },
+  {
+    page: '/inspirations',
+    path: '/inspirations',
+  },
+  {
+    page: '/inspirations',
+    path: '/inspirations/:slug',
+  },
 ];
