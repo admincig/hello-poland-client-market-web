@@ -134,7 +134,10 @@ const TicketModal = ({
             </Typography>
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
-              {formatDate(date, i18next.language)}
+              {activeStep === 1
+                ? formatDate(date, i18next.language, { day: 'numeric', month: 'long', year: 'numeric' })
+                : formatDate(date, i18next.language)
+              }
             </Typography>
             <DialogContent className={classes.dialogContent}>
               {activeStep === 1
