@@ -48,8 +48,4 @@ Gallery.propTypes = {
   }).isRequired,
 };
 
-Gallery.defaultProps = {
-
-};
-
 export default withStyles(styles)(Gallery);
