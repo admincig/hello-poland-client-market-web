@@ -9,6 +9,7 @@ import CookiesConsent from 'components/CookiesConsent';
 import DownloadAppBanner from 'components/DownloadAppBanner';
 import NProgress from 'nprogress';
 import Router from 'next/router';
+import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import withi18n from 'services/withi18n';
@@ -28,7 +29,6 @@ Router.onRouteChangeComplete = () => {
 Router.onRouteChangeError = () => {
   NProgress.done();
 };
-
 
 class MyApp extends App {
   static async getInitialProps({ Component, ctx }) {
@@ -60,7 +60,21 @@ class MyApp extends App {
     if (jssStyles && jssStyles.parentNode) {
       jssStyles.parentNode.removeChild(jssStyles);
     }
+
+    // Refresh token by fetching profile on page load every 20 minutes
+    setInterval(this.handleAccessTokenRefresh, 1200000);
+    this.handleAccessTokenRefresh();
   }
+
+  handleAccessTokenRefresh = () => {
+    const { reduxStore: { dispatch, getState } } = this.props;
+    const { profile } = getState();
+    const { isAuthenticated } = profile || {};
+
+    if (isAuthenticated) {
+      dispatch(profileActions.fetchProfile());
+    }
+  };
 
   render() {
     const {
