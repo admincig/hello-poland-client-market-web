@@ -2,6 +2,7 @@ import React from 'react';
 import { compose } from 'redux';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Loader from 'components/Loader';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Typography from '@material-ui/core/Typography';
 import Grid from '@material-ui/core/Grid';
@@ -12,6 +13,9 @@ import format from 'date-fns/format';
 import Link from 'next/link';
 
 const styles = theme => ({
+  root: {
+    textDecoration: 'none',
+  },
   cardMedia: {
     height: 200,
   },
@@ -25,41 +29,43 @@ const styles = theme => ({
     marginTop: 10,
     color: theme.palette.grey[500],
   },
+  content: {
+    backgroundColor: 'white',
+  },
 });
 
 const InspirationsList = ({ posts, classes, t }) => (
   <div>
-    <Typography variant="title" color="primary" gutterBottom>{t('suggestedEvents')}</Typography>
+    <Typography variant="title" color="primary" gutterBottom>{t('inspireYou')}</Typography>
     <Grid container spacing={16}>
-      {posts.length && posts.map((post) => {
-        const { id, description } = post;
-        const fullPicture = post.full_picture;
-        const updatedTime = post.updated_time;
-        const title = `${description.substring(0, 65)}...`;
-        return (
-          <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
-            <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
-              <Card>
-                <CardMedia className={classes.cardMedia} image={fullPicture} />
-                <CardContent>
-                  <Typography className={classes.title}>{title}</Typography>
-                  <Typography className={classes.date}>{format(updatedTime, 'DD.MM.YYYY, HH:MM')}</Typography>
-                </CardContent>
-              </Card>
-            </Link>
-          </Grid>
-        );
-      })
+      {posts.length > 0
+        ? posts.map((post) => {
+          const { id, description } = post;
+          const fullPicture = post.full_picture;
+          const updatedTime = post.updated_time;
+          const title = `${description.substring(0, 65)}...`;
+          return (
+            <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
+              <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
+                <Card component="a" className={classes.root}>
+                  <CardMedia className={classes.cardMedia} image={fullPicture} />
+                  <CardContent className={classes.content}>
+                    <Typography className={classes.title}>{title}</Typography>
+                    <Typography className={classes.date}>{format(updatedTime, 'DD.MM.YYYY, HH:MM')}</Typography>
+                  </CardContent>
+                </Card>
+              </Link>
+            </Grid>
+          );
+        })
+        : <Loader />
       }
     </Grid>
   </div>
 );
 
 InspirationsList.propTypes = {
-  posts: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.object),
-    PropTypes.shape({}),
-  ]).isRequired,
+  posts: PropTypes.arrayOf(PropTypes.object).isRequired,
   classes: PropTypes.shape({}).isRequired,
   t: PropTypes.func.isRequired,
 };

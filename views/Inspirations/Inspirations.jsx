@@ -20,10 +20,7 @@ const Inspirations = ({ posts, id }) => (
 
 Inspirations.propTypes = {
   id: PropTypes.string,
-  posts: PropTypes.oneOfType([
-    PropTypes.arrayOf(PropTypes.object),
-    PropTypes.shape({}),
-  ]).isRequired,
+  posts: PropTypes.arrayOf(PropTypes.object).isRequired,
 };
 
 Inspirations.defaultProps = {
