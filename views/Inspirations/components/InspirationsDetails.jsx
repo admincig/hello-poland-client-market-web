@@ -22,7 +22,7 @@ const styles = theme => ({
 });
 
 const InspirationsDetails = ({ classes, post, ...props }) => {
-  const data = {
+  const imageData = {
     name: post.name,
     image: {
       vga: post.full_picture,
@@ -32,7 +32,7 @@ const InspirationsDetails = ({ classes, post, ...props }) => {
   };
   return (
     <div className={classes.root} {...props}>
-      <Gallery className={classes.img} data={data} />
+      <Gallery className={classes.img} data={imageData} />
       <SectionTitle>{post.name}</SectionTitle>
       <Typography>{post.description}</Typography>
     </div>
