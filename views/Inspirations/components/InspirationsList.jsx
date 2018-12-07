@@ -31,7 +31,7 @@ const InspirationsList = ({ posts, classes, t }) => (
   <div>
     <Typography variant="title" color="primary" gutterBottom>{t('suggestedEvents')}</Typography>
     <Grid container spacing={16}>
-      {posts && posts.map((post) => {
+      {posts.length && posts.map((post) => {
         const { id, description } = post;
         const fullPicture = post.full_picture;
         const updatedTime = post.updated_time;
@@ -56,7 +56,10 @@ const InspirationsList = ({ posts, classes, t }) => (
 );
 
 InspirationsList.propTypes = {
-  posts: PropTypes.arrayOf(PropTypes.object).isRequired,
+  posts: PropTypes.oneOfType([
+    PropTypes.arrayOf(PropTypes.object),
+    PropTypes.shape({}),
+  ]).isRequired,
   classes: PropTypes.shape({}).isRequired,
   t: PropTypes.func.isRequired,
 };
