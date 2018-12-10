@@ -2,7 +2,10 @@ import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
-import { selectors as profileSelectors } from '@hello-poland/commons/redux/profile';
+import {
+  actions as profileActions,
+  selectors as profileSelectors,
+} from '@hello-poland/commons/redux/profile';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Layout from 'components/Layout';
 import Typography from '@material-ui/core/Typography';
@@ -41,6 +44,7 @@ class Order extends Component {
     super(props);
 
     const { profile, t } = this.props;
+
     this.initialFormValues = {
       agreed: false,
       firstName: profile.firstName || '',
@@ -59,6 +63,10 @@ class Order extends Component {
       lastName: yupString().min(3).max(100).required(),
       email: yupString().email().required(),
     });
+  }
+
+  componentDidMount() {
+    this.handleRefreshAccessToken();
   }
 
   componentDidUpdate(prevProps) {
@@ -95,6 +103,14 @@ class Order extends Component {
     document.body.appendChild(form);
 
     form.submit();
+  };
+
+  handleRefreshAccessToken = () => {
+    const { isAuthenticated, fetchProfile } = this.props;
+
+    if (isAuthenticated) {
+      fetchProfile();
+    }
   };
 
   handleSubmit = (formData) => {
@@ -137,6 +153,7 @@ class Order extends Component {
             )
           }
           <OrderForm
+            enableReinitialize
             onSubmit={this.handleSubmit}
             initialValues={this.initialFormValues}
             validationSchema={this.validationSchema}
@@ -150,6 +167,7 @@ class Order extends Component {
 Order.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   entries: PropTypes.arrayOf(PropTypes.object).isRequired,
+  fetchProfile: PropTypes.func.isRequired,
   isAuthenticated: PropTypes.bool.isRequired,
   orderError: PropTypes.shape({
     status: PropTypes.number,
@@ -179,6 +197,7 @@ const mapStateToProps = state => ({
 
 const mapDispatchToProps = {
   sendOrder: orderActions.sendOrder,
+  fetchProfile: profileActions.fetchProfile,
 };
 
 export default compose(
