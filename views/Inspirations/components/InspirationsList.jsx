@@ -1,5 +1,6 @@
 import React from 'react';
 import { compose } from 'redux';
+import Paper from '@material-ui/core/Paper';
 import PropTypes from 'prop-types';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Loader from 'components/Loader';
@@ -44,15 +45,15 @@ const InspirationsList = ({ posts, classes, t }) => (
           return (
             <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
               <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
-                <div component="a">
-                  <Card className={classes.root}>
+                <Paper className={classes.root} component="a">
+                  <Card>
                     <CardMedia className={classes.cardMedia} image={fullPicture} />
                     <CardContent className={classes.content}>
                       <Typography className={classes.title}>{title}</Typography>
                       <Typography className={classes.date}>{format(updatedTime, 'DD.MM.YYYY, HH:MM')}</Typography>
                     </CardContent>
                   </Card>
-                </div>
+                </Paper>
               </Link>
             </Grid>
           );
