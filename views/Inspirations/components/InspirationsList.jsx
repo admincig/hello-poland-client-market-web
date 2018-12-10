@@ -29,9 +29,6 @@ const styles = theme => ({
     marginTop: 10,
     color: theme.palette.grey[500],
   },
-  content: {
-    backgroundColor: 'white',
-  },
 });
 
 const InspirationsList = ({ posts, classes, t }) => (
@@ -47,13 +44,15 @@ const InspirationsList = ({ posts, classes, t }) => (
           return (
             <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
               <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
-                <Card component="a" className={classes.root}>
-                  <CardMedia className={classes.cardMedia} image={fullPicture} />
-                  <CardContent className={classes.content}>
-                    <Typography className={classes.title}>{title}</Typography>
-                    <Typography className={classes.date}>{format(updatedTime, 'DD.MM.YYYY, HH:MM')}</Typography>
-                  </CardContent>
-                </Card>
+                <div component="a">
+                  <Card className={classes.root}>
+                    <CardMedia className={classes.cardMedia} image={fullPicture} />
+                    <CardContent className={classes.content}>
+                      <Typography className={classes.title}>{title}</Typography>
+                      <Typography className={classes.date}>{format(updatedTime, 'DD.MM.YYYY, HH:MM')}</Typography>
+                    </CardContent>
+                  </Card>
+                </div>
               </Link>
             </Grid>
           );
