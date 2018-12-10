@@ -61,8 +61,6 @@ class MyApp extends App {
       jssStyles.parentNode.removeChild(jssStyles);
     }
 
-    // Refresh token by fetching profile on page load every 20 minutes
-    setInterval(this.handleAccessTokenRefresh, 1200000);
     this.handleAccessTokenRefresh();
   }
 
