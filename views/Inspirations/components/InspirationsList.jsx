@@ -10,6 +10,7 @@ import Grid from '@material-ui/core/Grid';
 import Card from '@material-ui/core/Card';
 import CardMedia from '@material-ui/core/CardMedia';
 import CardContent from '@material-ui/core/CardContent';
+import AccessTime from '@material-ui/icons/AccessTime';
 import format from 'date-fns/format';
 import Link from 'next/link';
 
@@ -25,10 +26,15 @@ const styles = theme => ({
     fontSize: 18,
     marginTop: 5,
   },
-  date: {
-    fontSize: 10,
-    marginTop: 10,
+  dateContainer: {
     color: theme.palette.grey[500],
+    display: 'flex',
+    marginTop: 10,
+  },
+  dateTypography: {
+    color: theme.palette.grey[500],
+    fontSize: 14,
+    marginLeft: 10,
   },
 });
 
@@ -42,6 +48,7 @@ const InspirationsList = ({ posts, classes, t }) => (
           const fullPicture = post.full_picture;
           const updatedTime = post.updated_time;
           const title = `${description.substring(0, 65)}...`;
+
           return (
             <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
               <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
@@ -50,7 +57,12 @@ const InspirationsList = ({ posts, classes, t }) => (
                     <CardMedia className={classes.cardMedia} image={fullPicture} />
                     <CardContent className={classes.content}>
                       <Typography className={classes.title}>{title}</Typography>
-                      <Typography className={classes.date}>{format(updatedTime, 'DD.MM.YYYY, HH:MM')}</Typography>
+                      <div className={classes.dateContainer}>
+                        <AccessTime fontSize="small" />
+                        <Typography className={classes.dateTypography}>
+                          {format(updatedTime, 'DD.MM.YYYY, HH:MM')}
+                        </Typography>
+                      </div>
                     </CardContent>
                   </Card>
                 </Paper>
