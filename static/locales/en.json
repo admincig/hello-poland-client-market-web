@@ -254,6 +254,7 @@
     "pay": "Pay",
     "p24disclaimer": "Payment is processed by Przelewy24 and You will be redirected to safe operator services",
     "status": {
+      "signIn": "Log in",
       "seeTickets": "See tickets",
       "returnToCart": "Return to cart",
       "messages": {
@@ -275,7 +276,7 @@
           "emailTickets": [
             "All done, have fun!",
             "You're tickets have been sent to the e-mail address specified in the order.",
-            "Sign in to store your future tickets in the app."
+            "Log in to store your future tickets in the app."
           ]
         }
       }

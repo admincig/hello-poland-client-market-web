@@ -254,6 +254,7 @@
     "pay": "Zapłać",
     "p24disclaimer": "Płatność jest obsługiwana przez serwis Przelewy24 i w celu jej realizacji zostaniesz przeniesiony na bezpieczne strony operatora",
     "status": {
+      "signIn": "Zaloguj się",
       "seeTickets": "Zobacz bilety",
       "returnToCart": "Wróć do koszyka",
       "messages": {
@@ -275,7 +276,7 @@
           "emailTickets": [
             "Wszystko gotowe, baw się dobrze!",
             "Bilety zostały wyslane na adres e-mail podany w zamowieniu.",
-            "By wygodnie przechowywac bilety w aplikacji zaloguj się na swoje konto."
+            "Następnym razem, by wygodnie przechowywac bilety w aplikacji zaloguj się na swoje konto."
           ]
         }
       }
