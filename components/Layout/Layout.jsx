@@ -25,7 +25,7 @@ const MENU_ITEMS = [
     label: 'home', href: '/', Icon: Home,
   },
   {
-    label: 'inspirations', href: '/inspirations', Icon: WbIncandescentFlipped, disabled: true,
+    label: 'inspirations', href: '/inspirations', Icon: WbIncandescentFlipped,
   },
   {
     label: 'sightEvents', href: '/sight-events', Icon: LocalOffer,

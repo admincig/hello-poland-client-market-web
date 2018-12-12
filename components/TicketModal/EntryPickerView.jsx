@@ -34,19 +34,32 @@ const styles = {
   },
 };
 
+const getTicketAvailability = (availableTicketsNumber) => {
+  let availability = 'Bez limitu';
+
+  if (availableTicketsNumber === 0) {
+    availability = 'Brak';
+  } else if (availableTicketsNumber > 0) {
+    availability = `do ${availableTicketsNumber} szt.`;
+  }
+
+  return availability;
+};
+
 function EntryPickerView({
   classes, className, entry, value,
   onRemoveButtonClick, onAddButtonClick, ...props
 }) {
+  const { availableTicketsNumber, name, price } = entry;
+  const formattedPrice = formatPrice(price);
+  const availability = getTicketAvailability(availableTicketsNumber);
+
   return (
     <Paper className={classNames(classes.root, className)} {...props}>
       <div className={classes.description}>
-        <Typography>
-          {entry.name}
-        </Typography>
-        <Typography color="textSecondary">
-          {formatPrice(entry.price)}
-        </Typography>
+        <Typography>{name}</Typography>
+        <Typography color="textSecondary">{formattedPrice}</Typography>
+        <Typography color="textSecondary">{`Dostępność: ${availability}`}</Typography>
       </div>
       <div className={classes.picker}>
         <IconButton
