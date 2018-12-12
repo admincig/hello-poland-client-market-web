@@ -17,7 +17,7 @@ const styles = {
   content: {
     display: 'block',
     margin: '16px auto',
-    maxWidth: 500,
+    maxWidth: 400,
     textAlign: 'center',
   },
   image: {
@@ -48,13 +48,18 @@ class Status extends Component {
 
     const i18MessageKey = success ? 'success' : `errors.${orderError ? orderError.status : '500'}`;
     let i18nMessage = `order:status.messages.${i18MessageKey}`;
+    let buttonURL = '/cart';
+    let buttonLabelKey = 'order:status.returnToCart';
+    let imageSrc = '/static/images/out-of-tickets.png';
 
     if (success) {
       i18nMessage += isAuthenticated ? ':savedTickets' : ':emailTickets';
+      buttonURL = isAuthenticated ? '/tickets' : '/login?returnUrl=/tickets';
+      buttonLabelKey = `order:status.${isAuthenticated ? 'seeTickets' : 'signIn'}`;
+      imageSrc = '/static/images/success.png';
     }
 
     const message = t(i18nMessage, { returnObjects: true });
-
     const imageTitle = success ? t('success') : t('error');
 
     return (
@@ -64,17 +69,14 @@ class Status extends Component {
             className={classes.image}
             title={imageTitle}
             alt={imageTitle}
-            src={success ? '/static/images/success.png' : '/static/images/out-of-tickets.png'}
+            src={imageSrc}
           />
           {(message.map ? message : [message]).map(text => (
             <Typography gutterBottom key={text}>{text}</Typography>
           ))}
-          <Link href={success ? '/tickets' : '/cart'} passHref prefetch>
+          <Link href={buttonURL} passHref prefetch>
             <Button component="a" variant="contained" color="primary">
-              {success
-                ? t('order:status.seeTickets')
-                : t('order:status.returnToCart')
-              }
+              {t(buttonLabelKey)}
             </Button>
           </Link>
         </div>
