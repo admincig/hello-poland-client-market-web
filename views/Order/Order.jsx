@@ -39,6 +39,7 @@ const styles = {
   },
   loginEncouragementText: {
     fontSize: '14pt',
+    textAlign: 'right',
   },
 };
 
@@ -141,7 +142,16 @@ class Order extends Component {
                   <Button variant="contained" color="primary">{t('logIn')}</Button>
                 </Link>
                 <Typography className={classes.loginEncouragementText} gutterBottom>
-                  {`${t('order:loginEncouragement')} ${t('order:registrationEncouragement')}`}
+                  {t('order:loginEncouragement')}
+                </Typography>
+              </div>
+            )
+          }
+          {!isAuthenticated
+            && (
+              <div className={classes.loginEncouragement}>
+                <Typography className={classes.loginEncouragementText} gutterBottom>
+                  {t('order:registrationEncouragement')}
                 </Typography>
               </div>
             )
