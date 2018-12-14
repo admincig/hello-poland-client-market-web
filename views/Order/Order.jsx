@@ -37,6 +37,9 @@ const styles = {
     marginTop: 8,
     flexWrap: 'wrap',
   },
+  loginEncouragementText: {
+    fontSize: '14pt',
+  },
 };
 
 class Order extends Component {
@@ -134,20 +137,11 @@ class Order extends Component {
           {!isAuthenticated
             && (
               <div className={classes.loginEncouragement}>
-                <Typography gutterBottom>
-                  {t('order:loginEncouragement')}
-                </Typography>
                 <Link href={LOGIN_BUTTON_URL} passHref>
                   <Button variant="contained" color="primary">{t('logIn')}</Button>
                 </Link>
-              </div>
-            )
-          }
-          {!isAuthenticated
-            && (
-              <div className={classes.loginEncouragement}>
-                <Typography gutterBottom>
-                  {t('order:registrationEncouragement')}
+                <Typography className={classes.loginEncouragementText} gutterBottom>
+                  {`${t('order:loginEncouragement')} ${t('order:registrationEncouragement')}`}
                 </Typography>
               </div>
             )
