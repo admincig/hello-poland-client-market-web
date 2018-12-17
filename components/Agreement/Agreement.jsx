@@ -10,6 +10,9 @@ const styles = theme => ({
   error: {
     color: theme.palette.error.main,
   },
+  link: {
+    display: 'inline',
+  }
 });
 
 const Agreement = ({
@@ -19,13 +22,17 @@ const Agreement = ({
     {t('accept')}
     {' '}
     <Link href="/about/terms-of-use" passHref>
-      {t('termsOfUse')}
+      <Typography component="a" className={classes.link}>
+        {t('termsOfUse')}
+      </Typography>
     </Link>
     {' '}
     {t('and')}
     {' '}
     <Link href="/about/privacy-policy" passHref>
-      {t('privacyPolicies')}
+      <Typography component="a" className={classes.link}>
+        {t('privacyPolicies')}
+      </Typography>
     </Link>
     {' '}
     {t('platform')}
