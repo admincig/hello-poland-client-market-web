@@ -252,7 +252,7 @@
     "registrationEncouragement": "Buying ticket without registering you will receive them by e-mail - they won't be saved in the app!",
     "insertData": "Insert data",
     "pay": "Pay",
-    "p24disclaimer": "Payment is processed by Przelewy24 and You will be redirected to safe operator services",
+    "p24disclaimer": "Payment is processed by Przelewy24 and You will be redirected to safe operator services.",
     "status": {
       "signIn": "Log in",
       "seeTickets": "See tickets",

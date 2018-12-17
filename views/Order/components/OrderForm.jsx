@@ -14,8 +14,8 @@ import translate from 'react-i18next/dist/commonjs/translate';
 import Agreement from 'components/Agreement';
 import Typography from '@material-ui/core/Typography';
 
-const GridItem = ({ component }) => (
-  <Grid item md={6} sm={6} xs={12}>
+const GridItem = ({ component, ...props }) => (
+  <Grid item md={6} sm={6} xs={12} {...props}>
     {component}
   </Grid>
 );
@@ -77,6 +77,8 @@ const OrderForm = ({
             component={<Field name="city" label={t('city')} required component={TextField} {...commonProps} />}
           />
           <GridItem
+            md={12}
+            sm={12}
             component={(
               <Field
                 name="agreed"
@@ -92,12 +94,16 @@ const OrderForm = ({
                         label={<Agreement required error={error} />}
                       />
                       <FormHelperText margin="dense">{agreedError}</FormHelperText>
-                      <Typography variant="caption" margin="dense">{t('order:p24disclaimer')}</Typography>
                     </FormControl>
                   );
                 }}
               />
             )}
+          />
+          <GridItem
+            md={12}
+            sm={12}
+            component={<Typography variant="caption" margin="dense">{t('order:p24disclaimer')}</Typography>}
           />
         </Grid>
         <Button variant="contained" color="primary" type="submit" disabled={isSubmitting} className={classes.submit}>
