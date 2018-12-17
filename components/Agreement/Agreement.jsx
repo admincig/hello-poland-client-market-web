@@ -12,7 +12,7 @@ const styles = theme => ({
   },
   link: {
     display: 'inline',
-  }
+  },
 });
 
 const Agreement = ({
