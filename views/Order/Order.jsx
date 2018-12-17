@@ -21,6 +21,7 @@ import translate from 'react-i18next/dist/commonjs/translate';
 import yupBoolean from 'yup/lib/boolean';
 import yupObject from 'yup/lib/object';
 import yupString from 'yup/lib/string';
+import classNames from 'classnames';
 import OrderForm from './components/OrderForm';
 
 const LOGIN_BUTTON_URL = '/login?returnUrl=/order';
@@ -29,15 +30,28 @@ const HeaderProps = {
   loginButtonUrl: LOGIN_BUTTON_URL,
 };
 
-const styles = {
+const styles = theme => ({
   loginEncouragement: {
-    display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 8,
+    display: 'flex',
     flexWrap: 'wrap',
+    justifyContent: 'center',
+    marginTop: theme.spacing.unit * 2,
+    [theme.breakpoints.up('sm')]: {
+      justifyContent: 'flex-start',
+    },
   },
-};
+  loginEncouragementText: {
+    fontSize: 20,
+  },
+  textMargin: {
+    marginTop: theme.spacing.unit * 2,
+    [theme.breakpoints.up('sm')]: {
+      marginTop: 'initial',
+      marginLeft: theme.spacing.unit * 2,
+    },
+  },
+});
 
 class Order extends Component {
   constructor(props) {
@@ -134,19 +148,21 @@ class Order extends Component {
           {!isAuthenticated
             && (
               <div className={classes.loginEncouragement}>
-                <Typography gutterBottom>
-                  {t('order:loginEncouragement')}
-                </Typography>
                 <Link href={LOGIN_BUTTON_URL} passHref>
                   <Button variant="contained" color="primary">{t('logIn')}</Button>
                 </Link>
+                <Typography
+                  className={classNames(classes.loginEncouragementText, classes.textMargin)}
+                >
+                  {t('order:loginEncouragement')}
+                </Typography>
               </div>
             )
           }
           {!isAuthenticated
             && (
               <div className={classes.loginEncouragement}>
-                <Typography gutterBottom>
+                <Typography className={classes.loginEncouragementText} gutterBottom>
                   {t('order:registrationEncouragement')}
                 </Typography>
               </div>

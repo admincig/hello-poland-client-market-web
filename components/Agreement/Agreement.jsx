@@ -4,11 +4,14 @@ import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography/Typography';
 import translate from 'react-i18next/dist/commonjs/translate';
-import ExternalLink from '../ExternalLink/ExternalLink';
+import Link from 'next/link';
 
 const styles = theme => ({
   error: {
     color: theme.palette.error.main,
+  },
+  link: {
+    display: 'inline',
   },
 });
 
@@ -18,15 +21,19 @@ const Agreement = ({
   <Typography className={error ? classes.error : ''}>
     {t('accept')}
     {' '}
-    <ExternalLink href="https://hello-poland.com.pl/about/terms-of-use">
-      {t('termsOfUse')}
-    </ExternalLink>
+    <Link href="/about/terms-of-use" passHref>
+      <Typography component="a" className={classes.link}>
+        {t('termsOfUse')}
+      </Typography>
+    </Link>
     {' '}
     {t('and')}
     {' '}
-    <ExternalLink href="https://hello-poland.com.pl/about/privacy-policy">
-      {t('privacyPolicies')}
-    </ExternalLink>
+    <Link href="/about/privacy-policy" passHref>
+      <Typography component="a" className={classes.link}>
+        {t('privacyPolicies')}
+      </Typography>
+    </Link>
     {' '}
     {t('platform')}
     {required && ' *'}
