@@ -53,7 +53,6 @@ function EntryPickerView({
   const { availableTicketsNumber, name, price } = entry;
   const formattedPrice = formatPrice(price);
   const availability = getTicketAvailability(availableTicketsNumber);
-
   return (
     <Paper className={classNames(classes.root, className)} {...props}>
       <div className={classes.description}>
@@ -71,6 +70,7 @@ function EntryPickerView({
         </IconButton>
         <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
         <IconButton
+          disabled={value === availableTicketsNumber}
           color="primary"
           onClick={onAddButtonClick}
         >
