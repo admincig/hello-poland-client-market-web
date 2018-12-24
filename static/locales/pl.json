@@ -100,130 +100,210 @@
     ]
   },
   "aboutTerms": {
-    "title": "Regulamin sprzedaży usług Hello Poland",
-    "disclaimer": "Przed dokonaniem jakiegokolwiek zakupu należy zapoznać się z niniejszym Regulaminem. Regulamin dostępny jest na stronie internetowej www.hello-poland.com.pl. Zakup usługi oznacza akceptację postanowień niniejszego Regulaminu.",
+    "title": "REGULAMIN USŁUG HELLO POLAND",
+    "disclaimer": "(dalej również: „Regulamin”)",
     "paragraphs": [
       {
-        "paragraphTitle": "Definicje",
+        "paragraphTitle": "DEFINICJE",
         "listItems": [
-          "Regulamin – niniejszy dokument stanowiący regulamin sprzedaży usług w tym biletów wstępu za pośrednictwem sieci internetowej, określający zasady i warunki świadczenia usług.",
-          "HELLO POLAND – HELLO POLAND spółka z ograniczoną odpowiedzialnością z siedzibą we Wrocławiu przy ul. Świętego Mikołaja 19, 50-128 Wrocław, zarejestrowana w rejestrze przedsiębiorców pod numerem KRS: 0000686920, o nadanym numerze NIP: 8971842378, numerze REGON: 367836122,",
-          "Witryna – witryna internetowa www.hello-poland.com.pl",
-          "Wydarzenie – usługa świadczona przez HELLO POLAND w postaci zorganizowanych wycieczek, biletów wstępu oraz innych atrakcji turystycznych,",
-          "Kupujący – osoba fizyczna, osoba prawna lub jednostka organizacyjna nieposiadająca osobowości prawnej posiadająca ważną kartę kredytową lub dostęp do internetowego konta bankowego, bądź mogąca w inny sposób dokonać skutecznej realizacji płatności przed terminem zamówionej, zwany również Zamawiającym lub Klientem,",
-          "Lokalizacje – miejsca w których każdorazowo odbywać się będą wycieczki organizowane przez HELLO POLAND,",
-          "Bilet – znak legitymacyjny uprawniający do udziału w wydarzeniu organizowanym przez HELLO POLAND,",
-          "Cena łączna – całkowita cena, jaką Kupujący zobowiązany jest zapłacić na rzecz HELLO POLAND za zakupione bilety lub inne zakupy,",
-          "Cena biletu – cena biletu zakupionego przez Kupującego na konkretne Wydarzenie z cennikiem obowiązującym w momencie zakupu,",
-          "Opłata internetowa – opłata doliczana do Ceny Biletu lub do Ceny łącznej kupowanego za pośrednictwem serwisu internetowego, w skład której wchodzą koszty serwisu, wysyłki SMS, dostarczenia i realizacji Biletu,",
-          "Operator płatności – Centrum Rozliczeniowe Dotpay, za pośrednictwem którego przeprowadzane są rozliczenia transakcji zakupu biletów sprzedawanych przez HELLO POLAND dokonane przez Kupującego w Serwisie za pomocą karty kredytowej lub przelewu internetowego."
+          "Niniejszy Regulamin określa ogólne warunki aktywacji i korzystania z Konta oraz zasady korzystania z usług świadczonych przez Usługodawcę. Ilekroć w dalszej części Regulaminu użyto niżej wymienionych zwrotów pisanych wielką literą, należy je rozumieć w podanym niżej znaczeniu, chyba że z kontekstu ich użycia wyraźnie wynika co innego:",
+          "Usługodawca – Hello Poland Sp. z o.o. z siedzibą we Wrocławiu (50-128), ul. Św. Mikołaja 19, zarejestrowana w Rejestrze Przedsiębiorców prowadzonym przez Sąd Rejonowy dla Wrocławia Fabrycznej we Wrocławiu, VI Wydział Gospodarczy Krajowego Rejestru Sądowego pod numerem KRS 0000686920, NIP: 8971842378, o kapitale zakładowym 100.000 zł. Telefon kontaktowy: +48 667 999 906, adres e-mail: biuro@hello-poland.pl;",
+          "Partner – właściciel lub operator Atrakcji Turystycznej zamieszczonej na Platformie Hello Poland, do której to Atrakcji Oferty i Bilety są dostępne w sprzedaży za pośrednictwem Platformy;",
+          "Platforma Hello Poland lub HPL – platforma internetowa typu Market Place dostępna zarówno w formie strony www, jak i aplikacji mobilnej, będąca narzędziem marketingowym do promocji i sprzedaży biletów wstępu do Atrakcji Turystycznych oraz pozostałych produktów i usług oferowanych przez Atrakcje Turystyczne;",
+          "Aplikacja Hello Poland – aplikacja mobilna czyli oprogramowanie działające na urządzeniach przenośnych, funkcjonujące na urządzeniach z mobilnym systemem operacyjnym iOS oraz na urządzeniach z mobilnym systemem operacyjnym Android, dostępna do pobrania bezpłatnie na platformach dystrybucji cyfrowej App Store i Sklep Play (Google Play) umożliwiająca Użytkownikom korzystanie z HPL;",
+          "Użytkownik – osoba fizyczna korzystająca z Platformy Hello Poland za pośrednictwem aplikacji mobilnej lub witryny www w celu pozyskania informacji o Atrakcjach Turystycznych oraz zakupu Biletów i Ofert Atrakcji;",
+          "Atrakcja Partnera lub Obiekt Partnera – Atrakcja Turystyczna Partnera;",
+          "Oferta – jednorazowe lub cykliczne zdarzenie biletowane, będące wejściem do Atrakcji Turystycznej, zwiedzaniem, zwiedzaniem z przewodnikiem, wejściem na wstawę stałą lub czasową, na dedykowany event lub inną podobną formę aktywności turystycznej, do którego Partner ustala Pulę Biletów;",
+          "Transakcja – czynność zachodząca pomiędzy Partnerem a Użytkownikiem, która ma na celu zakup Biletów do Atrakcji Turystycznej Partnera, przeprowadzona za pośrednictwem Platformy Hello Poland;",
+          "Partner Płatności – podmiot trzeci, za pośrednictwem którego Użytkownik Hello Poland będzie dokonywał płatności za Transakcję zakupu Biletów wstępu do Atrakcji Turystycznej Partnera;",
+          "Bilet – potwierdzenie uprawnienia do skorzystania z Oferty Atrakcji Turystycznej Partnera, występujący w dowolnej formie, a w szczególności w formie elektronicznej, którego zakupu Użytkownik dokonał za pośrednictwem Platformy Hello Poland;",
+          "Opinie – opinie Użytkowników na temat Atrakcji Turystycznych, o które Hello Poland może prosić osoby, które dokonały zakupu Biletów za pośrednictwem Platformy Hello Poland;",
+          "Konto - przestrzeń udostępniana Partnerowi w ramach HPL zgodnie z Umową o Świadczenie Usług, pozwalająca na korzystanie przez Partnera z dodatkowych funkcjonalności/usług;",
+          "Uproszczone Logowanie - procedura rejestracji lub dalszego logowania do HPL za pomocą Konta Serwisu Zewnętrznego (np. „Facebook Connect” albo „Google Plus”), przy czym: - Konto Serwisu Zewnętrznego - konto Użytkownika w Serwisie Zewnętrznym („Serwis Zewnętrzny” to usługa świadczona drogą elektroniczną na rzecz Użytkownika przez innego usługodawcę na podstawie odrębnej umowy), które zgodnie z odpowiednim regulaminem Serwisu Zewnętrznego obejmuje określony zespół informacji i danych o Użytkowniku, do którego rejestracja i logowanie odbywa się poprzez ustalone przez Użytkownika parametry logowania (np. login i hasło Konta Serwisu Zewnętrznego). Usunięcie Konta Serwisu Zewnętrznego powiązanego już (po Uproszczonym Logowaniu) z Kontem w Portalu nie powoduje usunięcia Konta Użytkownika w Portalu, ale w sytuacji braku osobnego hasła do Konta w Portalu może spowodować trudności w logowaniu.",
+          "Wymagania Techniczne - minimalne wymagania techniczne, których spełnienie jest niezbędne do korzystania z HPL oraz zawarcia Umowy o Świadczenie Usług określone w Załączniku nr 1 do Regulaminu"
         ]
       },
       {
-        "paragraphTitle": "Informacje ogólne",
+        "paragraphTitle": "INFORMACJE OGÓLNE",
         "listItems": [
-          "Niniejszy Regulamin określa zasady korzystania z Serwisu w tym zakup i rezerwację Biletów za pośrednictwem Witryny, zwrotu ceny uiszczonej za pośrednictwem Serwisu oraz zasady reklamacji.",
-          "Użytkownik zobowiązany jest do korzystania z Witryny oraz rezerwacji, zakupu i realizacji Biletów w sposób zgodny z niniejszym Regulaminem oraz przepisami obowiązującego prawa."
+          "Niniejszy Regulamin określa zasady korzystania z HPL w tym zasady realizacji Transakcji obejmujące nabycie Biletów za pośrednictwem HPL.",
+          "Korzystanie z HPL wymaga spełnienia przez urządzenie końcowe i system teleinformatyczny, z którego korzysta Użytkownik, minimalnych Wymagań Technicznych, określonych w Załączniku nr 1 do Regulaminu.",
+          "Akceptacja Regulaminu jest dobrowolna, ale konieczna w celu utworzenia Konta.",
+          "Szczegółowy zakres usług określony jest w kolejnych punktach Regulaminu."
         ]
       },
       {
-        "paragraphTitle": "Wymogi techniczne",
+        "paragraphTitle": "ZAWARCIE UMOWY O ŚWIADCZENIE USŁUG / USŁUGI W RAMACH HPL",
         "listItems": [
-          "Wyposażeniem niezbędnym do wykorzystania Biletu wysłanego w formie e-mail jest:",
-          "z oprogramowaniem obsługującym pliki w formacie PDF,",
-          "drukarka komputerowa z czarnym tuszem oraz biały papier,",
-          "Koszt połączenia z siecią Internet w celu pobrania biletu w formie e-mail ponosi Kupujący, zgodnie z taryfą swojego operatora."
-        ]
-      },
-      {
-        "paragraphTitle": "Zasady zakupu Biletów",
-        "listItems": [
-          "Zasady zakupu biletu za pomocą Serwisu można dokonać najpóźniej na 3 godzin przed rozpoczęciem wybranego Wydarzenia. Serwis umożliwia Kupującemu weryfikację oraz korygowanie treści składanego zamówienia poprzez wyświetlanie formularza zamówienia i jego zawartości oraz udostępnianie funkcjonalności umożliwiającej dokonywanie zmian przed złożeniem zamówienia.",
-          "W przypadku niektórych Wydarzeń istniała będzie konieczność zakupu Biletu z odpowiednim wyprzedzeniem. W takim wypadku informacja o okresie wyprzedzenia w zakupie Biletu, to jest informacja do kiedy najpóźniej możliwy będzie zakup Biletu, będzie każdorazowo wskazana w treści ogłoszenia o danym Wydarzeniu.",
-          "Kupujący dokonuje zakupu wykonując polecenia pojawiające się na stronie internetowej Serwisu, w tym w szczególności wypełnia odpowiednie formularze o niezbędne dane osobowe, takie jak imię, nazwisko, numer telefonu oraz adres email. Potwierdzenie zamówienia, w tym akceptacja przez Kupującego jego treści i ceny odbywa się przez użycie ikony o treści Kupuję i płacę.",
-          "Kupujący oświadcza, że podane przez niego dane są prawdziwe i prawidłowe oraz dotyczą jego osoby.",
-          "Warunkiem otrzymania biletu jest uzyskanie przez HELLO POLAND od Operatora Płatności potwierdzenia dostępności środków niezbędnych do zapłaty Ceny Transakcji. HELLO POLAND zastrzega sobie, iż proces uzyskania potwierdzenia, o którym mowa w zdaniu poprzednim może trwać do 60 minut od momentu dokonania przez Kupującego wyboru formy dostawy biletu oraz zatwierdzenia opcji Kupuję i Płacę.",
-          "HELLO POLAND niezwłocznie, po uzyskaniu od Operatora Płatności potwierdzenia dostępności środków niezbędnych do dokonania transakcji, prześle Kupującemu na wskazany przez niego w zamówieniu adres e-mail stosowną informację wraz z zakupionym biletem.",
-          "W sytuacji braku uzyskania przez HELLO POLAND potwierdzenia dostępności środków niezbędnych do zapłaty Ceny Transakcji od Operatora Płatności w czasie określonym w pkt. 2 lub w przypadku uzyskania informacji o braku dostępności środków niezbędnych do dokonania transakcji, HELLO POLAND poinformuje Kupującego, że transakcja nie może być zrealizowana. Transakcja nie dojdzie do skutku również wtedy kiedy HELLO POLAND uzyska informację o braku środków i jednocześnie nie poinformuje o tym fakcie Kupującego.",
-          "W trakcie jednego zakupu Kupujący upoważniony jest do zakupu maksymalnej dostępnej w puli ilości Biletów. Jeżeli Kupujący ma zamiar zakupić większą ilość Biletów zobowiązany jest uprzednio skontaktować się z HELLO POLAND.",
-          "Kupujący może zażądać wystawienia faktury VAT w trakcie realizowania transakcji Zakupu."
-        ]
-      },
-      {
-        "paragraphTitle": "Cena",
-        "listItems": [
-          "Kupno Biletu za pośrednictwem Serwisu wiąże się z zapłatą Ceny",
-          "Ceny są kwotami brutto, zawierającymi podatek VAT obliczony według obowiązujących przepisów.",
-          "Całkowita Cena, jaką Kupujący jest zobowiązany zapłacić chociażby w przypadku zakupu dwóch Biletów bądź różnych usług HELLO POLAND nazywana jest Ceną Łączną.",
-          "HELLO POLAND zastrzega, że przy zakupie każdego biletu za pośrednictwem Serwisu każdorazowo doliczana jest Opłata Internetowa."
-        ]
-      },
-      {
-        "paragraphTitle": "Zasady uczestnictwa w Wydarzeniu",
-        "listItems": [
-          "HELLO POLAND posiadać będzie przy rozpoczęciu Wydarzenia imienną listę osób, które dokonały zakupu na dane Wydarzenie.",
-          "Przedstawiciel HELLO POLAND upoważniony jest do odmowy osobie, której nie ma na liście imiennej udziału w Wydarzeniu.",
-          "W przypadku wskazanym w ust. 2 Kupujący, aby wziąć udział w Wydarzeniu, obowiązany jest do okazania Kupującemu wiadomości email adresowanej do niego z potwierdzeniem dokonania Zakupu.",
-          "HELLO POLAND zwolniony jest z odpowiedzialności wobec Kupującego oraz nie jest zobowiązany do zwrotu Ceny Biletu lub rekompensaty w sytuacji, gdy Kupujący nie stawi się w terminie na Wydarzenia, na które dokonał zakupu lub spóźni się w taki sposób, że ze względów obiektywnych uniemożliwi mu to udział w Wydarzeniu. Poprzez spóźnienie uniemożliwiające wzięcie udziału w Wydarzeniu należy rozumieć spóźnienie przekraczające 15 minut."
-        ]
-      },
-      {
-        "paragraphTitle": "Zasady zwrotu Ceny",
-        "listItems": [
-          "Zwrot Ceny uiszczonej poprzez Kupującego możliwy jest w przypadku nieodbycia się Wydarzenia z przyczyn leżących po stronie HELLO POLAND.",
-          "Na podstawie art. 38 pkt. 12) Ustawy o prawach konsumenta prawo odstąpienia od umowy zawartej poza lokalem przedsiębiorstwa lub na odległość nie przysługuje konsumentowi w odniesieniu do umowy o świadczenie usług związanych z wydarzeniami rozrywkowymi, sportowymi lub kulturalnymi, jeżeli w umowie oznaczono dzień lub okres świadczenia usługi.",
-          "Oprócz sytuacji opisanej w pkt 1, HELLO POLAND nie dopuszcza zwrotu Ceny Biletu."
-        ]
-      },
-      {
-        "paragraphTitle": "Zasady reklamacji",
-        "listItems": [
-          "Reklamacje dotyczące usługi, w tym z tytułu nieprawidłowego działania i nieprawidłowości w otrzymanych dokumentach należy zgłaszać HELLO POLAND za pośrednictwem poczty elektronicznej na adres wskazany na stronie internetowej www.hello-poland.pl",
-          "Zgłoszenie reklamacji powinno zawierać: ",
+          "Usługodawca świadczy bezpłatnie na rzecz Użytkowników w ramach Konta, w szczególności następujące usługi:",
           {
             "subListItems": [
-              "dane Kupującego, zgodne z danymi podanymi przy dokonywaniu transakcji zakupu biletu w Serwisie,",
-              "datę dokonania transakcji zakupu biletu oraz ewentualnie numer identyfikatora transakcji, której dotyczy reklamacja,",
+              "umożliwienie utworzenia Konta (Usługa założenia i prowadzenia Konta);",
+              "dostęp do zakupionych Biletów;",
+              "możliwość szybkiego, bezpiecznego i wygodnego zakupu Biletów;",
+              "wyszukiwarka Ofert i Atrakcji Turystycznych;",
+              "samodzielne pakietowanie Ofert i Biletów;",
+              "kalendarium Atrakcji Turystycznych;",
+              "system Ocen."
+            ]
+          },
+          "Usługodawca zobowiązuje się do świadczenia usług, o których mowa w ust. 1 powyżej, w zakresie i na warunkach określonych w Regulaminie.",
+          "Warunkiem korzystania z usług wskazanych w ust. 1 powyżej jest spełnienia przez urządzenie końcowe i system teleinformatyczny, z którego korzysta Partner, minimalnych Wymagań Technicznych.",
+          "Umowa o Świadczenie Usług  zostaje zawarta z momentem akceptacji przez Użytkownika Regulaminu na HPL.",
+          "Utrwalenie, zabezpieczenie, udostępnienie oraz potwierdzenie Użytkownikowi istotnych postanowień Umowy o Świadczenie Usług następuje w postaci wiadomości e-mail (zawierania Umowy o Świadczenie Usług).",
+          "Umowa o Świadczenie Usług jest zawierana w języku polskim, na czas nieoznaczony.",
+          "W celu zapewnienia prawidłowej realizacji Umowy o Świadczenie Usług, Użytkownik zobowiązany jest w szczególności do:",
+          {
+            "subListItems": [
+              "niezwłocznego aktualizowania danych, w tym danych osobowych, podanych przez Usługodawcy w związku z zawarciem Umowy o Świadczenie Usług;",
+              "korzystania z usług oferowanych przez Usługodawcę w sposób zgodny z przepisami obowiązującego prawa, postanowieniami Regulaminu, a także z przyjętymi w danym zakresie zwyczajami i zasadami współżycia społecznego w tym w sposób nieuciążliwy dla pozostałych Użytkowników oraz dla Usługodawcy i niezakłócający pracy Usługodawcy."
+            ]
+          },
+          "Użytkownik zobowiązany jest również do:",
+          {
+            "subListItems": [
+              "niedostarczania i nieprzekazywania jakichkolwiek treści zabronionych przez przepisy obowiązującego prawa, w szczególności treści naruszających majątkowe prawa autorskie osób trzecich albo ich dobra osobiste;",
+              "niepodejmowania działań takich jak:",
+              {
+                "subListSubItems": [
+                  "umieszczanie jakichkolwiek treści naruszających przepisy prawa (zakaz umieszczania treści bezprawnych);",
+                  "podejmowanie czynności informatycznych lub wszelkich innych czynności mających na celu wejście w posiadanie informacji nieprzeznaczonych dla Użytkownika, w tym danych innych Użytkowników;",
+                  "modyfikowanie w sposób nieuprawniony treści dostarczanych przez Usługodawcę;",
+                  "nadużywanie praw przyznanych Użytkownikowi przez Usługodawcę lub przepisy prawa, w sposób, który jest sprzeczny ze społeczno-gospodarczym przeznaczeniem danego prawa lub z zasadami współżycia społecznego."
+                ]
+              }
+            ]
+          },
+          "Naruszenie któregokolwiek z zobowiązań wskazanych w ust. 7 lub ust. 8 powyżej rozumiane jest jako rażące naruszenie postanowień niniejszego Regulaminu."
+        ]
+      },
+      {
+        "paragraphTitle": "ROZWIĄZANIE UMOWY O ŚWIADCZENIE USŁUG",
+        "listItems": [
+          "Użytkownik może rozwiązać Umowę o Świadczenie Usług ze skutkiem natychmiastowym, w każdym czasie, poprzez kontakt z Usługodawcą.",
+          "Usługodawca może w każdym czasie rozwiązać Umowę o Świadczenie Usług z Użytkownikiem za co najmniej 14 - dniowym okresem wypowiedzenia z ważnych powodów rozumianych wyłącznie jako (katalog zamknięty) istotne naruszenie przez Użytkownika postanowień Regulaminu lub trwałe zaprzestanie świadczenia usług drogą elektroniczną przez Usługodawcę umotywowane obiektywnymi względami."
+        ]
+      },
+      {
+        "paragraphTitle": "ZASADY NABYWANIA BILETÓW",
+        "listItems": [
+          "HPL służy jako platforma umożliwiająca zakup przez Użytkownika od Partnera Biletów do Atrakcji Turystycznych / Oferty Partnera.",
+          "Partner decyduje o opisie danej Atrakcji Turystycznej oraz puli Biletów.",
+          "Użytkownik dokonuje zakupu wykonując polecenia pojawiające się w HPL, w tym w szczególności wypełnia odpowiednie formularze o niezbędne dane osobowe, takie jak imię, nazwisko, numer telefonu oraz adres email. Potwierdzenie zamówienia, w tym akceptacja przez Kupującego jego treści i ceny odbywa się przez użycie ikony o treści Kupuję i płacę.",
+          "Kupujący oświadcza, że podane przez niego dane są prawdziwe i prawidłowe oraz dotyczą jego osoby.",
+          "Warunkiem otrzymania biletu jest uzyskanie przez HELLO POLAND od Operatora Płatności potwierdzenia dostępności środków niezbędnych do zapłaty Ceny Transakcji. HELLO POLAND zastrzega sobie, iż proces uzyskania potwierdzenia, o którym mowa w zdaniu poprzednim może trwać do 60 minut od momentu dokonania przez Kupującego wyboru formy dostawy biletu oraz zatwierdzenia opcji Kupuję i Płacę („Zapłać”).",
+          "Płatności za Bilety obsługiwane są przez Partnera Płatności.",
+          "W sytuacji braku uzyskania przez HELLO POLAND potwierdzenia dostępności środków niezbędnych do zapłaty Ceny Transakcji od Operatora Płatności w czasie określonym w pkt. 2 lub w przypadku uzyskania informacji o braku dostępności środków niezbędnych do dokonania transakcji, HELLO POLAND poinformuje Kupującego, że transakcja nie może być zrealizowana. Transakcja nie dojdzie do skutku również wtedy kiedy HELLO POLAND uzyska informację o braku środków i jednocześnie nie poinformuje o tym fakcie Kupującego.",
+          "Kupno Biletu za pośrednictwem HPL wiąże się z zapłatą ceny. Ceny są kwotami brutto, zawierającymi podatek VAT obliczony według obowiązujących przepisów."
+        ]
+      },
+      {
+        "paragraphTitle": "ZASADY KORZYSTANIA Z ATRAKCJI TURYSTYCZNEJ",
+        "listItems": [
+          "Użytkownik zobowiązany jest do postępowania zgodnie z regulaminem / zasadami ustawionymi przez Partnera w ramach Atrakcji Turystycznej.",
+          "Partner weryfikuje fakt posiadania Biletu przez Użytkownika m.in. za pośrednictwem dedykowanej aplikacji. Użytkownik powinien być w stanie wykazać Partnerowi fakt posiadania Biletu. Szczegółowe zasady weryfikacji określa Partner."
+        ]
+      },
+      {
+        "paragraphTitle": "ZASADY ZWROTU",
+        "listItems": [
+          "Na podstawie art. 38 pkt. 12) Ustawy o prawach konsumenta, prawo odstąpienia od umowy zawartej poza lokalem przedsiębiorstwa lub na odległość nie przysługuje konsumentowi w odniesieniu do umowy o świadczenie usług związanych z wydarzeniami rozrywkowymi, sportowymi lub kulturalnymi, jeżeli w umowie oznaczono dzień lub okres świadczenia usługi.",
+          "Partner może indywidualnie ustalić odmienne zasady zwrotu lub wymiany Biletów."
+        ]
+      },
+      {
+        "paragraphTitle": "ZASADY REKLAMACJI",
+        "listItems": [
+          "Użytkownik ma prawo do zgłoszenia reklamacji usług świadczonych przez Usługodawcę w każdym czasie.",
+          "Użytkownik może zgłosić Usługodawcy reklamację świadczonych przez niego usług w szczególności na piśmie lub poprzez wiadomość e-mail na adres: biuro@hello-poland.pl.",
+          "W celu przyśpieszenia rozpatrzenia reklamacji, Użytkownik może podać następujące informacje: ",
+          {
+            "subListItems": [
+              "dane Użytkownika, zgodne z danymi podanymi przy dokonywaniu Transakcji,",
+              "datę dokonania Transakcji oraz ewentualnie numer identyfikatora Transakcji, której dotyczy reklamacja,",
               "opis przedmiotu reklamacji."
             ]
           },
-          "Prawidłowo zgłoszone reklamacje zostaną rozpatrzone nie później niż w ciągu 7 dni roboczych liczonych od momentu otrzymania informacji o powstałej nieprawidłowości, zaś w przypadkach szczególnie skomplikowanych nie później niż w ciągu 14 dni roboczych.",
-          "Reklamacje dotyczące płatności należy zgłaszać do Operatora Płatności zgodnie z regulaminem zamieszczonym na stronie internetowej Operatora Płatności – dotpay.pl."
+          "Zgłoszone reklamacje zostaną rozpatrzone nie później niż w ciągu 14 dni liczonych od momentu otrzymania zgłoszenia reklamacyjnego."
         ]
       },
       {
-        "paragraphTitle": "Dane osobowe",
+        "paragraphTitle": "DANE OSOBOWE",
         "listItems": [
-          "Administratorem danych osobowych jest HELLO POLAND spółka z ograniczoną odpowiedzialnością z siedzibą we Wrocławiu przy ul. św. Mikołaja 19, zarejestrowanej w rejestrze przedsiębiorców pod numerem KRS: 000686920,",
-          "Dane przekazywane są w uzasadnionym interesie w szczególności do prawidłowej realizacji zamówienia, dopasowywania wyświetlanych treści i reklamy do potrzeb przekazującego, ulepszania treści oraz usługi, informowania użytkownika o treściach i usługach Hello Poland sp. z o.o. i jego Partnerów, udostępnianiu w serwisach przestrzeni reklamowej, prowadzenia działań marketingu bezpośredniego, zapewnienia bezpieczeństwa przetwarzania informacji, zarządzania systemami teleinformatycznymi oraz ochroną lub dochodzeniem roszczeń",
-          "Dane osobowe Kupujących będą przetwarzane przez HELLO POLAND sp. z o.o.",
-          "Użytkownik może żądać od Hello Poland: dostępu do danych, ich sprostowania, usunięcia w każdym momencie, przenoszenia, a w niektórych przypadkach do ograniczenia przetwarzania oraz niepodlegania zautomatyzowanemu podejmowaniu decyzji, w tym profilowaniu, a także ma prawo wyrazić sprzeciw wobec przetwarzania jego danych osobowych, wtedy, gdy dane osobowe przetwarzane są na podstawie prawnie uzasadnionego interesu administratora.",
-          "Użytkownik ma prawo wnieść skargę dotyczącą przetwarzania jego danych osobowych do Prezesa Urzędu Ochrony Danych Osobowych.",
-          "Hello Poland, co do zasady nie udostępnia osobom trzecim Twoich danych osobowych, za wyjątkiem sytuacji, w których posiada ku temu podstawę prawną, w tym na żądanie podmiotów uprawnionych, lub kiedy jest to niezbędne do wykonania usług oferowanych przez niego, np. przedsiębiorcom zapewniającym hosting serwisów.",
-          "Hello Poland przechowuje dane osobowe Użytkowników jedynie przez czas, jaki jest niezbędny dla zrealizowania celów, dla których dane zostały zebrane oraz pod warunkiem zachowania aktualności jednej z opisanych powyżej podstaw prawnych, bądź, gdy pojawiła się nowa podstawa, np. przepis prawa lub konieczność realizacji roszczeń w postępowaniu sądowym.",
-          " W celu zasięgnięcia wszelkich informacji w zakresie danych osobowych każdy użytkownik może skontaktować się z przedstawicielem Hello Poland pod adresem: biuro@hello-poland.pl"
+          "W zakresie w jakim Użytkownik podlega przepisom o ochronie danych osobowych, Hello Poland informuje, że administratorem danych osobowych jest Hello Poland Sp. z o.o. z siedzibą we Wrocławiu (50-128), ul. Św. Mikołaja 19, zarejestrowana w Rejestrze Przedsiębiorców prowadzonym przez Sąd Rejonowy dla Wrocławia Fabrycznej we Wrocławiu, VI Wydział Gospodarczy Krajowego Rejestru Sądowego pod numerem KRS 0000686920, NIP: 8971842378, o kapitale zakładowym 100.000 zł. Telefon kontaktowy do administratora: +48 667 999 906, adres e-mail: biuro@hello-poland.pl.",
+          "Administrator przetwarza dane osobowe Użytkownika w celu realizacji Umowy o Świadczenie Usług – art. 6 ust. 1 lit. b RODO oraz w celu prowadzenia działań marketingowych Usługodawcy lub Partnera – art. 6 ust. 1 lit. f RODO (jako prawnie uzasadniony interes Usługodawcy). Na podstawie art. 6 ust. 1 lit. f RODO dane osobowe Użytkowników mogą być również poddawane profilowaniu.",
+          "Odbiorcami  danych osobowych mogą być podmioty pośredniczące w zakresie zawarcia lub wykonania Umowy o Świadczenie Usług, podmioty zajmujące się dochodzeniem należności, a także dostawcy IT lub innych usług oraz Partner Płatności. Również Partner uzyskuje dostęp do danych osobowych Użytkowników, którzy nabyli Bilety za pośrednictwem HPL.",
+          "Dane osobowe będą przetwarzane przez czas niezbędny do realizacji Umowy o Świadczenie Usług, a po jej zakończeniu przez okres oraz w zakresie wymaganym obowiązującym prawem w związku z realizacją obowiązków prawnych. W celu prowadzenia działań marketingowych dane osobowe będą przetwarzane do momentu zgłoszenia sprzeciwu przez Użytkownika.",
+          "W odniesieniu do danych osobowych dotyczących Użytkownika i ich przetwarzania, każdy Użytkownik ma prawo do: żądania uzyskania dostępu, żądania sprostowania, żądania usunięcia, żądania ograniczenia przetwarzania, wniesienia sprzeciwu wobec przetwarzania, żądania przenoszenia, wniesienia skargi do organu nadzorczego – Prezesa Urzędu Ochrony Danych Osobowych.",
+          "Podanie danych jest dobrowolne, ale niezbędne do zawarcia Umowy o Świadczenie Usług. Niepodanie ich uniemożliwi zawarcie Umowy o Świadczenie Usług."
         ]
       },
       {
-        "paragraphTitle": "Wykorzystanie wizerunku",
+        "paragraphTitle": "ODPOWIEDZIALNOŚĆ",
         "listItems": [
-          "Podczas wycieczek organizowanych przez Hello Poland może być tworzony materiał fotograficzny i fotograficzno-filmowy, służący do celów marketingu usług i produktów własnych Hello Poland. W celu uniknięcia wszelkich wątpliwości oświadczamy, że dokonując zakupu biletu na wydarzenie organizowane przez Hello Poland Sp. z o.o., Kupujący wyraża zgodę na przetwarzanie jego wizerunku na zdjęciach wykonanych podczas wydarzeń Hello Poland oraz jego publikacji w następujących celach:",
+          "Usługodawca jako właściciel i zarządca HPL dołoży wszelkich starań, aby HPL oraz wszystkie usługi udostępniane za jego pośrednictwem działały w sposób ciągły bez jakichkolwiek zakłóceń, jednakże Usługodawca nie ponosi odpowiedzialności za niezawinione i niezależne od Usługodawcy zakłócenia w funkcjonowaniu HPL wywołane siłą wyższą, awarią sprzętu lub niedozwoloną ingerencją Użytkowników, nawet jeśli spowodowały one utratę danych na Kontach Użytkowników.",
+          "Usługodawca zastrzega sobie prawo do czasowego całkowitego lub częściowego wyłączenia HPL w celu jego ulepszenia, dodawania usług lub przeprowadzania konserwacji, po uprzednim poinformowaniu o tym Użytkowników z odpowiednim wyprzedzeniem.",
+          "Użytkownik ponosi pełną odpowiedzialność za złamanie prawa bądź szkodę wywołaną jego działaniami w HPL, w szczególności za podanie niezgodnych z prawem lub nierzetelnych, nieprawdziwych danych, ujawnienie tajemnicy służbowej lub innej informacji poufnej, naruszenie dóbr osobistych lub praw autorskich oraz praw pokrewnych.",
+          "Użytkownik odpowiada za wszelkie szkody spowodowane korzystaniem przez Użytkownika z niezabezpieczonego i pozbawionego ochrony antywirusowej komputera podłączonego do sieci Internet."
+        ]
+      },
+      {
+        "paragraphTitle": "ZMIANA REGULAMINU",
+        "listItems": [
+          "Regulamin wchodzi w życie z dniem [___] i jest dostępny w ramach HPL.",
+          "Usługodawca zastrzega sobie prawo do zmiany Regulaminu w przypadku wystąpienia przynajmniej jednej z poniżej wskazanych ważnych przyczyn (katalog zamknięty): ",
           {
             "subListItems": [
-              "umieszczenie na stronie www Hello Poland,",
-              "umieszczenie na portalach społecznościowych Hello Poland,",
-              "publikację w ofertach przekazywanych klientom Hello Poland."
+              "zmiana przepisów prawa regulujących świadczenie usług drogą elektroniczną przez Usługodawcę wpływająca na wzajemne prawa i obowiązki określone w Umowie o Świadczenie Usług zawieranej pomiędzy Usługodawcą a Użytkownikiem;",
+              "konieczność dostosowania działalności Usługodawcy do nakazów, orzeczeń, postanowień lub wytycznych wynikających z: ",
+              {
+                "subListSubItems": [
+                  "decyzji właściwego w zakresie działalności Usługodawcy organu administracji publicznej wpływającej na wzajemne prawa i obowiązki określone w Umowie o Świadczenie Usług, zawieranej pomiędzy Użytkownikiem a Usługodawcą; lub",
+                  "orzeczenia sądowego znajdującego zastosowanie w zakresie działalności Usługodawcy wpływającego na wzajemne prawa i obowiązki określone w Umowie o Świadczenie Usług, zawieranej pomiędzy Użytkownikiem a Usługodawcą;"
+                ]
+              },
+              "zmiana sposobu świadczenia usług drogą elektroniczną przez Usługodawcę spowodowana wyłącznie względami technicznymi lub technologicznymi (w szczególności aktualizacji Wymagań Technicznych);",
+              "zmiana zakresu lub zasad świadczenia przez Usługodawcę usług, do których stosują się postanowienia Regulaminu, poprzez wprowadzenie nowych, modyfikację lub wycofanie przez Usługodawcę dotychczasowych funkcjonalności lub usług objętych Regulaminem i oferowanych Konsumentowi;",
+              "połączenie, podział albo przekształcenie Usługodawcy lub zmiana innych danych Usługodawcy."
             ]
           },
-          "Niniejszym Kupujący zrzeka się  wszelkich roszczeń obecnych i przyszłych, w tym również o wynagrodzenie do Hello Poland z tytułu wykorzystania wizerunku, zgodnie z zapisami niniejszego paragrafu."
+          "W przypadku zmiany treści Regulaminu na zasadach określonych powyżej, Użytkownicy mają prawo do wypowiedzenia Umowy o Świadczenie Usług w terminie 14 dni od dnia powiadomienia ich o zmianie Regulaminu z odpowiednim wyprzedzeniem.",
+          "W przypadku dokonania zmian w Regulaminie, Usługodawca udostępni tekst jednolity Regulaminu poprzez publikację na stronie Portalu oraz za pomocą wiadomości, przesłanej na podany przez Użytkownika adres e-mail."
         ]
       },
       {
-        "paragraphTitle": "Postanowienia końcowe",
+        "paragraphTitle": "POSTANOWIENIA KOŃCOWE",
         "listItems": [
-          "W sprawach nieuregulowanych Regulaminem stosuje się przepisy ustawy z dnia 30 maja 2014 r. o prawach konsumenta, oraz w zakresie wskazanym w powyższej ustawie przepisy Kodeksu Cywilnego.",
-          "Regulamin niniejszy jest udostępniony nieodpłatnie za pośrednictwem Serwisu i na stronie internetowej viptravelwroclaw.pl w formie, która umożliwia jego pobranie, utrwalenie i wydrukowanie.",
-          "Niniejszy Regulamin może zostać zmieniony przez HELLO POLAND. O planowanej zmianie HELLO POLAND poinformuje z 14-dniowym wyprzedzeniem, zamieszczając ją na stronie Serwisu w miejscu widocznym dla Kupującego przed złożeniem zamówienia, przy czym do zamówień złożonych przed dniem wejścia w życie zmian, zastosowania mają postanowienia dotychczasowe, chyba, że Kupujący wyrazi na piśmie zgodę na zastosowanie wobec niego nowych postanowień."
+          "Prawem właściwym dla zawarcia Umowy Świadczenia Usług jest prawo Rzeczpospolitej Polskiej, a sądami sądy powszechne w Rzeczpospolitej Polskiej, chyba że co innego wynika z bezwzględnie obowiązujących przepisów prawa. Ewentualne spory pomiędzy Usługodawcą a Użytkownikiem, niebędącym jednocześnie konsumentem zostają poddane sądowi właściwemu ze względu na siedzibę Usługodawcy.",
+          "Wybór prawa polskiego na podstawie Regulaminu nie pozbawia konsumenta ochrony przyznanej mu na podstawie przepisów, których nie można wyłączyć w drodze umowy pomiędzy Usługodawcą a konsumentem, na mocy prawa które zgodnie z właściwymi regulacjami byłoby właściwe w przypadku braku wyboru.",
+          "Konsument ma prawo skorzystać z platformy internetowego rozwiązywania sporów (ODR) zgodnie z rozporządzeniem Parlamentu Europejskiego i Rady (UE) nr 524/2013 z dnia 21 maja 2013 r. w sprawie internetowego systemu rozstrzygania sporów konsumenckich oraz zmiany rozporządzenia (WE) nr 2006.2004 i dyrektywy 2009/22/WE.",
+          "Poniżej wskazujemy link do platformy ODR: https://webgate.ec.europa.eu/odr/main/index.cfm?event=main.home.show&lng=PL oraz nasz adres email: biuro@hello-poland.pl.",
+          "Treść Regulaminu jest dostępna dla Użytkowników bezpłatnie pod następującym adresem URL https://hello-poland.pl/about/terms-of-use skąd Użytkownicy mogą w każdym czasie przeglądać, a także sporządzić jego wydruk."
+        ]
+      }
+    ]
+  },
+  "aboutTermsAttachment": {
+    "title": "ZAŁĄCZNIK NR 1 DO REGULAMIN ŚWIADCZENIA USŁUG DROGĄ ELEKTRONICZNĄ WYMAGANIA TECHNICZNE KORZYSTANIA Z PLATFORMY",
+    "list": [
+      {
+        "paragraphTitle": "Minimalne wymagania sprzętowe",
+        "listItems": [
+          "procesor: architektura x86 1GHz lub odpowiedniki w pozostałych architekturach",
+          "Pamięć operacyjna: 512MB",
+          "Monitor i karta graficzna: zgodny ze standardem XGA, minimalna rozdzielczość 1024x768 16bit",
+          "Dysk twardy: dowolny obsługujący system operacyjny z minimalnie 100MB wolnego miejsca",
+          "Mysz lub inny manipulator + klawiatura",
+          "Karta sieciowa/modem: umożliwiająca dostęp do sieci Internet z prędkością 512kb/s"
+        ]
+      },
+      {
+        "paragraphTitle": "Minimalne wymagania oprogramowania:",
+        "listItems": [
+          "System Operacyjny: System MS Windows 95 i wyżej, Linux z X.ORG, MacOS 9 lub wyżej, najnowsze systemy mobilne: Android, iPhone, SymbianOS, Windows Mobile",
+          "Przeglądarka internetowa: Internet Explorer 7 lub wyżej, Opera 9 i wyżej, FireFox 2 i wyżej, Chrome 1.0 i wyżej, Safari 5",
+          "Przeglądarka z obsługą ciasteczek i włączoną obsługą JavaScript",
+          "Zalecany plugin Flash Player w wersji 10.0 lub wyżej."
         ]
       }
     ]
@@ -269,7 +349,7 @@
           ]
         },
         "success": {
-          "savedTickets":[
+          "savedTickets": [
             "Wszystko gotowe, baw się dobrze!",
             "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
           ],
