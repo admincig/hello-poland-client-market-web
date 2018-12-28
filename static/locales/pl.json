@@ -101,6 +101,7 @@
   },
   "aboutTerms": {
     "title": "REGULAMIN USŁUG HELLO POLAND",
+    "subTitle": "Postanowienia ogólne",
     "disclaimer": "(dalej również: „Regulamin”)",
     "paragraphs": [
       {
@@ -287,7 +288,7 @@
     "title": "ZAŁĄCZNIK NR 1 DO REGULAMIN ŚWIADCZENIA USŁUG DROGĄ ELEKTRONICZNĄ WYMAGANIA TECHNICZNE KORZYSTANIA Z PLATFORMY",
     "list": [
       {
-        "paragraphTitle": "Minimalne wymagania sprzętowe",
+        "paragraphTitle": "Minimalne wymagania sprzętowe:",
         "listItems": [
           "procesor: architektura x86 1GHz lub odpowiedniki w pozostałych architekturach",
           "Pamięć operacyjna: 512MB",
