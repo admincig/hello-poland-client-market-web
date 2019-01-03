@@ -22,10 +22,13 @@ const styles = theme => ({
     height: 200,
   },
   title: {
-    minHeight: 52,
     color: '#3e3e3e',
     fontSize: 18,
     marginTop: 5,
+    minHeight: 98,
+    [theme.breakpoints.up('md')]: {
+      paddingTop: theme.spacing.unit * 2.5,
+    },
   },
   dateContainer: {
     color: theme.palette.grey[500],
@@ -48,11 +51,9 @@ const InspirationsList = ({ posts, classes, t }) => (
           const { id, description } = post;
           const fullPicture = post.full_picture;
           const updatedTime = post.updated_time;
-          const title = description && description.length > 68
-            ? `${description.substring(0, 65).trim()}...`
-            : description || '';
+          const title = (description && description.length > 68 && `${description.substring(0, 65)}...`) || description;
           return (
-            <Grid item key={id} lg={4} md={4} sm={6} xs={12}>
+            <Grid item key={id} md={4} sm={6} xs={12}>
               <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
                 <Paper className={classes.root} component="a">
                   <Card>
