@@ -21,14 +21,17 @@ const styles = theme => ({
   cardMedia: {
     height: 200,
   },
+  titleContainer: {
+    minHeight: 70,
+  },
   title: {
     color: '#3e3e3e',
     fontSize: 18,
-    marginTop: 5,
-    minHeight: 98,
-    [theme.breakpoints.up('md')]: {
-      paddingTop: theme.spacing.unit * 2.5,
-    },
+    display: '-webkit-box',
+    lineClamp: 2,
+    boxOrient: 'vertical',
+    textOverflow: 'ellipsis',
+    overflow: 'hidden',
   },
   dateContainer: {
     color: theme.palette.grey[500],
@@ -51,11 +54,11 @@ const InspirationsList = ({ posts, classes, t }) => (
           const { id, description } = post;
           const fullPicture = post.full_picture;
           const updatedTime = post.updated_time;
-          const titleLength = 68;
-          let title = description || '';
-          if (title.length < titleLength) {
+          const title = description || '';
+          /* const titleLength = 68;
+          if (title.length > titleLength) {
             title = `${description.substring(0, titleLength - 3)}...`;
-          }
+          } */
           return (
             <Grid item key={id} md={4} sm={6} xs={12}>
               <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>
@@ -63,7 +66,9 @@ const InspirationsList = ({ posts, classes, t }) => (
                   <Card>
                     <CardMedia className={classes.cardMedia} image={fullPicture} />
                     <CardContent className={classes.content}>
-                      <Typography className={classes.title}>{title}</Typography>
+                      <div className={classes.titleContainer}>
+                        <Typography className={classes.title}>{title}</Typography>
+                      </div>
                       <div className={classes.dateContainer}>
                         <AccessTime fontSize="small" />
                         <Typography className={classes.dateTypography}>
