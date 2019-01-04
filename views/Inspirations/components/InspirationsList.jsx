@@ -54,7 +54,7 @@ const InspirationsList = ({ posts, classes, t }) => (
           const titleLength = 68;
           let title = description || '';
           if (title.length < titleLength) {
-            title = description.substring(0, titleLength - 3);
+            title = `${description.substring(0, titleLength - 3)}...`;
           }
           return (
             <Grid item key={id} md={4} sm={6} xs={12}>
