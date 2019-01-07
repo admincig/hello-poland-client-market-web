@@ -28,19 +28,21 @@ class MyDocument extends Document {
             rel="stylesheet"
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&subset=latin-ext"
           />
+          <script async src="https://www.googletagmanager.com/gtag/js?id=UA-131751286-1" />
+          <script
+            dangerouslySetInnerHTML={{ // eslint-disable-line
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', 'UA-131751286-1');
+              `,
+            }}
+          />
         </Head>
         <body>
           <Main />
           <NextScript />
-          <script async src="https://www.googletagmanager.com/gtag/js?id=UA-131751286-1"></script>
-<script>
-  {
-    window.dataLayer = window.dataLayer || []
-    function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-131751286-1');}
-</script>
         </body>
       </html>
     );
