@@ -22,6 +22,9 @@ module.exports = {
         scope: 'public_profile,email',
       },
     },
+    gtm: {
+      id: 'UA-131751286-1',
+    },
     payments: {
       sandboxUrl: 'https://sandbox.przelewy24.pl/trnDirect',
       productionUrl: 'https://secure.przelewy24.pl/trnDirect',
