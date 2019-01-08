@@ -22,9 +22,9 @@ module.exports = {
         scope: 'public_profile,email',
       },
     },
-    universalAnalytics: {
-      id: 'UA-131751286-1',
-    },
+    // universalAnalytics: {
+    //   id: 'UA-XXXXXXXXX-X',
+    // },
     payments: {
       sandboxUrl: 'https://sandbox.przelewy24.pl/trnDirect',
       productionUrl: 'https://secure.przelewy24.pl/trnDirect',
