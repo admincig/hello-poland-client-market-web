@@ -7,10 +7,6 @@ export default (App) => {
       ...(App.getInitialProps ? await App.getInitialProps(appContext) : {}),
     });
 
-    componentDidMount() {
-      // this.sendPageView();
-    }
-
     componentDidUpdate() {
       this.sendPageView();
     }
