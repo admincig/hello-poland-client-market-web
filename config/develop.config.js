@@ -22,7 +22,7 @@ module.exports = {
         scope: 'public_profile,email',
       },
     },
-    gtm: {
+    universalAnalytics: {
       id: 'UA-131751286-1',
     },
     payments: {
