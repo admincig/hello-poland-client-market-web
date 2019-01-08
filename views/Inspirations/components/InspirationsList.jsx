@@ -22,7 +22,7 @@ const styles = theme => ({
     height: 200,
   },
   titleContainer: {
-    height: 52.56,
+    height: 53,
     overflow: 'hidden',
   },
   title: {
@@ -36,12 +36,12 @@ const styles = theme => ({
   dateContainer: {
     color: theme.palette.grey[500],
     display: 'flex',
-    marginTop: 10,
+    marginTop: theme.spacing.unit * 2.5,
   },
   dateTypography: {
     color: theme.palette.grey[500],
     fontSize: 14,
-    marginLeft: 10,
+    marginLeft: theme.spacing.unit * 2.5,
   },
 });
 
