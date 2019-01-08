@@ -13,6 +13,7 @@ import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import withi18n from 'services/withi18n';
+import withUniversalAnalytics from 'services/withUniversalAnalytics';
 import withUserAgent from 'services/withUserAgent';
 import { Provider } from 'react-redux';
 import MuiPickersUtilsProvider from 'components/MuiPickersUtilsProvider';
@@ -114,6 +115,7 @@ class MyApp extends App {
 
 export default compose(
   withi18n,
+  withUniversalAnalytics,
   withUserAgent,
   withReduxStore,
 )(MyApp);
