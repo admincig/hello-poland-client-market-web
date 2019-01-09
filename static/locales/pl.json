@@ -271,7 +271,7 @@
         "success": {
           "savedTickets":[
             "Wszystko gotowe, baw się dobrze!",
-            "Twoja transakcja zonstała zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
+            "Twoja transakcja została zaakceptowana. Bilet znajdziesz w zakładce \"Bilety\""
           ],
           "emailTickets": [
             "Wszystko gotowe, baw się dobrze!",
