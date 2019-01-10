@@ -272,7 +272,7 @@ const Terms = ({ t, classes }) => (
               <Typography>
                 {t(`aboutTermsAttachment:list.${1}:paragraphTitle`)}
               </Typography>
-              {[0, 1, 2, 3].map(index => (
+              {[0, 1, 2].map(index => (
                 <li key={index} className={classes.featureListItem}>
                   {t(`aboutTermsAttachment:list.${1}:listItems.${index}`)}
                 </li>
