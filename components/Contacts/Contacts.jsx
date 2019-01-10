@@ -17,6 +17,8 @@ const Contacts = ({
     </Typography>
     {phone && <Typography>{`tel: ${phone}`}</Typography>}
     {email && <Typography>{`e-mail: ${email}`}</Typography>}
+    {/*{location.description && <Typography>{location.description}</Typography>}*/}
+    <Typography>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</Typography>
   </div>
 );
 
