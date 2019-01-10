@@ -251,7 +251,7 @@
       {
         "paragraphTitle": "ZMIANA REGULAMINU",
         "listItems": [
-          "Regulamin wchodzi w życie z dniem [___] i jest dostępny w ramach HPL.",
+          "Regulamin wchodzi w życie z dniem 10.01.2019 i jest dostępny w ramach HPL.",
           "Usługodawca zastrzega sobie prawo do zmiany Regulaminu w przypadku wystąpienia przynajmniej jednej z poniżej wskazanych ważnych przyczyn (katalog zamknięty): ",
           {
             "subListItems": [
@@ -301,10 +301,9 @@
       {
         "paragraphTitle": "Minimalne wymagania oprogramowania:",
         "listItems": [
-          "System Operacyjny: System MS Windows 95 i wyżej, Linux z X.ORG, MacOS 9 lub wyżej, najnowsze systemy mobilne: Android, iPhone, SymbianOS, Windows Mobile",
-          "Przeglądarka internetowa: Internet Explorer 7 lub wyżej, Opera 9 i wyżej, FireFox 2 i wyżej, Chrome 1.0 i wyżej, Safari 5",
-          "Przeglądarka z obsługą ciasteczek i włączoną obsługą JavaScript",
-          "Zalecany plugin Flash Player w wersji 10.0 lub wyżej."
+          "System Operacyjny: System MS Windows 7 i wyżej, Linux z X.ORG, MacOS 10.12 lub wyżej, najnowsze systemy mobilne Android oraz iPhone",
+          "Przeglądarka internetowa: Firefox 60 i wyżej, Chrome 64 i wyżej, Safari 12 i wyżej",
+          "Przeglądarka z obsługą ciasteczek i włączoną obsługą JavaScript"
         ]
       }
     ]
