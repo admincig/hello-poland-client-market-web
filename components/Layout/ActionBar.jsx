@@ -71,7 +71,7 @@ const ActionBar = ({ classes, t, lng }) => {
                   color={index === 0 ? 'primary' : 'default'}
                   component="a"
                   fullWidth
-                  variant="outlined"
+                  variant="contained"
                 >
                   {t(`common:${label}`)}
                 </Button>
