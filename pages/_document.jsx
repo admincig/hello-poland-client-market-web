@@ -7,7 +7,8 @@ import config from 'config';
 class MyDocument extends Document {
   render() {
     const { pageContext } = this.props;
-    const { title } = config.public;
+    const { title, universalAnalytics } = config.public;
+    const { id: UAId } = universalAnalytics || {};
 
     return (
       <html lang="en">
@@ -28,6 +29,24 @@ class MyDocument extends Document {
             rel="stylesheet"
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&subset=latin-ext"
           />
+          {UAId && UAId.length
+            && (
+            <Fragment>
+              <script async src={`https://www.googletagmanager.com/gtag/js?id=${UAId}`} />
+              <script
+                // eslint-disable-next-line react/no-danger
+                dangerouslySetInnerHTML={{
+                  __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag() { dataLayer.push(arguments); }
+                  gtag('js', new Date());
+                  gtag('config', '${UAId}');
+                `,
+                }}
+              />
+            </Fragment>
+            )
+          }
         </Head>
         <body>
           <Main />

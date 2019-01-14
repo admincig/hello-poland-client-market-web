@@ -8,6 +8,7 @@ import Grid from '@material-ui/core/Grid';
 import translate from 'react-i18next/dist/commonjs/translate';
 import { AppStore, GooglePlay } from 'components/StoreBanner';
 import consoleError from 'utils/consoleError';
+import Link from 'next/link';
 import config from 'config';
 
 const { mobileAppLinks = consoleError('no mobileAppLinks property in app config') } = config.public;
@@ -16,7 +17,7 @@ const links = [
   { href: '/sight-events', label: 'buyTicket' },
   { href: '/sights', label: 'sights' },
   { href: '/sight-events', label: 'sightEvents' },
-  { href: '/sight-events', label: 'recommended' },
+  { href: '/inspirations', label: 'inspirations' },
 ];
 
 const styles = theme => ({
@@ -64,16 +65,17 @@ const ActionBar = ({ classes, t, lng }) => {
               className={classNames(classes.listItem, index === 0 && classes.firstItem)}
               key={label}
             >
-              <Button
-                className={classNames(classes.button)}
-                color={index === 0 ? 'primary' : 'default'}
-                component="a"
-                fullWidth
-                href={href}
-                variant="contained"
-              >
-                {t(`common:${label}`)}
-              </Button>
+              <Link href={href} passHref prefetch>
+                <Button
+                  className={classNames(classes.button)}
+                  color={index === 0 ? 'primary' : 'default'}
+                  component="a"
+                  fullWidth
+                  variant="contained"
+                >
+                  {t(`common:${label}`)}
+                </Button>
+              </Link>
             </li>
           ))}
         </ul>
