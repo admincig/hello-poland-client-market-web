@@ -121,6 +121,9 @@ const TicketModal = ({
           location = `${location}, ${city}`;
         }
 
+        if (activeStep === 3) {
+          debugger;
+        }
         return (
           <React.Fragment>
             <div className={classes.dialogTitle}>
@@ -165,6 +168,9 @@ const TicketModal = ({
                     />
                   )
                 )
+              }
+              {activeStep === 3 && ticketDefinitions.availableTicketsNumber >= 0 &&
+                <div>omg!</div>
               }
               {activeStep === 3
                 && (isFetching

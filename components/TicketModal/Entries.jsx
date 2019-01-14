@@ -13,7 +13,7 @@ const styles = {
 };
 
 const Entries = ({
-  classes, entries, entriesQty, getTicketAvailabilityText, onEntryChange, t, ...props
+  classes, entries, entriesQty, getTicketAvailabilityText, onEntryChange, t, tReady, ...props
 }) => (
   <div {...props}>
     {entries.map(entry => (
