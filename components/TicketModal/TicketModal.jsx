@@ -108,8 +108,9 @@ const TicketModal = ({
       {({
         activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
-        handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
-        handlePoolChange, ticketDefinitions, sightEvent, isFetching, availableTickets,
+        handleAgreementChange, getEntriesByPropName, getTicketAvailabilityText, isNextButtonActive,
+        isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent, isFetching,
+        availableTickets,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
@@ -173,6 +174,7 @@ const TicketModal = ({
                       className={classes.entries}
                       entries={ticketDefinitions}
                       entriesQty={entriesQty}
+                      getTicketAvailabilityText={getTicketAvailabilityText}
                       onEntryChange={handleEntryChange}
                     />
                   )

@@ -367,6 +367,11 @@
     "noTicketsAvailableMessage": "No tickets found for selected date. Select other day.",
     "selectDate": "Select date",
     "selectTickets": "Select tickets",
-    "selectTime": "Select time"
+    "selectTime": "Select time",
+    "ticketAvailability": {
+      "available": "Availability: {availableTicketsNumber} pcs.",
+      "unavailable": "Availability: None",
+      "unlimited": ""
+    }
   }
 }

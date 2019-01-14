@@ -367,6 +367,11 @@
     "noTicketsAvailableMessage": "Nie znaleziono biletów dla wybranej daty. Wybierz inny termin.",
     "selectDate": "Wybierz datę",
     "selectTickets": "Wybierz bilety",
-    "selectTime": "Wybierz czas"
+    "selectTime": "Wybierz czas",
+    "ticketAvailability": {
+      "available": "Dostępność: {{availableTicketsNumber}} szt.",
+      "unavailable": "Dostępność: Brak",
+      "unlimited": ""
+    }
   }
 }

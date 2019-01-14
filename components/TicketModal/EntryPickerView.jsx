@@ -47,18 +47,17 @@ const getTicketAvailability = (availableTicketsNumber) => {
 };
 
 function EntryPickerView({
-  classes, className, entry, value,
+  classes, className, entry, ticketAvailability, value,
   onRemoveButtonClick, onAddButtonClick, ...props
 }) {
   const { availableTicketsNumber, name, price } = entry;
   const formattedPrice = formatPrice(price);
-  const availability = getTicketAvailability(availableTicketsNumber);
   return (
     <Paper className={classNames(classes.root, className)} {...props}>
       <div className={classes.description}>
         <Typography>{name}</Typography>
         <Typography color="textSecondary">{formattedPrice}</Typography>
-        <Typography color="textSecondary">{`Dostępność: ${availability}`}</Typography>
+        <Typography color="textSecondary">{ticketAvailability}</Typography>
       </div>
       <div className={classes.picker}>
         <IconButton
@@ -90,11 +89,13 @@ EntryPickerView.propTypes = {
   }).isRequired,
   onAddButtonClick: PropTypes.func.isRequired,
   onRemoveButtonClick: PropTypes.func.isRequired,
+  ticketAvailability: PropTypes.string,
   value: PropTypes.number,
 };
 
 EntryPickerView.defaultProps = {
   className: '',
+  ticketAvailability: '',
   value: 0,
 };
 
