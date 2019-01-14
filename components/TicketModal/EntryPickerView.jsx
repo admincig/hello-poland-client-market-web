@@ -34,18 +34,6 @@ const styles = {
   },
 };
 
-const getTicketAvailability = (availableTicketsNumber) => {
-  let availability = 'Bez limitu';
-
-  if (availableTicketsNumber === 0) {
-    availability = 'Brak';
-  } else if (availableTicketsNumber > 0) {
-    availability = `do ${availableTicketsNumber} szt.`;
-  }
-
-  return availability;
-};
-
 function EntryPickerView({
   classes, className, entry, ticketAvailability, value,
   onRemoveButtonClick, onAddButtonClick, ...props
