@@ -11,6 +11,7 @@ import DialogActions from '@material-ui/core/DialogActions';
 import Checkbox from '@material-ui/core/Checkbox';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
+import LocalOffer from '@material-ui/icons/LocalOffer';
 import Close from '@material-ui/icons/Close';
 import ExternalLink from 'components/ExternalLink';
 import Loader from 'components/Loader';
@@ -106,8 +107,8 @@ const TicketModal = ({
       )}
     >
       {({
-        activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
-        handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
+        activeStep, availablePoolTicketsQty, date, totalPrice, totalTicketsQty, checkedAgreements,
+        poolId, handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
         handleAgreementChange, getEntriesByPropName, getTicketAvailabilityText, isNextButtonActive,
         isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent, isFetching,
         availableTickets,
@@ -116,13 +117,15 @@ const TicketModal = ({
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
         let location = sightEvent.name || '';
+        let selectedEntriesQty = 0;
 
         if (city) {
           location = `${location}, ${city}`;
         }
 
         if (activeStep === 3) {
-          debugger;
+          selectedEntriesQty = Object.values(entriesQty).reduce((a, b) => a + b, 0);
+          // debugger;
         }
         return (
           <React.Fragment>
@@ -143,6 +146,14 @@ const TicketModal = ({
                 : formatDate(date, i18next.language, { day: 'numeric', month: 'long', year: 'numeric' })
               }
             </Typography>
+            {activeStep === 3 && availablePoolTicketsQty >= 0
+              && (
+                <Typography className={classes.flexText} color="textSecondary">
+                  <LocalOffer />
+                  {getTicketAvailabilityText(availablePoolTicketsQty, selectedEntriesQty, { t })}
+                </Typography>
+              )
+            }
             <DialogContent className={classes.dialogContent}>
               {activeStep === 1
                 && (
@@ -169,9 +180,6 @@ const TicketModal = ({
                   )
                 )
               }
-              {activeStep === 3 && ticketDefinitions.availableTicketsNumber >= 0 &&
-                <div>omg!</div>
-              }
               {activeStep === 3
                 && (isFetching
                   ? <Loader />
@@ -181,6 +189,7 @@ const TicketModal = ({
                       entries={ticketDefinitions}
                       entriesQty={entriesQty}
                       getTicketAvailabilityText={getTicketAvailabilityText}
+                      maxValue={availablePoolTicketsQty - selectedEntriesQty}
                       onEntryChange={handleEntryChange}
                     />
                   )

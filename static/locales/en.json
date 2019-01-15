@@ -369,8 +369,8 @@
     "selectTickets": "Select tickets",
     "selectTime": "Select time",
     "ticketAvailability": {
-      "available": "Availability: {availableTicketsNumber} pcs.",
-      "unavailable": "Availability: None",
+      "available": "Available tickets: {availableTicketsNumber} pcs.",
+      "unavailable": "Available tickets: None",
       "unlimited": ""
     }
   }

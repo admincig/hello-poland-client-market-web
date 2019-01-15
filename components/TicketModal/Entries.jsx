@@ -13,7 +13,8 @@ const styles = {
 };
 
 const Entries = ({
-  classes, entries, entriesQty, getTicketAvailabilityText, onEntryChange, t, tReady, ...props
+  classes, entries, entriesQty, maxValue, getTicketAvailabilityText, onEntryChange, t, tReady,
+  ...props
 }) => (
   <div {...props}>
     {entries.map(entry => (
@@ -30,6 +31,7 @@ const Entries = ({
             value={value}
             entry={entry}
             className={classes.entryPicker}
+            maxValue={maxValue}
             onAddButtonClick={increase}
             onRemoveButtonClick={decrease}
             ticketAvailability={
@@ -48,12 +50,13 @@ Entries.propTypes = {
     id: PropTypes.number.isRequired,
   })).isRequired,
   entriesQty: PropTypes.shape({}).isRequired,
+  maxValue: PropTypes.number,
   getTicketAvailabilityText: PropTypes.func.isRequired,
   onEntryChange: PropTypes.func.isRequired,
 };
 
 Entries.defaultProps = {
-
+  maxValue: -1,
 };
 
 export default compose(

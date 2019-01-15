@@ -369,8 +369,8 @@
     "selectTickets": "Wybierz bilety",
     "selectTime": "Wybierz czas",
     "ticketAvailability": {
-      "available": "Dostępność: {{availableTicketsNumber}} szt.",
-      "unavailable": "Dostępność: Brak",
+      "available": "Dostępne bilety: {{availableTicketsNumber}} szt.",
+      "unavailable": "Dostępne bilety: Brak",
       "unlimited": ""
     }
   }
