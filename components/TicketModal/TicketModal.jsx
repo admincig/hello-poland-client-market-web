@@ -125,7 +125,6 @@ const TicketModal = ({
 
         if (activeStep === 3) {
           selectedEntriesQty = Object.values(entriesQty).reduce((a, b) => a + b, 0);
-          // debugger;
         }
         return (
           <React.Fragment>
