@@ -17,6 +17,7 @@ const Contacts = ({
     </Typography>
     {phone && <Typography>{`tel: ${phone}`}</Typography>}
     {email && <Typography>{`e-mail: ${email}`}</Typography>}
+    {location.directions && <Typography>{location.directions}</Typography>}
   </div>
 );
 
