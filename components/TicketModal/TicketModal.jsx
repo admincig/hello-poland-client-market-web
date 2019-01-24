@@ -108,16 +108,26 @@ const TicketModal = ({
       {({
         activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
         handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
-        handleAgreementChange, getEntriesByPropName, isNextButtonActive, isPrevButtonActive,
-        handlePoolChange, ticketDefinitions, sightEvent, isFetching, availableTickets,
+        handleAgreementChange, getEntriesByPropName, getTicketPoolById, isNextButtonActive,
+        isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent, isFetching,
+        availableTickets,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
+        const { ticketPools: availableTicketPools } = availableTickets || {};
         let location = sightEvent.name || '';
+        let wholeDay = false;
 
         if (city) {
           location = `${location}, ${city}`;
+        }
+
+        if (Array.isArray(availableTicketPools) && Number.isInteger(poolId)) {
+          const selectedPool = getTicketPoolById(availableTicketPools, poolId);
+          const { wholeDay: isWholeDay } = selectedPool; // linter
+
+          wholeDay = isWholeDay;
         }
 
         return (
@@ -134,7 +144,7 @@ const TicketModal = ({
             </Typography>
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
-              {activeStep >= 1 && poolId
+              {Number.isInteger(poolId) && !wholeDay
                 ? formatDate(date, i18next.language)
                 : formatDate(date, i18next.language, { day: 'numeric', month: 'long', year: 'numeric' })
               }
