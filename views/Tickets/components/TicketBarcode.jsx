@@ -13,6 +13,8 @@ import formatAddress from 'utils/formatAddress';
 import generateQRCodeDataURI from 'services/generateQRCodeDataURI';
 import i18next from 'i18next';
 
+const customDateFormat = { day: 'numeric', month: 'long', year: 'numeric' };
+
 const styles = theme => ({
   content: {
     display: 'flex',
@@ -47,7 +49,7 @@ const styles = theme => ({
 });
 
 const TicketBarcode = ({
-  classes, sight, buyer, date, number, name, ...props
+  classes, sight, buyer, date, number, name, wholeDay, ...props
 }) => {
   const QRCodeDataURI = generateQRCodeDataURI(number);
   const address = formatAddress(sight.location);
@@ -59,7 +61,10 @@ const TicketBarcode = ({
           <Typography variant="title" color="primary" gutterBottom>{sight.name}</Typography>
           <div className={classes.iconTypography}>
             <CalendarToday color="action" />
-            {formatDate(date, i18next.language)}
+            {wholeDay
+              ? formatDate(date, i18next.language, customDateFormat)
+              : formatDate(date, i18next.language)
+            }
           </div>
           <div className={classes.iconTypography}>
             <Person color="action" />
@@ -93,8 +98,11 @@ TicketBarcode.propTypes = {
       city: PropTypes.string.isRequired,
     }).isRequired,
   }).isRequired,
+  wholeDay: PropTypes.bool,
 };
 
-TicketBarcode.defaultProps = {};
+TicketBarcode.defaultProps = {
+  wholeDay: false,
+};
 
 export default withStyles(styles)(TicketBarcode);

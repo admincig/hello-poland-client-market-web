@@ -32,6 +32,7 @@ const TicketGroup = ({
 }) => {
   const { sight, entries, date } = ticket;
 
+  debugger;
   return (
     <Card className={classNames(classes.root, className)} {...props}>
       <CardHeader

@@ -14,6 +14,8 @@ import formatPrice from 'utils/formatPrice';
 import formatDate from 'utils/formatDate';
 import i18next from 'i18next';
 
+const customDateFormat = { day: 'numeric', month: 'long', year: 'numeric' };
+
 const styles = theme => ({
   root: {
     position: 'relative',
@@ -62,8 +64,13 @@ const styles = theme => ({
 const CartTicket = ({
   classes, className, ticket, onDelete, onEdit, image, ...props
 }) => {
-  const { name, location, entries } = ticket;
+  const {
+    name, location, entries, ticketPoolDefinitions,
+  } = ticket;
   const { city } = location;
+  const { date, poolId } = entries[0];
+  const ticketPoolDefinition = ticketPoolDefinitions.find(tPD => tPD.id === poolId) || {};
+  const { wholeDay } = ticketPoolDefinition;
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
@@ -75,7 +82,10 @@ const CartTicket = ({
         <CardHeader
           className={classes.header}
           title={`${name}, ${city}`}
-          subheader={formatDate(entries[0].date, i18next.language)}
+          subheader={wholeDay
+            ? formatDate(date, i18next.language, customDateFormat)
+            : formatDate(date, i18next.language)
+          }
         />
         <CardContent>
           <div>
