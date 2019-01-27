@@ -4,7 +4,6 @@ import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
 import Typography from '@material-ui/core/Typography';
 import format from 'date-fns/format';
-import isWholeDay from '@hello-poland/commons/utils/ticket-pool-parser/isWholeDay';
 import translate from 'react-i18next/dist/commonjs/translate';
 
 const PoolSelector = ({
@@ -21,7 +20,7 @@ const PoolSelector = ({
   return (
     <List>
       {pools.map(({
-        name, startDate, endDate, id, availableTicketsNumber,
+        availableTicketsNumber, id, name, startDate, wholeDay,
       }) => (
         <ListItem
           key={id}
@@ -31,14 +30,9 @@ const PoolSelector = ({
           disabled={availableTicketsNumber === 0}
         >
           <div>
-            <Typography
-              variant="subheading"
-              component="span"
-            >
-              {name}
-            </Typography>
+            <Typography variant="subheading" component="span">{name}</Typography>
             <Typography variant="body1" color="textSecondary">
-              {`${t('hour')}: ${isWholeDay(startDate, endDate) ? t('wholeDay') : format(startDate, 'HH:mm')}`}
+              {`${t('hour')}: ${wholeDay ? t('wholeDay') : format(startDate, 'HH:mm')}`}
             </Typography>
             <Typography variant="body1" color="textSecondary">
               {`${t('availableTickets')}: ${availableTicketsNumber === -1 ? t('noLimit') : availableTicketsNumber}`}
@@ -53,10 +47,11 @@ const PoolSelector = ({
 PoolSelector.propTypes = {
   onSelect: PropTypes.func.isRequired,
   pools: PropTypes.arrayOf(PropTypes.shape({
+    availableTicketsNumber: PropTypes.number.isRequired,
+    id: PropTypes.number.isRequired,
     name: PropTypes.string.isRequired,
     startDate: PropTypes.string.isRequired,
-    id: PropTypes.number.isRequired,
-    availableTicketsNumber: PropTypes.number.isRequired,
+    wholeDay: PropTypes.bool.isRequired,
   })),
   t: PropTypes.func.isRequired,
   value: PropTypes.number,

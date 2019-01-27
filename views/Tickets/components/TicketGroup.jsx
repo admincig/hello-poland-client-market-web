@@ -9,6 +9,8 @@ import formatDate from 'utils/formatDate';
 import classNames from 'classnames';
 import i18next from 'i18next';
 
+const customDateFormat = { day: 'numeric', month: 'long', year: 'numeric' };
+
 const styles = {
   root: {
     display: 'block',
@@ -30,15 +32,19 @@ const styles = {
 const TicketGroup = ({
   classes, className, ticket, ...props
 }) => {
-  const { sight, entries, date } = ticket;
-
+  const {
+    date, entries, sight, wholeDay,
+  } = ticket;
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>
       <CardHeader
         className={classes.header}
         title={`${sight.name}, ${sight.location.city}`}
-        subheader={formatDate(date, i18next.language)}
+        subheader={wholeDay
+          ? formatDate(date, i18next.language, customDateFormat)
+          : formatDate(date, i18next.language)
+        }
       />
       <CardContent>
         <div>
