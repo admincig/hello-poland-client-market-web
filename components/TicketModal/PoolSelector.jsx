@@ -42,10 +42,7 @@ const PoolSelector = ({
             disabled={availableTicketsNumber === 0 || ticketLimitNumber === 0}
           >
             <div>
-              <Typography
-                variant="subheading"
-                component="span"
-              >
+              <Typography variant="subheading" component="span">
                 {name}
               </Typography>
               <Typography variant="body1" color="textSecondary">
