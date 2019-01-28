@@ -68,8 +68,9 @@ const CartTicket = ({
     name, location, entries, ticketPoolDefinitions,
   } = ticket;
   const { city } = location;
-  const { date, poolId } = entries[0];
-  const ticketPoolDefinition = ticketPoolDefinitions.find(tPD => tPD.id === poolId) || {};
+  const { date, ticketPoolDefinitionId } = entries[0];
+  const ticketPoolDefinition = ticketPoolDefinitions
+    .find(tPD => tPD.id === ticketPoolDefinitionId) || {};
   const { wholeDay } = ticketPoolDefinition;
 
   return (
