@@ -172,6 +172,7 @@ class Header extends Component {
               value={query}
               onChange={this.handleQueryInput}
               onKeyDown={this.handleQueryInput}
+              placeholder={`${t('search')}...`}
             />
           </FormControl>
           <TextField
