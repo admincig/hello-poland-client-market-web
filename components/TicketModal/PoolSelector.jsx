@@ -20,26 +20,38 @@ const PoolSelector = ({
   return (
     <List>
       {pools.map(({
-        availableTicketsNumber, id, name, startDate, wholeDay,
-      }) => (
-        <ListItem
-          key={id}
-          button
-          onClick={() => onSelect(id)}
-          selected={value === id}
-          disabled={availableTicketsNumber === 0}
-        >
-          <div>
-            <Typography variant="subheading" component="span">{name}</Typography>
-            <Typography variant="body1" color="textSecondary">
-              {`${t('hour')}: ${wholeDay ? t('wholeDay') : format(startDate, 'HH:mm')}`}
-            </Typography>
-            <Typography variant="body1" color="textSecondary">
-              {`${t('availableTickets')}: ${availableTicketsNumber === -1 ? t('noLimit') : availableTicketsNumber}`}
-            </Typography>
-          </div>
-        </ListItem>
-      ))}
+        availableTicketsNumber, id, name, startDate, ticketDefinitions, wholeDay,
+      }) => {
+        let availableTickets = t('noLimit');
+        const ticketLimitNumber = ticketDefinitions
+          .reduce((acc, tD) => acc + tD.availableTicketsNumber, 0);
+
+        if (availableTicketsNumber > -1) {
+          availableTickets = availableTicketsNumber;
+        } else if (ticketLimitNumber > -1) {
+          availableTickets = ticketLimitNumber;
+        }
+
+        return (
+          <ListItem
+            key={id}
+            button
+            onClick={() => onSelect(id)}
+            selected={value === id}
+            disabled={availableTicketsNumber === 0 || ticketLimitNumber === 0}
+          >
+            <div>
+              <Typography variant="subheading" component="span">{name}</Typography>
+              <Typography variant="body1" color="textSecondary">
+                {`${t('hour')}: ${wholeDay ? t('wholeDay') : format(startDate, 'HH:mm')}`}
+              </Typography>
+              <Typography variant="body1" color="textSecondary">
+                {`${t('availableTickets')}: ${availableTickets}`}
+              </Typography>
+            </div>
+          </ListItem>
+        );
+      })}
     </List>
   );
 };

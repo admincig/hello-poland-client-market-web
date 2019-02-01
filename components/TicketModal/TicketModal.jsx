@@ -11,6 +11,7 @@ import DialogActions from '@material-ui/core/DialogActions';
 import Checkbox from '@material-ui/core/Checkbox';
 import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
+import LocalOffer from '@material-ui/icons/LocalOffer';
 import Close from '@material-ui/icons/Close';
 import ExternalLink from 'components/ExternalLink';
 import Loader from 'components/Loader';
@@ -106,21 +107,26 @@ const TicketModal = ({
       )}
     >
       {({
-        activeStep, date, totalPrice, totalTicketsQty, checkedAgreements, poolId,
-        handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
-        handleAgreementChange, getEntriesByPropName, getTicketPoolById, isNextButtonActive,
-        isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent, isFetching,
-        availableTickets,
+        activeStep, availablePoolTicketsQty, date, totalPrice, totalTicketsQty, checkedAgreements,
+        poolId, handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
+        handleAgreementChange, getEntriesByPropName, getTicketPoolById, getTicketAvailabilityText,
+        isNextButtonActive, isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent,
+        isFetching, availableTickets,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
         const { ticketPools: availableTicketPools } = availableTickets || {};
         let location = sightEvent.name || '';
+        let selectedEntriesQty = 0;
         let wholeDay = false;
 
         if (city) {
           location = `${location}, ${city}`;
+        }
+
+        if (activeStep === 3) {
+          selectedEntriesQty = Object.values(entriesQty).reduce((a, b) => a + b, 0);
         }
 
         if (Array.isArray(availableTicketPools) && Number.isInteger(poolId)) {
@@ -149,6 +155,14 @@ const TicketModal = ({
                 : formatDate(date, i18next.language, { day: 'numeric', month: 'long', year: 'numeric' })
               }
             </Typography>
+            {activeStep === 3 && availablePoolTicketsQty >= 0
+              && (
+                <Typography className={classes.flexText} color="textSecondary">
+                  <LocalOffer />
+                  {getTicketAvailabilityText(availablePoolTicketsQty, selectedEntriesQty, { t })}
+                </Typography>
+              )
+            }
             <DialogContent className={classes.dialogContent}>
               {activeStep === 1
                 && (
@@ -183,6 +197,8 @@ const TicketModal = ({
                       className={classes.entries}
                       entries={ticketDefinitions}
                       entriesQty={entriesQty}
+                      getTicketAvailabilityText={getTicketAvailabilityText}
+                      maxValue={availablePoolTicketsQty - selectedEntriesQty}
                       onEntryChange={handleEntryChange}
                     />
                   )

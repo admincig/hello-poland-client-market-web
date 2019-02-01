@@ -5,6 +5,7 @@ import Paper from '@material-ui/core/Paper';
 import Typography from '@material-ui/core/Typography';
 import IconButton from '@material-ui/core/IconButton';
 import AddCircleOutline from '@material-ui/icons/AddCircleOutline';
+import LocalOffer from '@material-ui/icons/LocalOffer';
 import RemoveCircleOutline from '@material-ui/icons/RemoveCircleOutline';
 import formatPrice from 'utils/formatPrice';
 import classNames from 'classnames';
@@ -21,6 +22,13 @@ const styles = {
     flexDirection: 'column',
     justifyContent: 'center',
   },
+  flexText: {
+    display: 'flex',
+    alignItems: 'center',
+    '&> svg': {
+      marginRight: 4,
+    },
+  },
   picker: {
     padding: 8,
     display: 'flex',
@@ -34,31 +42,31 @@ const styles = {
   },
 };
 
-const getTicketAvailability = (availableTicketsNumber) => {
-  let availability = 'Bez limitu';
-
-  if (availableTicketsNumber === 0) {
-    availability = 'Brak';
-  } else if (availableTicketsNumber > 0) {
-    availability = `do ${availableTicketsNumber} szt.`;
-  }
-
-  return availability;
-};
-
 function EntryPickerView({
-  classes, className, entry, value,
+  classes, className, entry, maxValue, ticketAvailability, value,
   onRemoveButtonClick, onAddButtonClick, ...props
 }) {
   const { availableTicketsNumber, name, price } = entry;
   const formattedPrice = formatPrice(price);
-  const availability = getTicketAvailability(availableTicketsNumber);
+  let addButtonDisabled = value === availableTicketsNumber;
+
+  if (maxValue >= 0) {
+    addButtonDisabled = maxValue === 0;
+  }
+
   return (
     <Paper className={classNames(classes.root, className)} {...props}>
       <div className={classes.description}>
         <Typography>{name}</Typography>
         <Typography color="textSecondary">{formattedPrice}</Typography>
-        <Typography color="textSecondary">{`Dostępność: ${availability}`}</Typography>
+        {ticketAvailability && ticketAvailability.length
+          && (
+            <Typography className={classes.flexText} color="textSecondary">
+              <LocalOffer fontSize="small" />
+              {ticketAvailability}
+            </Typography>
+          )
+        }
       </div>
       <div className={classes.picker}>
         <IconButton
@@ -70,7 +78,7 @@ function EntryPickerView({
         </IconButton>
         <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
         <IconButton
-          disabled={value === availableTicketsNumber}
+          disabled={addButtonDisabled}
           color="primary"
           onClick={onAddButtonClick}
         >
@@ -88,13 +96,17 @@ EntryPickerView.propTypes = {
     name: PropTypes.string.isRequired,
     price: PropTypes.number.isRequired,
   }).isRequired,
+  maxValue: PropTypes.number,
   onAddButtonClick: PropTypes.func.isRequired,
   onRemoveButtonClick: PropTypes.func.isRequired,
+  ticketAvailability: PropTypes.string,
   value: PropTypes.number,
 };
 
 EntryPickerView.defaultProps = {
   className: '',
+  maxValue: -1,
+  ticketAvailability: '',
   value: 0,
 };
 
