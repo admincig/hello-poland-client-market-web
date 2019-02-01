@@ -64,14 +64,9 @@ const styles = theme => ({
 const CartTicket = ({
   classes, className, ticket, onDelete, onEdit, image, ...props
 }) => {
-  const {
-    name, location, entries, ticketPoolDefinitions,
-  } = ticket;
+  const { name, location, entries } = ticket;
   const { city } = location;
-  const { date, ticketPoolDefinitionId } = entries[0];
-  const ticketPoolDefinition = ticketPoolDefinitions
-    .find(tPD => tPD.id === ticketPoolDefinitionId) || {};
-  const { wholeDay } = ticketPoolDefinition;
+  const { date, wholeDay } = entries[0];
 
   return (
     <Card className={classNames(classes.root, className)} {...props}>

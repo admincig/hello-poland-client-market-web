@@ -23,13 +23,17 @@ const PoolSelector = ({
         availableTicketsNumber, id, name, startDate, ticketDefinitions, wholeDay,
       }) => {
         let availableTickets = t('noLimit');
-        const ticketLimitNumber = ticketDefinitions
-          .reduce((acc, tD) => acc + tD.availableTicketsNumber, 0);
+        const hasUnlimitedTickets = ticketDefinitions.some(tD => tD.availableTicketsNumber < 0);
 
-        if (availableTicketsNumber > -1) {
-          availableTickets = availableTicketsNumber;
-        } else if (ticketLimitNumber > -1) {
-          availableTickets = ticketLimitNumber;
+        if (!hasUnlimitedTickets) {
+          const ticketLimitNumber = ticketDefinitions
+            .reduce((acc, tD) => acc + tD.availableTicketsNumber, 0);
+
+          if (ticketLimitNumber > -1) {
+            availableTickets = ticketLimitNumber;
+          } else {
+            availableTickets = availableTicketsNumber;
+          }
         }
 
         return (
@@ -38,7 +42,7 @@ const PoolSelector = ({
             button
             onClick={() => onSelect(id)}
             selected={value === id}
-            disabled={availableTicketsNumber === 0 || ticketLimitNumber === 0}
+            disabled={availableTicketsNumber === 0}
           >
             <div>
               <Typography variant="subheading" component="span">{name}</Typography>
