@@ -109,15 +109,17 @@ const TicketModal = ({
       {({
         activeStep, availablePoolTicketsQty, date, totalPrice, totalTicketsQty, checkedAgreements,
         poolId, handleNextButtonClick, handlePrevButtonClick, handleEntryChange, handleDateChange,
-        handleAgreementChange, getEntriesByPropName, getTicketAvailabilityText, isNextButtonActive,
-        isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent, isFetching,
-        availableTickets,
+        handleAgreementChange, getEntriesByPropName, getTicketPoolById, getTicketAvailabilityText,
+        isNextButtonActive, isPrevButtonActive, handlePoolChange, ticketDefinitions, sightEvent,
+        isFetching, availableTickets,
       }) => {
         const entriesQty = getEntriesByPropName('quantity');
         const { ticketPoolDefinitions } = sightEvent;
         const { city } = sightEvent.location || {};
+        const { ticketPools: availableTicketPools } = availableTickets || {};
         let location = sightEvent.name || '';
         let selectedEntriesQty = 0;
+        let wholeDay = false;
 
         if (city) {
           location = `${location}, ${city}`;
@@ -126,6 +128,14 @@ const TicketModal = ({
         if (activeStep === 3) {
           selectedEntriesQty = Object.values(entriesQty).reduce((a, b) => a + b, 0);
         }
+
+        if (Array.isArray(availableTicketPools) && Number.isInteger(poolId)) {
+          const selectedPool = getTicketPoolById(availableTicketPools, poolId);
+          const { wholeDay: isWholeDay } = selectedPool; // linter
+
+          wholeDay = isWholeDay;
+        }
+
         return (
           <React.Fragment>
             <div className={classes.dialogTitle}>
@@ -140,7 +150,7 @@ const TicketModal = ({
             </Typography>
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
-              {activeStep >= 1 && poolId
+              {Number.isInteger(poolId) && !wholeDay
                 ? formatDate(date, i18next.language)
                 : formatDate(date, i18next.language, { day: 'numeric', month: 'long', year: 'numeric' })
               }
