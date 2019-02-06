@@ -20,6 +20,7 @@ const TicketItem = ({ classes, data, ...props }) => (
         buyer={data.buyer}
         sight={data.sight}
         date={data.date}
+        wholeDay={data.wholeDay}
       />
     )))
     }

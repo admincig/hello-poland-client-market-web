@@ -34,6 +34,11 @@ const styles = theme => ({
     display: 'flex',
     flexWrap: 'wrap',
   },
+  locationContainer: {
+    [theme.breakpoints.up('sm')]: {
+      maxWidth: '50%',
+    },
+  },
   mapContainer: {
     margin: [[32, 'auto', 0, 'auto']],
     [theme.breakpoints.up('sm')]: {
@@ -61,7 +66,12 @@ const SpotDetails = ({
       <SectionTitle>{t(descriptionTitle)}</SectionTitle>
       <Typography>{description}</Typography>
       <div className={classes.contactContainer}>
-        <Contacts location={location} email={email} phone={phone} />
+        <Contacts
+          className={classes.locationContainer}
+          location={location}
+          email={email}
+          phone={phone}
+        />
         <Map className={classes.mapContainer} location={location} />
       </div>
       <OpeningHours data={openingHours} />
