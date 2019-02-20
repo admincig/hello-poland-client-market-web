@@ -116,6 +116,8 @@ SuggestedEvents.propTypes = {
   events: PropTypes.arrayOf(PropTypes.object).isRequired,
   // if false, user won't be redirected to /cart page after adding tickets to cart
   redirectToCart: PropTypes.bool,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 SuggestedEvents.defaultProps = {

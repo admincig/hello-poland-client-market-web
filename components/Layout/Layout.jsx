@@ -104,6 +104,7 @@ Layout.propTypes = {
   children: PropTypes.node.isRequired,
   classes: PropTypes.shape({}).isRequired,
   HeaderProps: PropTypes.shape({}),
+  router: PropTypes.shape({}).isRequired,
 };
 
 Layout.defaultProps = {

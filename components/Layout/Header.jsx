@@ -272,10 +272,13 @@ Header.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   loginButtonUrl: PropTypes.string,
   logout: PropTypes.func.isRequired,
+  onMenuButtonClick: PropTypes.func.isRequired,
   profile: PropTypes.shape({
     email: PropTypes.string,
     name: PropTypes.string,
   }).isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 Header.defaultProps = {

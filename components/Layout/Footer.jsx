@@ -105,6 +105,7 @@ const Footer = ({
 Footer.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
   regulationLinks: PropTypes.arrayOf(
     PropTypes.shape({}),
   ).isRequired,

@@ -80,10 +80,12 @@ const SpotDetails = ({
 };
 
 SpotDetails.propTypes = {
+  buyButton: PropTypes.node,
   classes: PropTypes.shape({}).isRequired,
   data: PropTypes.shape({}).isRequired,
   descriptionTitle: PropTypes.string,
-  buyButton: PropTypes.node,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 SpotDetails.defaultProps = {

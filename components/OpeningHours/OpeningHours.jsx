@@ -60,6 +60,8 @@ OpeningHours.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.arrayOf(PropTypes.object),
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 OpeningHours.defaultProps = {

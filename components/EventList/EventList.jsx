@@ -98,6 +98,7 @@ EventList.propTypes = {
   title: PropTypes.string.isRequired,
   path: PropTypes.string.isRequired,
   limit: PropTypes.number,
+  t: PropTypes.func.isRequired,
 };
 
 EventList.defaultProps = {

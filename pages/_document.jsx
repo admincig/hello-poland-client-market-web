@@ -26,7 +26,7 @@ class MyDocument extends Document {
           <link rel="manifest" href="/static/manifest.json" />
           <meta property="csp-nonce" content={nonce} />
           {theme
-            && <meta name="theme-color" content={pageContext.theme.palette.primary.main}/>
+            && <meta name="theme-color" content={pageContext.theme.palette.primary.main} />
           }
           <link
             nonce={nonce}

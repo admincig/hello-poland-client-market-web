@@ -290,6 +290,8 @@ TicketModal.propTypes = {
   onClose: PropTypes.func.isRequired,
   onSubmit: PropTypes.func,
   sightEventId: PropTypes.number.isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 TicketModal.defaultProps = {

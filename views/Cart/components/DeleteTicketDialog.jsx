@@ -30,6 +30,8 @@ const DeleteTicketDialog = ({
 DeleteTicketDialog.propTypes = {
   onAccept: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 DeleteTicketDialog.defaultProps = {

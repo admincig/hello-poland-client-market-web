@@ -118,6 +118,8 @@ OrderForm.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   onSubmit: PropTypes.func.isRequired,
   initialValues: PropTypes.shape({}).isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 OrderForm.defaultProps = {};

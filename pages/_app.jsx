@@ -88,7 +88,7 @@ class MyApp extends App {
         <Head>
           <title>{title}</title>
         </Head>
-          {/* Wrap every page in redux store Provider */}
+        {/* Wrap every page in redux store Provider */}
         <Provider store={reduxStore}>
           {/* Wrap every page in Jss and Theme providers */}
           <JssProvider
