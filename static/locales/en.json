@@ -63,6 +63,7 @@
     "sightEventDescription": "Offer description",
     "search": "Search",
     "settings": "Settings",
+    "street": "Address",
     "success": "Success",
     "sum": "Total",
     "suggestedEvents": "Suggested offers",
@@ -70,9 +71,11 @@
     "tickets": "My tickets",
     "toPay": "Total amount: {{price}}",
     "wholeDay": "Whole day",
-    "yes": "Yes"
+    "yes": "Yes",
+    "zipCode": "Kod pocztowy"
   },
   "about": {
+    "contact": "Contact details",
     "headline": "Funkcjonalności platformy Hello! Poland zostały zaprojektowane tak, aby móc realizować przeróżne potrzeby korzystając wyłącznie z jednej aplikacji.",
     "paragraphs": [
       "To wszystko proponujemy dla wygody naszych Użytkowników, oszczędności ich czasu i optymalizacji kosztów.",

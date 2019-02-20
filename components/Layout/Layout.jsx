@@ -40,7 +40,7 @@ const MENU_ITEMS = [
     label: 'pack', href: '/pack', Icon: GroupAdd, disabled: true,
   },
   {
-    label: 'about', href: '/about', Icon: Help,
+    label: 'about:contact', href: '/about', Icon: Help,
   },
 ];
 

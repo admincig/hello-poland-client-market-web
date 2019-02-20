@@ -54,8 +54,8 @@ const InspirationsList = ({ posts, classes, t }) => (
           const { id, description } = post;
           const imagePlaceholder = '/static/images/photo-placeholder.png';
           const fullPicture = post.full_picture || imagePlaceholder;
-          const updatedTime = post.updated_time || imagePlaceholder;
-          
+          const updatedTime = post.updated_time;
+
           return (
             <Grid item key={id} md={4} sm={6} xs={12}>
               <Link href={`/inspirations?slug=${id}`} as={`/inspirations/${id}`} passHref prefetch>

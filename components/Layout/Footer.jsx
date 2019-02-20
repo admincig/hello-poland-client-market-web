@@ -38,6 +38,7 @@ const styles = theme => ({
     cursor: 'pointer',
   },
   logo: {
+    cursor: 'pointer',
     marginRight: 24,
     textAlign: 'center',
   },
@@ -61,12 +62,14 @@ const Footer = ({
     <Grid container justify="center" spacing={24} className={classes.container}>
       <Grid container wrap="nowrap" justify="center" item xs={12} sm={5}>
         <Grid container justify="center" item className={classes.address}>
-          <div className={classNames(classes.inline, classes.logo)}>
-            <img src="/static/images/logo-128.png" alt="Hello! Poland logo" height={38} width={38} />
-            <Typography className={classes.typography}>
-              {t('common:contact')}
-            </Typography>
-          </div>
+          <Link href="/about" passHref prefetch>
+            <div className={classNames(classes.inline, classes.logo)}>
+              <img src="/static/images/logo-128.png" alt="Hello! Poland logo" height={38} width={38} />
+              <Typography className={classes.typography}>
+                {t('common:contact')}
+              </Typography>
+            </div>
+          </Link>
           <div className={classes.inline}>
             <Typography className={classes.typography}>
               Hello Poland Sp. z o.o
