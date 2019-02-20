@@ -139,7 +139,7 @@ const TicketModal = ({
         return (
           <React.Fragment>
             <div className={classes.dialogTitle}>
-              <Typography variant="title" color="primary">{t(TITLES[activeStep])}</Typography>
+              <Typography variant="h6" color="primary">{t(TITLES[activeStep])}</Typography>
               <IconButton onClick={onClose}>
                 <Close />
               </IconButton>
@@ -215,7 +215,7 @@ const TicketModal = ({
                       </Typography>
                     )
                   }
-                  <Typography variant="title" className={classes.totalPrice}>
+                  <Typography variant="h6" className={classes.totalPrice}>
                     <span>{`${t('sum')}:`}</span>
                     <span>{formatPrice(totalPrice)}</span>
                   </Typography>

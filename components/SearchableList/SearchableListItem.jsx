@@ -56,7 +56,7 @@ function SearchableListItem({
       />
       <CardContent className={classes.content}>
         <div className={classes.title}>
-          <Typography color="primary" variant="title">{name}</Typography>
+          <Typography color="primary" variant="h6">{name}</Typography>
           <StarScore value={score} />
         </div>
         {address && <Typography variant="caption" gutterBottom>{address}</Typography>}

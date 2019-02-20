@@ -1,23 +1,25 @@
 import React from 'react';
 import App, { Container } from 'next/app';
 import { compose } from 'redux';
+import { Provider } from 'react-redux';
 import JssProvider from 'react-jss/lib/JssProvider';
+import Head from 'next/head';
+import Router from 'next/router';
+import NProgress from 'nprogress';
 import { MuiThemeProvider } from '@material-ui/core/styles';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import NProgressBar from '@material-ui/docs/NProgressBar';
+import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import CookiesConsent from 'components/CookiesConsent';
 import DownloadAppBanner from 'components/DownloadAppBanner';
-import NProgress from 'nprogress';
-import Router from 'next/router';
-import { actions as profileActions } from '@hello-poland/commons/redux/profile';
 import getPageContext from 'src/getPageContext';
 import withReduxStore from 'services/redux/withReduxStore';
 import withi18n from 'services/withi18n';
 import withUniversalAnalytics from 'services/withUniversalAnalytics';
 import withUserAgent from 'services/withUserAgent';
-import { Provider } from 'react-redux';
 import MuiPickersUtilsProvider from 'components/MuiPickersUtilsProvider';
 import setYupLocale from 'services/setYupLocale';
+import config from 'config';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -79,10 +81,14 @@ class MyApp extends App {
     const {
       Component, pageProps, reduxStore, userAgent, language,
     } = this.props;
+    const { name: title } = config.public;
 
     return (
       <Container>
-        {/* Wrap every page in redux store Provider */}
+        <Head>
+          <title>{title}</title>
+        </Head>
+          {/* Wrap every page in redux store Provider */}
         <Provider store={reduxStore}>
           {/* Wrap every page in Jss and Theme providers */}
           <JssProvider

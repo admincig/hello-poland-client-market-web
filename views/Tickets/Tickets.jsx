@@ -81,7 +81,7 @@ class Tickets extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>{t('tickets')}</Typography>
+        <Typography variant="h5" color="primary" gutterBottom>{t('tickets')}</Typography>
         {id
           ? ticketItem.entries && <TicketItem data={ticketItem} />
           : ticketsList.length > 0 && <TicketsList data={ticketsList} />
@@ -89,7 +89,7 @@ class Tickets extends Component {
         {showEmptyMessage
           ? (
             <React.Fragment>
-              <Typography variant="subheading" gutterBottom>{t('noTicketsBought')}</Typography>
+              <Typography variant="subtitle1" gutterBottom>{t('noTicketsBought')}</Typography>
               <Link href="/sight-events" prefetch passHref>
                 <Button color="primary" variant="contained">{t('buyTicket')}</Button>
               </Link>

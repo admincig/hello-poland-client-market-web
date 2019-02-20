@@ -79,7 +79,7 @@ class DownloadAppBanner extends Component {
       <div className={classes.root}>
         <div className={classes.logo} />
         <div className={classes.content}>
-          <Typography variant="subheading">{t('appBanner:title')}</Typography>
+          <Typography variant="subtitle1">{t('appBanner:title')}</Typography>
           <Typography>{t('appBanner:description')}</Typography>
           <Button color="primary" href={storeURL}>{t('install')}</Button>
         </div>

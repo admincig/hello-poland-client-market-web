@@ -57,7 +57,7 @@ const SpotDetails = ({
   return (
     <div {...props}>
       <div className={classes.header}>
-        <Typography variant="headline" color="primary" className={classes.title}>{name}</Typography>
+        <Typography variant="h5" color="primary" className={classes.title}>{name}</Typography>
         <StarScore value={score} className={classes.score} />
         {buyButton && buyButton}
       </div>

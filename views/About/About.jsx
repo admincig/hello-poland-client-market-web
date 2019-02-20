@@ -27,12 +27,12 @@ const About = ({ classes, t }) => (
   <Layout>
     <Grid container spacing={16}>
       <Grid item xs={12}>
-        <Typography variant="display1" color="primary">
+        <Typography variant="h4" color="primary">
           {t('common:about')}
         </Typography>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="headline" className={classes.headline}>
+        <Typography variant="h5" className={classes.headline}>
           {t('about:headline')}
         </Typography>
       </Grid>
@@ -53,7 +53,7 @@ const About = ({ classes, t }) => (
         </ul>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="display1" color="primary">
+        <Typography variant="h4" color="primary">
           {t('common:contact')}
         </Typography>
       </Grid>

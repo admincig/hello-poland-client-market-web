@@ -158,7 +158,7 @@ class Header extends Component {
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
             <Link href="/" passHref prefetch>
-              <Typography variant="title" color="secondary" className={classes.title}>
+              <Typography variant="h6" color="secondary" className={classes.title}>
                 {documentTitle}
               </Typography>
             </Link>
