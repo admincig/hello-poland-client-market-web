@@ -26,7 +26,7 @@ export default function createInitializedStore(initialState = {}) {
     )),
   );
 
-  const httpClient = createHTTPClient(store, config.public.axios);
+  const httpClient = createHTTPClient(config.public.axios, store);
 
   logicMiddleware.addDeps({
     httpClient,
