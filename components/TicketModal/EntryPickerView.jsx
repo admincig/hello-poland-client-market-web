@@ -76,7 +76,7 @@ function EntryPickerView({
         >
           <RemoveCircleOutline color="inherit" />
         </IconButton>
-        <Typography variant="subheading" component="span" className={classes.count}>{value}</Typography>
+        <Typography variant="subtitle1" component="span" className={classes.count}>{value}</Typography>
         <IconButton
           disabled={addButtonDisabled}
           color="primary"

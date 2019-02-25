@@ -158,7 +158,7 @@ class Header extends Component {
               <IconButton color="primary" aria-label="Home" component="a" className={classes.homeButton} />
             </Link>
             <Link href="/" passHref prefetch>
-              <Typography variant="title" color="secondary" className={classes.title}>
+              <Typography variant="h6" color="secondary" className={classes.title}>
                 {documentTitle}
               </Typography>
             </Link>
@@ -272,10 +272,13 @@ Header.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   loginButtonUrl: PropTypes.string,
   logout: PropTypes.func.isRequired,
+  onMenuButtonClick: PropTypes.func.isRequired,
   profile: PropTypes.shape({
     email: PropTypes.string,
     name: PropTypes.string,
   }).isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 Header.defaultProps = {

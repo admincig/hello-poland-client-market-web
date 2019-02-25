@@ -72,6 +72,7 @@ EventCard.propTypes = {
   }).isRequired,
   showBuyButton: PropTypes.bool,
   t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 EventCard.defaultProps = {

@@ -106,7 +106,7 @@ class Cart extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>{t('cart')}</Typography>
+        <Typography variant="h5" color="primary" gutterBottom>{t('cart')}</Typography>
         <NoSsr
           fallback={(
             <div className={classes.cardsContainer}>
@@ -154,7 +154,7 @@ class Cart extends Component {
               </div>
             )
           }
-          <Typography gutterBottom variant="title">
+          <Typography gutterBottom variant="h6">
             {tickets.length > 0
               ? t('toPay', { price: formatPrice(totalPrice) })
               : t('cart:cartIsEmpty')

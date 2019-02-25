@@ -61,21 +61,25 @@ class Order extends Component {
 
     this.initialFormValues = {
       agreed: false,
+      city: '',
+      country: 'Polska',
+      email: profile.email || '',
       firstName: profile.firstName || '',
       lastName: profile.lastName || '',
       phone: '',
-      email: profile.email || '',
-      country: 'Polska',
-      city: '',
+      street: '',
+      zipCode: '',
     };
 
     this.validationSchema = yupObject().shape({
       agreed: yupBoolean().oneOf([true], t('order:agreementValidation')).required(),
       city: yupString().min(3).max(100).required(),
       country: yupString().min(3).max(100).required(),
+      email: yupString().email().required(),
       firstName: yupString().min(3).max(100).required(),
       lastName: yupString().min(3).max(100).required(),
-      email: yupString().email().required(),
+      street: yupString().min(3).max(100).required(),
+      zipCode: yupString().min(3).max(10).required(),
     });
   }
 
@@ -143,7 +147,7 @@ class Order extends Component {
 
     return (
       <Layout HeaderProps={HeaderProps}>
-        <Typography variant="headline" color="primary">{t('order:insertData')}</Typography>
+        <Typography variant="h5" color="primary">{t('order:insertData')}</Typography>
         <NoSsr>
           {!isAuthenticated
             && (

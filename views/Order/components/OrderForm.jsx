@@ -71,10 +71,16 @@ const OrderForm = ({
             component={<Field name="phone" label={t('phoneNumber')} type="tel" component={TextField} {...commonProps} />}
           />
           <GridItem
-            component={<Field name="country" label={t('country')} required component={TextField} {...commonProps} />}
+            component={<Field name="street" label={t('street')} required component={TextField} {...commonProps} />}
           />
           <GridItem
             component={<Field name="city" label={t('city')} required component={TextField} {...commonProps} />}
+          />
+          <GridItem
+            component={<Field name="zipCode" label={t('zipCode')} required component={TextField} {...commonProps} />}
+          />
+          <GridItem
+            component={<Field name="country" label={t('country')} required component={TextField} {...commonProps} />}
           />
           <GridItem
             md={12}
@@ -118,6 +124,8 @@ OrderForm.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   onSubmit: PropTypes.func.isRequired,
   initialValues: PropTypes.shape({}).isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 OrderForm.defaultProps = {};

@@ -45,7 +45,7 @@ const PoolSelector = ({
             disabled={availableTicketsNumber === 0}
           >
             <div>
-              <Typography variant="subheading" component="span">{name}</Typography>
+              <Typography variant="subtitle1" component="span">{name}</Typography>
               <Typography variant="body1" color="textSecondary">
                 {`${t('hour')}: ${wholeDay ? t('wholeDay') : format(startDate, 'HH:mm')}`}
               </Typography>

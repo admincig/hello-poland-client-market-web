@@ -25,6 +25,8 @@ Contacts.propTypes = {
   email: PropTypes.string,
   location: PropTypes.shape({}),
   phone: PropTypes.string,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 Contacts.defaultProps = {

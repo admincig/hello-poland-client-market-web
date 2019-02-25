@@ -70,7 +70,7 @@ class CookiesConsent extends Component {
         <div className={classes.root}>
           <div className={classes.logo} />
           <div className={classes.content}>
-            <Typography variant="subheading">{t('cookiesConsent:title')}</Typography>
+            <Typography variant="subtitle1">{t('cookiesConsent:title')}</Typography>
             <Typography>
               {t('cookiesConsent:description')}
               <Link href="/about/privacy-policy" as="/about/privacy-policy" passHref prefetch>

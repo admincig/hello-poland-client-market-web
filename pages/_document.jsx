@@ -6,14 +6,14 @@ import config from 'config';
 
 class MyDocument extends Document {
   render() {
-    const { pageContext } = this.props;
-    const { title, universalAnalytics } = config.public;
+    const { pageContext, nonce } = this.props;
+    const { theme } = pageContext || {};
+    const { universalAnalytics } = config.public;
     const { id: UAId } = universalAnalytics || {};
 
     return (
       <html lang="en">
-        <Head>
-          <title>{title}</title>
+        <Head nonce={nonce}>
           <meta charSet="utf-8" />
           {/* Use minimum-scale=1 to enable GPU rasterization */}
           <meta
@@ -24,8 +24,12 @@ class MyDocument extends Document {
           }
           />
           <link rel="manifest" href="/static/manifest.json" />
-          <meta name="theme-color" content={pageContext.theme.palette.primary.main} />
+          <meta property="csp-nonce" content={nonce} />
+          {theme
+            && <meta name="theme-color" content={pageContext.theme.palette.primary.main} />
+          }
           <link
+            nonce={nonce}
             rel="stylesheet"
             href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&subset=latin-ext"
           />
@@ -82,6 +86,8 @@ MyDocument.getInitialProps = (ctx) => {
 
   // Render app and page and get the context of the page with collected side effects.
   let pageContext;
+  const { nonce } = ctx.res.locals;
+
   const page = ctx.renderPage((Component) => {
     const WrappedComponent = (props) => {
       // eslint-disable-next-line prefer-destructuring,react/destructuring-assignment
@@ -103,6 +109,7 @@ MyDocument.getInitialProps = (ctx) => {
     styles: (
       <Fragment>
         <style
+          nonce={nonce}
           id="jss-server-side"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: pageContext.sheetsRegistry.toString() }}
@@ -110,6 +117,7 @@ MyDocument.getInitialProps = (ctx) => {
         {flush() || null}
       </Fragment>
     ),
+    nonce,
   };
 };
 

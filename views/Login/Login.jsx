@@ -165,8 +165,8 @@ class Login extends Component {
 
     return (
       <Layout>
-        <Typography variant="headline" color="primary" gutterBottom>{t('logIn')}</Typography>
-        <Typography variant="subheading" gutterBottom>
+        <Typography variant="h5" color="primary" gutterBottom>{t('logIn')}</Typography>
+        <Typography variant="subtitle1" gutterBottom>
           {t('login:encouragement')}
         </Typography>
         <div className={classes.loginButtons}>

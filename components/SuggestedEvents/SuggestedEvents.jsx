@@ -62,7 +62,7 @@ class SuggestedEvents extends Component {
 
     return (
       <div {...props}>
-        <Typography variant="title" color="primary" gutterBottom>{t('suggestedEvents')}</Typography>
+        <Typography variant="h6" color="primary" gutterBottom>{t('suggestedEvents')}</Typography>
         <Grid container spacing={16}>
           {events.map((event) => {
             const { id, name, mainImage } = event;
@@ -116,6 +116,8 @@ SuggestedEvents.propTypes = {
   events: PropTypes.arrayOf(PropTypes.object).isRequired,
   // if false, user won't be redirected to /cart page after adding tickets to cart
   redirectToCart: PropTypes.bool,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 SuggestedEvents.defaultProps = {
