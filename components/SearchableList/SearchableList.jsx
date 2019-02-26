@@ -169,7 +169,7 @@ class SearchableList extends Component {
     const { cities } = filters;
     return (
       <div className={classes.root}>
-        {title && <Typography variant="headline" color="primary" gutterBottom>{t(title)}</Typography>}
+        {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
         <Search
           value={searchQuery}
           onChange={this.handleSearchInputChange}
@@ -178,7 +178,7 @@ class SearchableList extends Component {
         />
         <div className={classes.content}>
           <div className={classes.filters}>
-            <Typography variant="subheading" color="primary" gutterBottom>{t('filters')}</Typography>
+            <Typography variant="subtitle1" color="primary" gutterBottom>{t('filters')}</Typography>
             {cities
               && (
                 <TextField

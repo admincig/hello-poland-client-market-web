@@ -60,6 +60,8 @@ Map.propTypes = {
     street: PropTypes.string,
     zipCode: PropTypes.string,
   }),
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 Map.defaultProps = {

@@ -53,6 +53,8 @@ Entries.propTypes = {
   maxValue: PropTypes.number,
   getTicketAvailabilityText: PropTypes.func.isRequired,
   onEntryChange: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 Entries.defaultProps = {

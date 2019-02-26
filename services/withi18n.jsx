@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
 import plLocale from 'static/locales/pl.json';
@@ -61,6 +62,10 @@ export default (App) => {
   }
 
   Withi18n.displayName = 'Withi18n(App)';
+
+  Withi18n.propTypes = {
+    language: PropTypes.string.isRequired,
+  };
 
   return Withi18n;
 };

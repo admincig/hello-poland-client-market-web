@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import config from 'config';
 
 export default (App) => {
@@ -44,6 +45,10 @@ export default (App) => {
   }
 
   WithUniversalAnalytics.displayName = 'WithUniversalAnalytics(App)';
+
+  WithUniversalAnalytics.propTypes = {
+    router: PropTypes.shape({}).isRequired,
+  };
 
   return WithUniversalAnalytics;
 };

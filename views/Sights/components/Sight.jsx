@@ -93,6 +93,7 @@ class Sight extends Component {
 
 Sight.propTypes = {
   data: PropTypes.shape({
+    id: PropTypes.number,
     sightEvents: PropTypes.array,
   }).isRequired,
   currentId: PropTypes.number.isRequired,

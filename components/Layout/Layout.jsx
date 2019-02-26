@@ -40,7 +40,7 @@ const MENU_ITEMS = [
     label: 'pack', href: '/pack', Icon: GroupAdd, disabled: true,
   },
   {
-    label: 'about', href: '/about', Icon: Help,
+    label: 'about:contact', href: '/about', Icon: Help,
   },
 ];
 
@@ -104,6 +104,7 @@ Layout.propTypes = {
   children: PropTypes.node.isRequired,
   classes: PropTypes.shape({}).isRequired,
   HeaderProps: PropTypes.shape({}),
+  router: PropTypes.shape({}).isRequired,
 };
 
 Layout.defaultProps = {

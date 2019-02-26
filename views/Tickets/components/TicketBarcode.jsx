@@ -58,7 +58,7 @@ const TicketBarcode = ({
     <Card {...props}>
       <CardContent className={classes.content}>
         <div>
-          <Typography variant="title" color="primary" gutterBottom>{sight.name}</Typography>
+          <Typography variant="h6" color="primary" gutterBottom>{sight.name}</Typography>
           <div className={classes.iconTypography}>
             <CalendarToday color="action" />
             {wholeDay

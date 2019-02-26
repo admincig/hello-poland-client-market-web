@@ -60,9 +60,9 @@ const EventList = ({
   <div {...other}>
     <div className={classes.header}>
       <Link href={path} passHref prefetch>
-        <Typography className={classes.title} color="primary" variant="title">{title}</Typography>
+        <Typography className={classes.title} color="primary" variant="h6">{title}</Typography>
       </Link>
-      <Typography variant="title" className={classes.verticalBar}>|</Typography>
+      <Typography variant="h6" className={classes.verticalBar}>|</Typography>
       <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
           {t('seeAll')}
@@ -98,6 +98,7 @@ EventList.propTypes = {
   title: PropTypes.string.isRequired,
   path: PropTypes.string.isRequired,
   limit: PropTypes.number,
+  t: PropTypes.func.isRequired,
 };
 
 EventList.defaultProps = {

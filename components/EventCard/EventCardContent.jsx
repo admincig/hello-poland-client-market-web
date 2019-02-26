@@ -50,7 +50,7 @@ const EventCardContent = ({ classes, data, ...props }) => {
 
   return (
     <CardContent className={classes.root} {...props}>
-      <Typography variant="subheading" component="h2" className={classes.title}>
+      <Typography variant="subtitle1" component="h2" className={classes.title}>
         {name}
       </Typography>
       <div className={classes.details}>
@@ -58,7 +58,7 @@ const EventCardContent = ({ classes, data, ...props }) => {
           <PlaceIcon className={classes.locationIcon} color="primary" />
           {city}
         </Typography>
-        <Typography variant="subheading" component="h3" color="primary" className={classes.price}>
+        <Typography variant="subtitle1" component="h3" color="primary" className={classes.price}>
           {minPrice ? `od ${formatPrice(minPrice)}` : ''}
         </Typography>
       </div>

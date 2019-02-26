@@ -42,6 +42,9 @@ MenuDrawer.propTypes = {
     href: PropTypes.string.isRequired,
     Icon: PropTypes.func.isRequired,
   })).isRequired,
+  onClose: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 MenuDrawer.defaultProps = {

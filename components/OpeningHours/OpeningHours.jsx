@@ -43,7 +43,7 @@ const OpeningHours = ({
           const day = _find(data, { day: index + 1 });
           return (
             <div className={classes.row} key={dayName}>
-              <Typography variant="body2">{t(dayName)}</Typography>
+              <Typography variant="body1">{t(dayName)}</Typography>
               {day
                 ? <Typography>{`${day.openTime} - ${day.closeTime}`}</Typography>
                 : <Typography color="error">{t('closed')}</Typography>
@@ -60,6 +60,8 @@ OpeningHours.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   className: PropTypes.string,
   data: PropTypes.arrayOf(PropTypes.object),
+  t: PropTypes.func.isRequired,
+  tReady: PropTypes.bool.isRequired,
 };
 
 OpeningHours.defaultProps = {

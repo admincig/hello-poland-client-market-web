@@ -27,7 +27,7 @@ const ViewMessage = ({
       {Icon}
       {message && message.length
         ? (
-          <Typography align="center" variant="headline">
+          <Typography align="center" variant="h5">
             {message}
           </Typography>
         )

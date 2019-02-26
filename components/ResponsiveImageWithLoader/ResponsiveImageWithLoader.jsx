@@ -84,12 +84,18 @@ class ResponsiveImageWithLoader extends Component {
 }
 
 ResponsiveImageWithLoader.propTypes = {
+  classes: PropTypes.shape({}).isRequired,
+  className: PropTypes.oneOf([
+    PropTypes.shape({}),
+    PropTypes.string,
+  ]),
   src: PropTypes.shape({}),
   alt: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
 };
 
 ResponsiveImageWithLoader.defaultProps = {
+  className: null,
   src: {},
 };
 
