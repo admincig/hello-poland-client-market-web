@@ -1,4 +1,4 @@
-import React, { Component, Fragment } from 'react';
+import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
@@ -150,9 +150,27 @@ class SearchableList extends Component {
     });
   };
 
-  handleDateChange = (key, value) => this.setState({
-    [key]: value,
-  });
+  handleDateChange = (key, value) => {
+    const { fromDate, toDate } = this.state;
+    const nextState = {
+      fromDate: undefined,
+      toDate: undefined,
+    };
+
+    if (value) {
+      nextState[key] = value;
+
+      if (key === 'fromDate' && !toDate) {
+        nextState.toDate = value;
+      }
+
+      if (key === 'toDate' && !fromDate) {
+        nextState.fromDate = value;
+      }
+    }
+
+    this.setState(nextState);
+  };
   // }, this.handleSearchSubmit);
 
   handleTicketModalClose = () => {
@@ -192,6 +210,7 @@ class SearchableList extends Component {
     const { cities } = filters;
     const language = lng && lng.substring(0, 2);
 
+    console.log('render', fromDate, toDate);
     return (
       <div className={classes.root}>
         {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
@@ -226,24 +245,21 @@ class SearchableList extends Component {
                 </TextField>
               )
             }
-            <Fragment>
-              <FilterDatePicker
-                className={classes.filterItem}
-                label={t('dateFrom')}
-                language={language}
-                // maxDate={toDate ? addHours(subDays(toDate, 1), 12) : undefined}
-                onChange={value => this.handleDateChange('fromDate', value)}
-                value={fromDate}
-              />
-              <FilterDatePicker
-                className={classes.filterItem}
-                label={t('dateTo')}
-                language={language}
-                onChange={value => this.handleDateChange('toDate', value)}
-                value={toDate}
-              />
-            </Fragment>
-
+            <FilterDatePicker
+              className={classes.filterItem}
+              label={t('dateFrom')}
+              language={language}
+              // maxDate={toDate ? addHours(subDays(toDate, 1), 12) : undefined}
+              onChange={value => this.handleDateChange('fromDate', value)}
+              value={fromDate}
+            />
+            <FilterDatePicker
+              className={classes.filterItem}
+              label={t('dateTo')}
+              language={language}
+              onChange={value => this.handleDateChange('toDate', value)}
+              value={toDate}
+            />
           </div>
           <div className={classes.list}>
             {!isLoading && data.map((item) => {

@@ -14,6 +14,7 @@ const FilterDatePicker = ({
     {({ locale }) => (
       <DatePicker
         cancelLabel={t('datepicker:cancel')}
+        clearable
         clearLabel={t('datepicker:clear')}
         disablePast
         labelFunc={() => (value ? format(value, 'ddd, D MMM', { locale }) : ' ')}
