@@ -110,8 +110,11 @@ class SearchableList extends Component {
   };
 
   routerReplace = () => {
-    const { router, prefixUrl } = this.props;
-    const { searchQuery, city } = this.state;
+    const { router, prefixUrl, redirectUrl } = this.props;
+    const {
+      city, fromDate, searchQuery, toDate,
+    } = this.state;
+    const pathname = fromDate && toDate && redirectUrl ? redirectUrl : prefixUrl;
     const query = {};
 
     if (searchQuery && searchQuery.length > 0) {
@@ -121,8 +124,14 @@ class SearchableList extends Component {
     if (city) {
       query.city = city;
     }
+
+    if (fromDate && toDate) {
+      query.fromDate = fromDate;
+      query.toDate = toDate;
+    }
+
     router.push({
-      pathname: prefixUrl,
+      pathname,
       query,
     });
   };
@@ -176,9 +185,8 @@ class SearchableList extends Component {
       nextState.toDate = undefined;
     }
 
-    this.setState(nextState);
+    this.setState(nextState, this.handleSearchSubmit);
   };
-  // }, this.handleSearchSubmit);
 
   handleTicketModalClose = () => {
     this.setState({
@@ -217,7 +225,6 @@ class SearchableList extends Component {
     const { cities } = filters;
     const language = lng && lng.substring(0, 2);
 
-    console.log('render', fromDate, toDate);
     return (
       <div className={classes.root}>
         {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
@@ -346,6 +353,7 @@ SearchableList.propTypes = {
   lng: PropTypes.string.isRequired,
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
+  redirectUrl: PropTypes.string,
   showBuyButtons: PropTypes.bool,
   showEventsButtons: PropTypes.bool,
   t: PropTypes.func.isRequired,
@@ -355,6 +363,7 @@ SearchableList.propTypes = {
 SearchableList.defaultProps = {
   title: '',
   filters: {},
+  redirectUrl: null,
   showBuyButtons: false,
   showEventsButtons: false,
 };
