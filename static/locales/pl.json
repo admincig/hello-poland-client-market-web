@@ -14,6 +14,8 @@
     "contact": "Kontakt",
     "country": "Kraj",
     "copyright": "Wszelkie prawa zastrzeżone",
+    "dateFrom": "Od",
+    "dateTo": "Do",
     "days": {
       "monday": "Poniedziałek",
       "tuesday": "Wtorek",
@@ -324,6 +326,12 @@
   "cart": {
     "deleteCartItemConfirmation": "Czy na pewno chcesz usunąć bilet z koszyka?",
     "cartIsEmpty": "$t(common:cart) jest pusty"
+  },
+  "datepicker": {
+    "cancel": "Anuluj",
+    "clear": "Wyczyść",
+    "maxDateMessage": "Data jest późniejsza, niż maksymalna",
+    "minDateMessage": "Data jest wcześniejsza, niż minimalna"
   },
   "login": {
     "encouragement": "Dołącz do grona użytkowników i kupuj bilety na dowolne atrakcje w Polsce!",

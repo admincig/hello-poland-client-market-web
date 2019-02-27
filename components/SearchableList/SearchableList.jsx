@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { Component, Fragment } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
 import withStyles from '@material-ui/core/styles/withStyles';
@@ -12,6 +12,7 @@ import TextField from '@material-ui/core/TextField';
 import MenuItem from '@material-ui/core/MenuItem';
 import translate from 'react-i18next/dist/commonjs/translate';
 import TicketModal from 'components/TicketModal';
+import FilterDatePicker from './FilterDatePicker';
 import SearchableListItem from './SearchableListItem';
 import Search from './Search';
 
@@ -30,9 +31,24 @@ const styles = theme => ({
       flex: 'none',
     },
   },
-  select: {
+  filterItem: {
     width: '100%',
-    maxWidth: 200,
+    '& + &': {
+      marginTop: theme.spacing.unit * 2,
+    },
+    [theme.breakpoints.up('sm')]: {
+      marginRight: theme.spacing.unit * 2,
+      maxWidth: 200,
+      '& + &': {
+        marginTop: 0,
+      },
+    },
+    [theme.breakpoints.up('md')]: {
+      marginRight: 0,
+      '& + &': {
+        marginTop: theme.spacing.unit * 2,
+      },
+    },
   },
   list: {
     flex: '1 1 100%',
@@ -57,6 +73,8 @@ class SearchableList extends Component {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
       city: router.query.city || '',
+      fromDate: router.query.fromDate || undefined,
+      toDate: router.query.toDate || undefined,
       selectedEventId: null,
     };
   }
@@ -132,6 +150,11 @@ class SearchableList extends Component {
     });
   };
 
+  handleDateChange = (key, value) => this.setState({
+    [key]: value,
+  });
+  // }, this.handleSearchSubmit);
+
   handleTicketModalClose = () => {
     this.setState({
       selectedEventId: null,
@@ -160,13 +183,15 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons,
+      classes, data, filters, lng, prefixUrl, showBuyButtons, showEventsButtons, t, title,
     } = this.props;
     const {
-      searchQuery, isLoading, city, selectedEventId,
+      city, fromDate, isLoading, toDate, selectedEventId, searchQuery,
     } = this.state;
 
     const { cities } = filters;
+    const language = lng && lng.substring(0, 2);
+
     return (
       <div className={classes.root}>
         {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
@@ -183,7 +208,7 @@ class SearchableList extends Component {
               && (
                 <TextField
                   select
-                  className={classes.select}
+                  className={classes.filterItem}
                   value={city}
                   label={t('city')}
                   SelectProps={{
@@ -201,6 +226,24 @@ class SearchableList extends Component {
                 </TextField>
               )
             }
+            <Fragment>
+              <FilterDatePicker
+                className={classes.filterItem}
+                label={t('dateFrom')}
+                language={language}
+                // maxDate={toDate ? addHours(subDays(toDate, 1), 12) : undefined}
+                onChange={value => this.handleDateChange('fromDate', value)}
+                value={fromDate}
+              />
+              <FilterDatePicker
+                className={classes.filterItem}
+                label={t('dateTo')}
+                language={language}
+                onChange={value => this.handleDateChange('toDate', value)}
+                value={toDate}
+              />
+            </Fragment>
+
           </div>
           <div className={classes.list}>
             {!isLoading && data.map((item) => {
@@ -278,6 +321,7 @@ SearchableList.propTypes = {
   filters: PropTypes.shape({
     cities: PropTypes.arrayOf(PropTypes.string),
   }),
+  lng: PropTypes.string.isRequired,
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
   showBuyButtons: PropTypes.bool,
