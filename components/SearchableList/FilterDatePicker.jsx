@@ -17,7 +17,7 @@ const FilterDatePicker = ({
         clearable
         clearLabel={t('datepicker:clear')}
         disablePast
-        labelFunc={() => (value ? format(value, 'ddd, D MMM', { locale }) : ' ')}
+        labelFunc={() => (value ? format(value, 'dddd, D MMM', { locale }) : ' ')}
         leftArrowIcon={<KeyboardArrowLeft />}
         maxDateMessage={t('datepicker:maxDateMessage')}
         minDateMessage={t('datepicker:minDateMessage')}

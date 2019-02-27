@@ -1,6 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
+import format from 'date-fns/format';
+import isAfter from 'date-fns/is_after';
+import isBefore from 'date-fns/is_before';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
@@ -150,23 +153,27 @@ class SearchableList extends Component {
     });
   };
 
-  handleDateChange = (key, value) => {
+  handleDateChange = (key, nextValue) => {
     const { fromDate, toDate } = this.state;
+    const value = nextValue ? format(nextValue, 'YYYY-MM-DD') : nextValue;
     const nextState = {
-      fromDate: undefined,
-      toDate: undefined,
+      fromDate,
+      toDate,
     };
 
     if (value) {
       nextState[key] = value;
 
-      if (key === 'fromDate' && !toDate) {
+      if (key === 'fromDate' && (!toDate || isAfter(value, toDate))) {
         nextState.toDate = value;
       }
 
-      if (key === 'toDate' && !fromDate) {
+      if (key === 'toDate' && (!fromDate || isBefore(value, fromDate))) {
         nextState.fromDate = value;
       }
+    } else {
+      nextState.fromDate = undefined;
+      nextState.toDate = undefined;
     }
 
     this.setState(nextState);
@@ -249,7 +256,6 @@ class SearchableList extends Component {
               className={classes.filterItem}
               label={t('dateFrom')}
               language={language}
-              // maxDate={toDate ? addHours(subDays(toDate, 1), 12) : undefined}
               onChange={value => this.handleDateChange('fromDate', value)}
               value={fromDate}
             />
