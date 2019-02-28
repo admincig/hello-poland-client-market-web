@@ -16,15 +16,21 @@ const locales = {
 class MuiPickersUtilsProvider extends React.Component {
   constructor(props) {
     super(props);
+
     const { language } = props;
+
     this.locale = locales[language] || locales.en;
   }
 
   render() {
     const { children } = this.props;
+
     return (
       <Provider utils={DateFnsUtils} locale={this.locale}>
-        {children}
+        {typeof children === 'function'
+          ? children({ locale: this.locale })
+          : children
+        }
       </Provider>
     );
   }
@@ -32,7 +38,10 @@ class MuiPickersUtilsProvider extends React.Component {
 
 MuiPickersUtilsProvider.propTypes = {
   language: PropTypes.string.isRequired,
-  children: PropTypes.node.isRequired,
+  children: PropTypes.oneOfType([
+    PropTypes.func,
+    PropTypes.node,
+  ]).isRequired,
 };
 
 export default MuiPickersUtilsProvider;

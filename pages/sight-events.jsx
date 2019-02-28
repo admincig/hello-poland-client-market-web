@@ -10,15 +10,21 @@ SightEventsView.getInitialProps = ({ store, query }) => {
   if (id) {
     store.dispatch(sightEventsActions.fetchItem({ id }));
   } else {
-    const { q, city } = query;
+    const {
+      city, fromDate, toDate, q,
+    } = query;
     const filters = sightEventsFiltersSelectors.getFilters(store.getState());
 
     if (Object.keys(filters).length === 0) {
       store.dispatch(sightEventsFiltersActions.fetchFilters());
     }
 
-    if (q || city) {
-      store.dispatch(sightEventsActions.fetchSearchResults({ data: { searchQuery: q, city } }));
+    if (q || city || (fromDate && toDate)) {
+      store.dispatch(sightEventsActions.fetchSearchResults({
+        params: {
+          searchQuery: q, city, fromDate, toDate,
+        },
+      }));
     } else {
       store.dispatch(sightEventsActions.fetchList());
     }
