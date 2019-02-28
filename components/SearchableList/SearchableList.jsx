@@ -1,6 +1,9 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import { compose } from 'redux';
+import format from 'date-fns/format';
+import isAfter from 'date-fns/is_after';
+import isBefore from 'date-fns/is_before';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
@@ -12,6 +15,7 @@ import TextField from '@material-ui/core/TextField';
 import MenuItem from '@material-ui/core/MenuItem';
 import translate from 'react-i18next/dist/commonjs/translate';
 import TicketModal from 'components/TicketModal';
+import FilterDatePicker from './FilterDatePicker';
 import SearchableListItem from './SearchableListItem';
 import Search from './Search';
 
@@ -30,9 +34,24 @@ const styles = theme => ({
       flex: 'none',
     },
   },
-  select: {
+  filterItem: {
     width: '100%',
-    maxWidth: 200,
+    '& + &': {
+      marginTop: theme.spacing.unit * 2,
+    },
+    [theme.breakpoints.up('sm')]: {
+      marginRight: theme.spacing.unit * 2,
+      maxWidth: 200,
+      '& + &': {
+        marginTop: 0,
+      },
+    },
+    [theme.breakpoints.up('md')]: {
+      marginRight: 0,
+      '& + &': {
+        marginTop: theme.spacing.unit * 2,
+      },
+    },
   },
   list: {
     flex: '1 1 100%',
@@ -57,6 +76,8 @@ class SearchableList extends Component {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
       city: router.query.city || '',
+      fromDate: router.query.fromDate || undefined,
+      toDate: router.query.toDate || undefined,
       selectedEventId: null,
     };
   }
@@ -89,8 +110,11 @@ class SearchableList extends Component {
   };
 
   routerReplace = () => {
-    const { router, prefixUrl } = this.props;
-    const { searchQuery, city } = this.state;
+    const { router, prefixUrl, redirectUrl } = this.props;
+    const {
+      city, fromDate, searchQuery, toDate,
+    } = this.state;
+    const pathname = fromDate && toDate && redirectUrl ? redirectUrl : prefixUrl;
     const query = {};
 
     if (searchQuery && searchQuery.length > 0) {
@@ -100,8 +124,14 @@ class SearchableList extends Component {
     if (city) {
       query.city = city;
     }
+
+    if (fromDate && toDate) {
+      query.fromDate = fromDate;
+      query.toDate = toDate;
+    }
+
     router.push({
-      pathname: prefixUrl,
+      pathname,
       query,
     });
   };
@@ -132,6 +162,32 @@ class SearchableList extends Component {
     });
   };
 
+  handleDateChange = (key, nextValue) => {
+    const { fromDate, toDate } = this.state;
+    const value = nextValue ? format(nextValue, 'YYYY-MM-DD') : nextValue;
+    const nextState = {
+      fromDate,
+      toDate,
+    };
+
+    if (value) {
+      nextState[key] = value;
+
+      if (key === 'fromDate' && (!toDate || isAfter(value, toDate))) {
+        nextState.toDate = value;
+      }
+
+      if (key === 'toDate' && (!fromDate || isBefore(value, fromDate))) {
+        nextState.fromDate = value;
+      }
+    } else {
+      nextState.fromDate = undefined;
+      nextState.toDate = undefined;
+    }
+
+    this.setState(nextState, this.handleSearchSubmit);
+  };
+
   handleTicketModalClose = () => {
     this.setState({
       selectedEventId: null,
@@ -160,13 +216,15 @@ class SearchableList extends Component {
 
   render() {
     const {
-      classes, data, prefixUrl, title, filters, t, showBuyButtons, showEventsButtons,
+      classes, data, filters, lng, prefixUrl, showBuyButtons, showEventsButtons, t, title,
     } = this.props;
     const {
-      searchQuery, isLoading, city, selectedEventId,
+      city, fromDate, isLoading, toDate, selectedEventId, searchQuery,
     } = this.state;
 
     const { cities } = filters;
+    const language = lng && lng.substring(0, 2);
+
     return (
       <div className={classes.root}>
         {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
@@ -183,7 +241,7 @@ class SearchableList extends Component {
               && (
                 <TextField
                   select
-                  className={classes.select}
+                  className={classes.filterItem}
                   value={city}
                   label={t('city')}
                   SelectProps={{
@@ -201,6 +259,20 @@ class SearchableList extends Component {
                 </TextField>
               )
             }
+            <FilterDatePicker
+              className={classes.filterItem}
+              label={t('dateFrom')}
+              language={language}
+              onChange={value => this.handleDateChange('fromDate', value)}
+              value={fromDate}
+            />
+            <FilterDatePicker
+              className={classes.filterItem}
+              label={t('dateTo')}
+              language={language}
+              onChange={value => this.handleDateChange('toDate', value)}
+              value={toDate}
+            />
           </div>
           <div className={classes.list}>
             {!isLoading && data.map((item) => {
@@ -278,8 +350,10 @@ SearchableList.propTypes = {
   filters: PropTypes.shape({
     cities: PropTypes.arrayOf(PropTypes.string),
   }),
+  lng: PropTypes.string.isRequired,
   router: PropTypes.shape({}).isRequired,
   prefixUrl: PropTypes.string.isRequired,
+  redirectUrl: PropTypes.string,
   showBuyButtons: PropTypes.bool,
   showEventsButtons: PropTypes.bool,
   t: PropTypes.func.isRequired,
@@ -289,6 +363,7 @@ SearchableList.propTypes = {
 SearchableList.defaultProps = {
   title: '',
   filters: {},
+  redirectUrl: null,
   showBuyButtons: false,
   showEventsButtons: false,
 };
