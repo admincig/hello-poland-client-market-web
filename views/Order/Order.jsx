@@ -135,7 +135,11 @@ class Order extends Component {
     const { entries, sendOrder } = this.props;
 
     const data = {
-      entries: entries.map(({ id, date, quantity }) => ({ id, date, quantity })),
+      entries: entries.map(({
+        id, date, quantity, affiliationCode,
+      }) => ({
+        id, date, quantity, partnerAffiliateCode: affiliationCode,
+      })),
       details: formData,
     };
 
