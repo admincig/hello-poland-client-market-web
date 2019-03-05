@@ -21,10 +21,6 @@ const styles = theme => ({
   cardMedia: {
     height: 200,
   },
-  titleContainer: {
-    height: 53,
-    overflow: 'hidden',
-  },
   title: {
     color: '#3e3e3e',
     fontSize: 18,
@@ -32,6 +28,8 @@ const styles = theme => ({
     lineClamp: 2,
     boxOrient: 'vertical',
     textOverflow: 'ellipsis',
+    height: 53,
+    overflow: 'hidden',
   },
   dateContainer: {
     color: theme.palette.grey[500],
@@ -63,9 +61,7 @@ const InspirationsList = ({ posts, classes, t }) => (
                   <Card>
                     <CardMedia className={classes.cardMedia} image={fullPicture} />
                     <CardContent className={classes.content}>
-                      <div className={classes.titleContainer}>
-                        <Typography className={classes.title}>{description}</Typography>
-                      </div>
+                      <Typography className={classes.title}>{description}</Typography>
                       <div className={classes.dateContainer}>
                         <AccessTime fontSize="small" />
                         <Typography className={classes.dateTypography}>
