@@ -10,14 +10,12 @@ const styles = {
   root: {
     padding: 16,
     paddingBottom: 8,
-    '&:last-child': {
-      paddingBottom: 16,
-    },
   },
   details: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
+    minHeight: 28,
   },
   location: {
     display: 'flex',
@@ -29,13 +27,14 @@ const styles = {
     marginRight: 3,
   },
   title: {
-    height: 45,
-    marginBottom: 8,
     fontWeight: 500,
     display: '-webkit-box',
+    wordWrap: 'break-word',
     WebkitLineClamp: 2,
     WebkitBoxOrient: 'vertical',
     overflow: 'hidden',
+    height: 50,
+    marginBottom: 8,
   },
   price: {
     flex: '0 0 auto',
@@ -47,7 +46,6 @@ const EventCardContent = ({ classes, data, ...props }) => {
   const { name } = data;
   const minPrice = data.minPrice || 0;
   const { city } = data.location || {};
-
   return (
     <CardContent className={classes.root} {...props}>
       <Typography variant="subtitle1" component="h2" className={classes.title}>
