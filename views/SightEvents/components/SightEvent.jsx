@@ -14,7 +14,10 @@ class SightEvent extends Component {
   };
 
   openTicketModal = () => {
+    const { query } = Router.router;
+
     this.setState({
+      affiliationCode: query.a,
       openTicketModal: true,
     });
   };
@@ -32,7 +35,7 @@ class SightEvent extends Component {
 
   render() {
     const { data, currentId, t } = this.props;
-    const { openTicketModal } = this.state;
+    const { affiliationCode, openTicketModal } = this.state;
 
     if (data && data.id === currentId) {
       const { ticketPoolDefinitions } = data;
@@ -56,6 +59,7 @@ class SightEvent extends Component {
           {openTicketModal
             && (
               <TicketModal
+                affiliationCode={affiliationCode}
                 open
                 onClose={this.closeTicketModal}
                 sightEventId={data.id}

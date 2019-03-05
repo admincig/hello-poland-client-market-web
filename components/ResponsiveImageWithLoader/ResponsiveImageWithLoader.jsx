@@ -85,7 +85,7 @@ class ResponsiveImageWithLoader extends Component {
 
 ResponsiveImageWithLoader.propTypes = {
   classes: PropTypes.shape({}).isRequired,
-  className: PropTypes.oneOf([
+  className: PropTypes.oneOfType([
     PropTypes.shape({}),
     PropTypes.string,
   ]),

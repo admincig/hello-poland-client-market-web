@@ -1,6 +1,6 @@
 {
   "name": "hello-poland-market-web",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Hello! Poland market web application",
   "author": "Fream S.A.",
   "homepage": "https://git.fream.pl/hello-poland/client/market-web/blob/master/README.md",
@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@fream/axios-commons": "^2.0.0",
-    "@hello-poland/commons": "^1.8.0",
+    "@hello-poland/commons": "^1.9.0",
     "@material-ui/core": "^3.9.2",
     "@material-ui/docs": "3.0.0-alpha.9",
     "@material-ui/icons": "^3.0.2",
