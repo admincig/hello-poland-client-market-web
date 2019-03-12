@@ -3,7 +3,9 @@ module.exports = {
   // Will only be available on the server side
   server: {
     host: '0.0.0.0',
+    // port: 1234,
     apiURL: 'https://hpl.fream.pl/api/v1/market',
+    maintenance: false,
   },
   // Will be available on both server and client
   public: {
