@@ -4,6 +4,7 @@ import { compose } from 'redux';
 import format from 'date-fns/format';
 import isAfter from 'date-fns/is_after';
 import isBefore from 'date-fns/is_before';
+import _isEqual from 'lodash/isEqual';
 import withStyles from '@material-ui/core/styles/withStyles';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
@@ -85,7 +86,7 @@ class SearchableList extends Component {
   componentDidUpdate(prevProps) {
     const { data } = this.props;
 
-    this.handleSearchQueryChange(prevProps.router);
+    this.handleQueryChange(prevProps.router);
 
     if (data !== prevProps.data) {
       this.hideLoader();
@@ -205,12 +206,19 @@ class SearchableList extends Component {
     router.push(href, `${as}#events`);
   };
 
-  handleSearchQueryChange = (prevRouter) => {
+  handleQueryChange = (prevRouter) => {
     const { router: { query } } = this.props;
     const { query: prevQuery } = prevRouter;
 
-    if (query.q && query.q.length && query.q !== prevQuery.q) {
-      this.setState({ searchQuery: query.q });
+    if (!_isEqual(query, prevQuery)) {
+      const { q, ...params } = query;
+
+      this.setState({
+        city: params.city || '',
+        fromDate: params.fromDate || undefined,
+        toDate: params.toDate || undefined,
+        searchQuery: q || '',
+      });
     }
   };
 
