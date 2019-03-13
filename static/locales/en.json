@@ -14,8 +14,8 @@
     "contact": "Contact",
     "country": "Country",
     "copyright": "All rights reserved",
-    "dateFrom": "From",
-    "dateTo": "To",
+    "dateFrom": "From date",
+    "dateTo": "To date",
     "days": {
       "monday": "Monday",
       "tuesday": "Tuesday",
