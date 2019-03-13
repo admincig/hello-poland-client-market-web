@@ -7,8 +7,12 @@ import enLocale from 'static/locales/en.json';
 import Cookies from 'universal-cookie';
 
 function parseLanguageHeader(header) {
-  const langs = header.split(',');
-  return langs.map(lang => lang.split(';')[0]);
+  if (header) {
+    const langs = header.split(',');
+    return langs.map(lang => lang.split(';')[0]);
+  }
+
+  return 'en-GB';
 }
 
 export default (App) => {
