@@ -72,7 +72,8 @@ class SearchableList extends Component {
   constructor(props) {
     super(props);
 
-    const { router, data } = this.props;
+    const { router, data } = props;
+    
     this.state = {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
@@ -213,12 +214,13 @@ class SearchableList extends Component {
     if (!_isEqual(query, prevQuery)) {
       const { q, ...params } = query;
 
+      console.log('handleQueryChange', query);
       this.setState({
         city: params.city || '',
         fromDate: params.fromDate || undefined,
         toDate: params.toDate || undefined,
         searchQuery: q || '',
-      });
+      }, () => console.log(this.state));
     }
   };
 
