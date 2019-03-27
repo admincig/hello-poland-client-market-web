@@ -51,6 +51,10 @@ const styles = theme => ({
   },
   languageSelect: {
     flex: '0 0 auto',
+    textTransform: 'uppercase',
+  },
+  languageSelectItem: {
+    textTransform: 'uppercase',
   },
   languageColor: {
     color: theme.palette.secondary.main,
@@ -192,7 +196,9 @@ class Header extends Component {
             }}
           >
             {Object.keys(i18next.services.resourceStore.data).map(lang => (
-              <MenuItem value={lang} key={lang}>{lang}</MenuItem>
+              <MenuItem value={lang} key={lang} className={classes.languageSelectItem}>
+                {lang.substring(0, 2)}
+              </MenuItem>
             ))}
           </TextField>
           <NoSsr
