@@ -2,6 +2,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import initializeStore from './store';
+import reconfigureMiddleware from './logicMiddlewareReconfiguration';
 
 const isServer = typeof window === 'undefined';
 const __NEXT_REDUX_STORE__ = '__NEXT_REDUX_STORE__';
@@ -35,6 +36,9 @@ export default App => (
         },
       };
 
+      // Reconfigure Logic Middleware based on context
+      reconfigureMiddleware(reduxStore, appContext);
+
       let appProps = {};
       if (typeof App.getInitialProps === 'function') {
         appProps = await App.getInitialProps.call(App, extendedAppContext);
@@ -58,6 +62,7 @@ export default App => (
 
     constructor(props) {
       super(props);
+
       this.reduxStore = getOrCreateStore(props.initialReduxState);
     }
 

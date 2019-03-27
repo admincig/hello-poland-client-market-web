@@ -33,7 +33,9 @@ export default function createInitializedStore(initialState = {}) {
   });
 
   // assign httpClient to logicMiddleware instance to have an easy access to it
-  logicMiddleware.httpClient = httpClient;
+  logicMiddleware.deps = {
+    httpClient,
+  };
 
   store.logicMiddleware = logicMiddleware;
 
