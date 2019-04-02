@@ -100,10 +100,8 @@ class Order extends Component {
     }
   }
 
-  getPlatform = () => {
-    if (typeof window !== 'undefined') {
-      const { userAgent } = window.navigator;
-
+  getPlatform = (userAgent) => {
+    if (typeof userAgent === 'string') {
       return /Mobile/.test(userAgent) ? 'WEB_MOBILE' : 'WEB';
     }
 
