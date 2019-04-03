@@ -7,11 +7,16 @@ import Loader from 'components/Loader';
 import TicketModal from 'components/TicketModal';
 import Router from 'next/router';
 import translate from 'react-i18next/dist/commonjs/translate';
+import createSlug from 'utils/createSlug';
 
 class SightEvent extends Component {
   state = {
     openTicketModal: false,
   };
+
+  componentDidMount() {
+    this.updateSlug();
+  }
 
   openTicketModal = () => {
     const { query } = Router.router;
@@ -31,6 +36,23 @@ class SightEvent extends Component {
   handleTicketSubmit = () => {
     this.closeTicketModal();
     Router.push('/cart');
+  };
+
+  updateSlug = () => {
+    const { query, pathname } = Router.router || {};
+    const { data } = this.props;
+
+    const slug = createSlug(data.name, data.id);
+
+    if (slug !== query.slug) {
+      Router.replace({
+        pathname,
+        query: {
+          ...query,
+          slug,
+        },
+      }, `${pathname}/${slug}`, { shallow: true });
+    }
   };
 
   render() {

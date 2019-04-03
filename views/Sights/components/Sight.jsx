@@ -18,6 +18,8 @@ class Sight extends Component {
     if (data && data.id === currentId) {
       this.scrollToHash();
     }
+
+    this.updateSlug();
   }
 
   componentDidUpdate(prevProps) {
@@ -35,7 +37,7 @@ class Sight extends Component {
     }
   }
 
-  scrollToHash() {
+  scrollToHash = () => {
     const { router } = this.props;
     const [, hash] = router.asPath.split('#');
 
@@ -49,7 +51,24 @@ class Sight extends Component {
       // it won't scroll properly.
       setTimeout(() => el.scrollIntoView(), 0);
     }
-  }
+  };
+
+  updateSlug = () => {
+    const { data, router } = this.props;
+    const { query, pathname } = router || {};
+
+    const slug = createSlug(data.name, data.id);
+
+    if (slug !== query.slug) {
+      router.replace({
+        pathname,
+        query: {
+          ...query,
+          slug,
+        },
+      }, `${pathname}/${slug}`, { shallow: true });
+    }
+  };
 
   render() {
     const { data, currentId, t } = this.props;
