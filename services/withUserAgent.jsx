@@ -4,8 +4,10 @@ export default (App) => {
   const WithUserAgent = props => <App {...props} />;
 
   WithUserAgent.getInitialProps = async (appContext) => {
-    const userAgent = appContext.ctx.req
-      ? appContext.ctx.req.headers['user-agent']
+    const req = appContext.ctx ? appContext.ctx.req : appContext.req;
+
+    const userAgent = req
+      ? req.headers['user-agent']
       : navigator.userAgent;
 
     return {

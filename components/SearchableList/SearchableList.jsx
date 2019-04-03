@@ -72,13 +72,14 @@ class SearchableList extends Component {
   constructor(props) {
     super(props);
 
-    const { router, data } = this.props;
+    const { router, data } = props;
+
     this.state = {
       searchQuery: router.query.q || '',
       isLoading: data.length === 0,
       city: router.query.city || '',
-      fromDate: router.query.fromDate || undefined,
-      toDate: router.query.toDate || undefined,
+      fromDate: router.query.fromDate || null,
+      toDate: router.query.toDate || null,
       selectedEventId: null,
     };
   }
@@ -215,8 +216,8 @@ class SearchableList extends Component {
 
       this.setState({
         city: params.city || '',
-        fromDate: params.fromDate || undefined,
-        toDate: params.toDate || undefined,
+        fromDate: params.fromDate || null,
+        toDate: params.toDate || null,
         searchQuery: q || '',
       });
     }

@@ -22,6 +22,7 @@ import yupBoolean from 'yup/lib/boolean';
 import yupObject from 'yup/lib/object';
 import yupString from 'yup/lib/string';
 import classNames from 'classnames';
+import withUserAgent from 'services/withUserAgent';
 import OrderForm from './components/OrderForm';
 
 const LOGIN_BUTTON_URL = '/login?returnUrl=/order';
@@ -57,7 +58,7 @@ class Order extends Component {
   constructor(props) {
     super(props);
 
-    const { profile, t } = this.props;
+    const { profile, t, userAgent } = this.props;
 
     this.initialFormValues = {
       agreed: false,
@@ -67,6 +68,7 @@ class Order extends Component {
       firstName: profile.firstName || '',
       lastName: profile.lastName || '',
       phone: '',
+      platform: this.getPlatform(userAgent),
       street: '',
       zipCode: '',
     };
@@ -97,6 +99,14 @@ class Order extends Component {
       Router.push('/order/status');
     }
   }
+
+  getPlatform = (userAgent) => {
+    if (typeof userAgent === 'string') {
+      return /Mobile/.test(userAgent) ? 'WEB_MOBILE' : 'WEB';
+    }
+
+    return null;
+  };
 
   submitHiddenPaymentForm = ({ transactionParams, isSandbox }) => {
     const form = document.createElement('form');
@@ -204,6 +214,7 @@ Order.propTypes = {
   sendOrder: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
   transaction: PropTypes.shape({}).isRequired,
+  userAgent: PropTypes.string.isRequired,
 };
 
 Order.defaultProps = {
@@ -228,4 +239,5 @@ export default compose(
   withStyles(styles),
   connect(mapStateToProps, mapDispatchToProps),
   translate(),
+  withUserAgent,
 )(Order);
