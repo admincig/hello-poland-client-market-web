@@ -27,6 +27,11 @@ export default App => (
       // This allows you to set a custom default initialState
       const reduxStore = getOrCreateStore();
 
+      if (isServer) {
+        // Reconfigure Logic Middleware based on context
+        reconfigureMiddleware(reduxStore, { appContext });
+      }
+
       // Provide the store to getInitialProps of pages
       const extendedAppContext = {
         ...appContext,
@@ -35,9 +40,6 @@ export default App => (
           store: reduxStore,
         },
       };
-
-      // Reconfigure Logic Middleware based on context
-      reconfigureMiddleware(reduxStore, appContext);
 
       let appProps = {};
       if (typeof App.getInitialProps === 'function') {
@@ -64,6 +66,8 @@ export default App => (
       super(props);
 
       this.reduxStore = getOrCreateStore(props.initialReduxState);
+
+      reconfigureMiddleware(this.reduxStore, { props });
     }
 
     render() {
