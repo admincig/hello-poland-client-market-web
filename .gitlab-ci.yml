@@ -76,7 +76,7 @@ dockerize_project:
   only:
     - merge_requests
   dependencies:
-    - build_project
+    - next_build
   script:
     - ls -a
 
