@@ -9,6 +9,7 @@ import FormControl from '@material-ui/core/FormControl';
 import FormControlLabel from '@material-ui/core/FormControlLabel';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import Grid from '@material-ui/core/Grid';
+import Hidden from '@material-ui/core/Hidden';
 import { TextField } from 'formik-material-ui';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Agreement from 'components/Agreement';
@@ -82,6 +83,11 @@ const OrderForm = ({
           <GridItem
             component={<Field name="country" label={t('country')} required component={TextField} {...commonProps} />}
           />
+          <Hidden xsUp>
+            <GridItem
+              component={<Field name="platform" component={TextField} />}
+            />
+          </Hidden>
           <GridItem
             md={12}
             sm={12}

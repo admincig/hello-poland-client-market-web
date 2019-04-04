@@ -1,3 +1,4 @@
+const cookieParser = require('cookie-parser');
 const express = require('express');
 const next = require('next');
 const helmet = require('helmet');
@@ -21,6 +22,7 @@ app
   .then(() => {
     server = express();
 
+    server.use(cookieParser());
     server.use(helmet());
 
     // Proxy API requests to resolve problem with CORS

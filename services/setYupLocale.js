@@ -5,7 +5,7 @@ import plLocale from '@hello-poland/commons/utils/yupLocalePl';
 // see https://github.com/zeit/next.js/issues/4100
 
 function setYupLocale(language) {
-  if (language === 'pl') {
+  if (language === 'pl-PL') {
     setLocale(plLocale);
   }
 }
