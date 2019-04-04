@@ -44,14 +44,14 @@ build_project:
     - mkdir dist
     - mv .next node_modules server static package*.json dist
 
-#dockerize_project:
-#  stage: build
-#  only:
-#    - merge-requests
-#  dependencies:
-#    - build_project
-#  script:
-#    - ls
+dockerize_project:
+  stage: build
+  only:
+    - merge-requests
+  dependencies:
+    - build_project
+  script:
+    - ls
 
 
 #
