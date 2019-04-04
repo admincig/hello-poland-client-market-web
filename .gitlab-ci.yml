@@ -6,7 +6,7 @@ stages:
 
 variables:
   NODE_VERSION: "8"
-  ARTIFACT_NAME: "${CI_PROJECT_NAME}.${CI_PIPELINE_ID}.${CI_COMMIT_SHA}"
+  ARTIFACT_NAME: "${CI_PROJECT_NAME}.${CI_PIPELINE_ID}.${CI_COMMIT_SHORT_SHA}"
 
 before_script:
   - . envcfg
@@ -19,11 +19,11 @@ test_project:
   stage: test
   only:
     - merge_requests
-    - artifacts:
-        name: "${ARTIFACT_NAME}-node_modules"
-        expire_in: 30 mins
-        paths:
-          - node_modules
+  artifacts:
+    name: "${ARTIFACT_NAME}-node_modules"
+    expire_in: 30 mins
+    paths:
+      - node_modules
   script:
     - npm install
     - npm run lint
@@ -36,7 +36,9 @@ test_project:
 build_project:
   stage: build
   only:
-    - merge_requests
+    - test_requests
+  dependencies:
+    - build_project
   artifacts:
     name: "${ARTIFACT_NAME}-build"
     expire_in: 30 mins
