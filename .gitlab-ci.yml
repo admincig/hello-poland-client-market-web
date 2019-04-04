@@ -1,6 +1,7 @@
 stages:
   - test
   - build
+  - docker
   - deploy
 
 variables:
@@ -8,7 +9,7 @@ variables:
   ARTIFACT_NAME: "${CI_PROJECT_NAME}.${CI_PIPELINE_ID}.${CI_COMMIT_SHA}"
 
 before_script:
-#  - . envcfg
+  - . envcfg
 
 
 #
@@ -45,7 +46,7 @@ build_project:
     - mv .next node_modules server static package*.json dist
 
 dockerize_project:
-  stage: build
+  stage: docker
   only:
     - merge-requests
   dependencies:
