@@ -52,7 +52,7 @@ dockerize_project:
   dependencies:
     - build_project
   script:
-    - ls
+    - ls -a
 
 
 #
