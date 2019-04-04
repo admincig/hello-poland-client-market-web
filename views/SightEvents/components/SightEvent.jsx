@@ -42,16 +42,18 @@ class SightEvent extends Component {
     const { query, pathname } = Router.router || {};
     const { data } = this.props;
 
-    const slug = createSlug(data.name, data.id);
+    if (Object.keys(data).length) {
+      const slug = createSlug(data.name, data.id);
 
-    if (slug !== query.slug) {
-      Router.replace({
-        pathname,
-        query: {
-          ...query,
-          slug,
-        },
-      }, `${pathname}/${slug}`, { shallow: true });
+      if (slug !== query.slug) {
+        Router.replace({
+          pathname,
+          query: {
+            ...query,
+            slug,
+          },
+        }, `${pathname}/${slug}`, { shallow: true });
+      }
     }
   };
 

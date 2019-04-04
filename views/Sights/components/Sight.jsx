@@ -57,16 +57,18 @@ class Sight extends Component {
     const { data, router } = this.props;
     const { query, pathname } = router || {};
 
-    const slug = createSlug(data.name, data.id);
+    if (Object.keys(data).length) {
+      const slug = createSlug(data.name, data.id);
 
-    if (slug !== query.slug) {
-      router.replace({
-        pathname,
-        query: {
-          ...query,
-          slug,
-        },
-      }, `${pathname}/${slug}`, { shallow: true });
+      if (slug !== query.slug) {
+        router.replace({
+          pathname,
+          query: {
+            ...query,
+            slug,
+          },
+        }, `${pathname}/${slug}`, { shallow: true });
+      }
     }
   };
 
