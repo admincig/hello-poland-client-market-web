@@ -2,8 +2,8 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import i18next from 'i18next';
 import translate from 'react-i18next/dist/commonjs/translate';
-import plLocale from 'static/locales/pl.json';
-import enLocale from 'static/locales/en.json';
+import plLocale from 'static/locales/pl-PL.json';
+import enLocale from 'static/locales/en-GB.json';
 import Cookies from 'universal-cookie';
 
 function parseLanguageHeader(header) {
@@ -45,13 +45,13 @@ export default (App) => {
 
       i18next.init({
         lng: language,
-        fallbackLng: 'en',
-        whitelist: ['pl', 'en'],
+        fallbackLng: 'en-GB',
+        whitelist: ['pl-PL', 'en-GB'],
         nonExplicitWhitelist: false,
         defaultNS: 'common',
         resources: {
-          pl: plLocale,
-          en: enLocale,
+          'pl-PL': plLocale,
+          'en-GB': enLocale,
         },
       });
 
