@@ -19,6 +19,11 @@ test_project:
   stage: test
   only:
     - merge_requests
+    - artifacts:
+        name: "${ARTIFACT_NAME}-node_modules"
+        expire_in: 30 mins
+        paths:
+          - node_modules
   script:
     - npm install
     - npm run lint
@@ -33,17 +38,18 @@ build_project:
   only:
     - merge_requests
   artifacts:
-    name: "${ARTIFACT_NAME}"
+    name: "${ARTIFACT_NAME}-build"
     expire_in: 30 mins
     paths:
-      - ./dist
+      - .next
+      - node_modules
   script:
-    - npm install
+#    - npm install
     - NODE_ENV="production" npm run build
     - rm -rf node_modules
     - npm install --only=production
     - mkdir dist
-    - mv .next node_modules server static package*.json dist
+#    - mv .next node_modules server static package*.json dist
 
 dockerize_project:
   stage: docker
