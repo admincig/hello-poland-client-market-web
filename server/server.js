@@ -3,7 +3,7 @@ const express = require('express');
 const next = require('next');
 const helmet = require('helmet');
 const routes = require('./routes');
-const proxyMiddleware = require('./proxy');
+const getProxyMiddleWare = require('./proxy');
 
 const env = process.env.NODE_ENV;
 const dev = env !== 'production';
@@ -27,6 +27,8 @@ app
 
     // Proxy API requests to resolve problem with CORS
     if (dev) {
+      const proxyMiddleware = getProxyMiddleWare(serverRuntimeConfig);
+
       proxyMiddleware.forEach(middleware => server.use(middleware));
     }
 
