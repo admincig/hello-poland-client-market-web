@@ -18,7 +18,7 @@ before_script:
 test_project:
   stage: test
   only:
-    - merge-requests
+    - merge_requests
   script:
     - npm install
     - npm run lint
@@ -31,7 +31,7 @@ test_project:
 build_project:
   stage: build
   only:
-    - merge-requests
+    - merge_requests
   artifacts:
     name: "${ARTIFACT_NAME}"
     expire_in: 30 mins
@@ -48,7 +48,7 @@ build_project:
 dockerize_project:
   stage: docker
   only:
-    - merge-requests
+    - merge_requests
   dependencies:
     - build_project
   script:
