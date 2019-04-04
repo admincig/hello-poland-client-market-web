@@ -7,15 +7,19 @@ variables:
   NODE_VERSION: "8"
   ARTIFACT_NAME: "${CI_PROJECT_NAME}.${CI_PIPELINE_ID}.${CI_COMMIT_SHA}"
 
+before_script:
+#  - . envcfg
+
+
 #
 # test stage tasks
 #
 test_project:
   stage: test
-  before_script:
-    - . envcfg
-    - npm install
+  only:
+    - merge-requests
   script:
+    - npm install
     - npm run lint
     - npm run test
 
@@ -25,18 +29,30 @@ test_project:
 #
 build_project:
   stage: build
+  only:
+    - merge-requests
   artifacts:
     name: "${ARTIFACT_NAME}"
-    when: on_success
+    expire_in: 30 mins
     paths:
-      - ./
-  before_script:
-    - . envcfg
-    - npm install
+      - ./dist
   script:
+    - npm install
     - NODE_ENV="production" npm run build
-  after_script:
-    - rm -rf .git
+    - rm -rf node_modules
+    - npm install --only=production
+    - mkdir dist
+    - mv .next node_modules server static package*.json dist
+
+#dockerize_project:
+#  stage: build
+#  only:
+#    - merge-requests
+#  dependencies:
+#    - build_project
+#  script:
+#    - ls
+
 
 #
 # deploy stage tasks
