@@ -36,9 +36,9 @@ test_project:
 build_project:
   stage: build
   only:
-    - test_requests
+    - merge_requests
   dependencies:
-    - build_project
+    - test_project
   artifacts:
     name: "${ARTIFACT_NAME}-build"
     expire_in: 30 mins
