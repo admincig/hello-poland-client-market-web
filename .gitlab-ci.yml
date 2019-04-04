@@ -59,7 +59,7 @@ next_build:
   dependencies:
     - node_modules
   artifacts:
-    name: "${ARTIFACT_NAME}-build"
+    name: "${ARTIFACT_NAME}-next_build"
     expire_in: 30 mins
     paths:
       - .next
@@ -68,7 +68,6 @@ next_build:
     - NODE_ENV="production" npm run build
     - rm -rf node_modules
     - npm install --only=production
-#    - mkdir dist
 #    - mv .next node_modules server static package*.json dist
 
 dockerize_project:
