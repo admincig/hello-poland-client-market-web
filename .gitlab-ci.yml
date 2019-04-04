@@ -1,4 +1,5 @@
 stages:
+  - install
   - test
   - build
   - docker
@@ -11,12 +12,11 @@ variables:
 before_script:
   - . envcfg
 
-
 #
-# test stage tasks
+# install stage tasks
 #
-test_project:
-  stage: test
+node_modules:
+  stage: install
   only:
     - merge_requests
   artifacts:
@@ -26,19 +26,38 @@ test_project:
       - node_modules
   script:
     - npm install
-    - npm run lint
-    - npm run test
 
+
+#
+# test stage tasks
+#
+linter:
+  stage: test
+  only:
+    - merge_requests
+  dependencies:
+    - node_modules
+  script:
+    - npm run lint
+
+unit_tests:
+  stage: test
+  only:
+    - merge_requests
+  dependencies:
+    - node_modules
+  script:
+    - npm run test
 
 #
 # build stage tasks
 #
-build_project:
+next_build:
   stage: build
   only:
     - merge_requests
   dependencies:
-    - test_project
+    - node_modules
   artifacts:
     name: "${ARTIFACT_NAME}-build"
     expire_in: 30 mins
@@ -46,11 +65,10 @@ build_project:
       - .next
       - node_modules
   script:
-#    - npm install
     - NODE_ENV="production" npm run build
     - rm -rf node_modules
     - npm install --only=production
-    - mkdir dist
+#    - mkdir dist
 #    - mv .next node_modules server static package*.json dist
 
 dockerize_project:
