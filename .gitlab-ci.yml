@@ -7,10 +7,14 @@ stages:
 
 variables:
   NODE_VERSION: "8"
-  ARTIFACT_NAME: "${CI_PROJECT_NAME}.${CI_PIPELINE_ID}.${CI_COMMIT_SHORT_SHA}"
+  ARTIFACT_NAME: "${CI_PROJECT_NAME}_${CI_COMMIT_SHORT_SHA}-${CI_PIPELINE_ID}"
+  DOCKER_TAG_NAME: "${DOCKER_REGISTRY}/${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
 
 before_script:
   - . envcfg
+  - echo CI_PROJECT_DIR=${CI_PROJECT_DIR}
+  - echo CI_PROJECT_NAMESPACE=${CI_PROJECT_NAMESPACE}
+  - echo CI_PROJECT_PATH_SLUG=${CI_PROJECT_PATH_SLUG}
 
 #
 # install stage tasks
@@ -82,7 +86,7 @@ docker_image:
   dependencies:
     - next_build
   script:
-    - ls -a
+    - docker build -t ${DOCKER_TAG_NAME} --build-arg NPM_REGISTRY="$(cat .npmrc)" .
 
 
 #
