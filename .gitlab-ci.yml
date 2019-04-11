@@ -19,6 +19,7 @@ node_modules:
   stage: install
   only:
     - merge_requests
+    - web
   artifacts:
     name: "${ARTIFACT_NAME}-node_modules"
     expire_in: 30 mins
@@ -35,6 +36,7 @@ linter:
   stage: test
   only:
     - merge_requests
+    - web
   dependencies:
     - node_modules
   script:
@@ -44,6 +46,7 @@ unit_tests:
   stage: test
   only:
     - merge_requests
+    - web
   dependencies:
     - node_modules
   script:
@@ -56,6 +59,7 @@ next_build:
   stage: build
   only:
     - merge_requests
+    - web
   dependencies:
     - node_modules
   artifacts:
@@ -66,14 +70,15 @@ next_build:
       - node_modules
   script:
     - NODE_ENV="production" npm run build
-    - rm -rf node_modules
-    - npm install --only=production
+#    - rm -rf node_modules
+#    - npm install --only=production
 #    - mv .next node_modules server static package*.json dist
 
-dockerize_project:
+docker_image:
   stage: docker
   only:
     - merge_requests
+    - web
   dependencies:
     - next_build
   script:
