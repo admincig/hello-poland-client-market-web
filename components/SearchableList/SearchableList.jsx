@@ -6,6 +6,7 @@ import isAfter from 'date-fns/is_after';
 import isBefore from 'date-fns/is_before';
 import _isEqual from 'lodash/isEqual';
 import withStyles from '@material-ui/core/styles/withStyles';
+import Grid from '@material-ui/core/Grid';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Link from 'next/link';
@@ -34,6 +35,9 @@ const styles = theme => ({
     [theme.breakpoints.down('sm')]: {
       flex: 'none',
     },
+  },
+  filtersHeader: {
+    height: 44,
   },
   filterItem: {
     width: '100%',
@@ -223,6 +227,15 @@ class SearchableList extends Component {
     }
   };
 
+  handleClearFilters = () => {
+    const { router } = this.props;
+    const { pathname } = router;
+    router.push({
+      pathname,
+      query: {},
+    });
+  }
+
   render() {
     const {
       classes, data, filters, lng, prefixUrl, showBuyButtons, showEventsButtons, t, title,
@@ -233,7 +246,7 @@ class SearchableList extends Component {
 
     const { cities } = filters;
     const language = lng && lng.substring(0, 2);
-
+    const isFiltered = Boolean(city) || Boolean(fromDate) || Boolean(toDate);
     return (
       <div className={classes.root}>
         {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
@@ -245,7 +258,13 @@ class SearchableList extends Component {
         />
         <div className={classes.content}>
           <div className={classes.filters}>
-            <Typography variant="subtitle1" color="primary" gutterBottom>{t('filters')}</Typography>
+            <Grid container justify="space-between" alignItems="baseline">
+              <Typography variant="subtitle1" color="primary" gutterBottom>{t('filters')}</Typography>
+              {
+                isFiltered
+                && <Button size="small" onClick={this.handleClearFilters}>Wyczyść</Button>
+              }
+            </Grid>
             {cities
               && (
                 <TextField
