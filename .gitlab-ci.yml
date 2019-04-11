@@ -74,12 +74,8 @@ next_build:
     expire_in: 30 mins
     paths:
       - .next
-      - node_modules
   script:
     - NODE_ENV="production" npm run build
-#    - rm -rf node_modules
-#    - npm install --only=production
-#    - mv .next node_modules server static package*.json dist
 
 docker_image:
   stage: docker
@@ -90,6 +86,7 @@ docker_image:
     - next_build
   script:
     - docker build -t ${DOCKER_TAG_NAME} --build-arg NPM_REGISTRY="$(cat .npmrc)" .
+    - docker publish ${DOCKER_TAG_NAME}
 
 
 #
