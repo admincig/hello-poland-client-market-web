@@ -259,7 +259,7 @@ class SearchableList extends Component {
               <Typography variant="subtitle1" color="primary" gutterBottom>{t('filters')}</Typography>
               {
                 isFiltered
-                && <Button size="small" onClick={this.handleClearFilters}>Wyczyść</Button>
+                && <Button size="small" onClick={this.handleClearFilters}>{t('clear')}</Button>
               }
             </Grid>
             {cities
