@@ -36,9 +36,6 @@ const styles = theme => ({
       flex: 'none',
     },
   },
-  filtersHeader: {
-    height: 44,
-  },
   filterItem: {
     width: '100%',
     '& + &': {
@@ -246,7 +243,7 @@ class SearchableList extends Component {
 
     const { cities } = filters;
     const language = lng && lng.substring(0, 2);
-    const isFiltered = Boolean(city) || Boolean(fromDate) || Boolean(toDate);
+    const isFiltered = !!city || !!fromDate || !!toDate;
     return (
       <div className={classes.root}>
         {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
