@@ -109,7 +109,7 @@ deploy_feature:
   when: manual
   environment:
     name: ${CI_COMMIT_REF_NAME}
-    url: https://${ENV_HOST_TESTING}
+    url: https://${ENV_URL_TESTING}
     on_stop: stop_deploy_feature
   script:
     - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "date >> deployment"
