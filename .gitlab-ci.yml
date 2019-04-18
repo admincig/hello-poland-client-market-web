@@ -71,6 +71,9 @@ next_build:
   script:
     - NODE_ENV="production" npm run build
 
+#
+# build stage tasks
+#
 docker_image:
   stage: docker
   only:
@@ -86,31 +89,33 @@ docker_image:
 #
 # deploy stage tasks
 #
-#deploy_feature:
-#  stage: deploy
-#  only:
-#    - /^feature\/.*$/
-#    - merge-requests
-#  when: manual
-#  environment:
-#    name: ${CI_COMMIT_REF_NAME}
-##    on_stop: stop_feature
-#  dependencies:
-#    - build_project
-#  script:
-#    - ssh ${REMOTE_FEATURE_USER}@${REMOTE_FEATURE_HOST} "pmci prepare ${CI_COMMIT_REF_SLUG}"
-#    - rsync -az . "${REMOTE_FEATURE_USER}@${REMOTE_FEATURE_HOST}:~/tmp/deployments/${CI_COMMIT_REF_SLUG}"
-#    - ssh ${REMOTE_FEATURE_USER}@${REMOTE_FEATURE_HOST} "webctl deploy ${CI_COMMIT_REF_SLUG}"
-#    - ssh ${REMOTE_FEATURE_USER}@${REMOTE_FEATURE_HOST} "webctl start ${CI_COMMIT_REF_SLUG}"
+deploy_feature:
+  stage: deploy
+  only:
+    - /^feature\/.*$/
+    - merge-requests
+    - web
+  when: manual
+  environment:
+    name: ${CI_COMMIT_REF_NAME}
+    url: https://${ENV_HOST_TESTING}
+    on_stop: stop_deploy_feature
+  script:
+    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING}
+    - pwd
+    - exit
 
-#stop_deploy_feature:
-#  stage: deploy
-#  only:
-#    - /^feature\/.*$/
-#    - merge-requests
-#  when: manual
-#  environment:
-#    name: ${CI_COMMIT_REF_NAME}
-#    action: stop
-#  script:
-#    -
+stop_deploy_feature:
+  stage: deploy
+  only:
+    - /^feature\/.*$/
+    - merge-requests
+    - web
+  when: manual
+  environment:
+    name: ${CI_COMMIT_REF_NAME}
+    action: stop
+  script:
+    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING}
+    - pwd
+    - exit
