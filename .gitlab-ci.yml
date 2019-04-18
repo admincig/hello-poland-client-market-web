@@ -33,6 +33,17 @@ node_modules:
 #
 # test stage tasks
 #
+audit:
+  stage: test
+  only:
+    - merge_requests
+    - web
+  allow_failure: true
+  dependencies:
+    - node_modules
+  script:
+    - npm run audit
+
 linter:
   stage: test
   only:
@@ -102,7 +113,7 @@ deploy_feature:
     on_stop: stop_deploy_feature
   script:
     - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING}
-    - pwd
+    - echo "$(date)" >> deployment
     - exit
 
 stop_deploy_feature:
@@ -117,5 +128,5 @@ stop_deploy_feature:
     action: stop
   script:
     - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING}
-    - pwd
+    - rm deployment
     - exit
