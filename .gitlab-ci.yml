@@ -112,9 +112,7 @@ deploy_feature:
     url: https://${ENV_HOST_TESTING}
     on_stop: stop_deploy_feature
   script:
-    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING}
-    - echo "$(date)" >> deployment
-    - exit
+    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "date >> deployment"
 
 stop_deploy_feature:
   stage: deploy
@@ -127,6 +125,4 @@ stop_deploy_feature:
     name: ${CI_COMMIT_REF_NAME}
     action: stop
   script:
-    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING}
-    - rm deployment
-    - exit
+    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "rm deployment"
