@@ -54,10 +54,10 @@ class Sight extends Component {
   };
 
   updateSlug = () => {
-    const { data, router } = this.props;
+    const { data, router, currentId } = this.props;
     const { query, pathname } = router || {};
 
-    if (Object.keys(data).length) {
+    if (Object.keys(data).length && currentId === data.id) {
       const slug = createSlug(data.name, data.id);
 
       if (slug !== query.slug) {
