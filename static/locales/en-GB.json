@@ -11,6 +11,7 @@
     "cart": "Cart",
     "city": "City",
     "closed": "Closed",
+    "clear": "Clear",
     "contact": "Contact",
     "country": "Country",
     "copyright": "All rights reserved",
@@ -74,7 +75,7 @@
     "toPay": "Total amount: {{price}}",
     "wholeDay": "Whole day",
     "yes": "Yes",
-    "zipCode": "Kod pocztowy"
+    "zipCode": "Zip code"
   },
   "about": {
     "contact": "Contact details",

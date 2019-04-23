@@ -39,10 +39,10 @@ class SightEvent extends Component {
   };
 
   updateSlug = () => {
-    const { query, pathname } = Router.router || {};
+    const { query, pathname, currentId } = Router.router || {};
     const { data } = this.props;
 
-    if (Object.keys(data).length) {
+    if (Object.keys(data).length && currentId === data.id) {
       const slug = createSlug(data.name, data.id);
 
       if (slug !== query.slug) {
