@@ -39,6 +39,7 @@ const styles = {
 
 class Cart extends Component {
   state = {
+    affiliationCode: null,
     cartItemId: null,
     openDeleteDialog: false,
     cartItemIdToDelete: null,
@@ -68,8 +69,9 @@ class Cart extends Component {
     this.closeDeleteDialog();
   };
 
-  handleTicketModalOpen = (eventId, cartItemId) => {
+  handleTicketModalOpen = (eventId, cartItemId, affiliationCode) => {
     this.setState({
+      affiliationCode,
       cartItemId,
       selectedEventId: eventId,
     });
@@ -99,10 +101,11 @@ class Cart extends Component {
     const {
       classes, tickets, totalPrice, t, sightEvents,
     } = this.props;
-
     const suggestedEvents = this.getSuggestedEvents();
 
-    const { cartItemId, openDeleteDialog, selectedEventId } = this.state;
+    const {
+      affiliationCode, cartItemId, openDeleteDialog, selectedEventId,
+    } = this.state;
 
     return (
       <Layout>
@@ -144,7 +147,7 @@ class Cart extends Component {
                         onEdit={(event) => {
                           event.stopPropagation();
                           event.preventDefault();
-                          this.handleTicketModalOpen(ticket.id, ticket.itemId);
+                          this.handleTicketModalOpen(ticket.id, ticket.itemId, ticket.entries[0].affiliationCode);
                         }}
                         component="a"
                       />
@@ -185,6 +188,7 @@ class Cart extends Component {
         && (
           <TicketModal
             cartItemId={cartItemId}
+            affiliationCode={affiliationCode}
             open
             onClose={this.handleTicketModalClose}
             sightEventId={selectedEventId}
