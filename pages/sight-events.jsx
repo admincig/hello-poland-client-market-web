@@ -1,14 +1,15 @@
 import SightEventsView from 'views/SightEvents';
-import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
+import { actions as sightEventsActions, selectors as sightEventsSelectors } from '@hello-poland/commons/redux/sightEvents';
 // TODO: move it to commons
 import { actions as sightEventsFiltersActions, selectors as sightEventsFiltersSelectors } from 'redux/sight-events-filters';
 import getIdFromSlug from 'utils/getIdFromSlug';
 
 SightEventsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
-
+  let contentTitle = '';
   if (id) {
     store.dispatch(sightEventsActions.fetchItem({ id }));
+    contentTitle = sightEventsSelectors.getSightEventById(store.getState(), id).name;
   } else {
     const {
       city, fromDate, toDate, q,
@@ -32,6 +33,7 @@ SightEventsView.getInitialProps = ({ store, query }) => {
 
   return {
     id,
+    contentTitle,
   };
 };
 

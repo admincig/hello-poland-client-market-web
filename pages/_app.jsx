@@ -78,8 +78,9 @@ class MyApp extends App {
     const {
       Component, pageProps, reduxStore, userAgent, language,
     } = this.props;
-    const { name: title } = config.public;
-
+    const { name } = config.public;
+    const { contentTitle } = pageProps;
+    const title = contentTitle ? `${contentTitle} | ${name}` : name;
     return (
       <Container>
         <Head>
