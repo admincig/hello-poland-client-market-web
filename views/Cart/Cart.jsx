@@ -147,7 +147,11 @@ class Cart extends Component {
                         onEdit={(event) => {
                           event.stopPropagation();
                           event.preventDefault();
-                          this.handleTicketModalOpen(ticket.id, ticket.itemId, ticket.entries[0].affiliationCode);
+                          this.handleTicketModalOpen(
+                            ticket.id,
+                            ticket.itemId,
+                            ticket.entries[0].affiliationCode,
+                          );
                         }}
                         component="a"
                       />
