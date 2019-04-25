@@ -69,11 +69,9 @@ class Cart extends Component {
     this.closeDeleteDialog();
   };
 
-  handleTicketModalOpen = (eventId, cartItemId, affiliationCode) => {
+  handleTicketModalOpen = (ticketModalProps) => {
     this.setState({
-      affiliationCode,
-      cartItemId,
-      selectedEventId: eventId,
+      ...ticketModalProps,
     });
   };
 
@@ -81,6 +79,7 @@ class Cart extends Component {
     this.setState({
       cartItemId: null,
       selectedEventId: null,
+      affiliationCode: null,
     });
   };
 
@@ -106,7 +105,6 @@ class Cart extends Component {
     const {
       affiliationCode, cartItemId, openDeleteDialog, selectedEventId,
     } = this.state;
-
     return (
       <Layout>
         <Typography variant="h5" color="primary" gutterBottom>{t('cart')}</Typography>
@@ -126,6 +124,7 @@ class Cart extends Component {
                   const key = `${ticket.name}-${ticket.entries[0].date}`;
                   const slug = createSlug(ticket.name, ticket.id);
 
+                  const affCode = (ticket.entries[0] && ticket.entries[0].affiliationCode) || null;
                   const sightEvent = _find(sightEvents, { id: ticket.id });
                   const image = sightEvent && sightEvent.mainImage && sightEvent.mainImage.qvg;
                   return (
@@ -147,11 +146,11 @@ class Cart extends Component {
                         onEdit={(event) => {
                           event.stopPropagation();
                           event.preventDefault();
-                          this.handleTicketModalOpen(
-                            ticket.id,
-                            ticket.itemId,
-                            ticket.entries[0].affiliationCode,
-                          );
+                          this.handleTicketModalOpen({
+                            selectedEventId: ticket.id,
+                            cartItemId: ticket.itemId,
+                            affiliationCode: affCode,
+                          });
                         }}
                         component="a"
                       />
