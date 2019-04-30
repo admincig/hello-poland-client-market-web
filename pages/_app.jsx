@@ -19,6 +19,7 @@ import withUniversalAnalytics from 'services/withUniversalAnalytics';
 import withUserAgent from 'services/withUserAgent';
 import MuiPickersUtilsProvider from 'components/MuiPickersUtilsProvider';
 import setYupLocale from 'services/setYupLocale';
+import translate from 'react-i18next/dist/commonjs/translate';
 import config from 'config';
 
 Router.onRouteChangeStart = () => {
@@ -76,15 +77,16 @@ class MyApp extends App {
 
   render() {
     const {
-      Component, pageProps, reduxStore, userAgent, language,
+      Component, pageProps, reduxStore, userAgent, language, t,
     } = this.props;
     const { name } = config.public;
-    const { contentTitle } = pageProps;
-    const title = contentTitle ? `${contentTitle} | ${name}` : name;
+    const { contentTitle, listingTitle, contentDescription } = pageProps;
+    const title = contentTitle ? `${contentTitle} | ${name}` : `${(listingTitle && `${t(listingTitle)} |`) || ''}  ${name}`;
     return (
       <Container>
         <Head>
           <title>{title}</title>
+          <meta name="description" content={contentDescription} />
         </Head>
         {/* Wrap every page in redux store Provider */}
         <Provider store={reduxStore}>
@@ -122,4 +124,5 @@ export default compose(
   withUniversalAnalytics,
   withUserAgent,
   withReduxStore,
+  translate(),
 )(MyApp);

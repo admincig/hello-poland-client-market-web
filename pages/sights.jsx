@@ -8,9 +8,13 @@ SightsView.getInitialProps = ({ res, store, query }) => {
   const id = getIdFromSlug(query.slug);
   const { fromDate, toDate } = query;
   let contentTitle = '';
+  let contentDescription = '';
+  const listingTitle = 'sights';
   if (id) {
     store.dispatch(sightsActions.fetchItem({ id }));
-    contentTitle = sightSelectors.getSightById(store.getState(), id).name;
+    const item = sightSelectors.getSightById(store.getState(), id);
+    contentTitle = item && item.name;
+    contentDescription = item && item.description.substring(0, 255);
   } else if (fromDate && toDate) {
     const pathname = '/sight-events';
     const queryString = Object.entries(query).reduce((acc, [key, value]) => `${acc}&${key}=${value}`, '');
@@ -35,7 +39,9 @@ SightsView.getInitialProps = ({ res, store, query }) => {
 
   return {
     id,
+    contentDescription,
     contentTitle,
+    listingTitle,
   };
 };
 

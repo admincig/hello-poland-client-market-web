@@ -7,9 +7,13 @@ import getIdFromSlug from 'utils/getIdFromSlug';
 SightEventsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
   let contentTitle = '';
+  let contentDescription = '';
+  const listingTitle = 'sightEvents';
   if (id) {
     store.dispatch(sightEventsActions.fetchItem({ id }));
-    contentTitle = sightEventsSelectors.getSightEventById(store.getState(), id).name;
+    const item = sightEventsSelectors.getSightEventById(store.getState(), id);
+    contentTitle = item && item.name;
+    contentDescription = item && item.description.substring(0, 255);
   } else {
     const {
       city, fromDate, toDate, q,
@@ -33,7 +37,9 @@ SightEventsView.getInitialProps = ({ store, query }) => {
 
   return {
     id,
+    contentDescription,
     contentTitle,
+    listingTitle,
   };
 };
 
