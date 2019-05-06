@@ -7,8 +7,12 @@ const Login = props => (
 
 Login.getInitialProps = ({ query }) => {
   const { returnUrl } = query;
+  const meta = {
+    titleKey: 'common:logIn',
+  };
 
   return {
+    meta,
     returnUrl,
   };
 };

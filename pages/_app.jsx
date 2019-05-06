@@ -76,17 +76,24 @@ class MyApp extends App {
   };
 
   render() {
+    const { name } = config.public;
     const {
       Component, pageProps, reduxStore, userAgent, language, t,
     } = this.props;
-    const { name } = config.public;
-    const { contentTitle, listingTitle, contentDescription } = pageProps;
-    const title = contentTitle ? `${contentTitle} | ${name}` : `${(listingTitle && `${t(listingTitle)} |`) || ''}  ${name}`;
+
+    const { meta } = pageProps || {};
+    const { description, title: titleText, titleKey } = meta || {};
+
+    const pageTitle = t(titleKey) || titleText;
+    const title = pageTitle ? `${pageTitle} - ${name}` : name;
+
     return (
       <Container>
         <Head>
           <title>{title}</title>
-          <meta name="description" content={contentDescription} />
+          {description
+            && <meta name="description" content={description} />
+          }
         </Head>
         {/* Wrap every page in redux store Provider */}
         <Provider store={reduxStore}>
