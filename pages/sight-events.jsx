@@ -1,8 +1,5 @@
 import SightEventsView from 'views/SightEvents';
-import {
-  actions as sightEventsActions,
-  selectors as sightEventsSelectors,
-} from '@hello-poland/commons/redux/sightEvents';
+import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 // TODO: move it to commons
 import {
   actions as sightEventsFiltersActions,
@@ -12,24 +9,14 @@ import getIdFromSlug from 'utils/getIdFromSlug';
 
 SightEventsView.getInitialProps = ({ store, query }) => {
   const id = getIdFromSlug(query.slug);
-  const meta = {};
 
   if (id) {
     store.dispatch(sightEventsActions.fetchItem({ id }));
-
-    const {
-      name, description,
-    } = sightEventsSelectors.getSightEventById(store.getState(), id) || {};
-
-    meta.title = name;
-    meta.description = description && description.substring(0, 255);
   } else {
     const {
       city, fromDate, toDate, q,
     } = query;
     const filters = sightEventsFiltersSelectors.getFilters(store.getState());
-
-    meta.titleKey = 'common:sightEvents';
 
     if (Object.keys(filters).length === 0) {
       store.dispatch(sightEventsFiltersActions.fetchFilters());
@@ -48,7 +35,6 @@ SightEventsView.getInitialProps = ({ store, query }) => {
 
   return {
     id,
-    meta,
   };
 };
 

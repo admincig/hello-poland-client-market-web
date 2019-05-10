@@ -15,6 +15,7 @@ import Content from './Content';
 import Footer from './Footer';
 import Header from './Header';
 import MenuDrawer from './MenuDrawer';
+import Meta from './Meta';
 
 const WbIncandescentFlipped = ({ ...props }) => (
   <WbIncandescent {...props} style={{ transform: 'rotate(180deg)' }} />
@@ -78,24 +79,27 @@ class Layout extends Component {
 
   render() {
     const {
-      classes, children, HeaderProps, router,
+      classes, children, HeaderProps, router, MetaProps,
     } = this.props;
     const { isMenuOpened } = this.state;
 
     return (
-      <Grid container direction="column" justify="space-between" className={classes.root}>
-        <Header onMenuButtonClick={this.openMenu} {...HeaderProps} />
-        <Content>
-          <MenuDrawer
-            menuItems={MENU_ITEMS}
-            open={isMenuOpened}
-            onClose={this.closeMenu}
-            currentPath={router.asPath}
-          />
-          {children}
-        </Content>
-        <Footer regulationLinks={REGULATIONS_LINKS} />
-      </Grid>
+      <div>
+        <Meta {...MetaProps} />
+        <Grid container direction="column" justify="space-between" className={classes.root}>
+          <Header onMenuButtonClick={this.openMenu} {...HeaderProps} />
+          <Content>
+            <MenuDrawer
+              menuItems={MENU_ITEMS}
+              open={isMenuOpened}
+              onClose={this.closeMenu}
+              currentPath={router.asPath}
+            />
+            {children}
+          </Content>
+          <Footer regulationLinks={REGULATIONS_LINKS} />
+        </Grid>
+      </div>
     );
   }
 }
@@ -104,11 +108,13 @@ Layout.propTypes = {
   children: PropTypes.node.isRequired,
   classes: PropTypes.shape({}).isRequired,
   HeaderProps: PropTypes.shape({}),
+  MetaProps: PropTypes.shape({}),
   router: PropTypes.shape({}).isRequired,
 };
 
 Layout.defaultProps = {
   HeaderProps: {},
+  MetaProps: {},
 };
 
 export default compose(

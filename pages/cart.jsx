@@ -3,17 +3,12 @@ import { actions as sightEventsActions, selectors as sightEventsSelectors } from
 
 CartView.getInitialProps = ({ store }) => {
   const sightEvents = sightEventsSelectors.getSightEvents(store.getState());
-  const meta = {
-    titleKey: 'common:cart',
-  };
 
   if (sightEvents.length === 0) {
     store.dispatch(sightEventsActions.fetchList());
   }
 
-  return {
-    meta,
-  };
+  return {};
 };
 
 export default CartView;
