@@ -84,7 +84,7 @@ class Layout extends Component {
     const { isMenuOpened } = this.state;
 
     return (
-      <div>
+      <React.Fragment>
         <Meta {...MetaProps} />
         <Grid container direction="column" justify="space-between" className={classes.root}>
           <Header onMenuButtonClick={this.openMenu} {...HeaderProps} />
@@ -99,7 +99,7 @@ class Layout extends Component {
           </Content>
           <Footer regulationLinks={REGULATIONS_LINKS} />
         </Grid>
-      </div>
+      </React.Fragment>
     );
   }
 }

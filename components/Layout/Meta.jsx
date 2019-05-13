@@ -13,7 +13,14 @@ const Meta = ({ title, ...metaTags }) => {
         const [key, value] = entry;
         let metas;
         if (value && value.length) {
-          const convertedValue = key === 'description' ? value.replace(/\s/g, ' ').slice(0, 255) : value.replace(/\s/g, ' ');
+          let convertedValue;
+          switch (key) {
+            case 'description':
+              convertedValue = value.replace(/\s/g, ' ').slice(0, 255);
+              break;
+            default:
+              convertedValue = value;
+          }
           metas = (<meta key={key} name={key} content={convertedValue} />);
         }
         return metas;
