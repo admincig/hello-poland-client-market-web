@@ -16,7 +16,7 @@ const SectionTitle = ({
 }) => (
   <Typography
     className={classNames(classes.root, className)}
-    variant="h6"
+    variant="h2"
     {...props}
   >
     {children}

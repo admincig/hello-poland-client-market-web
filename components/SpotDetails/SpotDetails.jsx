@@ -21,8 +21,6 @@ const styles = theme => ({
   },
   title: {
     flex: '0 1 500px',
-    fontSize: 24,
-    fontWeight: 400,
   },
   lead: {
     fontSize: 14,

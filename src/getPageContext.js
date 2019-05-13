@@ -2,6 +2,12 @@
 import { SheetsRegistry } from 'jss';
 import { createMuiTheme, createGenerateClassName } from '@material-ui/core/styles';
 
+const fontSize = 14;
+const htmlFontSize = 16;
+const coef = fontSize / 14;
+
+const pxToRem = size => `${(size / htmlFontSize) * coef}rem`;
+
 // A theme with custom primary and secondary color.
 // It's optional.
 const theme = createMuiTheme({
@@ -17,6 +23,16 @@ const theme = createMuiTheme({
     },
   },
   typography: {
+    fontSize,
+    htmlFontSize,
+    h1: {
+      fontSize: pxToRem(24),
+      fontWeight: 400,
+    },
+    h2: {
+      fontSize: pxToRem(20),
+      fontWeight: 500,
+    },
     useNextVariants: true,
   },
 });

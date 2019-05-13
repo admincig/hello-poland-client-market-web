@@ -7,7 +7,7 @@ import Typography from '@material-ui/core/Typography/Typography';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Layout from 'components/Layout/Layout';
 
-const styles = theme => ({
+const styles = theme => { console.log(theme); return ({
   companyDetails: {
     marginTop: theme.spacing.unit,
   },
@@ -24,13 +24,13 @@ const styles = theme => ({
   featureListItem: {
     marginBottom: theme.spacing.unit,
   },
-});
+});}
 
 const About = ({ classes, t }) => (
   <Layout>
     <Grid container spacing={16}>
       <Grid item xs={12}>
-        <Typography variant="h4" color="primary">
+        <Typography variant="h1" color="primary">
           {t('common:about')}
         </Typography>
       </Grid>
@@ -56,7 +56,7 @@ const About = ({ classes, t }) => (
         </ul>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="h4" color="primary">
+        <Typography variant="h2" color="primary">
           {t('about:contact')}
         </Typography>
       </Grid>

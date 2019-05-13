@@ -106,7 +106,7 @@ class Cart extends Component {
 
     return (
       <Layout>
-        <Typography variant="h5" color="primary" gutterBottom>{t('cart')}</Typography>
+        <Typography variant="h1" color="primary" gutterBottom>{t('cart')}</Typography>
         <NoSsr
           fallback={(
             <div className={classes.cardsContainer}>

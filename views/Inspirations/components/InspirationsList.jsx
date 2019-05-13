@@ -45,7 +45,7 @@ const styles = theme => ({
 
 const InspirationsList = ({ posts, classes, t }) => (
   <div>
-    <Typography variant="h6" color="primary" gutterBottom>{t('inspirations')}</Typography>
+    <Typography variant="h1" color="primary" gutterBottom>{t('inspirations')}</Typography>
     <Grid container spacing={16}>
       {posts.length > 0
         ? posts.map((post) => {

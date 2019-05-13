@@ -25,7 +25,7 @@ const Terms = ({ t, classes }) => (
   <Layout>
     <Grid container spacing={16}>
       <Grid item xs={12}>
-        <Typography variant="h4" color="primary">
+        <Typography variant="h1" color="primary">
           {t('aboutTerms:title')}
         </Typography>
         <Typography>
@@ -34,10 +34,10 @@ const Terms = ({ t, classes }) => (
       </Grid>
       <Grid item xs={12}>
         <Typography component="div">
-          <Typography variant="h5" className={classes.headline} color="primary">
+          <Typography variant="h2" className={classes.headline} color="primary">
             {t('aboutTerms:subTitle')}
           </Typography>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§1</Typography>
             {t(`aboutTerms:paragraphs.${0}:paragraphTitle`)}
           </Typography>
@@ -48,7 +48,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§2</Typography>
             {t(`aboutTerms:paragraphs.${1}:paragraphTitle`)}
           </Typography>
@@ -59,7 +59,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§3</Typography>
             {t(`aboutTerms:paragraphs.${2}:paragraphTitle`)}
           </Typography>
@@ -115,7 +115,7 @@ const Terms = ({ t, classes }) => (
               {t(`aboutTerms:paragraphs.${2}:listItems.${11}`)}
             </li>
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§4</Typography>
             {t(`aboutTerms:paragraphs.${3}:paragraphTitle`)}
           </Typography>
@@ -126,7 +126,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§5</Typography>
             {t(`aboutTerms:paragraphs.${4}:paragraphTitle`)}
           </Typography>
@@ -137,7 +137,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§6</Typography>
             {t(`aboutTerms:paragraphs.${5}:paragraphTitle`)}
           </Typography>
@@ -148,7 +148,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§7</Typography>
             {t(`aboutTerms:paragraphs.${6}:paragraphTitle`)}
           </Typography>
@@ -159,7 +159,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§8</Typography>
             {t(`aboutTerms:paragraphs.${7}:paragraphTitle`)}
           </Typography>
@@ -182,7 +182,7 @@ const Terms = ({ t, classes }) => (
               {t(`aboutTerms:paragraphs.${7}:listItems.${4}`)}
             </li>
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§9</Typography>
             {t(`aboutTerms:paragraphs.${8}:paragraphTitle`)}
           </Typography>
@@ -193,7 +193,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§10</Typography>
             {t(`aboutTerms:paragraphs.${9}:paragraphTitle`)}
           </Typography>
@@ -204,7 +204,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§11</Typography>
             {t(`aboutTerms:paragraphs.${10}:paragraphTitle`)}
           </Typography>
@@ -243,7 +243,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             <Typography>§12</Typography>
             {t(`aboutTerms:paragraphs.${11}:paragraphTitle`)}
           </Typography>
@@ -254,7 +254,7 @@ const Terms = ({ t, classes }) => (
               </li>
             ))}
           </ol>
-          <Typography variant="h5" className={classes.headline}>
+          <Typography variant="h2" className={classes.headline}>
             {t('aboutTermsAttachment:title')}
           </Typography>
           <span className={classes.featureListItem}>
