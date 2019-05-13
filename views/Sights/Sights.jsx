@@ -1,6 +1,8 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
+import { compose } from 'redux';
+import translate from 'react-i18next/dist/commonjs/translate';
 import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights';
 // TODO: move it to commons
 import { selectors as sightsFiltersSelectors } from 'redux/sights-filters';
@@ -8,11 +10,17 @@ import Layout from 'components/Layout';
 import SearchableList from 'components/SearchableList';
 import Sight from './components/Sight';
 
+
 function Sights({
-  id, sight, sights, filters,
+  id, sight, sights, filters, t,
 }) {
+  const MetaProps = {
+    title: id ? sight.name : t('common:sights'),
+    description: id ? sight.description : '',
+  };
+
   return (
-    <Layout>
+    <Layout MetaProps={MetaProps}>
       {id
         ? <Sight data={sight} currentId={id} />
         : (
@@ -35,6 +43,7 @@ Sights.propTypes = {
   filters: PropTypes.shape({}),
   sight: PropTypes.shape({}).isRequired,
   sights: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 Sights.defaultProps = {
@@ -49,4 +58,7 @@ const mapStateToProps = state => ({
   sights: sightsSelectors.getSights(state),
 });
 
-export default connect(mapStateToProps)(Sights);
+export default compose(
+  connect(mapStateToProps),
+  translate(),
+)(Sights);
