@@ -29,7 +29,7 @@ const styles = (theme) => {
 };
 
 const About = ({ classes, t }) => (
-  <Layout>
+  <Layout MetaProps={{ title: t('common:about') }}>
     <Grid container spacing={16}>
       <Grid item xs={12}>
         <Typography variant="h1" color="primary">

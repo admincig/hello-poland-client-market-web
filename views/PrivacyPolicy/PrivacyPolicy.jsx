@@ -22,7 +22,7 @@ const styles = theme => ({
 
 
 const PrivacyPolicy = ({ t, classes }) => (
-  <Layout>
+  <Layout MetaProps={{ title: t('common:privacyPolicy') }}>
     <Grid container spacing={16}>
       <Grid item xs={12}>
         <Typography variant="h1" color="primary">
