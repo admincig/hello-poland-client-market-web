@@ -1,7 +1,10 @@
 import SightEventsView from 'views/SightEvents';
 import { actions as sightEventsActions } from '@hello-poland/commons/redux/sightEvents';
 // TODO: move it to commons
-import { actions as sightEventsFiltersActions, selectors as sightEventsFiltersSelectors } from 'redux/sight-events-filters';
+import {
+  actions as sightEventsFiltersActions,
+  selectors as sightEventsFiltersSelectors,
+} from 'redux/sight-events-filters';
 import getIdFromSlug from 'utils/getIdFromSlug';
 
 SightEventsView.getInitialProps = ({ store, query }) => {

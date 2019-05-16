@@ -160,7 +160,7 @@ class Order extends Component {
     const { classes, isAuthenticated, t } = this.props;
 
     return (
-      <Layout HeaderProps={HeaderProps}>
+      <Layout HeaderProps={HeaderProps} MetaProps={{ title: t('common:order') }}>
         <Typography variant="h5" color="primary">{t('order:insertData')}</Typography>
         <NoSsr>
           {!isAuthenticated

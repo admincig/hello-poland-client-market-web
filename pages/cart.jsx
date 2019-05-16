@@ -3,9 +3,11 @@ import { actions as sightEventsActions, selectors as sightEventsSelectors } from
 
 CartView.getInitialProps = ({ store }) => {
   const sightEvents = sightEventsSelectors.getSightEvents(store.getState());
+
   if (sightEvents.length === 0) {
     store.dispatch(sightEventsActions.fetchList());
   }
+
   return {};
 };
 

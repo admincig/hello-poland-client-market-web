@@ -164,7 +164,7 @@ class Login extends Component {
     } = this.state;
 
     return (
-      <Layout>
+      <Layout MetaProps={{ title: t('common:logIn') }}>
         <Typography variant="h5" color="primary" gutterBottom>{t('logIn')}</Typography>
         <Typography variant="subtitle1" gutterBottom>
           {t('login:encouragement')}

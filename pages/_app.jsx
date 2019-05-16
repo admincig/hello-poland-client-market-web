@@ -3,7 +3,6 @@ import App, { Container } from 'next/app';
 import { compose } from 'redux';
 import { Provider } from 'react-redux';
 import JssProvider from 'react-jss/lib/JssProvider';
-import Head from 'next/head';
 import Router from 'next/router';
 import NProgress from 'nprogress';
 import { MuiThemeProvider } from '@material-ui/core/styles';
@@ -19,7 +18,6 @@ import withUniversalAnalytics from 'services/withUniversalAnalytics';
 import withUserAgent from 'services/withUserAgent';
 import MuiPickersUtilsProvider from 'components/MuiPickersUtilsProvider';
 import setYupLocale from 'services/setYupLocale';
-import config from 'config';
 
 Router.onRouteChangeStart = () => {
   NProgress.start();
@@ -78,13 +76,9 @@ class MyApp extends App {
     const {
       Component, pageProps, reduxStore, userAgent, language,
     } = this.props;
-    const { name: title } = config.public;
 
     return (
       <Container>
-        <Head>
-          <title>{title}</title>
-        </Head>
         {/* Wrap every page in redux store Provider */}
         <Provider store={reduxStore}>
           {/* Wrap every page in Jss and Theme providers */}

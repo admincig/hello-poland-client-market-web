@@ -22,7 +22,7 @@ const styles = theme => ({
 
 
 const Terms = ({ t, classes }) => (
-  <Layout>
+  <Layout MetaProps={{ title: t('common:termsOfUse') }}>
     <Grid container spacing={16}>
       <Grid item xs={12}>
         <Typography variant="h4" color="primary">

@@ -17,7 +17,6 @@ const links = [
   { href: '/sight-events', label: 'buyTicket' },
   { href: '/sights', label: 'sights' },
   { href: '/sight-events', label: 'sightEvents' },
-  { href: '/inspirations', label: 'inspirations' },
 ];
 
 const styles = theme => ({

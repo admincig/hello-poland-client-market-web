@@ -80,7 +80,7 @@ class Tickets extends Component {
     const showEmptyMessage = !id && ticketsList.length === 0 && listFetched;
 
     return (
-      <Layout>
+      <Layout MetaProps={{ title: t('common:tickets') }}>
         <Typography variant="h5" color="primary" gutterBottom>{t('tickets')}</Typography>
         {id
           ? ticketItem.entries && <TicketItem data={ticketItem} />
