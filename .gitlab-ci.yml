@@ -100,31 +100,31 @@ docker_image:
 #
 # deploy stage tasks
 #
-deploy_feature:
-  stage: deploy
-  only:
-    - /^feature\/.*$/
-    - merge-requests
-    - web
-  allow_failure: false
-  when: manual
-  environment:
-    name: ${CI_COMMIT_REF_NAME}
-    url: https://${ENV_URL_TESTING}
-    on_stop: stop_deploy_feature
-  script:
-    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "docker pull ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}"
-#    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "docker run -d -p ${DOCKER_PORT_TESTING}:3000 -v ${DOCKER_VOLUME_TESTING}:/data ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}"
-
-stop_deploy_feature:
-  stage: deploy
-  only:
-    - /^feature\/.*$/
-    - merge-requests
-    - web
-  when: manual
-  environment:
-    name: ${CI_COMMIT_REF_NAME}
-    action: stop
-  script:
-    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "rm deployment"
+#deploy_feature:
+#  stage: deploy
+#  only:
+#    - /^feature\/.*$/
+#    - merge-requests
+#    - web
+#  allow_failure: false
+#  when: manual
+#  environment:
+#    name: ${CI_COMMIT_REF_NAME}
+#    url: https://${ENV_URL_TESTING}
+#    on_stop: stop_deploy_feature
+#  script:
+#    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "docker pull ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}"
+##    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "docker run -d -p ${DOCKER_PORT_TESTING}:3000 -v ${DOCKER_VOLUME_TESTING}:/data ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}"
+#
+#stop_deploy_feature:
+#  stage: deploy
+#  only:
+#    - /^feature\/.*$/
+#    - merge-requests
+#    - web
+#  when: manual
+#  environment:
+#    name: ${CI_COMMIT_REF_NAME}
+#    action: stop
+#  script:
+#    - ssh ${ENV_USER_TESTING}@${ENV_HOST_TESTING} "rm deployment"
