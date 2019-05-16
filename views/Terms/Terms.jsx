@@ -34,10 +34,10 @@ const Terms = ({ t, classes }) => (
       </Grid>
       <Grid item xs={12}>
         <Typography component="div">
-          <Typography variant="h2" className={classes.headline} color="primary">
+          <Typography variant="h1" className={classes.headline} color="primary">
             {t('aboutTerms:subTitle')}
           </Typography>
-          <Typography variant="h2" className={classes.headline}>
+          <Typography variant="h1" className={classes.headline}>
             <Typography>§1</Typography>
             {t(`aboutTerms:paragraphs.${0}:paragraphTitle`)}
           </Typography>
