@@ -1,16 +1,10 @@
 /* eslint-disable no-underscore-dangle */
 import { SheetsRegistry } from 'jss';
 import { createMuiTheme, createGenerateClassName } from '@material-ui/core/styles';
-import typographyUtils, { buildVariant } from '../utils/typographyUtils';
+import typographyDefaults, { buildVariant } from '../utils/typographyUtils';
 
 // A theme with custom primary and secondary color.
 // It's optional.
-
-const variants = {
-  h1: buildVariant(typographyUtils.fontWeightRegular, 24, 0, 1.33),
-  h2: buildVariant(typographyUtils.fontWeightRegular, 14, 0.15, 1.5),
-  h3: buildVariant(typographyUtils.fontWeightMedium, 20, 0.55, 1.75),
-};
 
 const theme = createMuiTheme({
   nprogress: {
@@ -25,9 +19,10 @@ const theme = createMuiTheme({
     },
   },
   typography: {
-    h1: variants.h1,
-    h2: variants.h2,
-    h3: variants.h3,
+    ...typographyDefaults,
+    h1: buildVariant(400, 24, 0, 1.33),
+    h2: buildVariant(400, 14, 0.15, 1.5),
+    h3: buildVariant(500, 20, 0.55, 1.75),
     useNextVariants: true,
   },
 });

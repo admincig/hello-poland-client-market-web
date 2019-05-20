@@ -7,26 +7,24 @@ import Typography from '@material-ui/core/Typography/Typography';
 import translate from 'react-i18next/dist/commonjs/translate';
 import Layout from 'components/Layout/Layout';
 
-const styles = (theme) => {
-  console.log(theme); return ({
-    companyDetails: {
-      marginTop: theme.spacing.unit,
-    },
-    headline: {
-      margin: [[theme.spacing.unit * 3, 0]],
-      textAlign: 'center',
-    },
-    description: {
-      marginBottom: theme.spacing.unit * 2,
-    },
-    featureList: {
-      margin: 0,
-    },
-    featureListItem: {
-      marginBottom: theme.spacing.unit,
-    },
-  });
-};
+const styles = theme => ({
+  companyDetails: {
+    marginTop: theme.spacing.unit,
+  },
+  headline: {
+    margin: [[theme.spacing.unit * 3, 0]],
+    textAlign: 'center',
+  },
+  description: {
+    marginBottom: theme.spacing.unit * 2,
+  },
+  featureList: {
+    margin: 0,
+  },
+  featureListItem: {
+    marginBottom: theme.spacing.unit,
+  },
+});
 
 const About = ({ classes, t }) => (
   <Layout MetaProps={{ title: t('common:about') }}>

@@ -105,7 +105,7 @@ class Cart extends Component {
     const { cartItemId, openDeleteDialog, selectedEventId } = this.state;
 
     return (
-      <Layout>
+      <Layout MetaProps={{ title: t('common:cart') }}>
         <Typography variant="h1" color="primary" gutterBottom>{t('cart')}</Typography>
         <NoSsr
           fallback={(
