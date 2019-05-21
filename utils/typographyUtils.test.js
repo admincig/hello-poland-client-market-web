@@ -40,7 +40,7 @@ describe('typographyUtils function tests', () => {
       expect(buildVariant(400, 24, 0, 1.33, { fontFamily: '"Times New Roman", Times, serif' })).toEqual(expectedValue);
     });
 
-    it('should build new typography variant with letterSpacing: 0em', () => {
+    it('should build new typography variant with letterSpacing set to 0em due to fontFamily other than defaultFontFamily', () => {
       const expectedValue = {
         fontWeight: 400,
         fontSize: '1.5rem',

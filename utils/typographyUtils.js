@@ -51,5 +51,4 @@ export const buildVariant = function (
 export default {
   fontSize: defaultFontSize,
   fontFamily: defaultFontFamily,
-  fontWeight: 500,
 };
