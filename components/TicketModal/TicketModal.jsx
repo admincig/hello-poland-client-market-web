@@ -140,7 +140,7 @@ const TicketModal = ({
         return (
           <React.Fragment>
             <div className={classes.dialogTitle}>
-              <Typography variant="h6" color="primary">{t(TITLES[activeStep])}</Typography>
+              <Typography variant="h3" color="primary">{t(TITLES[activeStep])}</Typography>
               <IconButton onClick={onClose}>
                 <Close />
               </IconButton>

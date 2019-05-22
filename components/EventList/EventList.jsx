@@ -60,9 +60,9 @@ const EventList = ({
   <div {...other}>
     <div className={classes.header}>
       <Link href={path} passHref prefetch>
-        <Typography className={classes.title} color="primary" variant="h6">{title}</Typography>
+        <Typography className={classes.title} color="primary" variant="h3">{title}</Typography>
       </Link>
-      <Typography variant="h6" className={classes.verticalBar}>|</Typography>
+      <Typography variant="h3" className={classes.verticalBar}>|</Typography>
       <Link href={path} passHref prefetch>
         <Button className={classes.seeAll} component="a">
           {t('seeAll')}
