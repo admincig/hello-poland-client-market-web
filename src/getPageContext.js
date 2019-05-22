@@ -21,8 +21,8 @@ const theme = createMuiTheme({
   typography: {
     ...typographyDefaults,
     h1: buildVariant(400, 24, 0, 1.33),
-    h2: buildVariant(400, 14, 0.15, 1.5),
-    h3: buildVariant(500, 20, 0.55, 1.75),
+    h2: buildVariant(500, 20, 0, 1.6),
+    h3: buildVariant(500, 20, 0, 1.6),
     useNextVariants: true,
   },
 });

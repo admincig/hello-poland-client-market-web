@@ -35,7 +35,7 @@ const About = ({ classes, t }) => (
         </Typography>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="h1" className={classes.headline}>
+        <Typography variant="h2" className={classes.headline}>
           {t('about:headline')}
         </Typography>
       </Grid>
