@@ -246,7 +246,7 @@ class SearchableList extends Component {
     const isFiltered = !!city || !!fromDate || !!toDate;
     return (
       <div className={classes.root}>
-        {title && <Typography variant="h5" color="primary" gutterBottom>{t(title)}</Typography>}
+        {title && <Typography variant="h1" color="primary" gutterBottom>{t(title)}</Typography>}
         <Search
           value={searchQuery}
           onChange={this.handleSearchInputChange}

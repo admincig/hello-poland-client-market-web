@@ -19,6 +19,10 @@ import TicketItem from './components/TicketItem';
 
 const styles = {
   root: {},
+  info: {
+    fontSize: '16px',
+    fontWeight: 400,
+  },
   suggestedEvents: {
     marginTop: 24,
   },
@@ -81,7 +85,7 @@ class Tickets extends Component {
 
     return (
       <Layout MetaProps={{ title: t('common:tickets') }}>
-        <Typography variant="h5" color="primary" gutterBottom>{t('tickets')}</Typography>
+        <Typography variant="h1" color="primary" gutterBottom>{t('tickets')}</Typography>
         {id
           ? ticketItem.entries && <TicketItem data={ticketItem} />
           : ticketsList.length > 0 && <TicketsList data={ticketsList} />
@@ -89,7 +93,7 @@ class Tickets extends Component {
         {showEmptyMessage
           ? (
             <React.Fragment>
-              <Typography variant="subtitle1" gutterBottom>{t('noTicketsBought')}</Typography>
+              <Typography variant="h3" className={classes.info} gutterBottom>{t('noTicketsBought')}</Typography>
               <Link href="/sight-events" prefetch passHref>
                 <Button color="primary" variant="contained">{t('buyTicket')}</Button>
               </Link>

@@ -25,7 +25,7 @@ const PrivacyPolicy = ({ t, classes }) => (
   <Layout MetaProps={{ title: t('common:privacyPolicy') }}>
     <Grid container spacing={16}>
       <Grid item xs={12}>
-        <Typography variant="h4" color="primary">
+        <Typography variant="h1" color="primary">
           {t('common:privacyPolicy')}
         </Typography>
       </Grid>

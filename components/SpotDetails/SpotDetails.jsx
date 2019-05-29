@@ -21,11 +21,9 @@ const styles = theme => ({
   },
   title: {
     flex: '0 1 500px',
-    fontSize: 24,
-    fontWeight: 400,
   },
-  lead: {
-    fontSize: 14,
+  subTitle: {
+    fontSize: '14px',
     fontWeight: 400,
   },
   score: {
@@ -67,7 +65,7 @@ const SpotDetails = ({
         <StarScore value={score} className={classes.score} />
         {buyButton && buyButton}
       </div>
-      {lead && <Typography variant="h2" className={classes.lead} gutterBottom>{lead}</Typography>}
+      {lead && <Typography variant="h2" className={classes.subTitle} gutterBottom>{lead}</Typography>}
       <Gallery data={data} />
       <SectionTitle>{t(descriptionTitle)}</SectionTitle>
       <Typography>{description}</Typography>

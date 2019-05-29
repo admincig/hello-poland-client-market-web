@@ -30,12 +30,12 @@ const About = ({ classes, t }) => (
   <Layout MetaProps={{ title: t('common:about') }}>
     <Grid container spacing={16}>
       <Grid item xs={12}>
-        <Typography variant="h4" color="primary">
+        <Typography variant="h1" color="primary">
           {t('common:about')}
         </Typography>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="h5" className={classes.headline}>
+        <Typography variant="h2" className={classes.headline}>
           {t('about:headline')}
         </Typography>
       </Grid>
@@ -56,7 +56,7 @@ const About = ({ classes, t }) => (
         </ul>
       </Grid>
       <Grid item xs={12}>
-        <Typography variant="h4" color="primary">
+        <Typography variant="h1" color="primary">
           {t('about:contact')}
         </Typography>
       </Grid>

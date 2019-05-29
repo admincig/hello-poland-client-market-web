@@ -17,6 +17,10 @@ import loadScript from 'utils/loadScript';
 import translate from 'react-i18next/dist/commonjs/translate';
 
 const styles = {
+  info: {
+    fontSize: '16px',
+    fontWeight: 400,
+  },
   loginButtons: {
     marginTop: 16,
     display: 'flex',
@@ -165,8 +169,8 @@ class Login extends Component {
 
     return (
       <Layout MetaProps={{ title: t('common:logIn') }}>
-        <Typography variant="h5" color="primary" gutterBottom>{t('logIn')}</Typography>
-        <Typography variant="subtitle1" gutterBottom>
+        <Typography variant="h1" color="primary" gutterBottom>{t('logIn')}</Typography>
+        <Typography variant="h3" className={classes.info} gutterBottom>
           {t('login:encouragement')}
         </Typography>
         <div className={classes.loginButtons}>
