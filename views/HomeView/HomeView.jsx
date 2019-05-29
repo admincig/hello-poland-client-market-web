@@ -8,7 +8,6 @@ import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/s
 import EventList from 'components/EventList/EventList';
 import translate from 'react-i18next/dist/commonjs/translate';
 import StaticText from 'components/StaticText/StaticText';
-import { homeView } from '../../static/SEO/staticTexts';
 
 
 function HomeView({ sights, sightEvents, t }) {
@@ -16,7 +15,7 @@ function HomeView({ sights, sightEvents, t }) {
     <Layout>
       <EventList t={t} list={sights} title={t('sights')} path="/sights" />
       <EventList t={t} list={sightEvents} title={t('sightEvents')} path="/sight-events" />
-      <StaticText description={homeView} />
+      <StaticText description={t('homeView:description')} />
     </Layout>
   );
 }
