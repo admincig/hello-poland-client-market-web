@@ -9,6 +9,7 @@ import { selectors as sightsFiltersSelectors } from 'redux/sights-filters';
 import Layout from 'components/Layout';
 import SearchableList from 'components/SearchableList';
 import Sight from './components/Sight';
+import StaticText from 'components/StaticText/StaticText';
 
 
 function Sights({
@@ -34,6 +35,7 @@ function Sights({
           />
         )
       }
+      <StaticText descriptionTitle={t('sightView:descriptionTitle')} description={t('sightView:description')} />
     </Layout>
   );
 }

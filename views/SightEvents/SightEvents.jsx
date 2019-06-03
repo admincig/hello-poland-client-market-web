@@ -8,6 +8,7 @@ import { selectors as sightEventsSelectors } from '@hello-poland/commons/redux/s
 import { selectors as sightEventsFiltersSelectors } from 'redux/sight-events-filters';
 import SearchableList from 'components/SearchableList';
 import SightEvent from './components/SightEvent';
+import StaticText from 'components/StaticText/StaticText';
 
 function SightEvents({
   id, sightEvent, sightEvents, filters, t,
@@ -22,6 +23,7 @@ function SightEvents({
         ? <SightEvent data={sightEvent} currentId={id} />
         : <SearchableList data={sightEvents} prefixUrl="/sight-events" title="sightEvents" filters={filters} showBuyButtons />
     }
+    <StaticText descriptionTitle={t('sightEventsView:descriptionTitle')} description={t('sightEventsView:description')} />
     </Layout>
   );
 }

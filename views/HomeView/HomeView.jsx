@@ -15,7 +15,7 @@ function HomeView({ sights, sightEvents, t }) {
     <Layout>
       <EventList t={t} list={sights} title={t('sights')} path="/sights" />
       <EventList t={t} list={sightEvents} title={t('sightEvents')} path="/sight-events" />
-      <StaticText description={t('homeView:description')} />
+      <StaticText descriptionTitle={t('homeView:descriptionTitle')} description={t('homeView:description')} />
     </Layout>
   );
 }
