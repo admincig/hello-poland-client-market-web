@@ -43,14 +43,14 @@ class StaticText extends Component {
     }
 
     render() {
-      const { description, descriptionTitle, classes } = this.props;
+      const { description, title, classes } = this.props;
       const { descriptionExpanded } = this.state;
       return (
         <Fragment>
           <div className={classes.root}>
             {!descriptionExpanded && <div className={classes.overlay} />}
             <Collapse in={descriptionExpanded} collapsedHeight="120px">
-              <Typography variant="h6">{descriptionTitle}</Typography>
+              <Typography variant="h6">{title}</Typography>
               <Typography className={classes.description}>{description}</Typography>
             </Collapse>
           </div>
@@ -65,12 +65,12 @@ class StaticText extends Component {
 StaticText.propTypes = {
   classes: PropTypes.shape({}).isRequired,
   description: PropTypes.string,
-  descriptionTitle: PropTypes.string,
+  title: PropTypes.string,
 };
 
 StaticText.defaultProps = {
   description: null,
-  descriptionTitle: null,
+  title: null,
 };
 
 export default withStyles(styles)(StaticText);
