@@ -12,12 +12,14 @@ import { withStyles } from '@material-ui/core';
 
 const styles = () => ({
   staticText: {
-    paddingTop: "1rem",
-  }
-})
+    paddingTop: '1rem',
+  },
+});
 
 
-function HomeView({ sights, sightEvents, t, classes }) {
+function HomeView({
+  sights, sightEvents, t, classes,
+}) {
   return (
     <Layout>
       <EventList t={t} list={sights} title={t('sights')} path="/sights" />
@@ -44,5 +46,5 @@ const mapStateToProps = state => ({
 export default compose(
   connect(mapStateToProps),
   translate(),
-  withStyles(styles)
+  withStyles(styles),
 )(HomeView);
