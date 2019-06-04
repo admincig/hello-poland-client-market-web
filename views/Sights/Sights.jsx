@@ -35,7 +35,7 @@ function Sights({
           />
         )
       }
-      <StaticText title={t('sightView:descriptionTitle')} description={t('sightView:description')} />
+      {!id && <StaticText title={t('sightView:descriptionTitle')} description={t('sightView:description')} />}
     </Layout>
   );
 }
