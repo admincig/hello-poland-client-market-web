@@ -23,7 +23,7 @@ function SightEvents({
         ? <SightEvent data={sightEvent} currentId={id} />
         : <SearchableList data={sightEvents} prefixUrl="/sight-events" title="sightEvents" filters={filters} showBuyButtons />
     }
-      {!id && <StaticText title={t('sightEventsView:descriptionTitle')} description={t('sightEventsView:description')} />}
+      {!id && <StaticText title={t('SEOTexts:sightEventsView:title')} description={t('SEOTexts:sightEventsView:description')} />}
     </Layout>
   );
 }
