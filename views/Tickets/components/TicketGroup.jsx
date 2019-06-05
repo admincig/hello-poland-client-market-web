@@ -7,7 +7,6 @@ import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
 import formatDate from 'utils/formatDate';
 import classNames from 'classnames';
-import i18next from 'i18next';
 
 const customDateFormat = 'do MMMM YYYY';
 
