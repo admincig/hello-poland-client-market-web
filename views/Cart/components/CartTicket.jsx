@@ -12,9 +12,8 @@ import Edit from '@material-ui/icons/Edit';
 import classNames from 'classnames';
 import formatPrice from 'utils/formatPrice';
 import formatDate from 'utils/formatDate';
-import i18next from 'i18next';
 
-const customDateFormat = { day: 'numeric', month: 'long', year: 'numeric' };
+const customDateFormat = 'do MMMM YYYY';
 
 const styles = theme => ({
   root: {
@@ -79,8 +78,8 @@ const CartTicket = ({
           className={classes.header}
           title={`${name}, ${city}`}
           subheader={wholeDay
-            ? formatDate(date, i18next.language, customDateFormat)
-            : formatDate(date, i18next.language)
+            ? formatDate(date, customDateFormat)
+            : formatDate(date)
           }
         />
         <CardContent>

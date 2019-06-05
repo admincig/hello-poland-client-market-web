@@ -18,12 +18,13 @@ import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
 import formatPrice from 'utils/formatPrice';
 import translate from 'react-i18next/dist/commonjs/translate';
-import i18next from 'i18next';
 import isInPoolScope from '@hello-poland/commons/utils/ticket-pool-parser/isInPoolScope';
 import TicketModalStoreConnector from '@hello-poland/commons/TicketModalController/TicketModalStoreConnector';
 import PoolSelector from './PoolSelector';
 import Entries from './Entries';
 import Calendar from './Calendar';
+
+const customDateFormat = 'do MMMM YYYY';
 
 const styles = {
   paper: {
@@ -152,8 +153,8 @@ const TicketModal = ({
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
               {Number.isInteger(poolId) && !wholeDay
-                ? formatDate(date, i18next.language)
-                : formatDate(date, i18next.language, { day: 'numeric', month: 'long', year: 'numeric' })
+                ? formatDate(date)
+                : formatDate(date, customDateFormat)
               }
             </Typography>
             {activeStep === 3 && availablePoolTicketsQty >= 0
