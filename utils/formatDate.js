@@ -1,20 +1,12 @@
-const defaultFormat = {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  hour: '2-digit',
-  minute: '2-digit',
+import format from 'date-fns/format';
+import enLocale from 'date-fns/locale/en';
+import plLocale from 'date-fns/locale/pl';
+
+const locale = {
+  'en-GB': enLocale,
+  'pl-PL': plLocale,
 };
 
-const formatDate = (date, locale = 'pl', format = defaultFormat) => {
-  let dateObj;
-  if (date instanceof Date) {
-    dateObj = date;
-  } else {
-    dateObj = new Date(date);
-  }
-
-  return dateObj.toLocaleDateString(locale, format);
-};
+const formatDate = (date, { userLocale = 'pl-PL', dateFormat = 'Do MMMM YYYY, HH:mm' }) => format(date, dateFormat, { locale: locale[userLocale] });
 
 export default formatDate;

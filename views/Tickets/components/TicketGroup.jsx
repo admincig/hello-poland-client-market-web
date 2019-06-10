@@ -5,11 +5,11 @@ import Card from '@material-ui/core/Card';
 import CardContent from '@material-ui/core/CardContent';
 import CardHeader from '@material-ui/core/CardHeader';
 import Typography from '@material-ui/core/Typography';
-import formatDate from 'utils/formatDate';
 import classNames from 'classnames';
 import i18next from 'i18next';
+import formatDate from 'utils/formatDate';
 
-const customDateFormat = { day: 'numeric', month: 'long', year: 'numeric' };
+const customDateFormat = 'Do MMMM YYYY';
 
 const styles = {
   root: {
@@ -42,8 +42,8 @@ const TicketGroup = ({
         className={classes.header}
         title={`${sight.name}, ${sight.location.city}`}
         subheader={wholeDay
-          ? formatDate(date, i18next.language, customDateFormat)
-          : formatDate(date, i18next.language)
+          ? formatDate(date, { userLocale: i18next.language, dateFormat: customDateFormat })
+          : formatDate(date, { userLocale: i18next.language })
         }
       />
       <CardContent>
