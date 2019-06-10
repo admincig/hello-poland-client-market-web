@@ -24,12 +24,16 @@ const styles = theme => ({
   description: {
     textAlign: 'justify',
     whiteSpace: 'pre-wrap',
+    fontSize: theme.typography.pxToRem(12),
+  },
+  title: {
+    fontSize: theme.typography.pxToRem(16),
   },
 });
 
 class StaticText extends Component {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
 
     this.state = {
       descriptionExpanded: false,
@@ -52,7 +56,7 @@ class StaticText extends Component {
             && <div className={classes.overlay} />
           }
           <Collapse in={descriptionExpanded} collapsedHeight="120px">
-            <Typography variant="h6" color="inherit">{title}</Typography>
+            <Typography className={classes.title} color="inherit">{title}</Typography>
             <Typography className={classes.description} color="inherit">{description}</Typography>
           </Collapse>
         </div>
