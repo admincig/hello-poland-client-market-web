@@ -8,11 +8,12 @@ import CalendarToday from '@material-ui/icons/CalendarToday';
 import Person from '@material-ui/icons/Person';
 import Place from '@material-ui/icons/Place';
 import LocalPlay from '@material-ui/icons/LocalPlay';
+import i18next from 'i18next';
 import formatDate from 'utils/formatDate';
 import formatAddress from 'utils/formatAddress';
 import generateQRCodeDataURI from 'services/generateQRCodeDataURI';
 
-const customDateFormat = 'do MMMM YYYY';
+const customDateFormat = 'Do MMMM YYYY';
 
 const styles = theme => ({
   content: {
@@ -61,8 +62,8 @@ const TicketBarcode = ({
           <div className={classes.iconTypography}>
             <CalendarToday color="action" />
             {wholeDay
-              ? formatDate(date, customDateFormat)
-              : formatDate(date)
+              ? formatDate(date, { userLocale: i18next.language, dateFormat: customDateFormat })
+              : formatDate(date, { userLocale: i18next.language })
             }
           </div>
           <div className={classes.iconTypography}>

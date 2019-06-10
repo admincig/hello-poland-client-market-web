@@ -13,6 +13,7 @@ import Place from '@material-ui/icons/Place';
 import InsertInvitation from '@material-ui/icons/InsertInvitation';
 import LocalOffer from '@material-ui/icons/LocalOffer';
 import Close from '@material-ui/icons/Close';
+import i18next from 'i18next';
 import ExternalLink from 'components/ExternalLink';
 import Loader from 'components/Loader';
 import formatDate from 'utils/formatDate';
@@ -24,7 +25,7 @@ import PoolSelector from './PoolSelector';
 import Entries from './Entries';
 import Calendar from './Calendar';
 
-const customDateFormat = 'do MMMM YYYY';
+const customDateFormat = 'Do MMMM YYYY';
 
 const styles = {
   paper: {
@@ -153,8 +154,8 @@ const TicketModal = ({
             <Typography className={classes.flexText} color="textSecondary">
               <InsertInvitation />
               {Number.isInteger(poolId) && !wholeDay
-                ? formatDate(date)
-                : formatDate(date, customDateFormat)
+                ? formatDate(date, { userLocale: i18next.language })
+                : formatDate(date, { userLocale: i18next.language, dateFormat: customDateFormat })
               }
             </Typography>
             {activeStep === 3 && availablePoolTicketsQty >= 0
