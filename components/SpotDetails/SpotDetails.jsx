@@ -19,6 +19,9 @@ const styles = theme => ({
     padding: [[16, 0]],
     flexWrap: 'wrap',
   },
+  description: {
+    whiteSpace: 'pre-wrap',
+  },
   title: {
     flex: '0 1 500px',
   },
@@ -68,7 +71,7 @@ const SpotDetails = ({
       {lead && <Typography variant="h2" className={classes.subTitle} gutterBottom>{lead}</Typography>}
       <Gallery data={data} />
       <SectionTitle>{t(descriptionTitle)}</SectionTitle>
-      <Typography>{description}</Typography>
+      <Typography className={classes.description}>{description}</Typography>
       <div className={classes.contactContainer}>
         <Contacts
           className={classes.locationContainer}
