@@ -8,6 +8,7 @@ import { selectors as sightsSelectors } from '@hello-poland/commons/redux/sights
 import { selectors as sightsFiltersSelectors } from 'redux/sights-filters';
 import Layout from 'components/Layout';
 import SearchableList from 'components/SearchableList';
+import StaticText from 'components/StaticText/StaticText';
 import Sight from './components/Sight';
 
 
@@ -34,6 +35,7 @@ function Sights({
           />
         )
       }
+      {!id && <StaticText title={t('SEOTexts:sightView:title')} description={t('SEOTexts:sightView:description')} />}
     </Layout>
   );
 }
