@@ -262,11 +262,11 @@
           "Regulamin wchodzi w życie z dniem 10.12.2018 i jest dostępny w ramach HPL.",
           "Usługodawca zastrzega sobie prawo do zmiany Regulaminu w przypadku wystąpienia przynajmniej jednej z poniżej wskazanych ważnych przyczyn (katalog zamknięty):",
           {
-            "subListITems": [
+            "subListItems": [
               "zmiana przepisów prawa regulujących świadczenie usług drogą elektroniczną przez Usługodawcę wpływająca na wzajemne prawa i obowiązki określone w Umowie o Świadczenie Usług zawieranej pomiędzy Usługodawcą a Użytkownikiem;",
               "konieczność dostosowania działalności Usługodawcy do nakazów, orzeczeń, postanowień lub wytycznych wynikających z:",
               {
-                "subListItems": [
+                "subListSubItems": [
                   "decyzji właściwego w zakresie działalności Usługodawcy organu administracji publicznej wpływającej na wzajemne prawa i obowiązki określone w Umowie o Świadczenie Usług, zawieranej pomiędzy Użytkownikiem a Usługodawcą; lub",
                   "orzeczenia sądowego znajdującego zastosowanie w zakresie działalności Usługodawcy wpływającego na wzajemne prawa i obowiązki określone w Umowie o Świadczenie Usług, zawieranej pomiędzy Użytkownikiem a Usługodawcą;"
                 ]
