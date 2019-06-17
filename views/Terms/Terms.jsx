@@ -42,7 +42,7 @@ const Terms = ({ t, classes }) => (
             {t(`aboutTerms:paragraphs.${0}:paragraphTitle`)}
           </Typography>
           <ol className={classes.featureList}>
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].map(index => (
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(index => (
               <li key={index} className={classes.featureListItem}>
                 {t(`aboutTerms:paragraphs.${0}:listItems.${index}`)}
               </li>
@@ -131,7 +131,7 @@ const Terms = ({ t, classes }) => (
             {t(`aboutTerms:paragraphs.${4}:paragraphTitle`)}
           </Typography>
           <ol className={classes.featureList}>
-            {[0, 1, 2, 3, 4, 5, 6, 7].map(index => (
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(index => (
               <li key={index} className={classes.featureListItem}>
                 {t(`aboutTerms:paragraphs.${4}:listItems.${index}`)}
               </li>
