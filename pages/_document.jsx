@@ -6,17 +6,17 @@ import config from 'config';
 
 class MyDocument extends Document {
   render() {
-    const { pageContext, nonce } = this.props;
+    const { language, pageContext, nonce } = this.props;
     const { theme } = pageContext || {};
     const { universalAnalytics } = config.public;
     const { id: UAId } = universalAnalytics || {};
 
     return (
-      <html lang="en">
+      <html lang={language}>
         <Head nonce={nonce}>
           <meta charSet="utf-8" />
           {/* Use minimum-scale=1 to enable GPU rasterization */}
-          <meta
+          <metax
             name="viewport"
             content={
             'user-scalable=0, initial-scale=1, '
@@ -86,17 +86,22 @@ MyDocument.getInitialProps = (ctx) => {
 
   // Render app and page and get the context of the page with collected side effects.
   let pageContext;
+  let language;
   const { nonce } = ctx.res.locals;
 
   const page = ctx.renderPage((Component) => {
     const WrappedComponent = (props) => {
       // eslint-disable-next-line prefer-destructuring,react/destructuring-assignment
       pageContext = props.pageContext;
+      // eslint-disable-next-line prefer-destructuring,react/destructuring-assignment
+      language = props.language;
+
       return <Component {...props} />;
     };
 
     WrappedComponent.propTypes = {
       pageContext: PropTypes.shape({}).isRequired,
+      language: PropTypes.string.isRequired,
     };
 
     return WrappedComponent;
@@ -105,6 +110,7 @@ MyDocument.getInitialProps = (ctx) => {
   return {
     ...page,
     pageContext,
+    language,
     // Styles fragment is rendered after the app and page rendering finish.
     styles: (
       <Fragment>
