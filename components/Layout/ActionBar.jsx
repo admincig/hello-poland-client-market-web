@@ -87,7 +87,7 @@ const ActionBar = ({ classes, t, lng }) => {
                 <GooglePlay url={androidURL} t={t} lng={lng.substring(0, 2).toLowerCase()} />
               )
             }
-            {iosURL && <AppStore url={iosURL} t={t} />}
+            {iosURL && <AppStore url={iosURL} t={t} lng={lng.toLowerCase()} />}
           </Grid>
         )
       }
