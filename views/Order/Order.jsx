@@ -114,7 +114,7 @@ class Order extends Component {
     const { payments } = config.public;
 
     if (!payments) {
-      console.error('Missing public.payments key in config');
+      console.error('Missing "public.payments" key in config');
     }
 
     form.setAttribute('method', 'post');
