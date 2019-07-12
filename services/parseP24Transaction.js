@@ -26,7 +26,7 @@ function parseP24Transaction({
     p24_currency: currency,
     p24_description: description,
     p24_email: email,
-    p24_encoding: encoding,
+    p24_encoding: encoding || 'UTF-8',
     p24_language: 'pl',
     p24_merchant_id: merchantId,
     // p24_method:
