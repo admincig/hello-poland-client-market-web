@@ -12,7 +12,9 @@ const coef = defaultFontSize / 14;
  * Equals defaultHtmlFontSize by default
  * @return {string} - converted value
  */
-export const pxToRem = function (size, { htmlFontSize = defaultHtmlFontSize } = {}) { return `${(size / htmlFontSize) * coef}rem`; };
+export function pxToRem(size, { htmlFontSize = defaultHtmlFontSize } = {}) {
+  return `${(size / htmlFontSize) * coef}rem`;
+}
 
 /**
  * Function which build a typography variant
@@ -36,7 +38,7 @@ export const pxToRem = function (size, { htmlFontSize = defaultHtmlFontSize } = 
  *   fontFamily: string
  * }}
  */
-export const buildVariant = function (
+export function buildVariant(
   fontWeight, fontSize, letterSpacing, lineHeight, { fontFamily = defaultFontFamily } = {},
 ) {
   return {
@@ -46,7 +48,7 @@ export const buildVariant = function (
     letterSpacing: fontFamily === defaultFontFamily ? `${Math.round(letterSpacing / fontSize)}em` : '0em',
     lineHeight,
   };
-};
+}
 
 export default {
   fontSize: defaultFontSize,
